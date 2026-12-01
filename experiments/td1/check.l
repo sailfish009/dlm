@@ -1,0 +1,78 @@
+;;; T-D1 커널측 독립 검증 (0.0311): n=3 정의역의 512개 구조를 전수 열거해
+;;; 전순서/부분순서/동치관계 모델 수를 센다. Python 생성기와 독립 경로.
+;;; 구조 = 9비트 리스트 (행 우선): (a b c d e f g h i)
+
+(define-function td1-bits (k)
+  (if (= k 0)
+      (list ())
+      (let ((rest (td1-bits (- k 1))) (out ()) (cur ()))
+        (set cur rest)
+        (while (pair? cur)
+          (let ((r (car cur)))
+            (set out (cons (cons 1 r) out))
+            (set out (cons (cons 0 r) out)))
+          (set cur (cdr cur)))
+        out)))
+
+(define-function td1-nth (l k)
+  (while (> k 0)
+    (set l (cdr l))
+    (set k (- k 1)))
+  (car l))
+
+(define-function td1-imp (x y z)
+  (or (= x 0) (= y 0) (= z 1)))
+
+;; 추이: R(i,j) & R(j,k) -> R(i,k), 27개 (대각 포함)
+(define-function td1-trans (a b c d e f g h i)
+  (and (td1-imp a a a) (td1-imp a b b) (td1-imp a c c)
+       (td1-imp b d a) (td1-imp b e b) (td1-imp b f c)
+       (td1-imp c g a) (td1-imp c h b) (td1-imp c i c)
+       (td1-imp d a d) (td1-imp d b e) (td1-imp d c f)
+       (td1-imp e d d) (td1-imp e e e) (td1-imp e f f)
+       (td1-imp f g d) (td1-imp f h e) (td1-imp f i f)
+       (td1-imp g a g) (td1-imp g b h) (td1-imp g c i)
+       (td1-imp h d g) (td1-imp h e h) (td1-imp h f i)
+       (td1-imp i g g) (td1-imp i h h) (td1-imp i i i)))
+
+(define-function td1-irref (a b c d e f g h i)
+  (and (= a 0) (= e 0) (= i 0)))
+
+(define-function td1-total (a b c d e f g h i)
+  (and (or (= b 1) (= d 1)) (or (= c 1) (= g 1)) (or (= f 1) (= h 1))))
+
+(define-function td1-refl (a b c d e f g h i)
+  (and (= a 1) (= e 1) (= i 1)))
+
+(define-function td1-sym (a b c d e f g h i)
+  (and (= b d) (= c g) (= f h)))
+
+(define *td1-n* 0)
+(define *td1-to* 0)
+(define *td1-po* 0)
+(define *td1-eq* 0)
+
+(define-function td1-run ()
+  (let ((cur (td1-bits 9)))
+    (while (pair? cur)
+      (let ((s (car cur)))
+        (let ((a (td1-nth s 0)) (b (td1-nth s 1)) (c (td1-nth s 2))
+              (d (td1-nth s 3)) (e (td1-nth s 4)) (f (td1-nth s 5))
+              (g (td1-nth s 6)) (h (td1-nth s 7)) (i (td1-nth s 8)))
+          (set *td1-n* (+ *td1-n* 1))
+          (if (and (td1-irref a b c d e f g h i)
+                   (td1-trans a b c d e f g h i))
+              (set *td1-po* (+ *td1-po* 1)))
+          (if (and (td1-irref a b c d e f g h i)
+                   (td1-trans a b c d e f g h i)
+                   (td1-total a b c d e f g h i))
+              (set *td1-to* (+ *td1-to* 1)))
+          (if (and (td1-refl a b c d e f g h i)
+                   (td1-sym a b c d e f g h i)
+                   (td1-trans a b c d e f g h i))
+              (set *td1-eq* (+ *td1-eq* 1)))))
+      (set cur (cdr cur)))))
+
+(td1-run)
+(print "TD1-MARU n=3 structures=" *td1-n* " total_order=" *td1-to*
+       " partial_order=" *td1-po* " equivalence=" *td1-eq* "\n")

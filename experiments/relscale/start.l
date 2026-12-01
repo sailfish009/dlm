@@ -1,0 +1,15 @@
+;;; 0.0299 Stage 0+1: 후보 1,200 인덱스 검사 → 참 규칙 복원 + 엔티티 B 외삽
+(define *i3-facts* *rs-facts*)
+(define *i3-obs* *rs-train*)
+(define *i3-cands* *rs-cands*)
+(define *i3-true* *rs-true*)
+(define *i3-blocked* (list))   ; NAF 후보는 blocked 사실 없음 → 항상 통과(구조 비교용)
+(define *i3-idx* (i3-build *i3-facts* ()))
+(define *i3-evals* 0)
+(define BEST (i3-best))
+(print "SEARCH evals=" *i3-evals* " work=" *i3-work* " cand=" (car BEST) " train-errors=" (car (cdr BEST)) "\n")
+(print "TRUE cand=" *i3-true* "\n")
+;; 엔티티 B 외삽
+(define *i3-idx* (i3-build *rs-eval-facts* ()))
+(print "EXTRAP errors=" (i3-errs (car BEST) *rs-eval* 0) "/" (l-len *rs-eval*) "\n")
+(print "END\n")

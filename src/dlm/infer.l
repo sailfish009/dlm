@@ -1,5 +1,11 @@
 ;;; infer.l — exhaustive positive Datalog closure over the minimal core.
 (define *steps* 0)
+;; 계측 카운터(의미 불변): 원시 비교/복사 횟수
+(define *n-unify* 0)
+(define *n-look* 0)
+(define *n-append* 0)
+(define *n-scan* 0)
+(define-function n-reset () (set *n-unify* 0) (set *n-look* 0) (set *n-append* 0) (set *n-scan* 0) 0)
 (define *budget* 20000)
 (define *exhausted* false)
 (define-function l-spend ()
@@ -12,16 +18,24 @@
     (if (not (l-spend)) ()
       (let ((out ()))
         (list-do f facts
+          (set *n-unify* (+ *n-unify* 1))
           (let ((s2 (l-unify-atom (car body) (l-fact-atom f) sub)))
             (if s2 (set out (l-append out (l-solve-pos (cdr body) facts s2))))))
         out))))
 (define-function l-solve (body facts sub)
   (l-solve-pos body facts sub))
 (define-function l-fact-in? (key facts)
-  (l-any? (lambda (f) (equal key (l-atom-key (l-fact-atom f)))) facts))
+  (let ((cur facts) (hit false))
+    (while (and (pair? cur) (not hit))
+      (set *n-look* (+ *n-look* 1))
+      (if (equal key (l-atom-key (l-fact-atom (car cur)))) (set hit true))
+      (set cur (cdr cur)))
+    hit))
 (define-function l-lookup (atom table)
   (let ((out ()) (key (l-atom-key atom)))
-    (list-do f table (if (equal key (l-atom-key (l-fact-atom f))) (set out (l-append out (list f))))) out))
+    (list-do f table
+      (set *n-scan* (+ *n-scan* 1))
+      (if (equal key (l-atom-key (l-fact-atom f))) (set out (l-append out (list f))))) out))
 
 (define-function l-derive (table rules next-id)
   (let ((new ()) (id next-id) (n 0))
@@ -33,7 +47,9 @@
                      (not (l-fact-in? (l-atom-key head) table))
                      (not (l-fact-in? (l-atom-key head) new)))
               (begin
-                (set new (l-append new (list (l-fact (concat-strings "d" (number->string id)) head))))
+                (begin
+                (set *n-append* (+ *n-append* (l-len new)))
+                (set new (l-append new (list (l-fact (concat-strings "d" (number->string id)) head)))))
                 (set id (+ id 1)))))))
       (set n (+ n 1)))
     (list new id)))
@@ -43,5 +59,5 @@
     (while (and changed (not *exhausted*))
       (let* ((r (l-derive table rules id)) (new (car r)))
         (set id (l-nth r 1))
-        (if new (set table (l-append table new)) (set changed false))))
+        (if new (begin (set *n-append* (+ *n-append* (l-len table))) (set table (l-append table new))) (set changed false))))
     (list (if *exhausted* 'unknown 'complete) table *steps*)))
