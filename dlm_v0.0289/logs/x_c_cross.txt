@@ -1,6 +1,0 @@
-LANG n=32 naming=32 rt=32 shuf=0
-CLOSE status=complete new=2 has-g1=1 has-g2=1
-PROOF g1=1 g2=1 chk=1 rules2=(1) facts2=(f1 f3) cf-fail=1
-PROOF-SURFACE g2=a pest decreases a growth fg=1 lf=1 same=1 why-rules=(1) why-facts=(f1 f3)
-ISA derived=1 proof=1 chk=1 toks=a cat is a animal fg=1 lf=1 same=1
-END

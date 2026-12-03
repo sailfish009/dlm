@@ -1,2 +1,0 @@
-loops 1 depth_acc 0.869
-loops 8 depth_acc 0.969

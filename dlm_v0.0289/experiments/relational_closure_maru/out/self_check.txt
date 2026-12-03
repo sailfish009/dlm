@@ -1,1 +1,0 @@
-SELF-CHECK confluence_violations=0 hand_transitive=ok PASS
