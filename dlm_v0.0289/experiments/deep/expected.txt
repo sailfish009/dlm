@@ -1,0 +1,18 @@
+TERM 0|fact|(atom can (alice read report))|fact|4
+TERM 1|fact|(atom can (bob read report))|fact|4
+TERM 2|fact|(atom can (carol read report))|fact|4
+TERM 3|state|(atom blocked (alice))|state|3
+TERM 4|state|(atom blocked (bob))|state|3
+TERM 5|rule|(rule (atom can ((var x) read summary)) ((atom can ((var x) read report))))|if-then|10
+TERM 6|rule|(rule (atom can ((var x) read budget)) ((atom can ((var x) read summary))))|if-then|10
+TERM 7|guard|((atom can ((var x) read budget)) (not (atom blocked ((var x)))))|unless|8
+TERM 8|neg|(atom can ((var x) write report))|noone|5
+TERM 9|abstain|()|none|0
+ASSEMBLE facts=5 raw-rules=2 guards=1 rules=2 negs=3
+CLOSE status=complete new=4 summary=3 budget=1
+GOALS carol-budget=1 alice-budget=0 bob-budget=0
+CONFLICT n=0
+EXC-OFF budget=111
+UNSTRAT status=unstratified
+FORBID n=1
+END

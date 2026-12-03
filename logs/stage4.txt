@@ -1,0 +1,7 @@
+STAGE4 instances=12 seeds=5 train=10 test=2 cands=1200
+ARM random top1=0.00 top5=0.10 train_s=0.0000
+ARM static top1=1.00 top5=1.00 train_s=0.0000
+ARM oracle top1=1.00 top5=1.00 train_s=0.0000
+ARM backprop top1=1.00 top5=1.00 train_s=0.0906
+ARM local top1=1.00 top5=1.00 train_s=0.0005
+ARM eml top1=1.00 top5=1.00 train_s=0.0634

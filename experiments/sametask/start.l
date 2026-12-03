@@ -1,0 +1,26 @@
+;;; 동일 과제 실행부: mode 0=build, 1=build+queries
+(define *st-facts* (list))
+(define *st-qs* ())
+(define *C* ())
+(define-function st-mk (es acc)
+  (if (not (pair? es)) acc
+    (st-mk (cdr es) (l-append acc (list (l-fact (concat-strings "e" (number->string (l-len acc)))
+                                                (car es)))))))
+(set *st-facts* (st-mk *st-edges* ()))
+(n-reset)
+(set *exhausted* false)
+(set *C* (ix-close *st-facts* (list (l-rule (l-atom 'reach (list (l-var 'x) (l-var 'z)))
+                                            (list (l-atom 'reach (list (l-var 'x) (l-var 'y)))
+                                                  (l-atom 'reach (list (l-var 'y) (l-var 'z)))))) 2000000))
+(print "BUILD atoms=" (l-len (l-nth *C* 1)) " steps=" (l-nth *C* 2) "\n")
+(if (= *st-mode* 1)
+  (begin
+    (define-function st-hit (qs acc)
+      (if (not (pair? qs)) acc
+        (st-hit (cdr qs) (+ acc (if (l-lookup (l-atom 'reach (list (concat-strings "n" (number->string (car (car qs))))
+                                                                   (concat-strings "n" (number->string (car (cdr (car qs)))))))
+                                          (l-nth *C* 1)) 1 0)))))
+    (print "HIT train=" (st-hit *st-train* 0) " extrap=" (st-hit *st-extrap* 0)
+           " REJ neg=" (- (l-len *st-neg*) (st-hit *st-neg* 0)) "\n")
+    (print "TOT train=" (l-len *st-train*) " extrap=" (l-len *st-extrap*) " neg=" (l-len *st-neg*) "\n")))
+(print "END\n")

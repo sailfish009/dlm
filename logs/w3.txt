@@ -1,0 +1,8 @@
+W3a d=8 base=6 | learned=6 | exact_doubling=3 (exact 1.00/1.00)
+W3a d=16 base=14 | learned=14 | exact_doubling=4 (exact 1.00/1.00)
+W3a d=32 base=30 | learned=30 | exact_doubling=5 (exact 1.00/1.00)
+W3a d=64 base=62 | learned=62 | exact_doubling=6 (exact 1.00/1.00)
+W3a-SUMMARY learned_reduction=[0.0, 0.0, 0.0, 0.0] exact_doubling_steps=[3, 4, 5, 6]
+W3b transfer heldout_blocked: global=[1.0, 0.725] guard=[1.0, 0.65] split=[1.0, 0.75]
+W3b-SUMMARY split_avg=0.88 guard_avg=0.82 global_avg=0.86
+W3-SUMMARY labels=0 wall=3.4s

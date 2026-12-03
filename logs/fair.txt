@@ -1,0 +1,7 @@
+FAIR noise=0.00 N(neural) exact=0/3 labels=60 wall=4.06s acc=0.935 cert=0
+FAIR noise=0.00 D(discrete) exact=1/3 labels=60 wall=0.01s acc=n/a cert=0
+FAIR noise=0.00 C(combined) exact=2/3 labels=34 wall=1.79s acc=0.998 cert=1.000
+FAIR noise=0.05 N(neural) exact=0/3 labels=60 wall=3.83s acc=0.957 cert=0
+FAIR noise=0.05 D(discrete) exact=2/3 labels=60 wall=0.01s acc=n/a cert=0
+FAIR noise=0.05 C(combined) exact=3/3 labels=32 wall=1.66s acc=1.000 cert=1.000
+FAIR-SUMMARY wall=39.3s

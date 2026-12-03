@@ -1,0 +1,5 @@
+GRAMMAR exprs=55 semantic_classes=20
+GRAMMAR T1 blocked_closure hits=1 first=(3, '(gate U U)', 'union')
+GRAMMAR T2 exact3 hits=['(comp A U)', '(comp U A)', '(gate A U)', '(gate U A)'] UoU_rejected=1 shells=['replace']
+GRAMMAR T3 nontransitive hits=['(comp R0 R1)', '(comp U R1)', '(gate R0 R1)', '(gate U R1)'] UoU_rejected=1 shells=['replace']
+GRAMMAR-SUMMARY exprs=55 classes=20 T1=(gate U U) T2=(comp A U) T3=(comp R0 R1) wall=0.0s

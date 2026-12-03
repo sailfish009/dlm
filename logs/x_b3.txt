@@ -1,0 +1,5 @@
+B3 failure-trace patch (T2, 3 seeds)
+SEED 0 cex=7 chosen=guard_x edits=1 trap=0.72 patch=1.00 oracle=1.00
+SEED 1 cex=2 chosen=guard_x edits=1 trap=0.84 patch=1.00 oracle=1.00
+SEED 2 cex=6 chosen=guard_x edits=1 trap=0.81 patch=1.00 oracle=1.00
+SUMMARY trap=0.79 patch=1.00 oracle=1.00

@@ -1,0 +1,28 @@
+GEN trees=9
+T0|1|the cat chases|-
+T1|1|the cat chases a dog|-
+T2|1|the cat sleeps|-
+T3|1|the dog chases|-
+T4|1|the dog chases a dog|-
+T5|1|the dog sleeps|-
+T6|1|the fish chases|-
+T7|1|the fish chases a dog|-
+T8|1|the fish sleeps|-
+M0|0|0|post-feature S|contract S
+M1|0|0|post-feature S|contract S
+M2|0|0|post-feature S|contract S
+M3|0|0|post-feature S|contract S
+M4|0|0|post-feature S|contract S
+M5|0|0|post-feature S|contract S
+M6|0|0|post-feature S|contract S
+M7|0|0|post-feature S|contract S
+M8|0|0|post-feature S|contract S
+C0|0
+C1|0
+C2|0
+C3|0
+C4|0
+C5|0
+C6|0
+C7|0
+C8|0

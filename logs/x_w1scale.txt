@@ -1,0 +1,11 @@
+W1S mechanism grad_norm=4.37e-01
+W1S fixed n=6 valid=1
+W1S buggy n=8 valid=1.00
+W1S buggy n=12 valid=0.75
+W1S buggy n=16 valid=0.05
+W1S n=4 block=1.00 repair=1.00 flips_mean=0.00 wall=4.3s
+W1S n=6 block=1.00 repair=1.00 flips_mean=0.00 wall=4.4s
+W1S n=8 block=1.00 repair=1.00 flips_mean=0.00 wall=4.4s
+W1S n=12 block=1.00 repair=1.00 flips_mean=0.00 wall=5.1s
+W1S n=16 block=1.00 repair=1.00 flips_mean=0.00 wall=6.2s
+W1S-SUMMARY block=[1.0, 1.0, 1.0, 1.0, 1.0] repair=[1.0, 1.0, 1.0, 1.0, 1.0] flips=[0.0, 0.0, 0.0, 0.0, 0.0] wall=41.1s

@@ -1,0 +1,10 @@
+TD11 domain_pool=40 chosen=4 surviving_shallow=9
+TD11 beam calls=64 hit=(1, 4) wall=0.01s (깊이>=3 필요 → 예산 내 실패 기대)
+TD11 continuous selected=[] calls=12 hit=(15, 18) wall=1.69s
+TD11 heldout P*=['1']
+TD11 transfer cont=1 beam=1
+TD11 soft n=8 20iter=0.00s
+TD11 soft n=16 20iter=0.01s
+TD11 soft n=32 20iter=0.01s
+TD11 verdict=FILTERING_ONLY (cont_calls=12 beam_calls=64 cont_wall=1.69 beam_wall=0.01 beam_fail=0)
+TD11-SUMMARY labels=0 depth=3 cliff=1 beam_hit=(1, 4) cont_hit=(15, 18) verdict=FILTERING_ONLY wall=2.7s

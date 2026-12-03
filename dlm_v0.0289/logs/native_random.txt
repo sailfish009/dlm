@@ -1,0 +1,13 @@
+R 0 test=13/16 rules=1 edits=1
+R 10 test=13/16 rules=1 edits=1
+R 20 test=13/16 rules=1 edits=1
+R 30 test=13/16 rules=2 edits=2
+R 40 test=13/16 rules=2 edits=2
+R 50 test=16/16 rules=4 edits=4
+R 60 test=16/16 rules=4 edits=4
+R 70 test=16/16 rules=4 edits=4
+R 80 test=16/16 rules=4 edits=4
+R 90 test=16/16 rules=5 edits=5
+R 100 test=16/16 rules=5 edits=5
+R 110 test=16/16 rules=6 edits=6
+RANDOM test=16/16 pool=171/176 rules=7 edits=7 l90=48

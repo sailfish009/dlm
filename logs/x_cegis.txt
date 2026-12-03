@@ -1,0 +1,5 @@
+CEGIS n=32 A(mean total)=1/10 B(max total)=0/10 B_partial=10/10 B_ext=10/10 C(dual)=10/10
+CEGIS n=32 hardviol A_mean=5.3 B_mean=0.0 | B zero_at=[20, 60, 20, 20, 60, 20, 20, 60, 30, 20]
+CEGIS n=48 A(mean total)=0/10 B(max total)=0/10 B_partial=10/10 B_ext=10/10 C(dual)=10/10
+CEGIS n=48 hardviol A_mean=33.0 B_mean=0.0 | B zero_at=[90, 110, 100, 120, 120, 140, 100, 130, 150, 120]
+CEGIS-SUMMARY wall=109.0s

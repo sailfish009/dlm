@@ -1,0 +1,12 @@
+URLS test=9 axioms=172
+RULES strict=128 all=172
+APPLY Bank_run               facts=  4 all(der,conf,unc)=(0, 0, 0) strict=(0, 0, 0) reverse=(4, 0, 4) shuffle=(0, 0, 0) none=(0, 0, 0)
+APPLY Catalysis              facts=  6 all(der,conf,unc)=(0, 0, 0) strict=(0, 0, 0) reverse=(0, 0, 0) shuffle=(0, 0, 0) none=(0, 0, 0)
+APPLY Causality              facts= 26 all(der,conf,unc)=(0, 0, 0) strict=(0, 0, 0) reverse=(0, 0, 0) shuffle=(0, 0, 0) none=(0, 0, 0)
+APPLY Climate_change         facts= 28 all(der,conf,unc)=(0, 0, 0) strict=(0, 0, 0) reverse=(3, 0, 3) shuffle=(1, 0, 1) none=(0, 0, 0)
+APPLY Earthquake             facts= 29 all(der,conf,unc)=(7, 0, 7) strict=(6, 0, 6) reverse=(11, 0, 11) shuffle=(7, 0, 7) none=(0, 0, 0)
+APPLY Immune_system          facts= 15 all(der,conf,unc)=(7, 0, 7) strict=(6, 0, 6) reverse=(0, 0, 0) shuffle=(7, 0, 7) none=(0, 0, 0)
+APPLY Interest_rate          facts=  6 all(der,conf,unc)=(0, 0, 0) strict=(0, 0, 0) reverse=(1, 0, 1) shuffle=(0, 0, 0) none=(0, 0, 0)
+APPLY Natural_selection      facts= 12 all(der,conf,unc)=(0, 0, 0) strict=(0, 0, 0) reverse=(0, 0, 0) shuffle=(1, 0, 1) none=(0, 0, 0)
+APPLY Neurotransmitter       facts=  8 all(der,conf,unc)=(9, 0, 9) strict=(6, 0, 6) reverse=(0, 0, 0) shuffle=(9, 0, 9) none=(0, 0, 0)
+TOTAL all=[23, 0, 23] strict=[18, 0, 18] reverse=[19, 0, 19] shuffle=[25, 0, 25] none=[0, 0, 0]

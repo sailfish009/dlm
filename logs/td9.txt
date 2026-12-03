@@ -1,0 +1,10 @@
+TD9 C1 automorphism edge_preserved=1 primitives_preserved=1
+TD9 C1 consistent formulas (<=3 lits, no ¬path)=0 (자동동형이 0을 강제)
+TD9 C2 train=4 heldout=1 P*_train=[['2'], ['4'], ['4'], ['0']] P*_held=['1', '3']
+TD9 C2 brute checked=9/156955 time=0.0s found=(8,)
+TD9 C2 continuous selected=[8, 9]
+TD9 C2 continuous verifier_calls=1 hit=(8, 9)
+TD9 C2 beam verifier_calls=26 hit=(8,)
+TD9 C2 transfer brute=1 cont=1 beam=1
+TD9 C2 verdict=MERGE (cont_calls=1 beam_calls=26 cont_depth=2 cont_transfer=1 brute_first_hit_depth=1)
+TD9-SUMMARY labels=0 C1_consistent=0 space=156955 brute_checked=9 cont_calls=1 beam_calls=26 verdict=MERGE wall=2.0s

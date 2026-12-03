@@ -1,0 +1,7 @@
+STAGE5 hot cands=1202 best=(1,2,0) err=0 zeros=4 time=0.364ms wall=0.002s
+CONTAM wrong-errs=71 true-errs=0 -> kernel-adopt=0 unverified-adopt=1
+SPEEDUP vs maru 19.8s = 54396x
+LIFE N=0 Q=1 maru=19.80s c=0.00041s gnn=0.50s
+LIFE N=1 Q=100 maru=39.70s c=0.00573s gnn=1.00s
+LIFE N=10 Q=1000 maru=218.80s c=0.05400s gnn=5.50s
+LIFE N=100 Q=1000 maru=2000.80s c=0.08676s gnn=50.50s

@@ -75,24 +75,24 @@ def rand_poset(n, rng):
     return R
 
 
-def solve_partial(n, seed, obs, steps=300, lr=0.1, betas=(1, 2, 4, 8, 16, 32, 64)):
+def solve_partial(n, seed, obs, steps=300, lr=0.1, lam=0.05,
+                  betas=(1, 2, 4, 8, 16, 32, 64)):
     torch.manual_seed(seed)
     z = (torch.randn(n, n) * 0.5).requires_grad_(True)
     opt = torch.optim.Adam([z], lr=lr)
+    idx = torch.arange(n)
+    m2 = (idx.view(n, 1) != idx.view(1, n)).float()
     for t in range(steps):
         beta = betas[min(len(betas) - 1, t * len(betas) // steps)]
         opt.zero_grad()
         tr, cy = viols(z, beta, n)
-        idx = torch.arange(n)
-        Z1 = z.unsqueeze(2).expand(n, n, n)
-        Z2 = z.unsqueeze(0).expand(n, n, n)
         Sasym = -torch.logsumexp(torch.stack([-beta * z, -beta * z.t()]), 0) / beta
-        m2 = (idx.view(n, 1) != idx.view(1, n)).float()
         asym = (torch.relu(Sasym) * m2).max()
         fit = torch.tensor(0.0)
         for (a, b, y) in obs:
             fit = fit + (torch.relu(0.5 - z[a, b]) if y else torch.relu(z[a, b] + 0.5))
-        E = tr + cy + asym + 0.5 * fit / len(obs)
+        sparse = (torch.relu(z) * m2).sum() / m2.sum()      # 최소 폐쇄 희소성
+        E = tr + cy + asym + 0.5 * fit / len(obs) + lam * sparse
         E.backward(); opt.step()
         with torch.no_grad():
             z.diagonal().fill_(0)
@@ -110,7 +110,7 @@ def main():
             ok += int(valid_total(R, n))
         L.append('W1A total n=%d valid=%d/10 (max-viol)' % (n, ok))
     for n in (8, 12):
-        ok = 0; match = 0
+        ok = 0; match = 0; fitr = 0; extra = 0
         for seed in range(8):
             rng = random.Random(seed)
             Rtrue = rand_poset(n, rng)
@@ -123,7 +123,10 @@ def main():
             R = solve_partial(n, seed, obs)
             ok += int(valid_partial(R, n))
             match += int(int(R.sum()) == len(Rtrue))
-        L.append('W1A partial n=%d valid=%d/8 edge_count_match=%d/8' % (n, ok, match))
+            fitr += sum(1 for (a, b, y) in obs if bool(R[a][b]) == bool(y)) / len(obs)
+            extra += int(R.sum()) - len(Rtrue)
+        L.append('W1A partial n=%d valid=%d/8 edge_count_match=%d/8 fit=%.3f extra_edges=%.1f'
+                 % (n, ok, match, fitr / 8, extra / 8))
     dt = time.perf_counter() - t0
     L.append('W1A-SUMMARY total=%s partial=%s wall=%.1fs'
              % ([l.split('valid=')[1].split()[0] for l in L if 'total' in l],

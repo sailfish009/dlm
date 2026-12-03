@@ -1360,7 +1360,11 @@ static void dfs_world_z(const World *w, int *rules, int nrules, int depth, int b
   for (int a = 0; a < nlive; a++){
     act_kind[nact] = 0; act_val[nact] = live[order[a]]; act_score[nact] = g_c->score[order[a]]; nact++;
   }
-  if (g_pairmode == 1){
+  /* 0.0274 repair: the 0261-era pairmode refactor gated mined contracts on
+   * g_pairmode==1 alone, silently disabling the -DLEMMA=1 hybrid arms (default
+   * PAIRMODE=0). LEMMA builds with pairmode unset get mined contracts back;
+   * pairmode 2/3 (learned/random pair arms) keep their own paths unchanged. */
+  if (g_pairmode == 1 || (g_lemmas && g_pairmode == 0)){
     for (int L = 0; L < g_nlem; L++){
       int r1 = g_lem[L].r1, r2 = g_lem[L].r2, i1 = -1, i2 = -1;
       for (int c = 0; c < POOL; c++){ if (w->cands[c] == r1) i1 = c; if (w->cands[c] == r2) i2 = c; }
@@ -2510,7 +2514,7 @@ static void run_variant(int seeds, int epochs, int verbose){
 #if TYPEDSHUF
     factperm_init();
 #endif
-    if (g_pairmode == 1 && g_lemmas) lemma_mine();   /* hand-designed: teacher-rollout pairs */
+    if (g_lemmas && (g_pairmode == 1 || g_pairmode == 0)) lemma_mine();   /* hand-designed: teacher-rollout pairs */
     if (g_pairmode == 2) pair_learn();               /* learned: kernel-labelled pair scorer */
     g_pc_tokens = g_pc_dropped = g_pc_fallback = g_pc_picks = 0;
     g_cert_ok = g_cert_fail = g_cert_checked = g_cert_mutfail = 0;

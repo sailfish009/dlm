@@ -1,0 +1,2 @@
+AMORT-MARU q=300 table_builds=3 kernel_bfs=0 agree=300/300
+AMORT-PARITY-PASS

@@ -1,0 +1,2 @@
+MIXED cand=(p1 p2 0) errors=29 evals=1200
+END

@@ -1,0 +1,5 @@
+DEPTH2 arm=D1 agg=noisyor L2=0.48 L4=0.44 L6=0.44
+DEPTH2 arm=D2 agg=max L2=0.98 L4=0.38 L6=0.38
+DEPTH2 arm=D3 agg=noisyor L2=0.48 L4=0.44 L6=0.44
+DEPTH2 pure_extrap_best_L4=0.44 (gate 0.90) curriculum_L4=0.44
+DEPTH2-SUMMARY D1=0.44 D2=0.38 D3=0.44 wall=20.7s

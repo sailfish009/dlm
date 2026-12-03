@@ -1,0 +1,8 @@
+TD6 extend n=4 models=24 decisions=116 learned=47 transitions={'decision': 116, 'learn': 23, 'prove': 0, 'revise': 0, 'unsat': 1}
+TD6 extend n=5 models=120 decisions=888 learned=239 transitions={'decision': 888, 'learn': 119, 'prove': 0, 'revise': 0, 'unsat': 1}
+TD6 prove kind=proven support=2 transitions={'decision': 0, 'learn': 0, 'prove': 1, 'revise': 0, 'unsat': 0}
+TD6 compile lemma_entailed=1 depth=3 (goal 유래 절이 이론 정리)
+TD6 revise kind=obs_conflict obs_in_support=2 transitions={'decision': 0, 'learn': 0, 'prove': 0, 'revise': 1, 'unsat': 0}
+TD6 revise after_schema kind=model | C kind=model (전이)
+TD6 single_engine kinds_seen=decision,learn,prove,revise,unsat modes=0 (solve() has no mode parameter)
+TD6-SUMMARY labels=0 engine=1 modes=0 extend=24,120 prove=proven compile=entailed revise=obs_conflict->schema wall=0.4s

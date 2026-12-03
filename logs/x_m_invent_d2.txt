@@ -1,0 +1,4 @@
+BASE atoms=48
+FULL steps=284
+INC work=24844
+END

@@ -1,0 +1,3 @@
+RM n=64 full_joins=127032 masked_local_joins=19212 ratio=6.6x mismatch=0 | allpairs_est=221032 (mask/full=1.74x)
+RM n=256 full_joins=13995262 masked_local_joins=68470 ratio=204.4x mismatch=0 | allpairs_est=16617872 (mask/full=1.19x)
+RM-SUMMARY wall=1.3s

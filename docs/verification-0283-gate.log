@@ -1,0 +1,11 @@
+== 1. 파이프라인 0.0282 상태 복원
+REVERT-PASS suspicious=13/262 (5.0%)
+== 2. 음성 결과 문서화
+NEGATIVE-DOC-PASS
+== 3. 적용 수치 보고
+  TOTAL all=[2, 0, 2] strict=[1, 0, 1] reverse=[1, 0, 1] shuffle=[2, 0, 2] none=[0, 0, 0]
+  VOCAB axiom_causes=255 test_causes=138 overlap=2 axioms_with_fireable_cause=2/262
+  SELFTEST derived=1 confirmed=1 PASS
+== 4. 문서 위생
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+V0283-SEMNORM-PASS

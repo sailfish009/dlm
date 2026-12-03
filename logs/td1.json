@@ -1,0 +1,17 @@
+{
+ "labels": 0,
+ "wall": 6.036726411000018,
+ "models": {
+  "total_order@3": 6,
+  "total_order@4": 24,
+  "total_order@5": 120,
+  "total_order@6": 720,
+  "total_order@7": 5040,
+  "partial_order@3": 19,
+  "partial_order@4": 219,
+  "partial_order@5": 4231,
+  "equivalence@3": 5,
+  "equivalence@4": 15,
+  "equivalence@5": 52
+ }
+}

@@ -1,0 +1,10 @@
+DEPTHG mechanism ste_logit_grad=0.0001
+DEPTHG mode=ste init=-1.0 n32=1.00 n64=1.00 gate=0.508
+DEPTHG mode=gated init=-1.0 n32=0.88 n64=0.70 gate=0.484
+DEPTHG mode=ste init=0.0 n32=1.00 n64=1.00 gate=0.714
+DEPTHG mode=gated init=0.0 n32=0.99 n64=0.85 gate=0.673
+DEPTHG mode=ste init=2.0 n32=1.00 n64=1.00 gate=0.944
+DEPTHG mode=gated init=2.0 n32=1.00 n64=1.00 gate=0.926
+DEPTHG mode=none n32=0.69 n64=0.64 gate=0.881
+DEPTHG mode=fixed n32=1.00 n64=1.00 gate=0.881
+DEPTHG-SUMMARY ste@-1=1.00 gated@-1=0.70 ste@0=1.00 gated@0=0.85 ste@2=1.00 gated@2=1.00 none=0.64 fixed=1.00 wall=64.8s

@@ -1,0 +1,1 @@
+TD2-MARU n=3 structures=512 partial_models=19 asym_violations=0 total_models=6 asym_violations_total=0

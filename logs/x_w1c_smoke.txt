@@ -1,0 +1,1 @@
+W1C total n=16 valid=4/4 repair=4/4 E_mean=0.000 ties=0.000 flips=0.0

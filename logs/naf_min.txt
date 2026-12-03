@@ -1,0 +1,9 @@
+NAFM cliff chosen=5 shallow=0
+NAFM l1=0e+00 snapped=10 consistent=1 held=6/6 P*_in=1 | pruned=3 calls=10 consistent=1 P*_in=0 exactP*=0 held=6/6
+NAFM l1=1e-02 snapped=10 consistent=1 held=6/6 P*_in=1 | pruned=3 calls=10 consistent=1 P*_in=0 exactP*=0 held=6/6
+NAFM beam budget=64 hit=None calls=64 wall=0.01s held=-1/0
+NAFM beam budget=256 hit=(1, 4, 21) calls=256 wall=0.04s held=6/6
+NAFM beam budget=512 hit=(1, 4, 21) calls=394 wall=0.06s held=6/6
+NAFM beam budget=1024 hit=(1, 4, 21) calls=394 wall=0.06s held=6/6
+NAFM continuous pruned=3 wall=9.36s (최소화 포함)
+NAFM-SUMMARY minimal=3 exactP*=0 wall=9.8s

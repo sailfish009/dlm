@@ -1,0 +1,11 @@
+SUSPICIOUS 19/476
+  'area' -> 'significant amount'
+  'cell' -> 'depolarization'
+  'conceded that the first' -> 'god'
+  'effect inheres' -> 'way'
+  'external stimuli do' -> 'cell'
+  'fact' -> 'equation relating'
+  'four' -> 'listed'
+  'ions' -> 'anion release'
+  'law' -> 'effect'
+  'main' -> 'extinctions'

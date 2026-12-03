@@ -1,0 +1,6 @@
+W1 n=4 block_valid=18/20 repair_valid=20/20 flips_mean=0.10 random=65/200
+W1 n=5 block_valid=19/20 repair_valid=20/20 flips_mean=0.05 random=21/200
+W1 n=6 block_valid=11/20 repair_valid=20/20 flips_mean=0.60 random=6/200
+W1 n=8 block_valid=10/20 repair_valid=20/20 flips_mean=1.15 random=0/200
+W1 sample n=4 block=[[0, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 0], [0, 1, 1, 0]] repair_valid=1 flips=0
+W1-SUMMARY block_rates=[0.9, 0.95, 0.55, 0.5] repair_rates=[1.0, 1.0, 1.0, 1.0] solver_calls=0 labels=0 wall=29.0s

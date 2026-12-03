@@ -1,0 +1,19 @@
+ND-IR-PASS O0/O2/O3 바이트 동일, LLVM IR 방출+opt+llc
+ND-MARU-PARITY-PASS ok=3/3
+ND-MUTANT-REJECT-PASS (오염 증명서를 Maru가 거부)
+ND-AMORT-PASS 300질의 exact, 표 구성 3회 vs 순수 커널 BFS 300회
+ND-AMORT-MUTANT-PASS (정답 뒤집힘을 Maru가 거부)
+ND-PDB-PASS sat A(no-weights) viol=0 steps=1085 | B(breakout=λ) viol=0 steps=161 | Maru viol=0
+ND-PDB-MUTANT-PASS (R 변이를 Maru가 거부)
+ND-SCALE-PASS n=64 obs=60 A(eps0)=0 271.6ms | B(eps1)=1 272.4ms | C(hitting eps1)=1 21.3ms cand=156
+ND-SCALE128-PASS n=128 obs=60 A(eps0)=0 4306.9ms | B(eps1)=1 4301.7ms | C(hitting eps1)=1 954.8ms cand=1800
+ND-SCALE-MUTANT-PASS (S 변이를 Maru가 거부)
+ND-IDF-PASS 능동+베이즈 5/5 확정·오확정 0 (0%/5%), 수동 ε는 오확정 1/5(음성)
+ND-IDF-MUTANT-PASS (S 변이를 Maru가 거부)
+ND-SCHEMA-PASS A_facts=100 R_facts=100 micro=400 macro=200 saved=200 extract=120 net=80
+breakeven_facts=60.0 (extract/saved_per_fact) | AU 20/20 α=0 · 음성 거부
+ND-CURVE-PASS D1 warm_slope_all=-1.51 warm_slope_tail=0.00 cold_slope=-1.07 first=1146 last=504 warm_mean=504 cold_mean=1136
+ND-CURVE-PASS2 D2 warm_slope_all=-2.82 warm_slope_tail=-0.04 cold_slope=0.22 first=1345 last=124 warm_mean=116 cold_mean=874
+  정직: 기울기 음수는 1회 스키마 획득(계단) 때문, 꼬리 기울기 ~0 = 지속학습 없음(포화)
+ND-TORCH-FREE-PASS (게이트 경로에 torch/numpy 없음)
+NATIVEDED-PASS

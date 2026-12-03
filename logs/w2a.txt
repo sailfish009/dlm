@@ -1,0 +1,11 @@
+W2a chain d=8 T=10 | softmax exact=0.672 | AND exact=1.000
+W2a chain d=16 T=18 | softmax exact=0.590 | AND exact=1.000
+W2a chain d=32 T=34 | softmax exact=0.546 | AND exact=1.000
+W2a chain d=64 T=66 | softmax exact=0.523 | AND exact=1.000
+W2a rand d=16 | softmax exact=0.898 | AND exact=1.000
+W2a rand d=32 | softmax exact=0.733 | AND exact=1.000
+W2a spread d=8 p(0->7)=3.226e-03 (행 softmax가 경로 길이들에 질량 분산)
+W2a spread d=16 p(0->15)=3.150e-03 (행 softmax가 경로 길이들에 질량 분산)
+W2a spread d=32 p(0->31)=3.007e-03 (행 softmax가 경로 길이들에 질량 분산)
+W2a spread d=64 p(0->63)=2.753e-03 (행 softmax가 경로 길이들에 질량 분산)
+W2a-SUMMARY chain_softmax=[0.672, 0.59, 0.546, 0.523] chain_and=[1.0, 1.0, 1.0, 1.0] diagnosis=row_softmax_mass_spreading wall=0.0s

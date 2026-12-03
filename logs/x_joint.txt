@@ -1,0 +1,17 @@
+JOINT selected_formula=outdeg>=2 (agree=8/8) P=[3]
+JOINT compiled L=2 n=16 T=5 acc=1.00
+JOINT compiled L=2 n=32 T=6 acc=1.00
+JOINT compiled L=2 n=64 T=7 acc=1.00
+JOINT compiled L=4 n=16 T=5 acc=1.00
+JOINT compiled L=4 n=32 T=6 acc=1.00
+JOINT compiled L=4 n=64 T=7 acc=1.00
+JOINT compiled L=6 n=16 T=5 acc=1.00
+JOINT compiled L=6 n=32 T=6 acc=1.00
+JOINT compiled L=6 n=64 T=7 acc=1.00
+JOINT compiled L=8 n=16 T=5 acc=1.00
+JOINT compiled L=8 n=32 T=6 acc=1.00
+JOINT compiled L=8 n=64 T=7 acc=1.00
+JOINT abl_no_compile L2=0.40 L4=0.40 L6=0.40 (n=64)
+JOINT abl_no_proposal formula=indeg>=1 L2=0.44 L4=0.44 L6=0.33
+JOINT permutation_invariance n=64 acc=1.00
+JOINT-SUMMARY formula=outdeg>=2 compiled_L4_64=1.00 no_compile_L4=0.40 no_proposal_L4=0.44 wall=5.9s

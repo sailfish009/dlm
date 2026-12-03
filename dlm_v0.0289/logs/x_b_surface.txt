@@ -1,0 +1,16 @@
+SURFACE frames=240 slots=1000
+S0:affection=The petting may begin for a limited time.
+S1:being_picked_up=Listen i do not like being airborne.
+S2:birds=Shh one day the window will open.
+S3:boxes=A new box i must inspect it immediately.
+S4:dogs=No i will go to the high place now.
+S5:greeting=Oh you are here from under the couch.
+S6:humans=You are acceptable now pet my head.
+S7:hunger=Yes and also yes food first then petting.
+S8:jealousy=I am louder than the screen please observe.
+S9:naps=Shh sleep is my primary job on your chair.
+S10:nonsense_questions=If it does not open a can i do not care.
+S11:rain=Wet paws are unacceptable as a lifestyle.
+S12:territory=Actually the whole couch is technically mine.
+S13:vacuum=Not today i am leaving without delay.
+S14:windows=Something moved out there from the sill.

@@ -1,0 +1,29 @@
+[
+ {
+  "seed": 0,
+  "cex": 7,
+  "chosen": "guard_x",
+  "edits": 1,
+  "trap": 0.7241379310344828,
+  "patch": 1.0,
+  "oracle": 1.0
+ },
+ {
+  "seed": 1,
+  "cex": 2,
+  "chosen": "guard_x",
+  "edits": 1,
+  "trap": 0.84,
+  "patch": 1.0,
+  "oracle": 1.0
+ },
+ {
+  "seed": 2,
+  "cex": 6,
+  "chosen": "guard_x",
+  "edits": 1,
+  "trap": 0.8148148148148148,
+  "patch": 1.0,
+  "oracle": 1.0
+ }
+]

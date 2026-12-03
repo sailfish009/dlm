@@ -1,0 +1,28 @@
+xrev-fixture facts=7 true-derived=11 obs=16 held=11
+  O0 flood harms yield                        yes lang
+  O1 pest causes loss                         yes domain
+  O2 pest boosts damage                       yes lang
+  O3 pest decreases loss                      no  ok
+  O4 weed decreases yield                     yes domain
+  O5 pests decrease yield                     yes lang
+  O6 weed causes loss                         yes domain
+  O7 flood harms damage                       yes lang
+  O8 pest causes damage                       yes ok
+  O9 flood decreases yield                    yes ok
+  O10 loss causes pest                         no  ok
+  O11 weed causes damage                       yes ok
+  O12 damage decreases growth                  no  ok
+  O13 pest decreases loss                      no  ok
+  O14 growth causes loss                       no  ok
+  O15 yield decreases pest                     no  ok
+  H0 pest causes damage                       yes
+  H1 pest causes loss                         yes
+  H2 flood decreases yield                    yes
+  H3 pest decreases yield                     yes
+  H4 pest decreases loss                      no 
+  H5 loss causes pest                         no 
+  H6 flood harms yield                        yes
+  H7 pest boosts damage                       yes
+  H8 weed causes loss                         yes
+  H9 weed decreases yield                     yes
+  H10 pests decrease yield                     yes

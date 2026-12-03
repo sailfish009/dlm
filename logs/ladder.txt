@@ -1,0 +1,11 @@
+LAD noise=0.00 L0 exact=1/3 labels=60 wall=0.01s cands=2080
+LAD noise=0.00 L1 exact=1/3 labels=60 wall=1.71s cands=2080
+LAD noise=0.00 L2 exact=2/3 labels=30 wall=1.89s cands=2080
+LAD noise=0.00 L3 exact=2/3 labels=30 wall=0.00s cands=2080 acc=1.000
+LAD noise=0.00 L4 exact=2/3 labels=30 wall=0.01s cands=2080 acc=1.000 cert=1.000
+LAD noise=0.05 L0 exact=2/3 labels=60 wall=0.01s cands=2080
+LAD noise=0.05 L1 exact=1/3 labels=60 wall=1.42s cands=2080
+LAD noise=0.05 L2 exact=3/3 labels=32 wall=2.02s cands=2080
+LAD noise=0.05 L3 exact=3/3 labels=32 wall=0.00s cands=2080 acc=1.000
+LAD noise=0.05 L4 exact=3/3 labels=32 wall=0.01s cands=2080 acc=1.000 cert=1.000
+LAD-SUMMARY wall=26.5s

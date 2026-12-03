@@ -1,0 +1,9 @@
+EXC-NOEXC errors=2
+EXC choice=1 errors=0
+HELD 2/2
+UNSTRAT 1
+AUX nonaux-errors=13 aux-errors=0 held=2/2
+NOISE 10 choice=1 errors=1 wrong=0
+NOISE 20 choice=1 errors=2 wrong=0
+NOISE 30 choice=1 errors=4 wrong=0
+END

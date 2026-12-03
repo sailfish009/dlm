@@ -1,0 +1,9 @@
+MB k=1 noise=0.00 A=6/8 B=6/8 C=6/8
+MB k=1 noise=0.05 A=8/8 B=7/8 C=7/8
+MB k=2 noise=0.00 arm=A exact=0/8 time=0.4ms
+MB k=2 noise=0.00 arm=B exact=4/8 time=16.2ms
+MB k=2 noise=0.00 arm=C exact=2/8 time=675.9ms
+MB k=2 noise=0.05 arm=A exact=0/8 time=0.4ms
+MB k=2 noise=0.05 arm=B exact=5/8 time=16.6ms
+MB k=2 noise=0.05 arm=C exact=2/8 time=697.0ms
+MB-SUMMARY k=2: A=0/8(단일 baseline 실패), B=4-5/8, C=2/8(2중 우위 미성립) wall=23.3s

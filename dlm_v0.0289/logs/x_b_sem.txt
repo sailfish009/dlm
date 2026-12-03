@@ -1,0 +1,200 @@
+D0|0|-|0|0
+D1|1|(clause (np the couch) (vp warmer none))|17|1
+D2|1|(clause (np you) (vp pet (np my head)))|12|1
+D3|1|(clause none (vp push (np your luck)))|11|1
+D4|0|-|0|0
+D5|0|-|0|0
+D6|1|yes|2|1
+D7|0|-|0|0
+D8|1|no|2|1
+D9|0|-|0|0
+D10|0|-|0|0
+D11|1|please|2|1
+D12|0|-|0|0
+D13|0|-|0|0
+D14|0|-|0|0
+D15|1|(clause none (np quiet))|5|1
+D16|0|-|0|0
+D17|1|(clause (np i) (vp require (np the window)))|18|1
+D18|0|-|0|0
+D19|1|(clause (np i) (vp pretending none))|15|1
+D20|0|-|0|0
+D21|1|(clause (np i) (vp making (np the noise)))|16|1
+D22|0|-|0|0
+D23|0|-|0|0
+D24|1|(s (clause (np i) (vp return none)) (clause (np the dog) (vp leaves none)))|17|1
+D25|0|-|0|0
+D26|1|(clause none (vp move (np the box)))|11|1
+D27|0|-|0|0
+D28|0|-|0|0
+D29|1|(clause (np the spot) (vp mine none))|12|1
+D30|0|-|0|0
+D31|0|-|0|0
+D32|1|please|2|1
+D33|0|-|0|0
+D34|1|no|2|1
+D35|0|-|0|0
+D36|0|-|0|0
+D37|0|-|0|0
+D38|1|(s (clause none (np the box)) (clause (np i) (vp becoming (np one))))|17|1
+D39|0|-|0|0
+D40|0|-|0|0
+D41|0|-|0|0
+D42|1|no|2|1
+D43|0|-|0|0
+D44|1|no|2|1
+D45|0|-|0|0
+D46|1|(clause (np i) (vp filing (np a complaint)))|12|1
+D47|1|no|2|1
+D48|0|-|0|0
+D49|0|-|0|0
+D50|1|(clause (np you) (vp acceptable none))|8|1
+D51|0|-|0|0
+D52|1|no|2|1
+D53|1|(clause (np i) (vp claimed (np this formally)))|14|1
+D54|0|-|0|0
+D55|1|(clause (np i) (vp leaving none))|8|1
+D56|1|(clause none (vp look none))|13|1
+D57|1|no|2|1
+D58|1|(clause (np the belongs) (vp right none))|24|1
+D59|0|-|0|0
+D60|1|no|2|1
+D61|0|-|0|0
+D62|1|(clause (np i) (vp prefer (np a nap)))|12|1
+D63|0|-|0|0
+D64|1|(clause (np i) (vp filing (np a complaint)))|12|1
+D65|0|-|0|0
+D66|0|-|0|0
+D67|0|-|0|0
+D68|0|-|0|0
+D69|1|(clause (np go) (vp find (np another spot)))|12|1
+D70|0|-|0|0
+D71|0|-|0|0
+D72|1|(clause none (vp fine none))|5|1
+D73|0|-|0|0
+D74|0|-|0|0
+D75|0|-|0|0
+D76|1|(clause (np the floor) (vp available none))|16|1
+D77|0|-|0|0
+D78|0|-|0|0
+D79|0|-|0|0
+D80|0|-|0|0
+D81|1|(clause (np the petting) (vp begin none))|18|1
+D82|0|-|0|0
+D83|1|(clause none (vp mind (np the belly)))|9|1
+D84|1|hmm|2|1
+D85|1|(clause (np you) (vp pet (np my head)))|12|1
+D86|1|(clause none (vp fine none))|5|1
+D87|0|-|0|0
+D88|0|-|0|0
+D89|0|-|0|0
+D90|0|-|0|0
+D91|0|-|0|0
+D92|1|(clause (np you) (vp continue none))|8|1
+D93|0|-|0|0
+D94|0|-|0|0
+D95|0|-|0|0
+D96|0|-|0|0
+D97|0|-|0|0
+D98|1|(clause (np you) (vp pet (np my head)))|22|1
+D99|1|hmm|2|1
+D100|1|(clause (np paws) (vp unacceptable none))|19|1
+D101|0|-|0|0
+D102|0|-|0|0
+D103|0|-|0|0
+D104|0|-|0|0
+D105|0|-|0|0
+D106|0|-|0|0
+D107|0|-|0|0
+D108|1|(s (clause (np the glass) (vp between (np me))) (clause none (np the mission)))|24|1
+D109|0|-|0|0
+D110|0|-|0|0
+D111|0|-|0|0
+D112|0|-|0|0
+D113|1|(clause (np i) (vp claimed (np this formally)))|14|1
+D114|1|(clause (np the floor) (vp available none))|16|1
+D115|0|-|0|0
+D116|0|-|0|0
+D117|0|-|0|0
+D118|0|-|0|0
+D119|0|-|0|0
+D120|0|-|0|0
+D121|0|-|0|0
+D122|0|-|0|0
+D123|1|hmm|2|1
+D124|0|-|0|0
+D125|0|-|0|0
+D126|0|-|0|0
+D127|0|-|0|0
+D128|1|(clause (np i) (vp supervise (np the bowl)))|12|1
+D129|0|-|0|0
+D130|1|(clause (np i) (vp napping none))|16|1
+D131|0|-|0|0
+D132|0|-|0|0
+D133|0|-|0|0
+D134|0|-|0|0
+D135|1|hmm|2|1
+D136|0|-|0|0
+D137|0|-|0|0
+D138|0|-|0|0
+D139|1|(clause (np i) (vp filing (np a complaint)))|12|1
+D140|0|-|0|0
+D141|1|(clause none (vp mind (np the belly)))|9|1
+D142|1|no|2|1
+D143|0|-|0|0
+D144|0|-|0|0
+D145|0|-|0|0
+D146|0|-|0|0
+D147|1|no|2|1
+D148|0|-|0|0
+D149|0|-|0|0
+D150|0|-|0|0
+D151|0|-|0|0
+D152|1|(clause (np the box) (vp mine none))|13|1
+D153|1|(clause none (vp move (np the box)))|11|1
+D154|0|-|0|0
+D155|0|-|0|0
+D156|0|-|0|0
+D157|0|-|0|0
+D158|0|-|0|0
+D159|0|-|0|0
+D160|0|-|0|0
+D161|0|-|0|0
+D162|1|(clause none (vp wake (np me)))|17|1
+D163|1|(clause none (np good))|5|1
+D164|0|-|0|0
+D165|1|no|2|1
+D166|0|-|0|0
+D167|1|(clause (np go) (vp find (np another spot)))|12|1
+D168|1|no|2|1
+D169|0|-|0|0
+D170|1|no|2|1
+D171|0|-|0|0
+D172|0|-|0|0
+D173|0|-|0|0
+D174|0|-|0|0
+D175|0|-|0|0
+D176|1|hmm|2|1
+D177|1|(clause (np i) (vp engage none))|17|1
+D178|0|-|0|0
+D179|1|(clause none (vp wake (np me)))|17|1
+D180|0|-|0|0
+D181|0|-|0|0
+D182|1|(clause (np i) (vp noticed (np you)))|19|1
+D183|0|-|0|0
+D184|0|-|0|0
+D185|0|-|0|0
+D186|0|-|0|0
+D187|1|(clause (np you) (vp pet (np my head)))|12|1
+D188|1|please|2|1
+D189|0|-|0|0
+D190|0|-|0|0
+D191|0|-|0|0
+D192|1|yes|2|1
+D193|0|-|0|0
+D194|0|-|0|0
+D195|0|-|0|0
+D196|0|-|0|0
+D197|0|-|0|0
+D198|0|-|0|0
+D199|0|-|0|0

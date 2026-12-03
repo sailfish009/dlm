@@ -1,0 +1,9 @@
+{
+ "labels": 0,
+ "wall": 3.630948759999683,
+ "lemma_steps": 3,
+ "reuseA": {
+  "no_lemma": 300,
+  "with_lemma": 200
+ }
+}

@@ -1,0 +1,6 @@
+CAUSAL g=0 blocked=[29] conflict=2 invented=[27, 28, 29, 30] contains=1 exact=0 pcalls=0 guarded=0.92 unguarded=0.51 edge=0.65
+CAUSAL g=1 blocked=[24] conflict=4 invented=[23, 24, 25, 26, 27, 28, 29, 30] contains=1 exact=0 pcalls=0 guarded=0.93 unguarded=0.50 edge=0.72
+CAUSAL g=2 blocked=[17] conflict=8 invented=[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 29, 30] contains=1 exact=0 pcalls=0 guarded=0.72 unguarded=0.50 edge=0.74
+CAUSAL g=3 blocked=[28] conflict=2 invented=[8, 9, 27, 28, 29, 30] contains=1 exact=0 pcalls=0 guarded=0.79 unguarded=0.50 edge=0.62
+CAUSAL g=4 blocked=[21] conflict=6 invented=[21, 22] contains=1 exact=0 pcalls=0 guarded=0.98 unguarded=0.50 edge=0.76
+CAUSAL-SUMMARY n=32 T=5 contains=5/5 exact=0/5 conflict>0=5/5 guarded=0.87 unguarded=0.50 edge=0.70 wall=5.8s

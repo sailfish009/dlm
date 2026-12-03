@@ -1,0 +1,3 @@
+BAD 0 3 ans=0 pred=1
+AMORT-MARU q=300 table_builds=3 kernel_bfs=0 agree=299/300
+AMORT-PARITY-FAIL

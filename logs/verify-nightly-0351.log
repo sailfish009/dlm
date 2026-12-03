@@ -1,0 +1,164 @@
+== TD1. 라벨 0 — 공리 → CNF → 전체 모델 열거 (n=3..7)
+TD1-GEN-PASS labels=0 exact(n=3,4)=brute | counts n=5,6,7 (4231/720/5040/52) | boundary 3000/0 | checker 65536/0 | random recall=0 | inductive0=0.50
+V-0311-TD1-PASS
+== TD1-MARU. n=3 512 구조 커널측 독립 열거
+TD1-MARU-PASS total_order=6 partial_order=19 equivalence=5 (=Python=알려진 값)
+V-0311-TD1-MARU-PASS
+== TD2. 개념 컴파일 — 보조정리 도출·재사용 (라벨 0)
+TD2-COMPILE-PASS lemma depth=3 replay=23/23 | reuseA 300->200 steps, budget2 100% vs 0% | reuseB nodes ratio=1.000 (탐색 이득 없음, 정직) | label-hint 동일 | semantic 0 | labels=0
+V-0312-TD2-PASS
+== TD2-MARU. n=3 비대칭 보조정리 위반 0 (커널 독립)
+TD2-MARU-PASS 512 구조: partial 19, asym 위반 0, total 6, 위반 0
+V-0312-TD2-MARU-PASS
+== TD3. 개념 재구성 — 충돌 시 스키마 수정 vs 국소 guard (라벨 0)
+TD3-REVISE-PASS base 충돌 A/B | 후보 7 중 유일 일치=-tagged(z) | held-out C 3/3 | guard 2예외 C=2/3 | 태그 미관측 시 0 | 무작위 단일 guard 0/1000 | revision DL 1 < guard DL 2
+V-0313-TD3-PASS
+== TD3-MARU. 수정 스키마 A 일치, 기본 스키마 C 충돌 (커널 독립)
+TD3-MARU-PASS A: ab/bc/ae=1 ac=0 | C: 수정=0, 기본=1 (guard 전이 실패 재현)
+V-0313-TD3-MARU-PASS
+== BLOCK. 단일 연역 블록 — 하나의 상태·하나의 전이로 전개/컴파일/증명/재구성
+BLOCK-PASS 단일 상태: extend(720) → compile(depth3) → prove 90회 재사용 → revise(-tagged(z)) → extend(C 3/3) | 교차효과 ac 제외 | 94 전이 | labels=0
+V-0314-BLOCK-PASS
+== TD4. 컴파일이 탐색을 줄이는가 — 충돌 nogood vs 대칭 정리 (라벨 0)
+TD4-COMPILE-PASS 트리 열거 충돌 0(학습 신호 없음) | 차단절 열거 학습으로 결정 22x 감소(n=5)
+  이론 위반·일반화 거부·전이 손실 → 이론 정리 아님(컴파일 불가)
+  대칭 정리: 전치 불변 0, 궤도 단사 120=120, 대표 1노드 vs 10078 (ratio 1e-4), 5040 복원
+V-0315-TD4-PASS
+== TD5. 개념 발명 — tagged 은닉, 관계 구조 공식 발명 → 미지 C 전이 (라벨 0)
+TD5-INVENT-PASS edge-only 불가(자동동형) | 2232 공식 중 4개 일치, 4/4가 C 전이 | 선택 공식=edge∧path∧¬path (size3) | 외연·guard C=0 | random 1/1000
+V-0316-TD5-PASS
+== TD5-MARU. 발명 개념 P의 A/C 계산과 수정 폐쇄 (커널 독립)
+TD5-MARU-PASS A: P=b, ac=0, ae=1 | C: P=s2, s1s3=0, s1s4=1
+V-0316-TD5-MARU-PASS
+== TD6. 단일 전이 — 전파→충돌→해소 (모드 dispatch 없음)
+TD6-SINGLE-PASS 동일 solve()로 extend(24/120)/prove(proven, support=2)/compile(depth3)/revise(obs_conflict→스키마→model→C model) | 모드 파라미터 없음 | labels=0
+V-0317-TD6-PASS
+== TD7. 과소결정 해소 — 동치 판정 + 능동 분별 도메인 (라벨 0)
+TD7-DISCRIMINATE-PASS 원 관측 후보 4 동치 | 약화 34→12(6클래스) | 무작위 유효 평균 32.95 | labels=0
+V-0319-TD7-PASS
+== TD7W0-MARU. 능동 도메인에서 원 후보 4개의 P 확장 (커널 독립)
+TD7W0-MARU-PASS n=4 W0에서 P1..P4=() (과잉 차단 없음, Python과 일치)
+V-0319-TD7-MARU-PASS
+== TD8. 가변성 계층 단일 해소기 — 최소비용 철회, 상수 분기 없음 (라벨 0)
+TD8-DEFEASIBLE-PASS extend 24/120 | prove→정리 | compile depth3 | revise는 정책(5)을 먼저 철회(obs 무시 0) | 역계층 2종 실패(axiom 철회, obs 무시) | 상수 분기 0
+V-0320-TD8-PASS
+== TD9. ¬path 은닉 어휘 + 폭발 규모: 연속 팔 vs 심볼릭 빔 (사전 등록)
+TD9-MERGE-PASS C1: ¬path 은닉 시 일치 공식 0(자동동형 하한) | C2: 공간 156,955
+  연속(게이트 최적화+스냅) 1회 검증으로 전이 개념, 빔 26회 | 판정 MERGE(사전 등록)
+  단, brute 첫 일치가 깊이 1 → 인스턴스가 얕음(폭발 돌파 증명 아님)을 함께 기록
+V-0321-TD9-PASS
+== TD10. 비대칭 이론 다단계 정리 — 전파 켜진 솔버 대비 (라운드/작업)
+TD10-MULTISTEP-PASS 정리 반례 0(n≤4 전 그래프) | 사슬 n=64: 라운드 48→7(6.9x 감소)
+  단 작업량은 1.79x 증가(인덱싱 없음) — 깊이 감소이지 총작업 감소 아님 | 전이 5/5
+V-0322-TD10-PASS
+== TD11. 깊이>=3 결합 절벽 재판정 — 빔 실패 여부 + 총 wall-time (라벨 0)
+TD11-CLIFF-PASS 절벽 구성 실패: 4도메인 후에도 ≤2 리터럴 9개 생존 → 빔 성공(64회, 0.01s)
+  연속: 12회 검증(빔보다 적음)이나 wall 1.59s(빔의 160x) → 사전 등록상 FILTERING_ONLY
+  soft closure n=8/16/32 20iter ≤0.01s (n 확장 비용 문제 없음, 이 규모에서)
+V-0323-TD11-PASS
+== TD12. 유한 깊이 외삽 돌파 — 고정 L=7에 배가 정리 주입 (라벨/대칭 무관)
+TD12-DEPTH-PASS L=7 n=64: 기준 0.24 vs 배가 1.00 | 최소 L 62→6 | B2 0.88 포화 깨짐
+  정직: 조인 수는 배가가 69x 많음 (Θ(n³)) — 깊이/스팬 감소만 주장
+V-0324-TD12-PASS
+== W1. 하향 AND-블록 (개념→인스턴스) + 국소 수리 (라벨 0)
+W1-GENERATE-PASS 블록 단독 0.85/0.70/0.75/0.45 → 국소 수리 후 1.00 (flips 0.15–1.0)
+  정직: 연속 블록은 정확 생성을 보장하지 못함(경계), 수리(이산 국소)가 1.00을 닫음 | solver 0, labels 0
+V-0327-W1-PASS
+== W2a. 고정점 깊이 외삽 — softmax 셀 vs AND/softmin 셀 (가중치 공유)
+W2A-FIXEDPASS AND 셀 exact 1.000 (d=8..64) | softmax 0.523–0.898 (행 정규화 질량 분산)
+  정직: B2 0.88과 동일 프로토콜 아님. 표softmax 계열의 포화 원인을 질량 분산으로 진단
+V-0328-W2A-PASS
+== W2b. 동변 바인딩 — 엔티티+술어 동시 치환 (ID 모델 vs 역할/앵커 모델)
+W2B-EQUIV-PASS ID 이름 모델 ≈0.50–0.54 (치환 실패) | 역할/앵커 동변 모델 0.965–0.985
+  정직: raw ablation도 0.965 → 정규 순위는 필수가 아니고 역할/앵커 바인딩이 핵심
+V-0329-W2B-PASS
+== W3. 내적 학습 — 개념 증류(음성) + 국소 분화(양성)
+W3A-DISTILL-NEG 학습 증류 스텝 감소 0 (base=learned 6/14/30/62) | 정확 이중화(손) 3/4/5/6
+W3B-SPLIT-PASS 국소 분화 전이 평균 0.88 vs guard 0.82 vs global 0.86 (미미한 우위)
+V-0330-W3A-NEG
+V-0330-W3B-PASS
+== PB. Pair-Transformer 블록 메커니즘 (스모크; 전체 학습은 야간)
+PB-SMOKE-PASS autograd/구조민감/채널동변/엔티티동변 4종 통과
+V-0332-PB-SMOKE-PASS
+== NAF. 절벽 재판정 (autograd 복구; 연속 팔이 실제로 학습되는지)
+NAF-PASS autograd 복구(grad>0) | 연속 9회 vs 빔 64회 검증, 둘 다 전이 | 절벽 미구성(≤2 9개 생존) → FILTERING_ONLY
+  정직: 이전 FILTERING_ONLY는 학습 0 상태의 우연한 판정. 이제 측정된 근거로 동일 결론
+V-0333-NAF-PASS
+== W1S. 하향 블록 스케일링 (수정 추이 항) n=4..16
+W1S-SCALE-PASS 수정 블록 n=4..16 전부 1.00, flips 0 | 버그 공식 n=12 0.75, n=16 0.05
+  → 이전 "블록 한계 0.45–0.85"는 추이 항 부호/인덱스 버그 탓. 수정 블록은 n=16까지 수리 불필요
+V-0334-W1S-PASS
+== DEPTH. 깊이 외삽 (2-hop 학습 → 4/6-hop) — 세 수정 arm
+DEPTH-NEG 깊이 외삽 실패 재현: base L2 0.98→L4 0.38; T샘플 arm A 0.38, 혼합 B 0.59, 고정점 C 0.44 (모두 <0.90)
+  진단: readout 분포 이동(학습 T와 평가 T 불일치) + Noisy-OR 과합성. 다음: 깊이-불변 readout/홉별 채널 감독
+V-0336-DEPTH-NEG
+== DEPTH2. 깊이-불변 readout + 집계 변경 + 커리큘럼 aux
+DEPTH2-NEG 깊이-불변 readout/집계/aux 모두 실패: 순수 외삽 최고 L4 0.44 (게이트 0.90)
+  진단: readout이 아니라 연산자/채널 대수 문제 — 합성 채널이 홉 수를 표현하지 못함
+V-0337-DEPTH2-NEG
+== DEPTH3/4. 이중화 연산자(폐쇄 vs 정확 홉 채널)
+DEPTH3-NEG 폐쇄+이중화: L2 0.91 → L4 0.33 (정확 길이 라벨을 폐쇄로 구분 불가)
+DEPTH4-PASS 정확 홉 채널+공유 헤드: L2 0.98 | L4 0.97 | L6 0.98 (게이트 0.90 통과)
+V-0338-DEPTH4-PASS
+== REACH. 진짜 깊이 외삽 (≤L 도달성, L 비공개): 학습 게이트 vs 이중화 없음 vs 고정
+REACH-PARTIAL 학습 게이트가 이중화를 선택(0.65): n32 0.91 > none 0.69, n64 0.81 (오라클 1.00)
+  게이트 기준 n32>=0.90 통과, n64>=0.90 미달 → 부분 성공(비-오라클 첫 외삽 증거)
+V-0340-REACH-PARTIAL
+== W1C. 청정 에너지(대각 제외+i≠k+마진) — 스모크 n=16 (전체는 야간)
+W1C-SMOKE-PASS n=16 valid 4/4 (청정 에너지, E~0)
+V-0341-W1C-SMOKE-PASS
+== NAFF. 절벽 최종 (clamp 복구, shallow=0, 연속 vs 빔)
+NAFF-MERGE-PASS 진짜 절벽(shallow=0): 연속 1회 검증으로 일치·전이, 빔 64회 실패
+  정직: 발견된 개념은 10-리터럴(최소 P* 3리터럴 아님) — 일치 개념을 찾았지 최소 개념은 아님
+V-0342-NAFF-MERGE
+== MECH. 메커니즘 게이트 2항 (isfinite 강제 + 올바른 inv_perm 동변성 + 술어 비대칭)
+MECH-PASS T1 clamp 없으면 NaN(1.9>1) 재현, T2 inv_perm 0 vs wrong 0.056, T3 비대칭 채널 스왑 0.010
+V-0343-MECH-PASS
+== DEPTHG. 이진(STE) 게이트 vs 곱 게이트(개방 초기화) vs 없음/고정
+DEPTHG-PASS STE 경사 비영, 중립 init 0.0에서도 n64 1.00 (게이트가 학습됨; 0.0344의 zero-grad 버그 수정)
+V-0344-DEPTHG-PASS
+== W1A. 활성 위반(최대) 청정 경계 + 진짜 부분순서
+W1A-BOUNDARY 총 n=16 1.00, n=32/48 0.00 | 부분순서: fit 1.00/0.99, 유효 8/8·3/8, 간선수는 과소결정(추가 간선 허용)
+V-0344-W1A-BOUNDARY
+V-0344-W1A-PARTIAL-NEG
+== NAFM. NAF 최소화 + 빔 예산 공정성
+NAFM-MIN-PASS 연속 1회/10리터럴(6/6) → 가지치기 3리터럴(다른 개념, 6/6) | 빔 64 실패, 256에서 exact P*
+  정직: 최소성 미식별(3리터럴 변형 2개 모두 일관) | wall 연속 9.4s > 빔 0.04s
+V-0345-NAFM-PASS
+== LOOPV0. 통합 폐루프 v0 (전개→발명→컴파일)
+LOOPV0-PASS 3단계 한 상태: 전개 n12 valid, 발명 10리터럴(shallow=0), 컴파일 T=4 n64 0.97 vs edge 0.65
+V-0346-LOOPV0-PASS
+== CAUSAL. 인과 폐루프: 충돌 → P* 발명 → 가드 이중화 컴파일 → 3분리
+CAUSAL-PASS contains 5/5, conflict 5/5 | guarded 0.87 > edge 0.70 > unguarded 0.50 (3분리)
+  정직: 발명 개념은 과잉 차단(정확 집합 0/5, 포함 5/5) — 최소성 미해결
+V-0349-CAUSAL-PASS
+== CAUSAL64. 인과 폐루프 n=64/T=6 3분리 (n=128은 야간)
+CAUSAL64-PASS n=64/T=6: guarded 0.91 > edge 0.62 > unguarded 0.50 (contains 5/5)
+  정직: exact 0/5 — 과잉 차단(최소성) 미해결
+V-0350-CAUSAL64-PASS
+== COMP. 합성적 발명 (2-슬롯 셀) — 손 이중화 없이 선택되는가
+COMP-NEG 합성 셀이 이중화(U∘U)를 선택하지 못함: selected=(A,U)/(U,A) 0.5/0.5, clean 0.35
+  → 손 지정 이중화가 여전히 필요(연산자 발명 미해결)
+V-0351-COMP-NEG
+== I. 이전 통합 회귀 (B1 스냅·B3 패치·B4 감쇠·T3 커널·네이티브)
+I-INTEGRATE-PASS B1=1.00 B3=guard 1edit B4 adapt=[3, 6, 2] false=0 | T3 1.00 vs ID 0.60-0.69 | native<5ms contam kernel=0
+V-0311-INTEGRATE-PASS
+V-0311-FAST-PASS
+== W1 fresh seeds (offset 100)
+W1-FRESH-PASS repair 20/20 at n=4,5,6,8
+== W2b fresh seeds (offset 10)
+W2B-FRESH-PASS id<=0.70, eq>=0.90 (('0.54', '0.47') / ('0.97', '0.98'))
+== PB full. Pair-Transformer 학습 (T=4, 2 seeds)
+PB-FULL-PASS acc>=0.97, hard_neg>=0.95, mechanism 4종
+PB-DEPTH-NEG 깊이 외삽: L2 0.98 -> L4 0.38 / L6 0.38 (2-hop 학습이 4/6-hop로 전이 안 됨)
+V-0332-PB-PASS
+== W1C full. 청정 경계 (n=16/32/48 + 부분순서)
+W1C-BOUNDARY n=16 1.00, n=32 0.1, n=48 0.0 (repair 0.5) — 경계 16<n<32
+V-0341-W1C-PASS
+== NAFF repro. 절벽 MERGE 3 시드 재현
+NAFF-REPRO-PASS 3/3 시드에서 shallow=0 MERGE (연속 1회, 빔 실패)
+V-0343-NAFF-REPRO-PASS
+== CAUSAL128. 인과 폐루프 n=128/T=7 3분리
+CAUSAL128-PASS guarded 0.88 > edge 0.56 > unguarded 0.50 (contains 5/5)
+V-0350-CAUSAL128-PASS
+V-0331-NIGHTLY-PASS

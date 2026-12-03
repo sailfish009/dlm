@@ -1,0 +1,4 @@
+PD n=16 base_valid=10/10 dual_valid=10/10 base_maxviol=0 dual_maxviol=0 lam_max=2.59 finite=10/10
+PD n=32 base_valid=1/10 dual_valid=10/10 base_maxviol=6 dual_maxviol=0 lam_max=4.31 finite=10/10
+PD n=48 base_valid=0/10 dual_valid=10/10 base_maxviol=35 dual_maxviol=0 lam_max=7.26 finite=10/10
+PD-SUMMARY wall=87.0s

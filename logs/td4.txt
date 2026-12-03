@@ -1,0 +1,16 @@
+TD4 base total_order n=5 models=120 decisions=238 conflicts=0
+TD4 base total_order n=6 models=720 decisions=1438 conflicts=0
+TD4 base total_order n=7 models=5040 decisions=10078 conflicts=0
+TD4 base partial_order n=5 models=4231 decisions=8460 conflicts=0
+TD4 learn total_order n=6 models=720 decisions=1438 conflicts=0 learned=0 unsound=0
+TD4 schema found=0 depth=[]
+TD4 blocking n=5 learn=0 decisions=14962 conflicts=7260
+TD4 blocking n=5 learn=1 decisions=682 conflicts=120 learned=119 theory_violations=2580 (이론 정리 아님)
+TD4 generalization rejected=20/20 (차단절 유래 절은 이론 정리 아님 → 스키마 불가)
+TD4 transfer learned_clauses n=5 models=70 < 120 (전이 불가: 이론 정리 아님)
+TD4 invariance n=5 transposition_violations=0
+TD4 invariance n=6 transposition_violations=0
+TD4 invariance n=7 transposition_violations=0
+TD4 orbit n=5 distinct_models=120 n!=120 injective=1
+TD4 symmetry n=7 representative_nodes=1 models_restored=5040 (n!=5040) baseline_decisions=10078 ratio=0.00010
+TD4-SUMMARY labels=0 tree_conflicts=0 tree_learned=0 | blocking_ratio=0.0456 (within-run) transfer_models=70/120 | theory_lemmas=0 symmetry_ratio=0.00010 models_restored=5040 wall=2.2s

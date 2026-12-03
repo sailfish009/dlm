@@ -1,0 +1,2 @@
+NOISE20 cand=(p1 p2 0) errors=16 evals=1200
+END

@@ -1,0 +1,11 @@
+A2 RETRY T3 circuit (2 seeds, 1500 steps, samples=query-batched)
+BASE acc mean=0.60 min=0.58 max=0.62
+ABL FFN drop=0.07
+ABL L0H0 drop=-0.01
+ABL L0H1 drop=-0.01
+ABL L0H2 drop=-0.01
+ABL L0H3 drop=-0.00
+ABL L1H0 drop=-0.02
+ABL L1H1 drop=-0.00
+ABL L1H2 drop=0.00
+ABL L1H3 drop=-0.00

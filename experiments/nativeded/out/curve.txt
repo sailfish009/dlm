@@ -1,0 +1,3 @@
+CURVE D1 warm_slope_all=-1.51 warm_slope_tail=0.00 cold_slope=-1.07 first=1146 last=504 warm_mean=504 cold_mean=1136
+CURVE D2 warm_slope_all=-2.82 warm_slope_tail=-0.04 cold_slope=0.22 first=1345 last=124 warm_mean=116 cold_mean=874
+CURVE-C-PASS

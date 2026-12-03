@@ -1,0 +1,2 @@
+PB mechanism=[('autograd', True), ('structure_sensitive', True), ('channel_equiv', True), ('entity_perm_equal', True)] self_gate_mean=0.500
+PB-SMOKE-PASS mechanism=autograd+structure+channel+entity

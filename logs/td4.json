@@ -1,0 +1,33 @@
+{
+ "labels": 0,
+ "wall": 2.168112462999943,
+ "base": {
+  "total_order@5": {
+   "decisions": 238,
+   "props": 399,
+   "conflicts": 0
+  },
+  "total_order@6": {
+   "decisions": 1438,
+   "props": 2344,
+   "conflicts": 0
+  },
+  "total_order@7": {
+   "decisions": 10078,
+   "props": 15921,
+   "conflicts": 0
+  },
+  "partial_order@5": {
+   "decisions": 8460,
+   "props": 2705,
+   "conflicts": 0
+  }
+ },
+ "learn": {
+  "decisions": 1438,
+  "props": 2344,
+  "conflicts": 0,
+  "learned": 0
+ },
+ "schemas": 0
+}

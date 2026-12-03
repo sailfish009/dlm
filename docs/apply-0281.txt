@@ -1,0 +1,11 @@
+APPLY Bank_run             seeds=  5 targets=  5 all(d,c,u)=(0,0,0) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(0,0,0) none(d,c,u)=(0,0,0)
+APPLY Catalysis            seeds=  1 targets=  1 all(d,c,u)=(0,0,0) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(0,0,0) none(d,c,u)=(0,0,0)
+APPLY Causality            seeds= 59 targets= 50 all(d,c,u)=(1,0,1) strict(d,c,u)=(1,0,1) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(1,0,1) none(d,c,u)=(0,0,0)
+APPLY Climate_change       seeds= 20 targets= 19 all(d,c,u)=(0,0,0) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(1,0,1) shuffle(d,c,u)=(0,0,0) none(d,c,u)=(0,0,0)
+APPLY Earthquake           seeds= 18 targets= 16 all(d,c,u)=(0,0,0) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(0,0,0) none(d,c,u)=(0,0,0)
+APPLY Immune_system        seeds= 19 targets= 19 all(d,c,u)=(1,0,1) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(1,0,1) none(d,c,u)=(0,0,0)
+APPLY Natural_selection    seeds= 10 targets= 10 all(d,c,u)=(0,0,0) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(0,0,0) none(d,c,u)=(0,0,0)
+APPLY Neurotransmitter     seeds=  6 targets=  6 all(d,c,u)=(0,0,0) strict(d,c,u)=(0,0,0) reverse(d,c,u)=(0,0,0) shuffle(d,c,u)=(0,0,0) none(d,c,u)=(0,0,0)
+TOTAL all=[2, 0, 2] strict=[1, 0, 1] reverse=[1, 0, 1] shuffle=[2, 0, 2] none=[0, 0, 0]
+VOCAB axiom_causes=255 test_causes=138 overlap=2 axioms_with_fireable_cause=2/262
+SELFTEST derived=1 confirmed=1 PASS

@@ -1,0 +1,5 @@
+LF2 S1 amortized agree=0.923[0.910-0.950] kernel_call_frac=0.063[0.053-0.123] silent_err=0.040[0.030-0.075] labels=0
+LF2 S2 policy=none solved=1[1-1] nodes=80[80-80] lib_size=[1, 1, 1, 1, 1]
+LF2 S2 policy=all solved=6[6-6] nodes=242[160-350] lib_size=[7, 7, 7, 7, 7]
+LF2 S2 policy=compress solved=6[6-6] nodes=318[262-346] lib_size=[4, 5, 3, 4, 4]
+LF2-SUMMARY wall=2.0s

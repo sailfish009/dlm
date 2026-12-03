@@ -1,0 +1,1 @@
+TD7W0-MARU n=4 edges=01,12 neg=32 | P1=() P2=() P3=() P4=()

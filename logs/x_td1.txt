@@ -1,0 +1,16 @@
+TD1 gen total_order n=3 models=6 brute=6 exact=1 nodes=11
+TD1 gen partial_order n=3 models=19 brute=19 exact=1 nodes=37
+TD1 gen equivalence n=3 models=5 brute=5 exact=1 nodes=9
+TD1 gen total_order n=4 models=24 brute=24 exact=1 nodes=47
+TD1 gen partial_order n=4 models=219 brute=219 exact=1 nodes=437
+TD1 gen equivalence n=4 models=15 brute=15 exact=1 nodes=29
+TD1 scale total_order n=5 models=120 known=120 nodes=239 ratio=7.12e-06 t=0.01s
+TD1 scale partial_order n=5 models=4231 known=4231 nodes=8461 ratio=2.52e-04 t=0.14s
+TD1 scale equivalence n=5 models=52 known=52 nodes=103 ratio=3.07e-06 t=0.00s
+TD1 scale total_order n=6 models=720 known=720 nodes=1439 ratio=2.09e-08 t=0.09s
+TD1 scale total_order n=7 models=5040 known=5040 nodes=10079 ratio=1.79e-11 t=0.92s
+TD1 check n=4 assignments=65536 mismatch=0
+TD1 boundary total_order n=5 flips=3000 accepted=0
+TD1 control random n=4 sampled=100000 valid=40 precision=0.0004 recall=0 f1=0
+TD1 control inductive0 acc=0.50 | lookup n=3->4 acc=0.50
+TD1-SUMMARY labels=0 concepts=3 max_n=7 boundary_flips_ok=1 inductive0=0.50 lookup_transfer=0.50 wall=5.9s

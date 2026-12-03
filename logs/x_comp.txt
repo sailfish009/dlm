@@ -1,0 +1,5 @@
+COMP cell weights={'op0': 0.0, 'op1': 0.0, 'op2': 0.0, 'op3': 0.0, 'op4': 0.5, 'op5': 0.5, 'op6': 0.0, 'op7': 0.0}
+COMP selected=(0, 2) (X=A, Y=U) mass=0.50
+COMP clean n=32 T=5 soft_acc=0.35 hard_selected_acc=0.35
+COMP blocked guarded=0.70 unguarded=0.70 edge=0.70
+COMP-SUMMARY selected=(0, 2) clean=0.35 guarded=0.70 wall=14.4s

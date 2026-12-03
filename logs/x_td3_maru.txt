@@ -1,0 +1,1 @@
+TD3-MARU A_ab=1 A_bc=1 A_ae=1 A_ac=0 | C_rev_s1s3=0 C_base_s1s3=1

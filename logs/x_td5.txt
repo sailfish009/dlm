@@ -1,0 +1,9 @@
+TD5 automorphism B: swap(r2,r4)=1 (edge 보존)
+TD5 edge-only formulas=284 consistent=0 (자동동형이 불가능을 강제)
+TD5 invented formulas tested=2232 consistent(A,B,D)=4
+TD5 transfer C: consistent=4/4 formulas
+TD5 chosen(size 3) ∃vars. edge(x,z) ∧ path(z,y) ∧ ¬path(x,y) | C=1
+TD5 control extensional C_consistent=0 (C에서 공식 재계산 불가)
+TD5 control guard C_consistent=0 (예외는 C를 덮지 못함)
+TD5 control random formulas=1000 consistent=1
+TD5-SUMMARY labels=0 tested=2232 consistent_train=4 transfer_C=4/4 edge_only=0 extensional_C=0 guard_C=0 wall=1.1s

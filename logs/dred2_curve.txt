@@ -1,0 +1,4 @@
+DIAMOND CHECK base atoms=9 same=1 HAS a-d=1 DEL ab inc=33 kept-a-d=1 CHECK del-ab atoms=8 same=1 DEL ac inc=24 kept-a-d=0 CHECK del-ac atoms=5 same=1
+SCALE build_s=14.0929 delfact_s=14.1238 delrule_s=14.3742 full_s=11.7067
+SCALE delfact_inc_s=0.0309 delrule_inc_s=0.2813 full_steps=696
+SCALE same_fact=1 same_rule=1 atoms_after_fact=280 atoms_after_rule=232

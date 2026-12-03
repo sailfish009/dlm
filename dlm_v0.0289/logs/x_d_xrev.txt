@@ -1,0 +1,31 @@
+CERT before lang=32/32 rt=32/32 logic=4/4
+LOC 0 first=lang out=ok depth=1
+LOC 1 first=domain out=ok depth=1
+LOC 2 first=lang out=ok depth=1
+LOC 3 first=ok out=ok depth=0
+LOC 4 first=domain out=ok depth=1
+LOC 5 first=lang out=ok depth=1
+LOC 6 first=ok out=ok depth=0
+LOC 7 first=ok out=ok depth=0
+LOC 8 first=ok out=ok depth=0
+LOC 9 first=ok out=ok depth=0
+LOC 10 first=ok out=ok depth=0
+LOC 11 first=ok out=ok depth=0
+LOC 12 first=ok out=ok depth=0
+LOC 13 first=ok out=ok depth=0
+LOC 14 first=ok out=ok depth=0
+LOC 15 first=ok out=ok depth=0
+EDITS lang=3 domain=2 abstain=0 log=((lang harms) (domain rule) (lang boosts) (domain rule) (lang pests))
+AFTER cert lang=32/32 rt=32/32 logic=4/4
+RESOLVE 1
+HELD 11/11
+NEGHOLD 5/5
+TABLES lex=475 lf=67 rules=2 norm=1
+END
+ACTIVE q=4
+RANDOM q=(13 14 14 9 16 14 11 15 9 16 14 12 15 14 14 10 5 16 10 10) median=14 min=5 max=16
+CONTROL word=harms rejected=1
+CONTROL word=boosts rejected=1
+CONTROL-WORDS 2/2
+CONTROL-RULES i1=0 i2=1
+END

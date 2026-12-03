@@ -1,0 +1,8 @@
+TD13 start survivors=34 alpha_classes=17
+TD13 round0 n=4 edges=3 neg=2 kept=4 34->4 classes=2
+TD13 round1 n=4 edges=3 neg=2 kept=2 4->2 classes=1
+TD13 final survivors=2 alpha_classes=1 horizon_n=4
+TD13 remaining alpha classes=1 pairs=0
+TD13 pair separation n=4 (e<=3,m<=2): 0/0 pairs separable
+TD13 control random n=5: zero=2/60 mean_valid=34.00
+TD13-SUMMARY labels=0 start_classes=17 final_classes=1 horizon=4 rounds=2 wall=108.3s

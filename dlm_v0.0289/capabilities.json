@@ -1,0 +1,584 @@
+{
+ "version": "0.0289",
+ "note": "Minimal-core capability ledger. Research snapshots are separate; the native scope is docs/native-scope-0243.md.",
+ "removed_in_0_0205": [
+  "d107 contract layer (d107-*.l, contract/unit/surface/plan/session modules)",
+  "tests/test_d107.py and tests/oracle107.py"
+ ],
+ "capabilities": {
+  "horn_closure": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "proof_term_and_checker": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "edb_negation": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "budget_unknown": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "scope_isolation": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "retraction": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "well_founded_proof": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "proof_dag_validation": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "fragment_composition": {
+   "status": "implemented",
+   "witness": "scripts/run.sh"
+  },
+  "typed_admission": {
+   "status": "implemented",
+   "witness": "scripts/typed.sh"
+  },
+  "checked_synthesis": {
+   "status": "implemented",
+   "witness": "scripts/synth.sh"
+  },
+  "basis_activation_rollback": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "axiom_subset_selection": {
+   "status": "implemented",
+   "witness": "scripts/axiom.sh"
+  },
+  "axiom_graph_dce_cse": {
+   "status": "implemented",
+   "witness": "tests/core-tests.l"
+  },
+  "dt_proof_state_dialect": {
+   "status": "implemented",
+   "witness": "scripts/dtir.sh"
+  },
+  "mlir_shaped_internal_form": {
+   "status": "implemented",
+   "witness": "scripts/mlir.sh"
+  },
+  "graph_ir": {
+   "status": "implemented",
+   "witness": "scripts/graph_ir.sh"
+  },
+  "nl_boundary": {
+   "status": "implemented",
+   "witness": "scripts/nl.sh"
+  },
+  "web_observation_boundary": {
+   "status": "implemented-untrusted",
+   "witness": "scripts/web_multi.sh"
+  },
+  "recursive_self_supervision": {
+   "status": "implemented",
+   "witness": "scripts/selfssl.sh"
+  },
+  "maru_array_view_c_join": {
+   "status": "implemented-research",
+   "witness": "experiments/array_view_join_maru/README.md"
+  },
+  "dt_configurable_variant_lab": {
+   "status": "implemented-research",
+   "witness": "experiments/dt_variant_lab/README.md"
+  },
+  "dt_variant_lab_hardened": {
+   "status": "experimental",
+   "witness": "experiments/dt_variant_lab/verify_lab.py"
+  },
+  "mnist_web_axiom_accumulation": {
+   "status": "experimental",
+   "witness": "experiments/mnist_web_axiom_lab/pipeline.sh"
+  },
+  "closed_loop_transitivity_acquisition": {
+   "status": "experimental",
+   "witness": "experiments/transitivity_acquisition_lab/pipeline.sh"
+  },
+  "deductive_mechanism_discovery": {
+   "status": "experimental",
+   "witness": "experiments/deductive_mechanism_lab/pipeline.sh"
+  },
+  "web_axiom_transformer_probe": {
+   "status": "experimental-negative",
+   "witness": "experiments/web_axiom_transformer_lab/pipeline.sh"
+  },
+  "maru_native_dt_transformer_variants": {
+   "status": "experimental",
+   "witness": "experiments/maru_dt_variant_lab/verify.sh"
+  },
+  "maru_native_web_axiom_transformer": {
+   "status": "experimental-negative",
+   "witness": "experiments/maru_web_axiom_transformer_lab/run_all.sh"
+  },
+  "web_text_axiom_extraction_benchmark": {
+   "status": "experimental",
+   "witness": "experiments/web_text_extraction_benchmark/run_all.sh"
+  },
+  "integral_transformer_variant_matrix": {
+   "status": "experimental",
+   "witness": "experiments/integral_transformer_matrix/verify.sh"
+  },
+  "proof_path_integral_rebuild": {
+   "status": "experimental",
+   "witness": "experiments/proof_path_integral_rebuild/verify.sh"
+  },
+  "prior_decorrelated_matrix": {
+   "status": "experimental",
+   "witness": "experiments/prior_decorrelated_matrix/verify.sh"
+  },
+  "web_synthetic_deductive_lab": {
+   "status": "experimental",
+   "witness": "experiments/web_synthetic_deductive_lab/verify.sh"
+  },
+  "web_schema_honest_lab": {
+   "status": "experimental",
+   "witness": "experiments/web_schema_honest_lab/verify.sh"
+  },
+  "real_web_axiom_decomposition": {
+   "status": "experimental-negative",
+   "witness": "experiments/real_web_axiom_decomposition/run_all.sh"
+  },
+  "real_web_axiom_decomposition_schema_oracle": {
+   "status": "experimental",
+   "witness": "experiments/real_web_axiom_decomposition/run_all.sh"
+  },
+  "real_web_gate_alignment_checksum": {
+   "status": "experimental",
+   "witness": "experiments/real_web_axiom_decomposition/final_review.sh"
+  },
+  "decomposition_stage0": {
+   "status": "experimental",
+   "witness": "experiments/decomposition_stage0/verify.sh"
+  },
+  "transformer_graph_llvm_variant": {
+   "status": "experimental",
+   "witness": "experiments/transformer_graph_llvm/run_all.sh"
+  },
+  "maru_q16_transformer_inference": {
+   "status": "research",
+   "witness": "experiments/tiny_transformer_maru/README.md"
+  },
+  "maru_dt_mnist_learning": {
+   "status": "research",
+   "witness": "experiments/deductive_transformer_maru/README.md"
+  },
+  "label_free_deductive_learning": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "full_mnist_60k_training": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "dense_tensor_attention_in_core": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "native_integral_credit_composition": {
+   "status": "research",
+   "witness": "experiments/native_integral/verify.sh"
+  },
+  "native_paired_statistics_gate": {
+   "status": "experimental",
+   "witness": "experiments/native_integral/verify.sh"
+  },
+  "maru_generated_world_parity": {
+   "status": "experimental",
+   "witness": "experiments/native_integral/verify.sh"
+  },
+  "torch_free_release_gate": {
+   "status": "implemented",
+   "witness": "scripts/verify_release.sh"
+  },
+  "integral_as_composition": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "native_proof_state_ranker": {
+   "status": "research",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "maru_q16_set_transformer_inference": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/maru_check.sh"
+  },
+  "proof_success_policy_metric": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "relational_binding_world": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "budget_exact_proof_bound": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "matched_search_controls": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "fixture_witness_reachability_audit": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "strict_metric_gate_validator": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/tools/gate_check.c"
+  },
+  "multi_step_plan_target": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "relational_goal_binding_features": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "full_budget_teacher_states": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "value_target_objective": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "teacher_state_exposure_control": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "feature_alias_audit": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/tools/alias_audit.c"
+  },
+  "structure_probe_ladder": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_probes.sh"
+  },
+  "deduction_cell_search": {
+   "status": "research",
+   "witness": "docs/design-0247.md"
+  },
+  "step_regret_metric": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "reward_exposure_control": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_probes.sh"
+  },
+  "bounding_and_shared_repeat_cell": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "binding_token_features": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "binding_token_control": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run.sh"
+  },
+  "matched_width_binding_control": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "relational_two_variable_fixture": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "goal_depth_census": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run.sh"
+  },
+  "probe_log_validator": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/tools/probe_stats.sh"
+  },
+  "weights_config_header": {
+   "status": "implemented",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "path_integral_credit_features": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_integral.sh"
+  },
+  "per_rule_prior_feature": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_integral.sh"
+  },
+  "lifted_predicate_embedding": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_integral.sh"
+  },
+  "predicate_heldout_rung": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_integral.sh"
+  },
+  "path_consistency_self_check": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "prior_identity_control": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/run_integral.sh"
+  },
+  "relational_closure_fixture": {
+   "status": "experimental",
+   "witness": "experiments/relational_closure_maru/run.sh"
+  },
+  "closure_primitive_soundness_gate": {
+   "status": "experimental",
+   "witness": "experiments/relational_closure_maru/verify.sh"
+  },
+  "closure_vs_attention_discrimination": {
+   "status": "experimental-negative",
+   "witness": "experiments/relational_closure_maru/verify.sh"
+  },
+  "search_composition_diagnosis": {
+   "status": "experimental",
+   "witness": "docs/diagnosis-0253.md"
+  },
+  "beam_width_decomposition": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "trajectory_optimality_profile": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "remaining_budget_value_operator": {
+   "status": "not-implemented",
+   "witness": null
+  },
+  "native_trail_backtracking_search": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "state_subsumption_pruning": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify.sh"
+  },
+  "topk_attention_layer": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_hybrid.sh",
+   "note": "sparse top-k attention readout; measured negative on the hard fixture (0259/0260)"
+  },
+  "symbolic_residual_gate": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_hybrid.sh",
+   "note": "gate=1 damped attention residual (not enforced); gate=2 removes inadmissible candidates"
+  },
+  "kernel_path_condition": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_hybrid.sh",
+   "note": "SYMGATE=2: candidate whose body is unsupported leaves the action set; gate_viol==0 gated"
+  },
+  "proof_certificate_check": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_hybrid.sh",
+   "note": "parent-map re-derivation of every proved goal; corrupted map rejected; answer conserved"
+  },
+  "verified_contract_actions": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_simple0269.sh",
+   "note": "contract effect survives the node-matched control (0.8825 vs 0.7873 at 7236 vs 7331 nodes)"
+  },
+  "learned_contract_proposal": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_pair.sh",
+   "note": "kernel-labelled pair scorer vs matched random proposer: PAIR-LEARN-NOT-DEMONSTRATED (within 2SE)"
+  },
+  "dp_value_labels": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_value.sh",
+   "note": "budget-exact V(mask,rem) label from the kernel oracle, audited against brute force; dp-util goal +2.2pp (inside 2SE) => DP-VALUE-NOT-DEMONSTRATED"
+  },
+  "multi_register_branching": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_reg.sh",
+   "note": "B state registers + per-register max readout: MULTIREG-NOT-DEMONSTRATED at 5 seeds (0.0263)"
+  },
+  "capacity_scaling": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_scale.sh",
+   "note": "width/depth/untied phases: SCALE-NOT-DEMONSTRATED at 15 seeds; 19,939 params saturate this fixture"
+  },
+  "proof_path_label": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_decomp0266.sh",
+   "note": "label decomposition (2x2 + shuffle) localises the 0.0265 gain to removing the rule-cost term (+12.4pp); the min-derivation-length term is inert (+0.3pp); mechanism narrative retracted"
+  },
+  "label_shuffle_control": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_decomp0266.sh",
+   "note": "shuffled-label arm collapses (onpath-onpathshuf +31.9pp at 2SE)"
+  },
+  "contract_branch_recombination": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_recomb0268.sh",
+   "note": "node-matched control: D(contracts,b5)=0.8825 vs A_b5(no contracts,b5)=0.7873 at 7236 vs 7331 nodes (+9.5pp); 94.2% of the 5-seed mean contract ceiling 0.9365; at budget 6 the contract contribution drops to +0.6pp"
+  },
+  "label_budget_separation": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_recomb0268.sh",
+   "note": "label budget is label_rem - step (independent of eval budget); behavioural gate: identical pchk and census at eval budgets 4 and 6"
+  },
+  "label_header_flags": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_recomb0268.sh",
+   "note": "WHeader carries label_ncost/label_steps/label_rem; cross-load refused (exit 4)"
+  },
+  "simple_eval_loop": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_simple0269.sh",
+   "note": "3-config simple loop (best / branch8 / budget5): 0.8873 / 0.9254 / 0.9857 at 5 seeds; branch 8 = 98.8% of the branch-64 ceiling 0.9365; remaining budget-4 gap is search width"
+  },
+  "loop_cell_bptt": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_loop0269.sh",
+   "note": "recurrent proof-step cell (GRU latent over commits, episode BPTT, gradcheck 2.6e-9 incl. cell liveness): policy gain NULL at 5 seeds (D_cell-D +1.4pp ns; D_cell-D_detach +0.2pp ns; corrupted-history D_shuf beats D_cell by 1.9pp at 2SE). World-model aux loss trains (train mse 14.3->0.43) but val targets near-constant. Budget-4 gap is search width (branch 8 = 98.8% of ceiling), not model structure."
+  },
+  "relational_fixture": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_rel0270.sh",
+   "note": "ground binary atoms (3 entities, 3 unary + 3 binary preds, 36 atoms), join schema B(r2,e1,e3)<-B(r0,e1,e2),B(r1,e2,e3); independent Python oracle parity (rules/features/utility/witness/DP labels); depth-4 alias census: ~40% of states mix optimal/non-optimal candidates under identical entity-blind feature rows"
+  },
+  "typed_attention_structure": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_rel0270.sh",
+   "note": "S1 typed tokens (fact/candidate/obligation) + typed-pair attention + entity/role embeddings; S2 obligation-conditional readout; controls S0e (numeric entity features) and S1shuf (fact-identity derangement); gradcheck 26,660/26,692 params rel 1.5e-10 with typed-liveness gate; results in docs/release-0270.md; 15-seed: S1-S0 -0.27pp ns (typed attention null), S0_focus-S0 +5.29pp significant at 98.8% of ceiling with 54% nodes"
+  },
+  "assert_invention_kernel_gate": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_rel0270.sh",
+   "note": "proposal head invents intermediate atoms; kernel decides adoption (unknown, goal-relevant, reachable, AND-OR depth <= rem); adoption learnable 17%->65% (chance 7%) but hard subgoal focus HURTS policy (-15.7pp at 15 seeds, learned==random), soft union neutral (+0.2pp ns); obligation focus alone remains the working principle"
+  },
+  "basis_axiom_probe": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_basis0271.sh",
+   "note": "growth/recognition/atomicity probe; validated on a synthetic known basis (6/6 recovered, 20/20 held-out recognized); relational fixture shows no shared small basis (|B|=24 for 12 worlds, 20% recognition, 20/24 reducible)"
+  },
+  "basis_growth_experiment": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_basis0272.sh",
+   "note": "schema-repetition worlds: recognition rises with world count (6->20/20) and abstain separates in-span 49/50 from out-of-span 34/50; noise accumulates in the basis (14/20 at n=32) so global MDL selection is the next fix"
+  },
+  "basis_induction_diagnosis": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_basis0273.sh",
+   "note": "pointwise basis selection cannot start when goals need 2-4 rule composition (gain=0); same pointwise-vs-composition failure as 0261/0262. Next: pair-level acquisition with exact growth/recognition criterion"
+  },
+  "basis_subset_acquisition": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_basis0274.sh",
+   "note": "EML-mechanism transfer (subset enumeration k<=3, complexity penalty, world 2-fold CV, residual cycles, reuse promotion). Starts where pointwise failed; CV-attributed noise cut 14->5 at n=32 costs held recognition 20->15; reuse>=2 promotion empties basis at n=4. k=2 alone still gain 0 (chain length 3). Synthetic single fixture/seed; no real-web claim"
+  },
+  "eml_profile_compression": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_eml0275.sh",
+   "note": "smooth numeric shadows (decay) compress to 4 EML terms and extrapolate 7.5x better than linear; integer/step shadows (support counts, goal counts) do not compress (10 terms for 6 points) and extrapolate worse than linear; EML compresses value curves, not relations"
+  },
+  "eml_accumulation_law": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_eml0276.sh",
+   "note": "accumulation law (evidence n -> confidence) fits in 4 EML terms and extrapolates 3.7x better than linear, staying inside [0,1]; fact-licensing counts need terms ~= data points (no compression) though they still extrapolate better than linear; EML compresses the strength of a logic, the kernel licenses facts"
+  },
+  "eml_proposal_order": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_eml0277.sh",
+   "note": "wiring an EML confidence fitted on a single feature reproduces that feature's ordering exactly (support == eml on all three metrics at 24 and 120 candidates); ordering matters (random adoption 0.034 vs 1.000). Next: multi-feature EML law"
+  },
+  "eml_clause_strength": {
+   "status": "experimental",
+   "witness": "experiments/proof_state_transformer_maru/verify_eml0278.sh",
+   "note": "normalized multi-feature clause strength (product t-norm, cost+depth penalty) fitted with 7 EML terms changes candidate ranking on 29.0% of positions vs the support heuristic; top-1 agrees with a pure kernel-DP oracle 40/40 for both, mean displacement 5.55 vs 5.63 (negligible). Policy metrics saturate on this fixture"
+  },
+  "web_axiom_fixture": {
+   "status": "experimental",
+   "witness": "experiments/web_axiom_0279/verify_web0279.sh",
+   "note": "cached Wikipedia text -> isa facts with provenance -> transitivity axiom (support 4) -> kernel closure; web sample has 0 redundant edges so recall is unmeasurable and 0 false derivations; synthetic chains with injected shortcuts give recall 3/3 at n=6/12/24. Fixture inadequate: needs redundancy, contradictions and multiple predicates"
+  },
+  "web_causal_corpus": {
+   "status": "experimental",
+   "witness": "experiments/web_causal_0280/verify_causal0284.sh",
+   "note": "corpus redesigned to co-collect documents sharing concept wording (88 pages, 942 causal sentences, 476 axioms, 4.0% suspicious). Vocabulary overlap 2->45, fireable axioms 51/476, and the first directional evidence: confirmations causal=39 vs shuffle=3 vs reverse=0. Scope: cross-document consistency with text-derived direction, not intervention"
+  },
+  "lisp_preprocessing": {
+   "status": "experimental",
+   "witness": "experiments/maru_preprocess_0282/verify_prep0282.sh",
+   "note": "Maru-level preprocessing over 265 web causal facts: normalization, 187 alias axioms, 8 defeasible axiom candidates, kernel closure complete with no fact loss; canonical forms already present (canon_new_forms=0) so inflection-level aliasing adds nothing - the residual bottleneck is semantic synonymy"
+  },
+  "pst_feature_bridge": {
+   "status": "planned",
+   "witness": "docs/release-0282.md",
+   "note": "feature schema (7 state + 8 candidate fields) and hook points fixed (src/pst.c state_features/cand_features, maru/pst_infer.l); Q16 parity measurement deferred to the unary base fixture because the relational build refuses export"
+  },
+  "policy_rule_execution": {
+   "status": "implemented",
+   "witness": "experiments/policy_w1/run.py",
+   "note": "W1 learned rules executed/withdrawn on the native kernel; learning still external."
+  },
+  "native_active_learning": {
+   "status": "implemented",
+   "witness": "experiments/native_a1/start.l",
+   "note": "ABAC active policy loop learned in Maru (no Python)."
+  },
+  "native_id3_learning": {
+   "status": "partial",
+   "witness": "experiments/native_a1/ttt_id3.l",
+   "note": "Native ID3 on Tic-Tac-Toe; below Python rule learner (0.847 vs 0.979)."
+  },
+  "language_boundary": {
+   "status": "implemented",
+   "witness": "verify.sh (B*, C-CROSS)",
+   "note": "src/dlm/lang/* untrusted; atom-only crossing into l-close/p-prove"
+  },
+  "proof_to_surface": {
+   "status": "implemented",
+   "witness": "experiments/lang/x1_cross.l",
+   "note": "proved conclusion -> pn-realize -> fg/lf -> pn-shallow same atom"
+  },
+  "cross_boundary_revision": {
+   "status": "implemented",
+   "witness": "verify.sh (D-XREV-PASS)",
+   "note": "lang vs domain fault split, one edit per fault, certs unchanged, negatives held"
+  },
+  "active_query_selection": {
+   "status": "implemented",
+   "witness": "experiments/xrev/start.l",
+   "note": "failure-first heuristic: active 4 vs random median 14 (n=20), closed universe"
+  },
+  "stratified_negation": {
+   "status": "implemented",
+   "witness": "src/dlm/neg.l + verify.sh (E-DEEP-PASS)",
+   "note": "NAF on EDB only; unstratified rules rejected; prohibition conflicts detected"
+  },
+  "deep_meaning_terms": {
+   "status": "implemented",
+   "witness": "src/dlm/lang/deep_sem.l",
+   "note": "fact/state/rule/guard(unless)/neg templates with certificates; 3-ary can/3; tamper abstains"
+  },
+  "morph_number_generalization": {
+   "status": "implemented",
+   "witness": "src/dlm/lang/morphgen.l + verify.sh (F-GEN-PASS)",
+   "note": "morph 40/40 pairs, 20/20 controls; naive 8/20 controls; collapse 0/40; EQN 12/12 vs hand 1/12"
+  },
+  "class_lift": {
+   "status": "implemented",
+   "witness": "src/dlm/lang/lift.l",
+   "note": "support>=3 and no negative member; proof-checked; forced lift conflict detected"
+  }
+ }
+}

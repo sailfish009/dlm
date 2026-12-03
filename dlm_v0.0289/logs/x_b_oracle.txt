@@ -1,0 +1,4 @@
+rules=33 lex=458 corpus=1000
+DERIVED 286/1000
+SEM 286/286
+CERT 286/286 fail=[]

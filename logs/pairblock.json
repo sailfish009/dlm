@@ -1,0 +1,21 @@
+{
+ "tests": [
+  [
+   "autograd",
+   true
+  ],
+  [
+   "structure_sensitive",
+   true
+  ],
+  [
+   "channel_equiv",
+   true
+  ],
+  [
+   "entity_perm_equal",
+   true
+  ]
+ ],
+ "wall": 92.92381768399991
+}

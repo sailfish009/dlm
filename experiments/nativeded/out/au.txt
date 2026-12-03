@@ -1,0 +1,4 @@
+AU-NEG neg=3 rejected=3
+AU-NEG-PASS
+AU tot=20 ok=20 fail=0 alpha_diff=0
+AU-PASS

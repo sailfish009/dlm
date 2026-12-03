@@ -1,0 +1,4 @@
+A1 operator comparison (T1 eval B, 2 seeds, params score=125)
+ARM attn mean=0.43 min=0.36 max=0.50
+ARM prod mean=0.91 min=0.85 max=0.96
+ARM dual mean=0.91 min=0.85 max=0.96

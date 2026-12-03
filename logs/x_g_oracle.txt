@@ -1,0 +1,1 @@
+fixture obs=16 held=11 derived=11 yes=10 shuf-yes=10

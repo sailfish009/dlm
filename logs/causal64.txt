@@ -1,0 +1,6 @@
+CAUSAL g=0 blocked=[56] conflict=5 invented=[53, 54, 55, 56, 57, 58, 59] contains=1 exact=0 pcalls=0 guarded=0.96 unguarded=0.50 edge=0.62
+CAUSAL g=1 blocked=[60] conflict=3 invented=[60, 61, 62] contains=1 exact=0 pcalls=0 guarded=1.00 unguarded=0.50 edge=0.63
+CAUSAL g=2 blocked=[24] conflict=5 invented=[20, 21, 22, 23, 24, 25, 26, 27, 28, 59, 60, 61, 62] contains=1 exact=0 pcalls=0 guarded=0.82 unguarded=0.50 edge=0.63
+CAUSAL g=3 blocked=[45] conflict=1 invented=[40, 41, 42, 43, 44, 45, 46] contains=1 exact=0 pcalls=0 guarded=0.92 unguarded=0.50 edge=0.64
+CAUSAL g=4 blocked=[8] conflict=6 invented=[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 62] contains=1 exact=0 pcalls=0 guarded=0.87 unguarded=0.50 edge=0.57
+CAUSAL-SUMMARY n=64 T=6 contains=5/5 exact=0/5 conflict>0=5/5 guarded=0.91 unguarded=0.50 edge=0.62 wall=22.1s

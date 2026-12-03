@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "tag": "s1",
+   "facts": 48,
+   "rules": 4,
+   "depth": 6,
+   "atoms": 168,
+   "steps": 464,
+   "probes": 443,
+   "inc": 2,
+   "wall": 5.298225798000203
+  },
+  {
+   "tag": "s2",
+   "facts": 64,
+   "rules": 4,
+   "depth": 8,
+   "atoms": 288,
+   "steps": 696,
+   "probes": 767,
+   "inc": 2,
+   "wall": 13.470604883998021
+  },
+  {
+   "tag": "s3",
+   "facts": 128,
+   "rules": 8,
+   "depth": 8,
+   "atoms": 576,
+   "steps": 1392,
+   "probes": 1343,
+   "inc": 2,
+   "wall": 49.512307979999605
+  }
+ ],
+ "neural_ms_per_task": 0.013364120000005641,
+ "neural_flops_per_task": 2000000,
+ "rss_mb": 27.87890625
+}

@@ -1,0 +1,6 @@
+NAFF pool=40 chosen=5 shallow_survivors=0
+NAFF continuous selected=10 calls=1 hit=(1, 4, 15, 18, 19, 20, 21, 22, 24, 25) gate=finite
+NAFF beam calls=64 hit=None
+NAFF transfer cont=1 beam=0
+NAFF verdict=MERGE (cont_calls=1 beam_calls=64 beam_fail=1)
+NAFF-SUMMARY labels=0 finite=1 shallow=0 verdict=MERGE wall=5.3s

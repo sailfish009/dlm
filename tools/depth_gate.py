@@ -37,6 +37,8 @@ class GateBlock(nn.Module):
             return torch.ones((), dtype=p.dtype)
         if self.mode == 'none':
             return torch.zeros((), dtype=p.dtype)
+        if self.mode == 'gated':
+            return p                                # 곱 게이트 (g^k 감쇠 재현)
         hard = (p > 0.5).float()
         return p + (hard - p).detach()             # 올바른 STE: d/dp = 1
 
@@ -96,7 +98,7 @@ def main():
     gnorm = float(mm.logit.grad.abs().sum()) if mm.logit.grad is not None else 0.0
     L.append('DEPTHG mechanism ste_logit_grad=%.4f' % gnorm)
     assert gnorm > 0, 'STE gradient is zero'
-    for init in (0.0, 2.0):
+    for init in (-1.0, 0.0, 2.0):
         for mode in ('ste', 'gated'):
             m = train(mode, init=init)
             a32 = eval_acc(m, 32, T=6); a64 = eval_acc(m, 64, T=7)
@@ -104,33 +106,19 @@ def main():
             L.append('DEPTHG mode=%s init=%.1f n32=%.2f n64=%.2f gate=%.3f'
                      % (mode, init, a32, a64, float(torch.sigmoid(m.logit))))
     for mode in ('none', 'fixed'):
-        if mode == 'gated':
-            # 0.0340식: sigmoid 게이트를 곱 (감쇠 재현)
-            class G(GateBlock):
-                def gate(self):
-                    return torch.sigmoid(self.logit)
-            m = G(T=3, mode='gated')
-            opt = torch.optim.Adam(m.parameters(), lr=3e-3)
-            rng = random.Random(0)
-            for it in range(900):
-                ep = episode(8, rng)
-                if ep is None:
-                    continue
-                A, q, y = ep
-                lo, _, _ = m(A, q)
-                loss = F.binary_cross_entropy_with_logits(lo, torch.tensor(y))
-                opt.zero_grad(); loss.backward(); opt.step()
-        else:
-            m = train(mode)
+        m = train(mode)
         a32 = eval_acc(m, 32, T=6)
         a64 = eval_acc(m, 64, T=7)
         gv = float(torch.sigmoid(m.logit))
         rows[mode] = (a32, a64, gv)
         L.append('DEPTHG mode=%s n32=%.2f n64=%.2f gate=%.3f' % (mode, a32, a64, gv))
+
     dt = time.perf_counter() - t0
-    L.append('DEPTHG-SUMMARY ste@0=%.2f gated@0=%.2f ste@2=%.2f gated@2=%.2f none=%.2f fixed=%.2f wall=%.1fs'
-             % (rows['ste@0.0'][0], rows['gated@0.0'][0], rows['ste@2.0'][0],
-                rows['gated@2.0'][0], rows['none'][0], rows['fixed'][0], dt))
+    L.append('DEPTHG-SUMMARY ste@-1=%.2f gated@-1=%.2f ste@0=%.2f gated@0=%.2f '
+             'ste@2=%.2f gated@2=%.2f none=%.2f fixed=%.2f wall=%.1fs'
+             % (rows['ste@-1.0'][1], rows['gated@-1.0'][1], rows['ste@0.0'][1],
+                rows['gated@0.0'][1], rows['ste@2.0'][1], rows['gated@2.0'][1],
+                rows['none'][1], rows['fixed'][1], dt))
     print('\n'.join(L))
     LOG.write_text('\n'.join(L) + '\n')
     (ROOT / 'logs/depth_gate.json').write_text(json.dumps(

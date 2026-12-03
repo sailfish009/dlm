@@ -1,0 +1,1 @@
+TD5-MARU A_P=b A_ac=0 A_ae=1 | C_P=s2 C_s1s3=0 C_s1s4=1

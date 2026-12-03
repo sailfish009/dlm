@@ -1,0 +1,10 @@
+{
+ "labels": 0,
+ "tested": 2232,
+ "consistent_AB": 4,
+ "transfer_C": [
+  4,
+  4
+ ],
+ "wall": 1.0702298719997998
+}

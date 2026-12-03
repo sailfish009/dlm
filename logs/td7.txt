@@ -1,0 +1,13 @@
+TD7 survivors=4
+TD7 survivor ∃vars. edge(z,x) ∧ edge(y,z) ∧ ¬path(y,x)
+TD7 survivor ∃vars. edge(z,y) ∧ edge(x,z) ∧ ¬path(x,y)
+TD7 survivor ∃vars. edge(x,z) ∧ path(z,y) ∧ ¬path(x,y)
+TD7 survivor ∃vars. edge(y,z) ∧ path(z,x) ∧ ¬path(y,x)
+TD7 equivalence: no separating domain found (n=3 k<=3 m<=2; n=4 k<=2 m<=2)
+TD7 -> 동치류 1개로 판정(탐색 한계 내). 약화 관측 케이스로 분별 기전 검증
+TD7 weakened(A only) survivors=34
+TD7 weakened round0 witness n=4 edges=2 neg=1 kept=12 34->12 classes=6
+TD7 weakened round1 no eliminating domain
+TD7 weakened after: survivors=12 alpha_classes=6 ['∃vars. edge(z,x) ∧ edge(y,z) ∧ ¬path(y,x)', '∃vars. edge(z,x) ∧ path(y,z) ∧ ¬path(y,x)', '∃vars. edge(z,x) ∧ path(y,x) ∧ ¬path(y,x)', '∃vars. edge(z,y) ∧ edge(x,z) ∧ ¬path(x,y)', '∃vars. edge(z,y) ∧ path(x,z) ∧ ¬path(x,y)', '∃vars. edge(z,y) ∧ path(x,y) ∧ ¬path(x,y)', '∃vars. edge(x,z) ∧ path(z,y) ∧ ¬path(x,y)', '∃vars. edge(y,z) ∧ path(z,x) ∧ ¬path(y,x)', '∃vars. path(z,x) ∧ path(y,z) ∧ ¬path(y,x)', '∃vars. path(z,x) ∧ path(y,x) ∧ ¬path(y,x)', '∃vars. path(z,y) ∧ path(x,z) ∧ ¬path(x,y)', '∃vars. path(z,y) ∧ path(x,y) ∧ ¬path(x,y)']
+TD7 control random=100 zero_survivors=24 mean_among_valid=32.95
+TD7-SUMMARY labels=0 survivors=4 witness_found=0 after_survivors=12 alpha_classes=6 wall=52.9s

@@ -1,0 +1,5 @@
+STAGE2 instances=12 train=10 test=2 cands=1200
+ARMS static top1=2/2 top5=2/2 | fact top1=2/2 top5=2/2 | schema top1=2/2 top5=2/2 | shuf top1=0/2 top5=0/2
+WALL static=0.019s/inst | fact=0.277s/inst | schema=0.280s/inst | shuf=0.290s/inst
+KERNEL calls: exhaustive=1200, top-5 routing=5 (240x reduction if hit)
+KERNEL per-cand(0.0299)=16.5ms → exhaustive 19.8s vs top5 ~0.08s + proposal

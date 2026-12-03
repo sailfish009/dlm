@@ -1,0 +1,14 @@
+TD10 lemma reach∘reach⊆reach: n<=4 graphs=4096+512 counterexamples=0
+TD10 n=8 |R|=18 diameter=3 | edge-driven rounds=3 apps=494 | doubling rounds=3 apps=713 | round_ratio=1.00 app_ratio=1.44
+TD10 n=10 |R|=19 diameter=3 | edge-driven rounds=3 apps=647 | doubling rounds=3 apps=829 | round_ratio=1.00 app_ratio=1.28
+TD10 n=12 |R|=21 diameter=2 | edge-driven rounds=2 apps=541 | doubling rounds=2 apps=637 | round_ratio=1.00 app_ratio=1.18
+TD10 n=14 |R|=27 diameter=3 | edge-driven rounds=3 apps=1135 | doubling rounds=3 apps=1561 | round_ratio=1.00 app_ratio=1.38
+TD10 n=16 |R|=39 diameter=4 | edge-driven rounds=3 apps=1861 | doubling rounds=3 apps=2869 | round_ratio=1.00 app_ratio=1.54
+TD10 chain n=8 |R|=28 | edge rounds=4 apps=711 | double rounds=4 apps=1698 | round_ratio=1.00 app_ratio=2.39
+TD10 chain n=16 |R|=120 | edge rounds=8 apps=11212 | double rounds=5 apps=28782 | round_ratio=0.62 app_ratio=2.57
+TD10 chain n=32 |R|=496 | edge rounds=18 apps=201654 | double rounds=6 apps=470758 | round_ratio=0.33 app_ratio=2.33
+TD10 chain n=64 |R|=2016 | edge rounds=48 apps=4251433 | double rounds=7 apps=7604054 | round_ratio=0.15 app_ratio=1.79
+TD10 transfer instances=5 closure_match=5
+TD10 nontrivial: lemma composes two R2 derivations (depth>=2), not an axiom instance
+TD10 baseline=edge-driven forward chaining with propagation (not naive backtracking)
+TD10-SUMMARY counterexamples=0 instances=5 rounds_edge=[3, 3, 2, 3, 3] rounds_double=[3, 3, 2, 3, 3] apps_edge=[494, 647, 541, 1135, 1861] apps_double=[713, 829, 637, 1561, 2869] chain_rounds=8->4/16->5/32->6/64->7 wall=0.5s

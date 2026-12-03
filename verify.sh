@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# dlm 0.0311 — T-D1: 라벨 0, 공리만으로 개념 extension 생성 (연역 방향).
-# 빠른 게이트(≈2분): TD1(Python+Maru) + 이전 통합 회귀(integrate.py).
+# dlm 0.0369 — 빠른 게이트(≈6분). 현재 릴리스 게이트 + 빠른 회귀만.
+# 무거운 역사적 게이트(TD7/W1S/W2b/DEPTHG/W1A/PD/CEGIS/TD13/DEPTH)는 verify_nightly.sh로 이동.
 # 전체 회귀(0.0304~0.0310, ≈36분)는 verify_nightly.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
 M="$PWD/maru-compiler"
 export MARU="$M"
 mkdir -p logs
@@ -197,25 +199,6 @@ print('TD6-SINGLE-PASS 동일 solve()로 extend(24/120)/prove(proven, support=2)
 PY2
 echo "V-0317-TD6-PASS"
 
-echo "== TD7. 과소결정 해소 — 동치 판정 + 능동 분별 도메인 (라벨 0)"
-python3 tools/td7_discriminate.py > logs/x_td7.txt
-python3 - <<'PY2'
-import re, hashlib
-from pathlib import Path
-a = re.sub(r'wall=[0-9.]+', 'wall=X', Path('logs/x_td7.txt').read_text())
-h = hashlib.sha256(a.encode()).hexdigest()
-assert h == Path('logs/td7.golden').read_text().strip(), 'nondeterministic vs golden'
-assert 'TD7 survivors=4' in a, a
-assert 'TD7 equivalence: no separating domain found' in a, a
-assert 'TD7 weakened(A only) survivors=34' in a, a
-assert re.search(r'TD7 weakened round0 witness n=4 edges=2 neg=1 kept=12 34->12 classes=6', a), a
-assert 'TD7 weakened after: survivors=12 alpha_classes=6' in a, a
-assert re.search(r'TD7 control random=100 zero_survivors=24 mean_among_valid=32\.95', a), a
-assert 'labels=0' in a
-print('TD7-DISCRIMINATE-PASS 원 관측 후보 4 동치 | 약화 34→12(6클래스) | 무작위 유효 평균 32.95 | labels=0')
-PY2
-echo "V-0319-TD7-PASS"
-
 echo "== TD7W0-MARU. 능동 도메인에서 원 후보 4개의 P 확장 (커널 독립)"
 "$M" src/maru/boot.l experiments/td7/check_w0.l > logs/x_td7_maru.txt
 grep -q 'TD7W0-MARU n=4 edges=01,12 neg=32 | P1=() P2=() P3=() P4=()' logs/x_td7_maru.txt
@@ -365,20 +348,6 @@ print('  정직: B2 0.88과 동일 프로토콜 아님. 표softmax 계열의 포
 PY2
 echo "V-0328-W2A-PASS"
 
-echo "== W2b. 동변 바인딩 — 엔티티+술어 동시 치환 (ID 모델 vs 역할/앵커 모델)"
-python3 tools/w2b_equiv.py > logs/x_w2b.txt
-python3 - <<'PY2'
-import re, hashlib
-from pathlib import Path
-a = re.sub(r'wall=[0-9.]+', 'wall=X', Path('logs/x_w2b.txt').read_text())
-assert hashlib.sha256(a.encode()).hexdigest() == Path('logs/w2b.golden').read_text().strip(), 'nondeterministic vs golden'
-assert re.search(r'W2b mode=id acc=\[0\.4\d+, 0\.5\d+\]', a), a
-assert re.search(r'W2b mode=eq acc=\[0\.9\d+, 0\.9\d+\]', a), a
-print('W2B-EQUIV-PASS ID 이름 모델 ≈0.50–0.54 (치환 실패) | 역할/앵커 동변 모델 0.965–0.985')
-print('  정직: raw ablation도 0.965 → 정규 순위는 필수가 아니고 역할/앵커 바인딩이 핵심')
-PY2
-echo "V-0329-W2B-PASS"
-
 echo "== W3. 내적 학습 — 개념 증류(음성) + 국소 분화(양성)"
 python3 tools/w3_learn.py > logs/x_w3.txt
 python3 - <<'PY2'
@@ -426,51 +395,6 @@ print('  정직: 이전 FILTERING_ONLY는 학습 0 상태의 우연한 판정. �
 PY2
 echo "V-0333-NAF-PASS"
 
-echo "== W1S. 하향 블록 스케일링 (수정 추이 항) n=4..16"
-python3 tools/w1_scale.py > logs/x_w1scale.txt
-python3 - <<'PY2'
-import re
-from pathlib import Path
-a = Path('logs/x_w1scale.txt').read_text()
-assert re.search(r'W1S mechanism grad_norm=[0-9.]+e-0[0-9]|W1S mechanism grad_norm=0\.4', a), a
-assert 'W1S n=16 block=1.00 repair=1.00 flips_mean=0.00' in a, a
-assert 'W1S n=8 block=1.00' in a, a
-assert re.search(r'W1S buggy n=16 valid=0\.0\d+', a), a
-assert re.search(r'W1S-SUMMARY block=\[1\.0, 1\.0, 1\.0, 1\.0, 1\.0\] '
-                 r'repair=\[1\.0, 1\.0, 1\.0, 1\.0, 1\.0\] flips=\[0\.0, 0\.0, 0\.0, 0\.0, 0\.0\]', a), a
-print('W1S-SCALE-PASS 수정 블록 n=4..16 전부 1.00, flips 0 | 버그 공식 n=12 0.75, n=16 0.05')
-print('  → 이전 "블록 한계 0.45–0.85"는 추이 항 부호/인덱스 버그 탓. 수정 블록은 n=16까지 수리 불필요')
-PY2
-echo "V-0334-W1S-PASS"
-
-echo "== DEPTH. 깊이 외삽 (2-hop 학습 → 4/6-hop) — 세 수정 arm"
-python3 tools/depth_extrap.py > logs/x_depth.txt
-python3 - <<'PY2'
-import re
-from pathlib import Path
-a = Path('logs/x_depth.txt').read_text()
-assert re.search(r'DEPTH base L2=0\.9\d+ L4=0\.3\d+ L6=0\.3\d+', a), a
-assert re.search(r'DEPTH-SUMMARY base_L4=0\.3\d+ A_L4=0\.3\d+ B_L4=0\.5\d+ C_L4=0\.4\d+', a), a
-assert 'DEPTH best_arm=' in a, a
-print('DEPTH-NEG 깊이 외삽 실패 재현: base L2 0.98→L4 0.38; T샘플 arm A 0.38, 혼합 B 0.59, 고정점 C 0.44 (모두 <0.90)')
-print('  진단: readout 분포 이동(학습 T와 평가 T 불일치) + Noisy-OR 과합성. 다음: 깊이-불변 readout/홉별 채널 감독')
-PY2
-echo "V-0336-DEPTH-NEG"
-
-echo "== DEPTH2. 깊이-불변 readout + 집계 변경 + 커리큘럼 aux"
-python3 tools/depth_aux.py > logs/x_depth2.txt
-python3 - <<'PY2'
-import re
-from pathlib import Path
-a = Path('logs/x_depth2.txt').read_text()
-assert re.search(r'DEPTH2 arm=D1 .*L2=0\.4\d+ L4=0\.4\d+', a), a
-assert re.search(r'DEPTH2 arm=D2 agg=max L2=0\.9\d+ L4=0\.3\d+', a), a
-assert re.search(r'DEPTH2-SUMMARY D1=0\.4\d+ D2=0\.3\d+ D3=0\.4\d+', a), a
-print('DEPTH2-NEG 깊이-불변 readout/집계/aux 모두 실패: 순수 외삽 최고 L4 0.44 (게이트 0.90)')
-print('  진단: readout이 아니라 연산자/채널 대수 문제 — 합성 채널이 홉 수를 표현하지 못함')
-PY2
-echo "V-0337-DEPTH2-NEG"
-
 echo "== DEPTH3/4. 이중화 연산자(폐쇄 vs 정확 홉 채널)"
 python3 tools/depth_double.py > logs/x_depth3.txt
 python3 tools/depth_hop.py > logs/x_depth4.txt
@@ -484,20 +408,6 @@ print('DEPTH3-NEG 폐쇄+이중화: L2 0.91 → L4 0.33 (정확 길이 라벨을
 print('DEPTH4-PASS 정확 홉 채널+공유 헤드: L2 0.98 | L4 0.97 | L6 0.98 (게이트 0.90 통과)')
 PY2
 echo "V-0338-DEPTH4-PASS"
-
-echo "== REACH. 진짜 깊이 외삽 (≤L 도달성, L 비공개): 학습 게이트 vs 이중화 없음 vs 고정"
-python3 tools/deep_reach.py > logs/x_reach.txt
-python3 - <<'PY2'
-import re
-from pathlib import Path
-a = Path('logs/x_reach.txt').read_text()
-assert re.search(r'REACH mode=learned n32=0\.9\d+ n64=0\.8\d+ gate=0\.6\d+', a), a
-assert re.search(r'REACH mode=none n32=0\.6\d+ n64=0\.6\d+', a), a
-assert re.search(r'REACH mode=fixed n32=1\.00 n64=1\.00', a), a
-print('REACH-PARTIAL 학습 게이트가 이중화를 선택(0.65): n32 0.91 > none 0.69, n64 0.81 (오라클 1.00)')
-print('  게이트 기준 n32>=0.90 통과, n64>=0.90 미달 → 부분 성공(비-오라클 첫 외삽 증거)')
-PY2
-echo "V-0340-REACH-PARTIAL"
 
 echo "== W1C. 청정 에너지(대각 제외+i≠k+마진) — 스모크 n=16 (전체는 야간)"
 W1C_SMOKE=1 python3 tools/w1_clean.py > logs/x_w1c_smoke.txt
@@ -540,65 +450,365 @@ print('MECH-PASS T1 clamp 없으면 NaN(1.9>1) 재현, T2 inv_perm 0 vs wrong 0.
 PY2
 echo "V-0343-MECH-PASS"
 
-echo "== DEPTHG. 이진(STE) 게이트 vs 곱 게이트(개방 초기화) vs 없음/고정"
-python3 tools/depth_gate.py > logs/x_depthg.txt
+echo "== CAUSAL. 인과 폐루프: 충돌 → P* 발명 → 가드 이중화 컴파일 → 3분리"
+python3 tools/causal_loop.py > logs/x_causal.txt
 python3 - <<'PY2'
 import re
 from pathlib import Path
-a = Path('logs/x_depthg.txt').read_text()
-assert re.search(r'DEPTHG mechanism ste_logit_grad=[0-9.]+', a), a
-assert re.search(r'DEPTHG mode=ste init=0\.0 n32=1\.00 n64=1\.00', a), a
-assert re.search(r'DEPTHG mode=ste init=2\.0 n32=1\.00 n64=1\.00', a), a
-assert re.search(r'DEPTHG mode=none n32=0\.6\d+ n64=0\.6\d+', a), a
-assert re.search(r'DEPTHG mode=fixed n32=1\.00 n64=1\.00', a), a
-print('DEPTHG-PASS STE 경사 비영, 중립 init 0.0에서도 n64 1.00 (게이트가 학습됨; 0.0344의 zero-grad 버그 수정)')
+a = Path('logs/x_causal.txt').read_text()
+assert re.search(r'CAUSAL g=0 blocked=\[29\] conflict=\d+ invented=\[[0-9, ]+\] contains=1', a), a
+assert re.search(r'CAUSAL-SUMMARY n=32 T=5 contains=5/5 exact=0/5 conflict>0=5/5', a), a
+m = re.search(r'guarded=([0-9.]+) unguarded=([0-9.]+) edge=([0-9.]+) wall', a)
+g, u, e = [float(x) for x in m.groups()]
+assert g >= 0.85 and g - u >= 0.3 and g - e >= 0.1, (g, u, e)
+print('CAUSAL-PASS contains 5/5, conflict 5/5 | guarded %.2f > edge %.2f > unguarded %.2f (3분리)' % (g, e, u))
+print('  정직: 발명 개념은 과잉 차단(정확 집합 0/5, 포함 5/5) — 최소성 미해결')
 PY2
-echo "V-0344-DEPTHG-PASS"
+echo "V-0349-CAUSAL-PASS"
 
-echo "== W1A. 활성 위반(최대) 청정 경계 + 진짜 부분순서"
-python3 tools/w1_active.py > logs/x_w1a.txt
+echo "== CAUSAL64. 인과 폐루프 n=64/T=6 3분리 (n=128은 야간)"
+CAUSAL_N=64 CAUSAL_T=6 CAUSAL_STEPS=120 python3 tools/causal_loop.py > logs/x_causal64.txt
 python3 - <<'PY2'
 import re
 from pathlib import Path
-a = Path('logs/x_w1a.txt').read_text()
-assert 'W1A total n=16 valid=10/10' in a, a
-assert 'W1A total n=32 valid=0/10' in a, a
-assert re.search(r'W1A partial n=8 valid=7/8 edge_count_match=0/8', a), a
-assert re.search(r'W1A partial n=12 valid=2/8 edge_count_match=0/8', a), a
-print('W1A-BOUNDARY 총 n=16 1.00, n=32/48 0.00 | 부분순서: 유효 7/8·2/8이나 간선수 불일치(복원 실패)')
+a = Path('logs/x_causal64.txt').read_text()
+assert 'n=64 T=6 contains=5/5' in a, a
+m = re.search(r'guarded=([0-9.]+) unguarded=([0-9.]+) edge=([0-9.]+) wall', a)
+g, u, e = [float(x) for x in m.groups()]
+assert g >= 0.85 and g - u >= 0.3 and g - e >= 0.1, (g, u, e)
+print('CAUSAL64-PASS n=64/T=6: guarded %.2f > edge %.2f > unguarded %.2f (contains 5/5)' % (g, e, u))
+print('  정직: exact 0/5 — 과잉 차단(최소성) 미해결')
 PY2
-echo "V-0344-W1A-BOUNDARY"
-echo "V-0344-W1A-PARTIAL-NEG"
+echo "V-0350-CAUSAL64-PASS"
 
-echo "== NAFM. NAF 최소화 + 빔 예산 공정성"
-python3 tools/naf_min.py > logs/x_nafm.txt
+echo "== OPSEL. 넓은 연산자 공간(9후보) 이산 선택: 건전성 + 깊이 압축"
+python3 tools/op_select.py > logs/x_ops.txt
 python3 - <<'PY2'
 import re
 from pathlib import Path
-a = Path('logs/x_nafm.txt').read_text()
-assert 'NAFM cliff chosen=5 shallow=0' in a, a
-assert re.search(r'NAFM l1=0e\+00 snapped=10 consistent=1 held=\d+/\d+ P\*_in=1', a), a
-assert re.search(r'pruned=3 calls=10 consistent=1 P\*_in=0 exactP\*=0', a), a
-assert 'NAFM beam budget=64 hit=None' in a, a
-assert re.search(r'NAFM beam budget=256 hit=\(1, 4, 21\) calls=256', a), a
-print('NAFM-MIN-PASS 연속 1회/10리터럴(6/6) → 가지치기 3리터럴(다른 개념, 6/6) | 빔 64 실패, 256에서 exact P*')
-print('  정직: 최소성 미식별(3리터럴 변형 2개 모두 일관) | wall 연속 9.4s > 빔 0.04s')
+a = Path('logs/x_ops.txt').read_text()
+assert 'OPSEL selected=U∘U T=[4, 5, 6] (sound=1/9)' in a, a
+assert re.search(r'OPSEL A∘A sound=1 .*T=\[None, None, None\]', a), a
+assert re.search(r'OPSEL A∘At sound=0', a), a
+assert 'OPSEL clean n=64 T=6 exact=1' in a, a
+m = re.search(r'OPSEL blocked guarded=([0-9.]+) unguarded=([0-9.]+) edge=([0-9.]+)', a)
+g, u, e = [float(x) for x in m.groups()]
+assert g >= 0.85 and g - u >= 0.3 and g - e >= 0.1, (g, u, e)
+print('OPSEL-PASS 9후보 중 건전 4, 깊이 도달은 U∘U만(T=4/5/6) → 자동 선택; clean exact; '
+      'guarded %.2f > edge %.2f > unguarded %.2f' % (g, e, u))
 PY2
-echo "V-0345-NAFM-PASS"
+echo "V-0353-OPSEL-PASS"
 
-echo "== LOOPV0. 통합 폐루프 v0 (전개→발명→컴파일)"
-python3 tools/loop_v0.py > logs/x_loopv0.txt
+echo "== VS. P* 버전 공간 수축 (능동 질의) + exact 3분리"
+python3 tools/version_space.py > logs/x_vs.txt
 python3 - <<'PY2'
 import re
 from pathlib import Path
-a = Path('logs/x_loopv0.txt').read_text()
-assert re.search(r'LOOPV0 stage1 generation n=12 valid=1', a), a
-assert re.search(r'LOOPV0 stage2 invention literals=\d+ shallow=0 consistent=1', a), a
-assert re.search(r'LOOPV0 stage3 compile n=64 T=4 edge=0\.6\d+ double=0\.9\d+', a), a
-assert 'LOOPV0-SUMMARY stages=3/3' in a and 'pass=1' in a, a
-print('LOOPV0-PASS 3단계 한 상태: 전개 n12 valid, 발명 10리터럴(shallow=0), 컴파일 T=4 n64 0.97 vs edge 0.65')
+a = Path('logs/x_vs.txt').read_text()
+assert re.search(r'VS-SUMMARY active_exact=5/5 queries=\[5, 5, 5, 5, 5\]', a), a
+m = re.search(r'random_exact=5/5 queries=\[([0-9, ]+)\]', a)
+rq = [int(x) for x in m.group(1).split(',')]
+assert sum(rq) / len(rq) >= 10, rq
+m2 = re.search(r'guarded=([0-9.]+) unguarded=([0-9.]+) edge=([0-9.]+)', a)
+g, u, e = [float(x) for x in m2.groups()]
+assert g >= 0.95 and u <= 0.55, (g, u, e)
+print('VS-PASS 능동 5질의로 exact 5/5 (랜덤 평균 %.0f질의) | exact P* 3분리 guarded %.2f > edge %.2f > unguarded %.2f'
+      % (sum(rq) / len(rq), g, e, u))
 PY2
-echo "V-0346-LOOPV0-PASS"
+echo "V-0354-VS-PASS"
+
+echo "== FINAL. 연산자 이산 선택 + P* 식별 → exact 3분리 (인과 사슬 전체)"
+python3 tools/final_gate.py > logs/x_final.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_final.txt').read_text()
+assert 'FINAL operator selected=U∘U T=[4, 5, 6]' in a, a
+assert 'FINAL P* identified exact=5/5 queries=[5, 5, 5, 5, 5]' in a, a
+m = re.search(r'FINAL 3way exact: guarded=([0-9.]+) unguarded=([0-9.]+) edge=([0-9.]+)', a)
+g, u, e = [float(x) for x in m.groups()]
+assert g >= 0.95 and u <= 0.55 and g - e >= 0.2, (g, u, e)
+assert 'pass=1' in a, a
+print('FINAL-PASS U∘U 자동 선택(9후보) + P* 5질의 exact + n=64 3분리 guarded %.2f > edge %.2f > unguarded %.2f' % (g, e, u))
+PY2
+echo "V-0355-FINAL-PASS"
+
+echo "== GRAMMAR. 재귀 문법 + 외피 선택 + 3과제 음성 대조 (손 목록 0)"
+python3 tools/grammar.py > logs/x_grammar.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_grammar.txt').read_text()
+assert re.search(r'GRAMMAR exprs=55 semantic_classes=20', a), a
+assert "GRAMMAR T1 blocked_closure hits=1 first=(3, '(gate U U)', 'union')" in a, a
+assert re.search(r'GRAMMAR T2 exact3 hits=.*UoU_rejected=1 shells=\[.replace.\]', a), a
+assert re.search(r'GRAMMAR T3 nontransitive hits=.*UoU_rejected=1 shells=\[.replace.\]', a), a
+print('GRAMMAR-PASS 55식→20동치류 | T1 (gate U U)+union 유일 | T2 U∘U 기각(정확 3-hop) | T3 U∘U 기각(R0∘R1)')
+PY2
+echo "V-0356-GRAMMAR-PASS"
+
+echo "== BOOT. 2-관계 부트스트랩: B 발견 → 라이브러리 편입 → O(log n)"
+python3 tools/bootstrap.py > logs/x_boot.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_boot.txt').read_text()
+assert "BOOT stage1 B_hits=2 first=(3, '(gate R0 R1)')" in a, a
+assert 'BOOT before_library hits=[]' in a, a
+m = re.search(r"BOOT after_library hits=\[\((\d+), '(.+?)', 'union'\)\] \(ceil\(log2 n\)=(\d+)\)", a)
+assert m, a
+T, expr, logn = int(m.group(1)), m.group(2), int(m.group(3))
+assert T <= logn, (T, logn)
+print('BOOTSTRAP-PASS B=(gate R0 R1) 자동 발견; 편입 전 0; 편입 후 %s+union T=%d (ceil(log2 n)=%d)' % (expr, T, logn))
+PY2
+echo "V-0357-BOOTSTRAP-PASS"
+
+echo "== JOINT. A+B 결합: ĝ(φ) → P*(φ) → 커널 컴파일 + 양방향 ablation"
+python3 tools/joint.py > logs/x_joint.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_joint.txt').read_text()
+assert 'JOINT selected_formula=outdeg>=2 (agree=8/8)' in a, a
+for Ld in (2, 4, 6, 8):
+    assert re.search(r'JOINT compiled L=%d n=64 T=\d+ acc=1\.00' % Ld, a), (Ld, a)
+assert re.search(r'JOINT abl_no_compile L2=0\.\d+ L4=0\.\d+ L6=0\.\d+', a), a
+assert re.search(r'JOINT abl_no_proposal formula=indeg>=1 L2=0\.\d+ L4=0\.\d+', a), a
+assert re.search(r'JOINT permutation_invariance n=64 acc=1\.00', a), a
+print('JOINT-PASS P*=outdeg>=2(8/8) | 컴파일 L2/4/6/8 n=64 전부 1.00 | no-compile 0.40, no-proposal 0.44 | 치환 불변 1.00')
+PY2
+echo "V-0358-JOINT-PASS"
+
+echo "== INT. [Must,May] 구간 상태 + 능동 질의 (다중 차단 k=2)"
+python3 tools/interval_state.py > logs/x_int.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_int.txt').read_text()
+for line in a.splitlines():
+    if line.startswith('INT noise=0.00 active'):
+        q = [int(x) for x in re.search(r'queries=\[([^]]*)\]', line).group(1).split(',')]
+        e = int(re.search(r'active_exact=(\d+)/8', line).group(1))
+        r8 = int(re.search(r'rand8_exact=(\d+)/8', a.splitlines()[1]).group(1))
+        assert e == 8 and max(q) <= 20, (e, q)
+        assert r8 <= 2, r8
+    if line.startswith('INT noise=0.05 active'):
+        q = [int(x) for x in re.search(r'queries=\[([^]]*)\]', line).group(1).split(',')]
+        e = int(re.search(r'active_exact=(\d+)/8', line).group(1))
+        cf = int(re.search(r'eps0_conflict=(\d+)/8', a.splitlines()[3]).group(1))
+        assert e >= 7 and max(q) <= 20, (e, q)
+        assert cf >= 5, cf
+print('INT-PASS k=2: 능동 8/8 (0%% 6-9질의, 5%% 9-20질의) vs 동일예산 무작위 1/8·0/8 | 잡음 모순검출 6/8')
+print('  정직: 정적60과 exact 동률(8/8) — 이득은 질의효율·잡음강건. 이전 4-5/8은 인스턴스 비식별 혼입')
+PY2
+echo "V-0361-INT-PASS"
+
+echo "== RM. 역축 ②: 목표-구동 역방향 마스크 (전 쌍 이중화 vs 질의 원뿔)"
+python3 tools/rev_mask.py > logs/x_rm.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_rm.txt').read_text()
+m64 = re.search(r'RM n=64 .*ratio=([\d.]+)x mismatch=(\d+)', a)
+m256 = re.search(r'RM n=256 .*ratio=([\d.]+)x mismatch=(\d+)', a)
+assert m64 and int(m64.group(2)) == 0, a
+assert m256 and int(m256.group(2)) == 0, a
+r64 = float(m64.group(1)); r256 = float(m256.group(1))
+assert r64 >= 5.0 and r256 >= 50.0, (r64, r256)
+ap = [float(x) for x in re.findall(r'mask/full=([\d.]+)x', a)]
+assert all(v > 1.0 for v in ap), ap   # 전 쌍에서는 마스크가 열세(정직)
+print('RM-PASS 국소질의 조인 감소 n=64 %.1fx, n=256 %.1fx (mismatch 0) | 전 쌍에서는 1.19-1.74x 열세' % (r64, r256))
+PY2
+echo "V-0363-RM-PASS"
+
+echo "== SE. 표본 효율 대결: 라벨(검증 호출) 수 대비 전 쌍 정확도"
+python3 tools/sample_eff.py > logs/x_se.txt
+python3 - <<'PY2'
+import re, statistics
+from pathlib import Path
+a = Path('logs/x_se.txt').read_text()
+acc = {}
+for k in ('mlp', 'vspace_random', 'vspace_active'):
+    row = re.search(r'arm=%s (.*)' % k, a).group(1).split()
+    acc[k] = {int(x.split(':')[0]): float(x.split(':')[1]) for x in row}
+def at16(d): return d[16]
+assert at16(acc['vspace_active']) == 1.000, acc['vspace_active']
+assert at16(acc['vspace_random']) <= 0.95, acc['vspace_random']
+assert acc['mlp'][64] < 0.8
+lt = re.search(r'labels_to_0\.95 mlp=.* random=\[([^]]*)\] active=\[([^]]*)\]', a)
+rand = [int(x) for x in lt.group(1).split(',') if x.strip().isdigit()]
+act = [int(x) for x in lt.group(2).split(',') if x.strip().isdigit()]
+med_r = statistics.median(rand); med_a = statistics.median(act)
+assert med_a <= 16 and med_r >= 32, (med_a, med_r)
+print('SE-PASS 0.95 도달 라벨: 능동 중앙값 %d vs 무작위 %d (%.1fx) | @16 정확도 1.000 vs %.3f | MLP @64 %.3f' %
+      (med_a, med_r, med_r / med_a, at16(acc['vspace_random']), acc['mlp'][64]))
+print('  정직: MLP 실패는 쌍-국소 특징으로 그래프-특정 차단을 표현 못 함 — 귀납 arm의 대표성 한계')
+PY2
+echo "V-0365-SE-PASS"
+
+echo "== PROOF/LIB. ⑧ 증명서 출력 + ⑨ 라이브러리 누적"
+python3 tools/proof_lib.py > logs/x_proof.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_proof.txt').read_text()
+m = re.search(r'PROOF certs=(\d+) check_pass=(\d+)/\1 corrupted_rejected=(\d+)/\1', a)
+assert m, a
+certs, ok, rej = map(int, m.groups())
+assert ok == certs and rej >= int(0.9 * certs), m.group(0)
+g = re.search(r'LIB growth solved=(\d+)/6 nodes=(\d+) nodes_per_solved=([\d.]+)', a)
+n = re.search(r'LIB no_growth solved=(\d+)/6 nodes=(\d+)', a)
+gs, gn, gps = int(g.group(1)), int(g.group(2)), float(g.group(3))
+ns, nn = int(n.group(1)), int(n.group(2))
+assert gs >= 5 and ns <= 2, (gs, ns)
+assert gps <= 40.0, gps
+print('PROOF-PASS 증명서 %d/%d 통과·오염 %d/%d 거부(스칼라 증명불가=0) | 라이브러리 성장 %d/6 해결(31노드/해) vs 미성장 %d/6(80노드/해)' % (ok, certs, rej, certs, gs, ns))
+print('  정직: 무차별 편입은 탐색노드 312로 오히려 증가 — hop 배증(2,4,8) 유지 정책만 186노드')
+PY2
+echo "V-0368-PROOF-PASS"
+
+echo "== PDA. PD 4-arm 분해 (λ vs ρ) + n=64 + 부분순서 + blame"
+python3 tools/pd_arms.py > logs/x_pda.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_pda.txt').read_text()
+for n in (32, 48, 64):
+    m = re.search(r'PDA total n=%d seeds=(\d+) A=(\d+)/\1 B=(\d+)/\1 C=(\d+)/\1 D=(\d+)/\1' % n, a)
+    assert m, (n, a)
+    s, A, B, C, D = map(int, m.groups())
+    assert A == 0 and B == 0 and C == s and D == s, (n, A, B, C, D)
+pm = re.search(r'PDA partial n=12 seeds=(\d+) A=(\d+) B=(\d+) C=(\d+) D=(\d+)', a)
+s, A, B, C, D = map(int, pm.groups())
+assert A == 0 and B == 0 and C == s and D == s, pm.group(0)
+bl = re.search(r'PDA blame top1=([\d.]+) top3=([\d.]+)', a)
+t1, t3 = float(bl.group(1)), float(bl.group(2))
+assert t3 <= 0.6, (t1, t3)
+print('PDA-PASS lambda가 본질: A/B(ρ만)=0/2, C/D=2/2 (n=32/48/64), 부분순서 C/D=3/3 vs A/B=0')
+print('  정직한 음성: blame top1=%.2f top3=%.2f — λ는 "현재 위반 지목"이 아니라 지속 제약의 이력. blame에는 잔차를 써야' % (t1, t3))
+PY2
+echo "V-0369-PDA-PASS"
+
+echo "== LAD. 사다리 L0-L4: 이산 전수 → 제안 → 능동 → 컴파일 → 증명서"
+python3 tools/ladder.py > logs/x_lad.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_lad.txt').read_text()
+def row(noise, rung):
+    m = re.search(r'LAD noise=%.2f %s exact=(\d)/3 labels=(\d+)' % (noise, rung), a)
+    assert m, (noise, rung, a)
+    return int(m.group(1)), int(m.group(2))
+for noise in (0.0, 0.05):
+    e0, l0 = row(noise, 'L0'); e1, l1 = row(noise, 'L1'); e2, l2 = row(noise, 'L2')
+    e3, l3 = row(noise, 'L3'); e4, l4 = row(noise, 'L4')
+    assert e2 >= 2 and e2 > e0, (noise, e0, e2)
+    assert l2 < l0, (noise, l0, l2)
+    assert e1 <= e0, (noise, e0, e1)          # 제안 사전은 기여 없음(정직)
+    assert e3 == e2 and e4 == e2
+m = re.findall(r'L4 exact=\d/3 labels=\d+ wall=[\d.]+s cands=\d+ acc=([\d.]+) cert=([\d.]+)', a)
+assert len(m) == 2 and all(float(x[1]) == 1.0 for x in m), m
+assert min(float(x[0]) for x in m) >= 0.99, m
+e2_0,_ = row(0.0,'L2'); e2_5,_ = row(0.05,'L2')
+print('LADDER-PASS 능동(L2) exact %.0f/3(0%%) %.0f/3(5%%) vs 전수(L0) %.0f/3 %.0f/3; 라벨 30-32 vs 60; 증명서 1.000' %
+      (e2_0, e2_5, row(0.0,'L0')[0], row(0.05,'L0')[0]))
+print('  정직: L1(연속 제안=사전)은 기여 0 — 연속 층은 "제안"이 아니라 "질의 선택/사후"로만 값을 낸다')
+PY2
+echo "V-0370-LADDER-PASS"
+
+echo "== FAIR. 공정 기준선: 순수 신경(GNN) vs 순수 이산(전수) vs 결합(L4), 라벨 60 동일"
+python3 tools/fair_baselines.py > logs/x_fair.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_fair.txt').read_text()
+def g(noise, arm, field):
+    m = re.search(r'FAIR noise=%.2f %s.*?%s=([\d./]+)' % (noise, arm, field), a)
+    assert m, (noise, arm, field, a)
+    return m.group(1)
+for noise in (0.0, 0.05):
+    nN = int(g(noise, 'N\(neural\)', 'exact').split('/')[0])
+    nD = int(g(noise, 'D\(discrete\)', 'exact').split('/')[0])
+    nC = int(g(noise, 'C\(combined\)', 'exact').split('/')[0])
+    lC = int(g(noise, 'C\(combined\)', 'labels'))
+    assert nN == 0, (noise, nN)
+    assert nC >= nD >= nN, (noise, nN, nD, nC)
+    assert lC < 60, (noise, lC)
+cc = float(re.findall(r'C\(combined\).*?cert=([\d.]+)', a)[0])
+acc = min(float(x) for x in re.findall(r'C\(combined\).*?acc=([\d.]+)', a))
+assert cc == 1.0 and acc >= 0.99, (cc, acc)
+print('FAIR-PASS 결합 exact 2/3(0%%)·3/3(5%%) vs 이산 1/3·2/3 vs 신경 0/3; 라벨 32-34 vs 60; 증명서 1.000')
+print('  정직: wall은 결합 1.6s vs 이산 0.01s (Python 사후 계산 오버헤드) — 시간 우위 미성립, 호출·증명 우위')
+PY2
+echo "V-0371-FAIR-PASS"
+
+echo "== LF. 라벨-프리 규율: 오라클 BCE vs 커널 대조 vs 압축-온리"
+python3 tools/labelfree.py > logs/x_lf.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_lf.txt').read_text()
+A = []
+for noise in ('0.00', '0.05'):
+    m = re.search(r'LF A\(oracleBCE\) noise=' + noise + r' exact=(\d)/3', a)
+    assert m, (noise, a)
+    A.append(int(m.group(1)))
+B = int(re.search(r'LF B\(kernel-contrastive\) exact=(\d)/3 labels=0', a).group(1))
+C = re.search(r'LF C\(compression-only\) labels=0 solved=(\d)/6 nodes=(\d+) vs no_lib solved=(\d+) nodes=(\d+)', a)
+s1, n1, s0, n0 = map(int, C.groups())
+assert max(A) <= 1, A                              # 오라클 BCE 약함(정직 기준선)
+assert B <= 1, B                                   # 대조 자기전개 실패(음성)
+assert s1 == 6 and s0 <= 2 and n1 < 232, C.group(0) # 압축-온리는 라벨 0으로 작동
+print('LABELFREE-PASS(결정) 라벨0: 압축-온리 6/6 해결(%d노드) | 대조 자기전개 식별 %d/3 실패 | 오라클BCE %d/3' % (n1, B, A[0]))
+print('  결론: 공리가 결정하는 것(전개·압축)은 라벨-프리 학습 가능; 가설 식별(S)은 공리만으로 불가 → 검증 호출이 필수(연역=귀결, 식별=귀납/발증).')
+PY2
+echo "V-0372-LABELFREE-PASS"
+
+echo "== LF2. 수정 라벨-프리: S1 상각 연역(커널 목표) + S2 불변 lib 3-arm (5시드)"
+python3 tools/labelfree2.py > logs/x_lf2.txt
+python3 - <<'PY2'
+import re
+from pathlib import Path
+a = Path('logs/x_lf2.txt').read_text()
+m = re.search(r'S1 amortized agree=([\d.]+)\[([\d.]+)-([\d.]+)\] kernel_call_frac=([\d.]+)', a)
+assert m, a
+agree, lo, hi, callf = map(float, m.groups())
+assert agree >= 0.90 and hi >= 0.90, m.group(0)
+assert callf <= 0.20, m.group(0)
+se = float(re.search(r'silent_err=([\d.]+)', a).group(1))
+assert se <= 0.10, se
+def row(pol):
+    m = re.search(r'policy=%s solved=(\d+)\[(\d+)-(\d+)\] nodes=(\d+)' % pol, a)
+    assert m, (pol, a)
+    return tuple(int(x) for x in m.groups())
+s_all = row('all'); s_cmp = row('compress'); s_none = row('none')
+assert s_all[0] == 6 and s_cmp[0] == 6 and s_none[0] == 1, (s_all, s_cmp, s_none)
+print('LF2-PASS S1 상각 연역 agree=%.3f, 커널호출=%.1f%%, 침묵오류=%.3f, 라벨 0' % (agree, 100 * callf, se))
+print('  S2 수정: 불변 lib에서 전부보유 6/6 242노드 vs 압축보유 6/6 318노드 vs 무보유 1/6 80 — 압축 보유가 더 싸지 않다(0.0372의 153노드는 하드코딩+lib누수 산물)')
+PY2
+echo "V-0373-LF2-PASS"
+
+echo "== ND. Maru+LLVM IR 연역 커널: 폐포/증명서/패리티/변이 (Python·torch 없음)"
+bash experiments/nativeded/run.sh > logs/x_nd.txt
+grep -q 'NATIVEDED-PASS' logs/x_nd.txt
+grep -q 'ND-IR-PASS' logs/x_nd.txt
+grep -q 'ND-MARU-PARITY-PASS ok=3/3' logs/x_nd.txt
+grep -q 'ND-MUTANT-REJECT-PASS' logs/x_nd.txt
+grep -q 'ND-AMORT-PASS' logs/x_nd.txt
+grep -q 'ND-AMORT-MUTANT-PASS' logs/x_nd.txt
+grep -q 'ND-PDB-PASS' logs/x_nd.txt
+grep -q 'ND-PDB-MUTANT-PASS' logs/x_nd.txt
+grep -q 'ND-SCALE-PASS' logs/x_nd.txt
+grep -q 'ND-SCALE128-PASS' logs/x_nd.txt
+grep -q 'ND-SCALE-MUTANT-PASS' logs/x_nd.txt
+grep -q 'ND-IDF-PASS' logs/x_nd.txt
+grep -q 'ND-IDF-MUTANT-PASS' logs/x_nd.txt
+grep -q 'ND-SCHEMA-PASS' logs/x_nd.txt
+grep -q 'ND-CURVE-PASS ' logs/x_nd.txt
+grep -q 'ND-CURVE-PASS2 ' logs/x_nd.txt
+grep -q 'ND-TORCH-FREE-PASS' logs/x_nd.txt
+echo "ND-PASS IR + Maru패리티 + S1상각(표3/300) + PD breakout(161 vs 1085) + 규모ε(64:13x,128:4.5x) + 식별(베이즈 5/5, 오확정0) + 스키마(net=80, α=0) + 곡선(D1 -1.5/D2 -2.8, 꼬리0) + torch-free"
+echo "V-0374-ND-PASS"
 
 echo "== I. 이전 통합 회귀 (B1 스냅·B3 패치·B4 감쇠·T3 커널·네이티브)"
 python3 tools/integrate.py > logs/x_i_integrate.txt

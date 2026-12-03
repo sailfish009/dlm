@@ -1,0 +1,4 @@
+LOOPV0 stage1 generation n=12 valid=1 E=0.176
+LOOPV0 stage2 invention literals=10 shallow=0 consistent=1
+LOOPV0 stage3 compile n=64 T=4 edge=0.65 double=0.97 | T=7 edge=0.67
+LOOPV0-SUMMARY stages=3/3 compiled_T4=0.97 edge_T4=0.65 pass=1 wall=16.4s

@@ -1,0 +1,5 @@
+TD13 start survivors=34 alpha_classes=17
+TD13 round0 n=4 edges=2 neg=1 kept=12 34->12 classes=6
+TD13 final survivors=12 alpha_classes=6 horizon_n=4
+TD13 smoke: pair/control 생략
+TD13-SUMMARY labels=0 start_classes=17 final_classes=6 horizon=4 rounds=1 smoke=1 wall=14.7s

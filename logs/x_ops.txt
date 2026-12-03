@@ -1,0 +1,13 @@
+OPSEL A∘A sound=1 - T=[None, None, None]
+OPSEL A∘At sound=0 ['false_positive@n16', 'false_positive@n32', 'false_positive@n64'] T=None
+OPSEL A∘U sound=1 - T=[None, None, None]
+OPSEL At∘A sound=0 ['false_positive@n16', 'false_positive@n32', 'false_positive@n64'] T=None
+OPSEL At∘At sound=0 ['false_positive@n16', 'false_positive@n32', 'false_positive@n64'] T=None
+OPSEL At∘U sound=0 ['false_positive@n16', 'false_positive@n32', 'false_positive@n64'] T=None
+OPSEL U∘A sound=1 - T=[None, None, None]
+OPSEL U∘At sound=0 ['false_positive@n16', 'false_positive@n32', 'false_positive@n64'] T=None
+OPSEL U∘U sound=1 - T=[4, 5, 6]
+OPSEL selected=U∘U T=[4, 5, 6] (sound=1/9)
+OPSEL clean n=64 T=6 exact=1
+OPSEL blocked guarded=0.85 unguarded=0.50 edge=0.71
+OPSEL-SUMMARY selected=U∘U sound=1/9 wall=4.2s

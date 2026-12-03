@@ -1,0 +1,4 @@
+W2b mode=id acc=[0.54, 0.47]
+W2b mode=raw acc=[0.955, 0.97]
+W2b mode=eq acc=[0.97, 0.98]
+W2b-SUMMARY id=fails raw=ablation eq=pass wall=46.5s

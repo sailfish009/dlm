@@ -1,0 +1,92 @@
+[
+ {
+  "task": "T1",
+  "seed": 0,
+  "oracle": 1.0,
+  "static": 0.5,
+  "greedy": 0.5,
+  "static_train": 0.5,
+  "n_train": 17,
+  "n_eval": 20
+ },
+ {
+  "task": "T2",
+  "seed": 0,
+  "oracle": 1.0,
+  "static": 0.20454545454545456,
+  "greedy": 0.20454545454545456,
+  "static_train": 1.0,
+  "n_train": 29,
+  "n_eval": 44
+ },
+ {
+  "task": "T3",
+  "seed": 0,
+  "oracle": 1.0,
+  "static": 0.6190476190476191,
+  "greedy": 0.6190476190476191,
+  "static_train": 1.0,
+  "n_train": 26,
+  "n_eval": 21
+ },
+ {
+  "task": "T1",
+  "seed": 1,
+  "oracle": 1.0,
+  "static": 0.5,
+  "greedy": 0.5,
+  "static_train": 0.5,
+  "n_train": 21,
+  "n_eval": 25
+ },
+ {
+  "task": "T2",
+  "seed": 1,
+  "oracle": 1.0,
+  "static": 0.2391304347826087,
+  "greedy": 0.2391304347826087,
+  "static_train": 1.0,
+  "n_train": 30,
+  "n_eval": 46
+ },
+ {
+  "task": "T3",
+  "seed": 1,
+  "oracle": 1.0,
+  "static": 0.6896551724137931,
+  "greedy": 0.6896551724137931,
+  "static_train": 1.0,
+  "n_train": 28,
+  "n_eval": 29
+ },
+ {
+  "task": "T1",
+  "seed": 2,
+  "oracle": 1.0,
+  "static": 0.5,
+  "greedy": 0.5,
+  "static_train": 0.5,
+  "n_train": 24,
+  "n_eval": 15
+ },
+ {
+  "task": "T2",
+  "seed": 2,
+  "oracle": 1.0,
+  "static": 0.14583333333333334,
+  "greedy": 0.14583333333333334,
+  "static_train": 1.0,
+  "n_train": 28,
+  "n_eval": 48
+ },
+ {
+  "task": "T3",
+  "seed": 2,
+  "oracle": 1.0,
+  "static": 0.6,
+  "greedy": 0.6,
+  "static_train": 1.0,
+  "n_train": 32,
+  "n_eval": 25
+ }
+]

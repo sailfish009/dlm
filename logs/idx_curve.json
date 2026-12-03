@@ -1,0 +1,54 @@
+[
+ {
+  "tag": "s1",
+  "atoms": 168,
+  "expect": 168,
+  "unify": 1160,
+  "cand": 1160,
+  "steps": 464,
+  "status": "complete",
+  "wall": 5.015893568001047,
+  "atoms_lc": 168,
+  "same": 1,
+  "lc_unify": 60800,
+  "lc_look": 82924
+ },
+ {
+  "tag": "s2",
+  "atoms": 288,
+  "expect": 288,
+  "unify": 2112,
+  "cand": 2112,
+  "steps": 696,
+  "status": "complete",
+  "wall": 12.657551358999626,
+  "atoms_lc": 288,
+  "same": 1,
+  "lc_unify": 147424,
+  "lc_look": 273212
+ },
+ {
+  "tag": "s3",
+  "atoms": 576,
+  "expect": 576,
+  "unify": 4224,
+  "cand": 4224,
+  "steps": 1392,
+  "status": "complete",
+  "wall": 45.73490299900004,
+  "atoms_lc": 576,
+  "same": 1,
+  "lc_unify": 589696,
+  "lc_look": 1091384
+ },
+ {
+  "tag": "s4",
+  "atoms": 1872,
+  "expect": 1872,
+  "unify": 22896,
+  "cand": 22896,
+  "steps": 5392,
+  "status": "complete",
+  "wall": 19.343077125005948
+ }
+]

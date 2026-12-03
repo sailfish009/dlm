@@ -1,0 +1,8 @@
+{
+ "labels": 0,
+ "space": 156955,
+ "verdict": "MERGE",
+ "cont_calls": 1,
+ "beam_calls": 26,
+ "wall": 2.0241496119997464
+}

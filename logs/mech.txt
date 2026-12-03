@@ -1,0 +1,5 @@
+MECH T1 clamped_finite=1 unclamped_nan=1 R_max=1.900
+MECH T2 inv_perm_diff=0.0000 wrong_perm_diff=0.0557
+MECH T3 asym_norm=1.0 channel_swap_diff=0.0103
+MECH-SUMMARY pass=1 (T1 finite, T2 inv_perm<1e-4 & wrong>1e-3, T3 asym>0 & diff>1e-3)
+MECH wall=0.0s

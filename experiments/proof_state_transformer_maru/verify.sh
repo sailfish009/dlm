@@ -381,9 +381,11 @@ awk '/^PORT beam_W1 /{for(i=1;i<=NF;i++){split($i,kv,"=");v[kv[1]]=kv[2]}
      if (v["goal"] != v["greedy"]) { printf "FAIL greedy %.4f != beamW1 %.4f\n", v["greedy"], v["goal"]; exit 1 }
      printf "GREEDY-W1-PASS goal=%s\n", v["goal"]}' out/port.txt || exit 1
 # G3: no single commit proves 2+ goals from the root (prop-bound assumption, F5).
+# 0.0274 repair: probes/w_11.bin never existed in this line (0271-0273 rc=2,
+# gate aborted under set -e). Load the versioned weights run_port.sh trains.
 ./bin/pst_hard_relob --train --seeds 1 --seed-base 11 --collect full --sample sub \
   --train-n 180 --val-n 60 --test-n 100 --goal-scan --balance-reward --goaldepth 4 \
-  --eval-budget 4 --no-bound --onecommit-audit --load-weights probes/w_11.bin \
+  --eval-budget 4 --no-bound --onecommit-audit --load-weights probes/w_11_v$(cat ../../VERSION).bin \
   > out/onecommit.txt 2>&1
 grep '^ONECOMMIT-AUDIT ' out/onecommit.txt | awk '{for(i=1;i<=NF;i++){split($i,kv,"=");v[kv[1]]=kv[2]}
      if (v["violations"] != 0) { print "FAIL ONECOMMIT violations=" v["violations"]; exit 1 }

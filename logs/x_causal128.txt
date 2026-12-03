@@ -1,0 +1,6 @@
+CAUSAL g=0 blocked=[110] conflict=4 invented=[99, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126] contains=1 exact=0 pcalls=0 guarded=0.88 unguarded=0.50 edge=0.56
+CAUSAL g=1 blocked=[8] conflict=3 invented=[3, 4, 5, 6, 7, 8, 123, 124, 125, 126] contains=1 exact=0 pcalls=0 guarded=0.96 unguarded=0.50 edge=0.57
+CAUSAL g=2 blocked=[115] conflict=3 invented=[114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126] contains=1 exact=0 pcalls=0 guarded=0.98 unguarded=0.50 edge=0.62
+CAUSAL g=3 blocked=[89] conflict=4 invented=[86, 87, 88, 89, 90, 126] contains=1 exact=0 pcalls=0 guarded=0.97 unguarded=0.50 edge=0.63
+CAUSAL g=4 blocked=[49] conflict=9 invented=[37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 123, 124, 125, 126] contains=1 exact=0 pcalls=0 guarded=0.63 unguarded=0.50 edge=0.58
+CAUSAL-SUMMARY n=128 T=7 contains=5/5 exact=0/5 conflict>0=5/5 guarded=0.89 unguarded=0.50 edge=0.59 wall=68.2s

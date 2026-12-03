@@ -1,0 +1,14 @@
+{
+ "verdict": "FILTERING_ONLY",
+ "beam_calls": 64,
+ "cont_calls": 12,
+ "beam_hit": [
+  1,
+  4
+ ],
+ "cont_hit": [
+  15,
+  18
+ ],
+ "wall": 2.6979245590000573
+}

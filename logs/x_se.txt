@@ -1,0 +1,6 @@
+SE arm=mlp 1:0.500 2:0.186 4:0.297 8:0.363 16:0.397 32:0.493 64:0.675
+SE arm=vspace_random 1:0.829 2:0.853 4:0.856 8:0.903 16:0.900 32:0.911 64:0.981
+SE arm=vspace_active 1:0.819 2:0.843 4:0.897 8:0.981 16:1.000 32:1.000 64:1.000
+SE exact_labels random=[64, 8, 64] active=[8, 16, 8, 16, 8, 16]
+SE labels_to_0.95 mlp=[None, None, 4, None, None, None] random=[64, 64, 8, 2, 64, 64] active=[8, 4, 8, 4, 8, 8]
+SE-SUMMARY arm3(active)@16=1.000 arm2(random)@16=0.900 arm1(mlp)@16=0.397 wall=4.5s

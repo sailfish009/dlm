@@ -1,0 +1,5 @@
+# tag atoms expect unify cand steps status wall_s lc_unify lc_look same
+IDX s1 168 168 1160 1160 464 complete 5.016 60800 82924 1
+IDX s2 288 288 2112 2112 696 complete 12.658 147424 273212 1
+IDX s3 576 576 4224 4224 1392 complete 45.735 589696 1091384 1
+IDX s4 1872 1872 22896 22896 5392 complete 19.343 0 0 -1

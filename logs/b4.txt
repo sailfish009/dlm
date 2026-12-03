@@ -1,0 +1,6 @@
+B4 decay memory vs fixed window (drift at 20)
+decay0.8 adapt=[3, 6, 2] false=[0, 0, 0] final=[1, 1, 1]
+decay0.9 adapt=[6, 7, 4] false=[0, 0, 0] final=[1, 1, 1]
+decay0.95 adapt=[7, 13, 8] false=[0, 0, 0] final=[1, 1, 1]
+window6 adapt=[3, 5, 2] false=[0, 0, 0] final=[1, 1, 1]
+window10 adapt=[6, 7, 4] false=[0, 0, 0] final=[1, 1, 1]

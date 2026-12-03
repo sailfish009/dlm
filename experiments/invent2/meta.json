@@ -1,0 +1,11 @@
+{
+ "blocked": [
+  "a",
+  "d"
+ ],
+ "obs_exc": 10,
+ "obs_t": 13,
+ "noise10": 1,
+ "noise20": 2,
+ "noise30": 4
+}

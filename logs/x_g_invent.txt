@@ -1,0 +1,11 @@
+UNKNOWN n=3 (pests boosts harms)
+SPACE senses=4 verbs=2 rules=8
+SEARCH cost=94 errors=0 rules=2 senses=3
+RULES n=2 neg_edge<-pos_edge,neg_edge pos_edge<-pos_edge,pos_edge
+SENSES harms->neg_edge boosts->pos_edge pests->plural
+SHUF errors=5 rules=2 perfect=0
+OBS errors=0
+HELD 11/11
+NEG 5/5
+CERT 32/32 32/32 4/4
+END

@@ -1,0 +1,26 @@
+== F1 지표 회귀: 완전일치 픽스처에서 confirmed ≥ 1
+F1-SELFTEST-PASS
+== F2 방향 게이트: confirmation 기반 + 동일확인 거부
+F2-PASS measured all_c=0 shuf_c=0 rev_c=0 -> NO-EVIDENCE
+== F3 추출 정밀도 census
+  SUSPICIOUS 13/262
+    'amino acid codon' -> 'use'
+    'area' -> 'significant amount'
+    'body' -> 'abnormal type'
+    'characterized to determine' -> 'cpds'
+    'fact' -> 'equation relating'
+    'gas' -> 'trapping of heat'
+    'insight toward' -> 'rare'
+    'many' -> 'issue'
+    'simple carbon sugars photosynthesis' -> 'used'
+    'template' -> 'rna'
+F3-PASS suspicious=13/262 (5.0% <= 10%)
+== F4 페이지 해시 검증 + 변조 회귀
+F4-PASS hash verified and tampering detected
+== F5 hedge 범위 (cue 주변 ±40자)
+F5-PASS global_strict=274 cue_local_strict=319 total=405
+== F7 산출물 이름/수치
+F7-PASS
+== 문서 위생 + 정직 보고
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+V0281-CAUSALDATA2-PASS

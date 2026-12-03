@@ -1,0 +1,4 @@
+PROOF certs=76 check_pass=76/76 corrupted_rejected=72/76 scalar_certifiable=0
+LIB growth solved=6/6 nodes=186 nodes_per_solved=31.0 depths=[3, 3, 3, 3, 3, 3] hits=6 lib_size=25
+LIB no_growth solved=1/6 nodes=80 nodes_per_solved=80.0
+PROOF-SUMMARY wall=0.0s

@@ -1,0 +1,2 @@
+SCALE n=64 obs=60 A(eps0)=0 271.6ms | B(eps1)=1 272.4ms | C(hitting eps1)=1 21.3ms cand=156
+SCALE-C-PASS

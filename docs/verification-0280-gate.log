@@ -1,0 +1,20 @@
+== 1. 순수성 (LLM/외부 fitter 없음)
+PURITY-PASS
+== 2. 재구성 결정성
+DETERMINISM-PASS
+== 3. 데이터 적합성 보고
+  PAGES 38 url_train=29 url_test=9
+  SENTENCES 18548 causal=246 strict=193 hedged=53
+  AXIOMS 172 support_gt1=1 reverse_pairs=0 causes_with_multiple_effects=3
+  TEST_FACTS 71 distinct_urls=9
+  DOMAINS 38 top=[('Antibiotic', 1), ('Bank', 1), ('Carrying', 1), ('Catalysis', 1), ('Causality', 1)]
+== 4. 누출 없음 (공리 지지 URL ∩ test URL = ∅)
+LEAKAGE-PASS support_urls=29 test_urls=9
+== 5. 적용 측정: 방향성 증거가 있는가 (정직 보고 강제)
+  URLS test=9 axioms=172
+  RULES strict=128 all=172
+  TOTAL all=[23, 0, 23] strict=[18, 0, 18] reverse=[19, 0, 19] shuffle=[25, 0, 25] none=[0, 0, 0]
+APPLY-PASS derivations=23 confirmed=0 shuffle=25 reverse=19 -> 방향성 증거 없음(문서에 명시됨)
+== 6. 문서 위생
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+V0280-CAUSALDATA-PASS

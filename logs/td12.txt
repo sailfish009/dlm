@@ -1,0 +1,11 @@
+TD12 chain n=16 |reach|=120 | base L3=0.45 L5=0.62 L6=0.70 L7=0.77 L8=0.82 | doubling L3=0.77 L5=1.00 L6=1.00 L7=1.00 L8=1.00
+TD12 chain n=32 |reach|=496 | base L3=0.24 L5=0.34 L6=0.40 L7=0.44 L8=0.49 | doubling L3=0.44 L5=1.00 L6=1.00 L7=1.00 L8=1.00
+TD12 chain n=64 |reach|=2016 | base L3=0.12 L5=0.18 L6=0.21 L7=0.24 L8=0.26 | doubling L3=0.24 L5=0.75 L6=1.00 L7=1.00 L8=1.00
+TD12 min_L n=16 base=14 doubling=4
+TD12 min_L n=32 base=30 doubling=5
+TD12 min_L n=64 base=62 doubling=6
+TD12 L=7 n=64 base_exact=0.236 doubling_exact=1.000 (B2 0.88 포화 대비)
+TD12 joins n=64 L=7 base=107604 doubling=7469886 (배가가 더 많음 — 깊이만 주장)
+TD12 rand n=16 |reach|=28 base=1.000 doubling=1.000
+TD12 rand n=32 |reach|=354 base=1.000 doubling=1.000
+TD12-SUMMARY labels=0 L=7 chain64 base=0.24 doubling=1.00 min_L n=64 base=62 doubling=6 joins_doubling=69x wall=6.2s

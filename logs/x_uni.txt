@@ -1,0 +1,3 @@
+UNI attn arity3=0.815 arity4=0.720 alpha_rename_dp=0.0038 hard_neg=0.742
+UNI unify arity3=1.000 arity4=1.000 alpha_rename_dp=0.0000 hard_neg=1.000
+UNI-SUMMARY attn_drop=0.095 unify_drop=0.000 wall=36.1s

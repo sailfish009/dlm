@@ -1,0 +1,6 @@
+DEPTH base L2=0.98 L4=0.38 L6=0.38
+DEPTH arm=A L2=0.98 L4=0.38 L6=0.38 self_gate=0.59
+DEPTH arm=B L2=0.57 L4=0.59 L6=0.59 self_gate=0.50
+DEPTH arm=C L2=0.48 L4=0.44 L6=0.44 self_gate=0.51
+DEPTH best_arm=B L4=0.59 (gate: L4>=0.90)
+DEPTH-SUMMARY base_L4=0.38 A_L4=0.38 B_L4=0.59 C_L4=0.44 wall=21.2s

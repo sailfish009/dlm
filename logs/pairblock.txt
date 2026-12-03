@@ -1,0 +1,5 @@
+PB mechanism=[('autograd', True), ('structure_sensitive', True), ('channel_equiv', True), ('entity_perm_equal', True)] self_gate_mean=0.500
+PB depth train_L=2 T=6 eval: L2=0.983 L4=0.383 L6=0.375
+PB T=4 seed=0 acc=0.995 hard_neg=0.990 self_gate=0.603
+PB T=4 seed=1 acc=0.975 hard_neg=0.950 self_gate=0.566
+PB-SUMMARY labels(과제 규칙)=1 autograd=1 entity_equiv=1 wall=92.9s

@@ -1,0 +1,5 @@
+STAGE3 edges=69 train=80+80 eval=40+40
+SHALLOW rule=trans acc=1.000 hop2 acc=0.600 chosen=trans
+DLM deep-acc=1.000 (fixpoint, any depth)
+GNN deep-acc=0.662 (2-hop receptive field, params=545)
+ABSTAIN dlm=1.00 gnn=0.00

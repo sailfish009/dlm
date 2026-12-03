@@ -1,0 +1,4 @@
+DEPTH4 seed=0 exact_channels L2=0.98 L4=0.97 L6=0.98
+DEPTH4 seed=1 exact_channels L2=0.98 L4=0.97 L6=0.98
+DEPTH4-SUMMARY L2=0.98 L4=0.97 L6=0.98 (gate L4>=0.90)
+DEPTH4 wall=2.1s

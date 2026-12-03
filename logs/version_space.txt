@@ -1,0 +1,7 @@
+VS g=0 z=29 active_queries=5 V=[29] exact=1 | random=6 exact=1
+VS g=1 z=19 active_queries=5 V=[19] exact=1 | random=12 exact=1
+VS g=2 z=20 active_queries=5 V=[20] exact=1 | random=23 exact=1
+VS g=3 z=20 active_queries=5 V=[20] exact=1 | random=69 exact=1
+VS g=4 z=23 active_queries=5 V=[23] exact=1 | random=20 exact=1
+VS 3way exact-P*: guarded=1.00 unguarded=0.50 edge=0.65 (n=64 T=6)
+VS-SUMMARY active_exact=5/5 queries=[5, 5, 5, 5, 5] | random_exact=5/5 queries=[6, 12, 23, 69, 20] | guarded=1.00 unguarded=0.50 edge=0.65 wall=1.4s

@@ -1,0 +1,10 @@
+# arm cand errors kernel wall_s
+ARM 0 p1 p2 0 100 0.5398
+ARM 1 p1 p2 0 8 0.3324
+ARM 2 p1 p2 0 0 0.2882
+ARM 3 p1 p2 0 -1 0.3054
+ARM 4 p3 p4 6 -1 0.2842
+COST A_wall=0.5398 B_wall=0.3324 speedup=1.62x B_kernel_frac=0.080
+LIFE N=0 Q=1 A=0.540s B=0.332s ratio=1.62
+LIFE N=10 Q=100 A=5.938s B=3.656s ratio=1.62
+LIFE N=100 Q=1000 A=54.519s B=33.572s ratio=1.62

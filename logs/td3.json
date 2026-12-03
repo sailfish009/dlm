@@ -1,0 +1,10 @@
+{
+ "labels": 0,
+ "wall": 0.007451111000136734,
+ "chosen": "-tagged(z)",
+ "guard_C": [
+  2,
+  3
+ ],
+ "consistent": 1
+}

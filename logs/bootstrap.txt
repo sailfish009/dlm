@@ -1,0 +1,4 @@
+BOOT stage1 B_hits=2 first=(3, '(gate R0 R1)')
+BOOT before_library hits=[]
+BOOT after_library hits=[(3, '(comp U U)', 'union')] (ceil(log2 n)=5)
+BOOT-SUMMARY B_found=(gate R0 R1) before=0 after_T=3 expr=(comp U U) wall=0.3s

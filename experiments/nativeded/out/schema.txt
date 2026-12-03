@@ -1,0 +1,3 @@
+SCHEMA A_facts=100 R_facts=100 micro=400 macro=200 saved=200 extract=120 net=80
+SCHEMA breakeven_facts=60.0 (extract/saved_per_fact)
+SCHEMA-C-PASS

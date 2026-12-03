@@ -1,0 +1,8 @@
+LF A(oracleBCE) noise=0.00 exact=0/3 labels=60
+LF A(oracleBCE) noise=0.05 exact=0/3 labels=60
+LF B(kernel-contrastive) exact=0/3 labels=0
+LF B detail S=[10, 17] top=[1, 2] infl_top4=[96, 72, 68, 63]
+LF B detail S=[6, 59] top=[2, 10] infl_top4=[87, 75, 74, 69]
+LF B detail S=[36, 58] top=[11, 17] infl_top4=[72, 72, 68, 64]
+LF C(compression-only) labels=0 solved=6/6 nodes=153 vs no_lib solved=1 nodes=80 depths=[3, 3, 3, 3, 3, 3]
+LF-SUMMARY wall=17.9s

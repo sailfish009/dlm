@@ -1,0 +1,4 @@
+REACH mode=learned n32=0.91 n64=0.81 gate=0.6549556851387024
+REACH mode=none n32=0.69 n64=0.64 gate=None
+REACH mode=fixed n32=1.00 n64=1.00 gate=None
+REACH-SUMMARY learned32=0.91 learned64=0.81 none32=0.69 fixed32=1.00 wall=22.6s

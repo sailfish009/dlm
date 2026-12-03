@@ -1,0 +1,14 @@
+== 1. EML 원본 핑거프린트 (외부 의존 고정)
+d2e2a256e8657db57e1534e15b6200badc56c62933c67d576556216799d6184c  /research/eml_20260524_v0.9/lisp_core.py
+7c133ed683804ea9d0ed4c766962951c5f5be6ddcdc269d98b16ff194b1a8d55  /research/eml_20260524_v0.9/eml_domain.py
+6e132773c5751fb662a33f17ac8517743fd01d9a98a2b9731973061351f1baf7  /research/eml_20260524_v0.9/facade.py
+== 2. 프로브 실행 (결정성)
+  P2 decay g^b: terms=4 train_rmse=0.0102 extrap_rmse=0.0250 | linear extrap=0.1871 | const extrap=0.2734
+  P3 support step s(n): terms=10 train_rmse=0.0171 extrap_rmse=0.8474 | linear extrap=2.5339 | const extrap=4.0311
+  P1 V(b) goals: terms=4 train_rmse=0.1130 extrap_rmse=0.2849 | linear extrap=0.2273 | const extrap=1.2857
+DETERMINISM-PASS
+== 3. 사전등록 예측 검증
+PREDICTION-PASS P2 EML 0.0250 < linear/2 0.0935; P3 terms=10 (압축 실패); P1 EML 0.2849 > linear 0.2273
+== 4. 문서 위생
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+V0275-EMLPROFILE-PASS

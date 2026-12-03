@@ -1,0 +1,5 @@
+;; 자동 생성: pdb.c --emit (breakout)
+(define pd-n 16)
+(define pd-R (list 65534 39668 32768 0 6784 34944 32772 0 6656 2048 0 0 0 39108 39084 0))
+(define pd-pos (list (list 0 1) (list 0 2) (list 0 3) (list 0 4) (list 0 5) (list 0 6) (list 0 7) (list 0 8) (list 0 9) (list 0 10) (list 0 11) (list 0 12) (list 0 13) (list 0 14) (list 0 15) (list 1 2) (list 1 4) (list 1 5) (list 1 6) (list 4 7) (list 8 9) (list 9 11)))
+(define pd-neg (list (list 1 3) (list 2 3) (list 3 2) (list 3 4) (list 3 5) (list 4 3) (list 4 5) (list 4 6) (list 4 10) (list 5 3) (list 5 4) (list 6 4) (list 7 4) (list 7 8) (list 8 7) (list 8 10) (list 9 8) (list 9 10)))

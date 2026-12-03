@@ -1,0 +1,9 @@
+IDF k=2 noise=0% eps=0 confirmed=3/5 false_confirm=0 inconsistent=0 ambiguous_avg=2.5
+IDF k=2 noise=5% eps=6 confirmed=2/5 false_confirm=1 inconsistent=3 ambiguous_avg=0.0
+IDF k=2 noise=10% eps=12 confirmed=1/5 false_confirm=1 inconsistent=0 ambiguous_avg=19.5
+IDF k=3 noise=0% eps=0 confirmed=2/5 false_confirm=0 inconsistent=0 ambiguous_avg=2.7
+IDF k=3 noise=5% eps=6 confirmed=1/5 false_confirm=1 inconsistent=1 ambiguous_avg=13.0
+IDF k=3 noise=10% eps=12 confirmed=0/5 false_confirm=0 inconsistent=0 ambiguous_avg=103.6
+IDF-ACTIVE-BAYES k=2 noise=0% confirmed=5/5 false_confirm=0 undetermined=0 queries_avg=14
+IDF-ACTIVE-BAYES k=2 noise=5% confirmed=5/5 false_confirm=0 undetermined=0 queries_avg=19
+IDF-SUMMARY

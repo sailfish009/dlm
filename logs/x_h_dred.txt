@@ -1,0 +1,15 @@
+BASE atoms=8
+EDIT 1 add-fact atoms=11 inc=7 full=27 same=1
+EDIT 2 add-fact atoms=12 inc=1 full=27 same=1
+EDIT 3 add-fact atoms=17 inc=11 full=55 same=1
+EDIT 4 add-rule atoms=17 inc=48 full=71 same=1
+EDIT 5 del-fact atoms=11 inc=33 full=33 same=1
+EDIT 6 add-fact atoms=17 inc=18 full=71 same=1
+EDIT 7 del-rule atoms=13 inc=42 full=42 same=1
+EDIT 8 add-rule atoms=17 inc=48 full=71 same=1
+EDIT 9 add-fact atoms=20 inc=6 full=77 same=1
+EDIT 10 del-fact atoms=16 inc=69 full=69 same=1
+RETRACT2 gone=1 back=1 same=1
+COST add-inc=139 add-full=399 del-inc=144 del-full=144
+VERIFY same=10/10
+END

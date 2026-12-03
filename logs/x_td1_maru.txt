@@ -1,0 +1,1 @@
+TD1-MARU n=3 structures=512 total_order=6 partial_order=19 equivalence=5

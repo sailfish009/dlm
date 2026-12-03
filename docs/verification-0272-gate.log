@@ -1,0 +1,19 @@
+== 1. 기구 타당성 (알려진 기저 회복)
+SYNTH true_basis=6 grown|B|=8 recovered=6/6 noise_in_B=2 recognition=20/20 |S|mean=1.40
+SYNTH-PASS
+== 2. 스키마 반복 세계: 성장 곡선 + abstain
+== 성장 곡선 (스키마 반복 세계)
+GROWTH n= 4 |B|= 7 recovered=5/8 noise=2 held_recognized=6/20 |S|mean=3.00
+GROWTH n= 8 |B|=10 recovered=6/8 noise=4 held_recognized=14/20 |S|mean=3.21
+GROWTH n=16 |B|= 9 recovered=6/8 noise=3 held_recognized=18/20 |S|mean=3.06
+GROWTH n=32 |B|=20 recovered=6/8 noise=14 held_recognized=20/20 |S|mean=3.30
+== held-out 인식: in-span vs out-of-span (abstain)
+IN-SPAN  recognized=49/50 |S|mean=3.22
+OUT-SPAN recognized=34/50 (낮아야 정상 = abstain)
+BASIS recovered=6/8 |B|=20
+ABSTAIN-PASS in-span 49/50 > out-span 34/50 (separation 15)
+== 3. 성장 곡선이 유한하고 규칙 수보다 작다
+GROWTH-PASS sizes=[7, 10, 9, 20]
+== 4. 문서 위생
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+V0272-BASIS2-PASS

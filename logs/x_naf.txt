@@ -1,0 +1,7 @@
+NAF pool=40 chosen=4 shallow_survivors=9
+NAF mechanism: R.requires_grad=1 grad_norm=2.665e-03
+NAF continuous selected=9 calls=9 hit=(24, 25)
+NAF beam calls=64 hit=(1, 4)
+NAF transfer cont=1 beam=1
+NAF verdict=FILTERING_ONLY (cont_calls=9 beam_calls=64 beam_fail=0 shallow_left=9)
+NAF-SUMMARY labels=0 autograd=1 grad_norm=2.67e-03 verdict=FILTERING_ONLY wall=4.0s

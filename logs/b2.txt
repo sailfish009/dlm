@@ -1,0 +1,6 @@
+B2 shared fixed-point cell vs kernel (depth 12-24, 2 seeds)
+KERNEL deep-acc=1.00 (exact transitive closure)
+CELL T=4 deep-acc mean=0.89 min=0.86 max=0.91
+CELL T=8 deep-acc mean=0.88 min=0.86 max=0.90
+CELL T=16 deep-acc mean=0.88 min=0.86 max=0.89
+REF GNN2hop deep-acc=0.66 (0.0301)

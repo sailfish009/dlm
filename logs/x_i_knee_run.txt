@@ -1,0 +1,7 @@
+# tag facts rules depth atoms steps probes edit_inc wall_s rss_mb sec_per_task J_per_task steps_per_task
+KNEE s1 48 4 6 168 464 443 2 5.2982 0.0 1.7661 26.4911 302
+KNEE s2 64 4 8 288 696 767 2 13.4706 0.0 4.4902 67.3530 488
+KNEE s3 128 8 8 576 1392 1343 2 49.5123 0.0 16.5041 247.5615 912
+RSS maxrss_children_mb=27.9
+NEURAL P=1000000 flops_per_task=2000000 ms_per_task=0.0134
+KNEE-SUMMARY scales=3 algorithmic_best=s1 wall_best=s1

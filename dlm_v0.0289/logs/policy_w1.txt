@@ -1,0 +1,3 @@
+W1-MARU n=171 tp=64 fp=11 fn=0 tn=96 acc=0.9357
+NECESSITY 10 4 2 0 1 1 1 agree=1.000
+V-0285-W1-MARU-PASS (dlm 0.0285 커널이 W1 규칙/철회를 재현)

@@ -1,0 +1,19 @@
+== 1. Lisp 전처리 실행 + 결정성
+  MARU-PREPROCESS
+  facts_raw=265
+  facts_canon=265
+  facts_unique=262
+  alias_rules=187
+  defeasible_axioms=8
+  closure_with_aliases=265
+  closure_status=complete
+  ALIAS-CLOSURE-PRESERVEDcompression=3
+  canon_new_forms=0
+DETERMINISM-PASS
+== 2. 커널 보존 + 수치 보고
+KERNEL-PASS raw=265 unique=262 alias_rules=187 defeasible=8 closure=265 new_canon_forms=0
+== 3. 브리지 스키마/훅 문서 확인
+BRIDGE-DOC-PASS
+== 4. 문서 위생
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+V0282-LISPPREP-PASS

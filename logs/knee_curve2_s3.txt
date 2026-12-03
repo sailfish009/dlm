@@ -1,0 +1,7 @@
+# tag facts rules depth atoms build_s query_s proof_s edit_s unify look append scans probes inc atoms_before atoms_after
+KNEE s3 128 8 8 576 43.9876 0.0679 35.3150 2.6588 589696 1091384 35120 4608 590848 8 576 580
+NEURAL P=1000000 flops_per_task=2000000 ms_per_task=0.0359
+AMORT s3 Q=1 sec_per_task=79.3705 J_per_task=1190.558 ratio_vs_neural=2209258
+AMORT s3 Q=8 sec_per_task=9.9213 J_per_task=148.820 ratio_vs_neural=276157
+AMORT s3 Q=64 sec_per_task=1.2402 J_per_task=18.602 ratio_vs_neural=34520
+KNEE-SUMMARY scales=1 query_only_best=s3

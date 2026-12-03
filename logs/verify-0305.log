@@ -1,0 +1,104 @@
+== 0. 경계 순수성: 언어층은 horn.l 을 쓰지 않고, 학습/추론은 커널이 전담
+PURITY-PASS (lang/*.l 에 horn.l 없음, 커널 폐쇄·증명 사용)
+== A. 커널 회귀 (0.0286 native active / TTT)
+A-KERNEL-PASS active test=16/16 l90=18<random=48 | TTT ID3=244/288
+== B1. sem458: Maru 파서/증명서 + 독립 Python 오라클
+B1-DERIVE-PASS parsed=68/200 cert=68/68 recognizer-parity mismatch=0
+B1-ORACLE-PASS independent Python oracle: 286 derived, sem 286/286, cert 286/286
+== B2. 드릴 트리 증명서: 전노드 재유도 + 변조 거부 (9 트리 × 3 변조)
+B2-CERT-PASS trees=9 accepted=9/9 | mutations rejected=18/18
+== B3. 대명사: 고정 20케이스 (기권 포함)
+B3-ANFIX-PASS 20/20
+== B4. 수 동치 3팔 (off / on / 붕괴)
+B4-EQUIV-PASS off=0.00 on=1.00 overmerge=0.00 (n=40)
+== B5. 표면 실현 15범주
+B5-SURFACE-PASS 15/15 범주 실현 (예: Oh you are here from under the couch.)
+== B6. 명명층 nm: 의미항 전수 → 원자 (fg/lf/rt 플래그)
+B6-NM-PASS atoms=462 (모두 fg/lf/rt 통과)
+== C. 교차 경계: 문장 → 원자 → 커널 폐쇄 → 증명 → 표면 → 역파싱
+C-CROSS-PASS naming=32/32 rt=32/32 shuf=0 | closure 2 | proof ok+cf | surface "a pest decreases a growth" | isa "a cat is a animal"
+== D. 교차 경계 능동 개정 (0.0288): 오류원 분리 + 1-편집 + 능동/무작위
+D-XREV-PASS loc=16/16 edits lang=3 domain=2 abstain=0 | active=4 < random median=14 (n=20) | cert 32/32 32/32 4/4
+V-0288-XREV-PASS
+== E. 의미항 확장 (0.0289): fact/rule/guard(unless)/neg/3항 + NAF + 계층화
+E-DEEP-PASS terms=9+1abstain(변조) rule=2 guard=1 neg=3 | NAF summary=3 budget=1 | exc-off=111 | unstrat reject | forbid=1
+V-0289-SEM-EXT-PASS
+== F. eq/nm 일반화 + 붕괴 팔 (0.0289 G4): 형태 규칙 · 동치 결합 · 클래스 승격
+F-GEN-PASS morph pairs=40/40 controls=20/20 | hand=3 naive=12 collapse=0 | EQN morph=12/12 hand=1 none=0 collapse=0 | lift sound=1 blocked=2/3 fp=1
+V-0289-GEN-PASS
+== G. 후보 발명 (0.0290): 관측만으로 감각·규칙 생성 (손 후보 목록 없음)
+G-INVENT-PASS unknown=3 senses=4 rules=8 cost=94 | recovered 2/2 rules, 3/3 senses | held 11/11 neg 5/5 cert ok | shuffle errors=5 perfect=0 | python closure identical (11 atoms)
+V-0290-INVENT-PASS
+== H. 증분 폐쇄 (0.0291): 델타 추가 + 재도출 삭제, 편집 10회 정확성·비용·retraction
+H-DRED-PASS edits=10/10 identical | add inc=139 < full=399 (2.9x) | del inc=144 = full=144 (no win, documented) | retraction gone/back ok
+V-0291-DRED-PASS
+== J. knee 계측 v2 (0.0293): build/query/proof/edit 분해 + 원시 연산 카운터 (수정판)
+J-KNEE2-PASS build/query/proof/edit 분해 | s1 build=4.61s proof=2.67s unify=60800 look=82924 | s2 build=11.70s proof=18.42s unify=147424 look=273212 | edit atoms 168->170 | Q=1 ratio 497698x, Q=64 ratio 7777x → knee=NONE (corrected)
+V-0293-KNEE2-PASS
+== K. 인덱스 커널 (0.0294): l-close 동치(s1~s3) + s4(1,872원자) 완주 + 원시 연산
+K-IDX-PASS equiv s1/s2/s3 same=1 | unify 1160/2112/4224 vs l-close 60800/147424/589696 (52x/70x/140x) | s4 atoms=1872 complete wall=19s | deterministic
+V-0294-SCALE-PASS
+== L. 동일 과제 비교 (0.0294): DAG 도달성 DLM(인덱스) vs MLP, 깊이 ≤6 학습 / 8~13 외삽
+L-SAMETASK-PASS DLM exact train 60/60 extrap 40/40 neg 40/40 | MLP acc train=1.00 extrap=0.90 neg=1.00 (표현 교란: 단정 불가) | query 1.77ms vs MLP 0.0012ms | Q=1024 dlm=0.0014s > mlp=0.0005s → wall knee NONE (same task)
+V-0294-SAMETASK-PASS
+== M. DRed2 (0.0295): 다중 지지 유지/단일 지지 제거 + 삭제 국소 비용 + 발명 평가 연결
+M-DRED2-PASS diamond kept/removed ok same=1 | scale del-fact 0.208s < full 12.06s (58x), del-rule 0.372s (32x), same=1 | invent inc_work=24844 vs full_steps=284 (음성: 지지 인덱스 필요)
+V-0295-DRED2-PASS
+== N. 예외(NAF)·보조 술어 발명 + 노이즈 내성 (0.0296)
+N-INVENT2-PASS exception chosen(err 0, held 2/2) | unstrat rejected | nonaux errors>0 vs aux 0 held 2/2 | noise 10/20/30 wrong=0 (errors 1/2/4 = 뒤집힘 수) | deterministic
+V-0296-INVENT2-PASS
+== O. 온라인 통합 루프 (0.0297): 순열 20 holonomy + drift(전역 vs 창) + cert 무망각
+O-ONLINE-PASS perms=20 distinct=1 probes=10/10 cert=0 | drift global adapt=0(음성) vs window adapt=11 choice=0 edits=1 cert=0 | deterministic
+V-0297-ONLINE-PASS
+== P. 2층 분업 (0.0298): A 전수 / B top-k+커널 / C 무검증 + 오염 제안기 + 생애주기
+P-TWOLAYER-PASS A/B cand=(p1,p2) errors=0 kernel 100->8 (12.5x) wall 0.54->0.30s (1.82x) | contamination: B rejected(err 0), C adopted(p3,p4) err 6 | lifecycle recorded
+V-0298-TWOLAYER-PASS
+== S. REL-SCALE Stage 0+1 (0.0299): 후보 1,200 인덱스 검사 · 참 규칙 복원 · 엔티티 B 외삽
+S-RELSCALE-PASS cands=1200 train=80 eval=40 majority=0.50 | search evals=1200 work=11046 (9.2/cand) cand=(p1,p2,0) err=0 | extrap B 0/40 | i3==close 5/5 | wall=19.8s
+V-0299-RELSCALE-PASS
+== S2. REL-SCALE drift/노이즈 팔 (0.0299 Stage 0 완결)
+S2-ARMS-PASS noise10 p1,p2 err=8 | noise20 err=16 | drift-window p6,p7 err=0 | mixed(no-recency) p1,p2 err=29 (음성)
+V-0299-ARMS-PASS
+== S3. Stage 2 Attention 해체 (0.0300): Attn-Fact/Schema/Shuf, 1,200 후보 top-5 라우팅
+S3-ATTENTION-PASS top1 static/fact/schema=2/2 shuf=0/2 | kernel 1200->5 (240x) | wall/inst static=0.029s schema=0.282s (attention 10x static, 이득 0) | deterministic
+V-0300-ATTENTION-PASS
+== S4. Stage 3 Layer stacking 해체 (0.0301): 1-스텝 선택 + 커널 고정점 vs Deep GNN
+S4-LAYER-PASS shallow trans=1.000 hop2=0.600 | DLM deep=1.00 vs GNN deep=0.66 (params 545) | abstain dlm=1.00 gnn=0.00 | deterministic
+V-0301-LAYER-PASS
+== S5. Stage 4 Backprop 해체 (0.0302): 4+2팔 신용 할당 (5 시드)
+S5-BACKPROP-PASS random=0.00 | static/oracle/backprop/local/eml=1.00/1.00/1.00/1.00/1.00 (천장: 학습 이득 미확인) | train local=0.0005s vs backprop=0.0886s (177x cheaper) | deterministic
+V-0302-BACKPROP-PASS
+== S6. Stage 5 (0.0303): 네이티브 핫패스 분리 + 적대적 오염 + 생애주기 총비용
+S6-LIFECYCLE-PASS hot best=(1,2,0) err=0 time=0.363ms (53,514x vs Maru) | contam kernel=0 unverified=1 (wrong errs 71) | lifecycle: C < GNN 전 구간, Maru > GNN (인터프리터 한계 분리)
+V-0303-LIFECYCLE-PASS
+== T. 비천장 시험장 T1/T2/T3 (0.0304): Static/greedy 바닥, 오라클 천장, 3 시드
+T-NONCEILING-PASS T1 static 0.50-0.50 oracle 1.00 | T2 trap-train 1.00 static 0.15-0.24 oracle 1.00 | T3 ID-static 0.60-0.69 oracle 1.00 | deterministic
+V-0304-NONCEILING-PASS
+== A. A1 softmin-AND vs softmax-OR (0.0305) + A2 T3 회로 절제
+/opt/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+A-OPERATOR-PASS A1 attn=0.43 prod=0.91 dual=0.91 (AND 필수, softmax-OR 이득 0) | A2 base=0.49 <0.90 → 회로 추출 음성(다음 반복)
+V-0305-OPERATOR-PASS
+V-0305-INTEGRATION-PASS
+V-0304-INTEGRATION-PASS
+V-0303-INTEGRATION-PASS
+V-0302-INTEGRATION-PASS
+V-0301-INTEGRATION-PASS
+V-0300-INTEGRATION-PASS
+V-0299-INTEGRATION-PASS
+V-0298-INTEGRATION-PASS
+V-0297-INTEGRATION-PASS
+V-0296-INTEGRATION-PASS
+V-0295-INTEGRATION-PASS
+V-0294-INTEGRATION-PASS
+V-0293-INTEGRATION-PASS
+V-0292-INTEGRATION-PASS
+V-0291-INTEGRATION-PASS
+V-0290-INTEGRATION-PASS
+V-0289-INTEGRATION-PASS
+V-0288-INTEGRATION-PASS
+V-0287-INTEGRATION-PASS
+V-0287-CROSS-BOUNDARY-PASS
+V-0287-DONE

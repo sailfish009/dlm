@@ -1,0 +1,4 @@
+PERM n=20 finals=(1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1) distinct=(1) probes=10/10 cert=0
+DRIFT-GLOBAL choice=1 adapt=0 edits=0
+DRIFT choice=0 adapt=11 edits=1 seen=18 cert=0 probes=8/10
+END

@@ -1,0 +1,8 @@
+TD3 base A consistent=3/4 conflict=[('a', 'c')]
+TD3 base B consistent=2/3 conflict=[('r1', 'r3')]
+TD3 candidates=7 consistent(A,B)=['-tagged(z)']
+TD3 revision chosen=-tagged(z) C=3/3
+TD3 guard exceptions=2 consistent(A,B)=1 C=2/3 dl=2
+TD3 no-tag consistent(A,B)=[] (개념 사용 불가 → guard만 남음)
+TD3 control random-single-guard=1000 consistent=0 (단일 예외로 A,B 동시 수리 불가)
+TD3-SUMMARY labels=0 candidates=7 unique_consistent=1 chosen=-tagged(z) C=3/3 guard_C=2/3 guard_dl=2 vs revision_dl=1 wall=0.0s

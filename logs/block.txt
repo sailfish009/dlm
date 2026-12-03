@@ -1,0 +1,5 @@
+BLOCK extend n=6 models=720 nodes=1439 | lemma depth=3 uses=90 (재도출 0)
+BLOCK revise policy=-tagged(z) C=3/3 (정책이 전개에 사용됨)
+BLOCK cross-effect A: before_ac=1 after_ac=0 (스키마 수정이 생성기를 바꿈)
+BLOCK state lemmas=1 policy=-tagged(z) obligations_done=94 steps=94 labels=0 kinds={'extend': 2, 'compile': 1, 'prove': 90, 'revise': 1}
+BLOCK-SUMMARY labels=0 single_state=1 transitions=extend/compile/prove/revise cross_effect=1 carryover_lemma=90 carryover_policy=1 wall=0.1s

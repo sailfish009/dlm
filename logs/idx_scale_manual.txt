@@ -1,0 +1,5 @@
+# 수동 스케일 확인 (2026-11-29, ./maru-compiler ... infer_idx.l + /tmp/ix3.l)
+# s4: rules=8 chains=3 depth=12 → expect 1872  atoms=1872 complete 22896 unify 5392 steps 225s
+# s5: rules=16 chains=2 depth=12 → expect 2496 atoms=2496 complete 30528 unify 7216 steps 407s
+# s6: rules=16 chains=3 depth=12 → expect 3744 atoms=3744 complete 45792 unify 10784 steps 1024s
+# 이전(0.0293): s4(1872)는 call depth 10001 가드로 실패
