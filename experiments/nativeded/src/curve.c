@@ -75,7 +75,7 @@ int main(int argc,char**argv){
         /* 표본 과제의 답 동일성 검증용 픽스처 (D1, 차단 없음) */
         rs=88172645463325252ULL; build();
         FILE*f=fopen(argv[2],"w");
-        fprintf(f,";; 자동 생성: curve.c --emit\n(define sc-n %d)\n(define sc-eps 0)\n",N);
+        fprintf(f,";; 자동 생성: curve.c --emit\n(define sc-n %d)\n(define sc-L %d)\n(define sc-eps 0)\n",N,8);
         fprintf(f,"(define sc-edges (list");
         for(int i=0;i<N;i++) for(int j=0;j<N;j++) if((adj[i]>>j)&1ULL) fprintf(f," (list %d %d)",i,j);
         fprintf(f,"))\n(define sc-S (list))\n(define sc-obs (list");

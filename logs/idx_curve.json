@@ -7,7 +7,7 @@
   "cand": 1160,
   "steps": 464,
   "status": "complete",
-  "wall": 5.015893568001047,
+  "wall": 3.5628174699959345,
   "atoms_lc": 168,
   "same": 1,
   "lc_unify": 60800,
@@ -21,7 +21,7 @@
   "cand": 2112,
   "steps": 696,
   "status": "complete",
-  "wall": 12.657551358999626,
+  "wall": 9.88432336400001,
   "atoms_lc": 288,
   "same": 1,
   "lc_unify": 147424,
@@ -35,7 +35,7 @@
   "cand": 4224,
   "steps": 1392,
   "status": "complete",
-  "wall": 45.73490299900004,
+  "wall": 35.882090582003,
   "atoms_lc": 576,
   "same": 1,
   "lc_unify": 589696,
@@ -49,6 +49,6 @@
   "cand": 22896,
   "steps": 5392,
   "status": "complete",
-  "wall": 19.343077125005948
+  "wall": 14.618704233995231
  }
 ]

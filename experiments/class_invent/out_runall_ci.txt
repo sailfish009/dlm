@@ -1,0 +1,33 @@
+CI-FIXTURE worlds=20 entities=8 hidden-class=cls(x)==0 ids={0,4} obs=3neg+5pos cov=off,on
+CI-EMIT cov=0 worlds=20 -> /research/dlm_v0.0416/experiments/class_invent/out/ci_state_cov0.l
+CI-MISS arm=gen_struct world=0 pick=!deg_out>=3 lits=1 mask=0x31 (true=0x11)
+CI-MISS arm=gen_first world=3 pick=id%2==0 lits=1 mask=0x55 (true=0x11)
+CI-MISS arm=gen_struct world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0x11)
+CI-MISS arm=gen_all world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0x11)
+CI-MISS arm=gen_struct world=9 pick=deg_in>=2 & !deg_in>=3 lits=2 mask=0x01 (true=0x11)
+CI-MISS arm=gen_struct world=11 pick=deg_out>=2 & !deg_in>=3 lits=2 mask=0x31 (true=0x11)
+CI-MISS arm=gen_struct world=12 pick=deg_out>=2 & deg_in>=3 lits=2 mask=0x41 (true=0x11)
+CI-MISS arm=gen_struct world=14 pick=!deg_in>=3 lits=1 mask=0x51 (true=0x11)
+CI-MISS arm=gen_struct world=19 pick=deg_out>=3 & deg_in>=3 lits=2 mask=0x01 (true=0x11)
+CI-ARM given       cov=0 consistent_avg=1 mask_exact=20/20 pair_err=0    unobs_cls=11/11 unobs_non=76/76
+CI-ARM gen_struct  cov=0 consistent_avg=0 mask_exact=1/20 pair_err=791  unobs_cls=2/6 unobs_non=25/29
+CI-ARM gen_all     cov=0 consistent_avg=3 mask_exact=19/20 pair_err=3    unobs_cls=10/11 unobs_non=76/76
+CI-ARM gen_first   cov=0 consistent_avg=3 mask_exact=19/20 pair_err=11   unobs_cls=11/11 unobs_non=74/76
+CI-PICK cov=0 given=cls==0 | gen_struct=!deg_out>=3 | gen_all=id%4==0 | gen_first=id%4==0
+CI-ARM given       cov=1 consistent_avg=1 mask_exact=20/20 pair_err=0    unobs_cls=0/0 unobs_non=76/76
+CI-ARM gen_struct  cov=1 consistent_avg=0 mask_exact=1/20 pair_err=978  unobs_cls=0/0 unobs_non=12/18
+CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=20/20 pair_err=0    unobs_cls=0/0 unobs_non=76/76
+CI-ARM gen_first   cov=1 consistent_avg=2 mask_exact=19/20 pair_err=11   unobs_cls=0/0 unobs_non=74/76
+CI-PICK cov=1 given=cls==0 | gen_struct=!deg_out>=3 | gen_all=id%4==0 | gen_first=id%4==0
+CI-DONE
+CI-EMIT cov=1 worlds=20 -> /research/dlm_v0.0416/experiments/class_invent/out/ci_state_cov1.l
+CI-A-PASS given 0/20 | gen_all 무피복 19/20(pe 3) → 피복 20/20(pe 0) | gen_struct pe 791 | gen_first pe 11 (MDL 우위)
+CI-MARU worlds=20 pair_err=3 mask_exact=19 badcons=0
+CI-PARITY-PASS
+CI-MARU worlds=20 pair_err=0 mask_exact=20 badcons=0
+CI-PARITY-PASS
+CI-MARU worlds=20 pair_err=5 mask_exact=18 badcons=0
+CI-PARITY-FAIL
+CI-A-PASS 손목록 없이 19/20, 관측 피복 시 20/20, 구조만 pe 791, MDL 이 열거순서보다 우위
+CI-MARU-PASS cov0 (pe 3, exact 19) cov1 (pe 0, exact 20) 변이 거부
+CI-DONE-OK

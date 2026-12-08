@@ -1,0 +1,25 @@
+ES w=0 seed=11 ncons=3 ncand=65 | mdl=0 maxex=0 minex=5 extent=5
+ES w=1 seed=12 ncons=3 ncand=72 | mdl=4 maxex=3 minex=4 extent=3
+ES w=2 seed=13 ncons=9 ncand=65 | mdl=0 maxex=7 minex=8 extent=3
+ES w=3 seed=14 ncons=3 ncand=38 | mdl=11 maxex=0 minex=11 extent=5
+ES w=4 seed=15 ncons=9 ncand=50 | mdl=0 maxex=11 minex=10 extent=9
+ES w=5 seed=16 ncons=7 ncand=65 | mdl=6 maxex=6 minex=6 extent=6
+ES w=6 seed=17 ncons=5 ncand=74 | mdl=10 maxex=0 minex=9 extent=3
+ES w=7 seed=18 ncons=3 ncand=59 | mdl=5 maxex=0 minex=5 extent=0
+ES w=8 seed=19 ncons=4 ncand=90 | mdl=0 maxex=0 minex=4 extent=2
+ES w=9 seed=20 ncons=5 ncand=70 | mdl=3 maxex=0 minex=6 extent=0
+ES w=10 seed=21 ncons=7 ncand=64 | mdl=7 maxex=8 minex=5 extent=0
+ES w=11 seed=22 ncons=3 ncand=54 | mdl=2 maxex=0 minex=2 extent=0
+ES w=12 seed=23 ncons=9 ncand=75 | mdl=0 maxex=7 minex=8 extent=1
+ES w=13 seed=24 ncons=2 ncand=89 | mdl=3 maxex=0 minex=3 extent=0
+ES w=14 seed=25 ncons=11 ncand=65 | mdl=0 maxex=3 minex=10 extent=10
+ES w=15 seed=26 ncons=3 ncand=57 | mdl=7 maxex=0 minex=7 extent=0
+ES w=16 seed=27 ncons=4 ncand=65 | mdl=4 maxex=0 minex=6 extent=0
+ES w=17 seed=28 ncons=9 ncand=68 | mdl=2 maxex=15 minex=2 extent=8
+ES w=18 seed=29 ncons=4 ncand=64 | mdl=0 maxex=0 minex=8 extent=4
+ES w=19 seed=30 ncons=12 ncand=64 | mdl=4 maxex=7 minex=6 extent=8
+ES-AGG worlds=20 seed0=11 ncons_mean=5.8 ncand_mean=65.7
+ES-RULE mdl pe_mean=3.40 pe_zero_worlds=7/20
+ES-RULE maxex pe_mean=3.35 pe_zero_worlds=11/20
+ES-RULE minex pe_mean=6.25 pe_zero_worlds=0/20
+ES-RULE extent pe_mean=3.35 pe_zero_worlds=7/20

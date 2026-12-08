@@ -1,0 +1,11 @@
+P1-SUBSTRATE-PASS O0/O2/O3 출력 동일
+P1-K1 PASS-relational-beats-lookup (relational f1=1.0000 vs lookup f1=0.9824)
+P1-CLASS-BOUNDARY-PASS 관계 클래스에서 lookup recall=0.000 relational recall=1.000 (구조적 차이)
+P1-RELSCORE relational_atoms=146 lookup_recall=0.000 relational_recall=1.000 share_of_atoms=3.5%
+P1-MARU-PARITY-PASS atoms=4226 lines byte-identical (C reference == Maru extractor)
+P1-MARU-WALL 1.212s for 40 worlds (C reference: <0.01s) — 위임 경계 근거
+P1-TABLE arm precision recall f1 exact_match ops_per_world
+P1-TABLE random     precision=0.7865 recall=0.3722 f1=0.5053 exact_match=0/40 ops_per_world=50
+P1-TABLE lookup     precision=1.0000 recall=0.9655 f1=0.9824 exact_match=0/40 ops_per_world=102
+P1-TABLE relational precision=1.0000 recall=1.0000 f1=1.0000 exact_match=40/40 ops_per_world=510
+P1-DONE

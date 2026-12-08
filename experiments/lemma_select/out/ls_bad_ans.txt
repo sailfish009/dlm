@@ -1,0 +1,2 @@
+LS-MARU ok=7347 bad=2 msg=C2 query-answer opsum=7098 matsum=1059
+LS-CHECK-FAIL

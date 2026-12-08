@@ -1,0 +1,21 @@
+E2-KERNEL goal=g1_from_F                  labeled=1 brute=1 agree
+E2-KERNEL goal=g2_needs_h0                labeled=0 brute=0 agree
+E2-KERNEL goal=g3_needs_h0h1              labeled=0 brute=0 agree
+E2-KERNEL goal=g4_needs_h1                labeled=0 brute=0 agree
+E2-KERNEL goal=g5_chain_needs_h0          labeled=0 brute=0 agree
+E2-KERNEL goal=g6_at_branchA_allowed_h0   labeled=1 brute=1 agree
+E2-KERNEL-AGREE labeled kernel == plain-closure oracle (6 goals)
+E2-FIXTURE atoms=28 rules=14 hyps=4 goals=6 mode=shared-assumption
+E2-TRUTH g1_from_F                  atom=g          allowed=0 kernel=1
+E2-TRUTH g2_needs_h0                atom=hyp_only   allowed=0 kernel=0
+E2-TRUTH g3_needs_h0h1              atom=f          allowed=0 kernel=0
+E2-TRUTH g4_needs_h1                atom=p          allowed=0 kernel=0
+E2-TRUTH g5_chain_needs_h0          atom=chain7     allowed=0 kernel=0
+E2-TRUTH g6_at_branchA_allowed_h0   atom=hyp_only   allowed=1 kernel=1
+E2-POLICY scoped   claim=2/6 unsound=0 missing=0 work=15
+E2-POLICY additive claim=4/6 unsound=2 missing=0 work=8
+E2-POLICY labeled  claim=2/6 unsound=0 missing=0 work=8
+E2-POLICY mutant   claim=4/6 unsound=2 missing=0 work=8
+E2-WORK scoped=15 labeled=8 saving=46.7%
+E2-SUMMARY unsound scoped=0 additive=2 labeled=0 mutant=2
+E2-PASS labeled 문맥: 재사용 이득 + 건전, 무라벨 가산은 누설

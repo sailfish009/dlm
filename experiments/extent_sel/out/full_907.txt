@@ -1,0 +1,80 @@
+ES-FIXTURE worlds=20 entities=8 atoms=55 candidates=<=4096 observable-source=all-8
+ES-TOT proto=iid m=8 arm=fixed_min   pair_err=729    node_err=380 exact=213 /440
+ES-TOT proto=iid m=8 arm=fixed_max   pair_err=480    node_err=260 exact=272 /440
+ES-TOT proto=iid m=8 arm=oracle_dir  pair_err=378    node_err=203 exact=289 /440
+ES-TOT proto=iid m=8 arm=emp_edge    pair_err=464    node_err=250 exact=273 /440
+ES-TOT proto=iid m=8 arm=emp_node    pair_err=450    node_err=246 exact=268 /440
+ES-TOT proto=iid m=8 arm=vs_median   pair_err=792    node_err=421 exact=145 /440
+ES-TOT proto=iid m=8 arm=emp_abstain pair_err=447    node_err=243 exact=275 /440
+ES-TOT proto=iid m=8 arm=emp_ext     pair_err=294    node_err=155 exact=320 /440
+ES-TOT proto=iid m=12 arm=fixed_min   pair_err=246    node_err=145 exact=330 /440
+ES-TOT proto=iid m=12 arm=fixed_max   pair_err=162    node_err=119 exact=346 /440
+ES-TOT proto=iid m=12 arm=oracle_dir  pair_err=149    node_err=96  exact=355 /440
+ES-TOT proto=iid m=12 arm=emp_edge    pair_err=170    node_err=107 exact=351 /440
+ES-TOT proto=iid m=12 arm=emp_node    pair_err=171    node_err=111 exact=348 /440
+ES-TOT proto=iid m=12 arm=vs_median   pair_err=369    node_err=215 exact=250 /440
+ES-TOT proto=iid m=12 arm=emp_abstain pair_err=167    node_err=105 exact=352 /440
+ES-TOT proto=iid m=12 arm=emp_ext     pair_err=90     node_err=66  exact=383 /440
+ES-TOT proto=iid m=16 arm=fixed_min   pair_err=90     node_err=76  exact=376 /440
+ES-TOT proto=iid m=16 arm=fixed_max   pair_err=51     node_err=45  exact=403 /440
+ES-TOT proto=iid m=16 arm=oracle_dir  pair_err=45     node_err=40  exact=404 /440
+ES-TOT proto=iid m=16 arm=emp_edge    pair_err=53     node_err=44  exact=400 /440
+ES-TOT proto=iid m=16 arm=emp_node    pair_err=56     node_err=47  exact=398 /440
+ES-TOT proto=iid m=16 arm=vs_median   pair_err=158    node_err=128 exact=322 /440
+ES-TOT proto=iid m=16 arm=emp_abstain pair_err=53     node_err=44  exact=400 /440
+ES-TOT proto=iid m=16 arm=emp_ext     pair_err=26     node_err=28  exact=414 /440
+ES-TOT proto=quota m=8 arm=fixed_min   pair_err=4081   node_err=1371 exact=89  /440
+ES-TOT proto=quota m=8 arm=fixed_max   pair_err=917    node_err=344 exact=309 /440
+ES-TOT proto=quota m=8 arm=oracle_dir  pair_err=385    node_err=158 exact=337 /440
+ES-TOT proto=quota m=8 arm=emp_edge    pair_err=2157   node_err=748 exact=191 /440
+ES-TOT proto=quota m=8 arm=emp_node    pair_err=1626   node_err=580 exact=244 /440
+ES-TOT proto=quota m=8 arm=vs_median   pair_err=2556   node_err=859 exact=34  /440
+ES-TOT proto=quota m=8 arm=emp_abstain pair_err=1975   node_err=689 exact=200 /440
+ES-TOT proto=quota m=8 arm=emp_ext     pair_err=2157   node_err=748 exact=191 /440
+ES-TOT proto=quota m=8 arm=fixed_min   pair_err=4081   node_err=1371 exact=89  /440
+ES-TOT proto=quota m=8 arm=fixed_max   pair_err=917    node_err=344 exact=309 /440
+ES-TOT proto=quota m=8 arm=oracle_dir  pair_err=385    node_err=158 exact=337 /440
+ES-TOT proto=quota m=8 arm=emp_edge    pair_err=2157   node_err=748 exact=191 /440
+ES-TOT proto=quota m=8 arm=emp_node    pair_err=1626   node_err=580 exact=244 /440
+ES-TOT proto=quota m=8 arm=vs_median   pair_err=2556   node_err=859 exact=34  /440
+ES-TOT proto=quota m=8 arm=emp_abstain pair_err=1958   node_err=686 exact=201 /440
+ES-TOT proto=quota m=8 arm=emp_ext     pair_err=2157   node_err=748 exact=191 /440
+ES-TOT proto=quota m=8 arm=fixed_min   pair_err=4081   node_err=1371 exact=89  /440
+ES-TOT proto=quota m=8 arm=fixed_max   pair_err=917    node_err=344 exact=309 /440
+ES-TOT proto=quota m=8 arm=oracle_dir  pair_err=385    node_err=158 exact=337 /440
+ES-TOT proto=quota m=8 arm=emp_edge    pair_err=2157   node_err=748 exact=191 /440
+ES-TOT proto=quota m=8 arm=emp_node    pair_err=1626   node_err=580 exact=244 /440
+ES-TOT proto=quota m=8 arm=vs_median   pair_err=2556   node_err=859 exact=34  /440
+ES-TOT proto=quota m=8 arm=emp_abstain pair_err=1918   node_err=671 exact=204 /440
+ES-TOT proto=quota m=8 arm=emp_ext     pair_err=2157   node_err=748 exact=191 /440
+ES-CONS proto=iid m=8 consistent_avg=4/114
+ES-CONS proto=iid m=12 consistent_avg=2/114
+ES-CONS proto=iid m=16 consistent_avg=1/114
+ES-CONS proto=quota m=8 consistent_avg=14/114
+ES-CONS proto=quota m=8 consistent_avg=14/114
+ES-CONS proto=quota m=8 consistent_avg=14/114
+ES-AMB-POP proto=iid m=12 n=303/440
+ES-AMB proto=iid m=12 arm=fixed_min   pair_err=246    node_err=145 exact=193 /303
+ES-AMB proto=iid m=12 arm=fixed_max   pair_err=162    node_err=119 exact=209 /303
+ES-AMB proto=iid m=12 arm=oracle_dir  pair_err=149    node_err=96  exact=218 /303
+ES-AMB proto=iid m=12 arm=emp_edge    pair_err=170    node_err=107 exact=214 /303
+ES-AMB proto=iid m=12 arm=emp_node    pair_err=171    node_err=111 exact=211 /303
+ES-AMB proto=iid m=12 arm=vs_median   pair_err=369    node_err=215 exact=113 /303
+ES-AMB proto=iid m=12 arm=emp_abstain pair_err=167    node_err=105 exact=215 /303
+ES-AMB proto=iid m=12 arm=emp_ext     pair_err=60     node_err=49  exact=261 /303
+ES-DET s=1 n=40 fixed_min=15 fixed_max=32 oracle_dir=15 emp_edge=15 emp_node=15 vs_median=17 emp_abstain=15 emp_ext=12
+ES-DET s=2 n=40 fixed_min=21 fixed_max=12 oracle_dir=21 emp_edge=22 emp_node=21 vs_median=31 emp_abstain=21 emp_ext=12
+ES-DET s=3 n=40 fixed_min=16 fixed_max=11 oracle_dir=16 emp_edge=20 emp_node=20 vs_median=26 emp_abstain=17 emp_ext=8
+ES-DET s=4 n=40 fixed_min=12 fixed_max=16 oracle_dir=16 emp_edge=12 emp_node=17 vs_median=33 emp_abstain=13 emp_ext=7
+ES-DET s=5 n=40 fixed_min=22 fixed_max=8 oracle_dir=8 emp_edge=12 emp_node=12 vs_median=51 emp_abstain=12 emp_ext=10
+ES-DET s=6 n=40 fixed_min=18 fixed_max=22 oracle_dir=22 emp_edge=22 emp_node=22 vs_median=42 emp_abstain=22 emp_ext=6
+ES-DET s=7 n=40 fixed_min=35 fixed_max=13 oracle_dir=13 emp_edge=13 emp_node=13 vs_median=45 emp_abstain=13 emp_ext=7
+ES-K1 FAIL emp_edge=170 emp_node=171 vs fixed_min=246 fixed_max=162 (oracle=149)
+ES-K2 INFO quota 는 아티팩트 대조(고정 3/5 + 고갈) — 채택 수치는 iid 만
+ES-K3 PASS m=8,12,16 격차(emp_node-oracle)=72,22,11
+ES-K4 FAIL emp_abstain=167 vs emp_ext(같은 예산)=60
+ES-AMB-POP2 n=303
+ES-MISS fixed_min=0 fixed_max=0 oracle_dir=0 emp_edge=0 emp_node=0 vs_median=0 emp_abstain=0 emp_ext=0
+ES-TRAP forced_edges=89 deg_in_changed=5 quota_worlds=2640 quota_pos_short=750 quota_neg_exhaust=180 quota_neg_avg=2 quota_pos_avg=3
+ES-EMIT-SUM worlds=140 pe=70 cons_viol=0 -> /research/dlm_v0.0428/experiments/extent_sel/out/es_state_907.l
+ES-DONE

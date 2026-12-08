@@ -8,4 +8,4 @@ TD12 L=7 n=64 base_exact=0.236 doubling_exact=1.000 (B2 0.88 포화 대비)
 TD12 joins n=64 L=7 base=107604 doubling=7469886 (배가가 더 많음 — 깊이만 주장)
 TD12 rand n=16 |reach|=28 base=1.000 doubling=1.000
 TD12 rand n=32 |reach|=354 base=1.000 doubling=1.000
-TD12-SUMMARY labels=0 L=7 chain64 base=0.24 doubling=1.00 min_L n=64 base=62 doubling=6 joins_doubling=69x wall=6.4s
+TD12-SUMMARY labels=0 L=7 chain64 base=0.24 doubling=1.00 min_L n=64 base=62 doubling=6 joins_doubling=69x wall=5.4s

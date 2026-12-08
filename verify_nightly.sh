@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # 새 트랙(이터20) 야간 회귀: 빠른 게이트 + 신선한 시드로 W1/W2b 재검증 (구 52분 회귀는 아카이브).
+# 0.0406: S0406 추가 — PST 커널 게이트(17 변이·pair_viol=0)와 M1/M2/M3(연역 라벨 신경망)를
+#         야간 회귀로 승격. 이 게이트들은 0.0238 이후 0회 참조로 동면 중이었고, 승격 중
+#         gate_regression.sh 의 기준 로그가 트리에 없어 즉시 실패하는 상태임을 발견했다.
 set -euo pipefail
 cd "$(dirname "$0")"
 ./verify.sh
@@ -324,5 +327,68 @@ print('UNI-PASS 단일화: arity3/4 1.000, hard_neg 1.000, α-치환 dp=0.0000 |
 print('  정직: 어텐션 dp가 작은 것은 "불변"이 아니라 변수 정체성을 뭉갠 것(합 풀링) — 정확한 불변도 정확한 민감도도 아님')
 PY2
 echo "V-0367-UNI-PASS"
+
+
+echo "== S0406. PST 커널 게이트 승격 + 연역 라벨 신경망(M1/M2/M3) 게이트"
+# 0.0406: 이 게이트들은 0.0238–0.0261 에서 만들어졌으나 이후 릴리스 게이트에서 0회 참조됐다.
+#          승격하며 발견: gate_regression.sh 의 기준 로그 out/hard_base.txt 는 트리에 없었고
+#          (생성 스크립트도 없음), 그래서 게이트가 즉시 GATE-REGRESSION-FAIL 로 죽어 있었다.
+#          아래 첫 명령이 그 기준 로그를 재생성한다(5시드, ~50s).
+(
+  cd experiments/proof_state_transformer_maru
+  clang -O2 -DHARD_GOALS=1 -DRELOB=1 -Iinclude -Isrc src/pst.c -o bin/pst_hard_relob -lm
+  ./bin/pst_hard_relob --train --seeds 5 --seed-base 11 --epochs 40 \
+    --collect full --sample sub --train-n 180 --val-n 60 --test-n 100 --goal-scan --balance-reward \
+    > out/hard_base.txt 2> /dev/null
+  ./bin/gate_check out/hard_base.txt hard 5 11
+  bash gate_regression.sh
+  bash verify_pair.sh
+) > logs/x_g3_pst.txt 2>&1 || { echo "S0406-PST-FAIL"; tail -20 logs/x_g3_pst.txt; exit 1; }
+grep -q 'GATE-PASS fixture=hard' logs/x_g3_pst.txt || { echo "S0406-PST-FAIL baseline"; exit 1; }
+grep -q 'GATE-REGRESSION-PASS' logs/x_g3_pst.txt || { echo "S0406-PST-FAIL 변이"; exit 1; }
+grep -q 'V0261-PAIRLEARN-PASS' logs/x_g3_pst.txt || { echo "S0406-PST-FAIL pair"; exit 1; }
+echo "$(grep -m1 'GATE-PASS fixture=hard' logs/x_g3_pst.txt)"
+echo "$(grep -m1 'GATE-REGRESSION-PASS' logs/x_g3_pst.txt)"
+echo "$(grep -m1 'PAIR-VERIFY-PASS' logs/x_g3_pst.txt)"
+
+if python3 -c 'import torch' 2>/dev/null; then
+  ( cd experiments/m1_proof_state && python3 verify_m1_seeds.py && python3 verify_m2_seeds.py ) > logs/x_g3_m12.txt 2>&1 \
+    || { echo "S0406-M12-SEEDS-FAIL"; tail -20 logs/x_g3_m12.txt; exit 1; }
+  ( cd experiments/m3_selfssl && python3 verify_m3_seeds.py ) > logs/x_g3_m3.txt 2>&1 \
+    || { echo "S0406-M3-SEEDS-FAIL"; tail -20 logs/x_g3_m3.txt; exit 1; }
+  # 신선 시드 1개: 커밋된 결과 재검증만으로는 학습 경로 회귀를 못 잡는다
+  ( cd experiments/m1_proof_state && python3 train_m1.py --train-worlds 180 --val-worlds 40 --test-worlds 40 --epochs 120 --seed 101 && python3 verify_m1.py ) \
+    > logs/x_g3_m1_fresh.txt 2>&1 || { echo "S0406-M1-FRESH-FAIL"; tail -20 logs/x_g3_m1_fresh.txt; exit 1; }
+  ( cd experiments/m3_selfssl && python3 selfssl_m3.py --test-worlds 80 --seed 101 --model ../m1_proof_state/m2_ranker.pt ) \
+    > logs/x_g3_m3_fresh.txt 2>&1 || { echo "S0406-M3-FRESH-FAIL"; tail -20 logs/x_g3_m3_fresh.txt; exit 1; }
+  grep -q 'M1-PASS' logs/x_g3_m1_fresh.txt || { echo "S0406-M1-FRESH-GATE-FAIL"; tail -5 logs/x_g3_m1_fresh.txt; exit 1; }
+  echo "$(grep -m1 'M1-MEAN' logs/x_g3_m12.txt)"
+  echo "$(grep -m1 'M2-MEAN' logs/x_g3_m12.txt)"
+  echo "$(grep -m1 'M3-PASS' logs/x_g3_m3.txt)"
+  M1F="$(grep -m1 'M1-MODEL' logs/x_g3_m1_fresh.txt | grep -o 'top1=[-0-9.]*' | cut -d= -f2)"
+  M1S="$(grep -m1 'M1-SUPPORT' logs/x_g3_m1_fresh.txt | grep -o 'top1=[-0-9.]*' | cut -d= -f2)"
+  M1R="$(grep -m1 'M1-SHUFFLED' logs/x_g3_m1_fresh.txt | grep -o 'top1=[-0-9.]*' | cut -d= -f2)"
+  M3G="$(grep -o '"goal_recovery": [0-9.]*' logs/x_g3_m3_fresh.txt | head -1 | cut -d' ' -f2)"
+  M3F="$(grep -o '"false_injection": [0-9.]*' logs/x_g3_m3_fresh.txt | head -1 | cut -d' ' -f2)"
+  # 신선 시드 느슨한 문턱: 학습 경로가 붕괴했는지만 본다(시드 분산은 커밋 3시드 게이트가 담당)
+  awk -v m="$M1F" -v s="$M1S" 'BEGIN{ if (!(m+0 > s+0)) exit 1 }' \
+    || { echo "S0406-M1-FRESH-WEAK-FAIL model $M1F <= support $M1S"; exit 1; }
+  awk -v g="$M3G" -v f="$M3F" 'BEGIN{ if (!(g+0 >= 0.30) || !(f+0 == 0)) exit 1 }' \
+    || { echo "S0406-M3-FRESH-WEAK-FAIL recovery $M3G (>=0.30 필요) / false_injection $M3F (0 필요)"; exit 1; }
+  echo "  신선 시드 M1=101: model $M1F > support $M1S, shuffled $M1R | M3=101: goal_recovery $M3G, false_injection $M3F"
+else
+  echo "S0406-TORCH-SKIP (torch 없음: PST 커널 게이트만 검사됨)"
+fi
+# E1 하네스 무결성: 세계 동일성(scan/noscan 축)·대조 활성(VAR_LOOP 함정)·비공허성.
+# 8시드 전체 표(킬 판정 재현)는 experiments/deductive_structure/run_all.sh 가 만든다.
+DS=experiments/deductive_structure
+BIN=/tmp/ds_night_bin OUT=/tmp/ds_night_out E1_SEEDS=1 E1_EPOCHS=1 E1_DEPTHS="2 3" TR=60 VA=20 TE=30 \
+  bash "$DS/e1_tied/run.sh" > logs/x_g3_e1_harness.txt 2>&1 \
+  || { echo "S0406-E1-HARNESS-FAIL"; tail -12 logs/x_g3_e1_harness.txt; exit 1; }
+grep -q 'E1-WORLD-IDENTICAL' logs/x_g3_e1_harness.txt || { echo "S0406-E1-HARNESS-FAIL 세계"; exit 1; }
+grep -q 'E1-CONTRAST-ACTIVE' logs/x_g3_e1_harness.txt || { echo "S0406-E1-HARNESS-FAIL 대조"; exit 1; }
+grep -q 'E1-NONVACUOUS-PASS' logs/x_g3_e1_harness.txt || { echo "S0406-E1-HARNESS-FAIL 비공허"; exit 1; }
+echo "S0406-E1-HARNESS-PASS 세계동일·대조활성·비공허"
+echo "V-0406-SCIENCE-GATE-PASS PST(기준 로그 + 17 변이 거부 + pair_viol=0) + M1/M2/M3(커밋 3시드 + 신선 시드 1개)"
 
 echo "V-0331-NIGHTLY-PASS"

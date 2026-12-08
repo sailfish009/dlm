@@ -11,7 +11,20 @@ test -f "runtime/releases/$ID/artifacts.sha256"
 echo "runtime symlink: ok"
 sha256sum -c docs/release.sources.sha256 >/dev/null
 sha256sum -c docs/release.tests.sha256 >/dev/null
-echo "manifests: ok"
+# 0.0405 F1: manifest must be generated after the latest edit to covered files and *.md
+STALE_MTIME=""
+while read -r _h _f; do
+  [ -n "$_f" ] || continue
+  if [ "$_f" -nt docs/release.sources.sha256 ]; then STALE_MTIME="$STALE_MTIME $_f"; fi
+done < docs/release.sources.sha256
+for _md in README.md docs/release-040*.md; do
+  [ -f "$_md" ] || continue
+  if [ "$_md" -nt docs/release.sources.sha256 ]; then STALE_MTIME="$STALE_MTIME $_md"; fi
+done
+if [ -n "$STALE_MTIME" ]; then
+  echo "MANIFEST-MTIME-FAIL edited after manifest:$STALE_MTIME"; exit 1
+fi
+echo "manifests: ok (sha256 + mtime)"
 # no unapproved large files outside runtime
 BAD="$(find . -path ./runtime -prune -o -type f -size +5M -print)"
 if [ -n "$BAD" ]; then echo "large files outside runtime:"; echo "$BAD"; exit 1; fi
@@ -44,28 +57,32 @@ echo "SCOPE torch_files_outside_native_scope=$(wc -l < docs/research-snapshots.s
 grep -q '^V0243-NATIVE-INTEGRAL-PASS$' /tmp/native_integral_release_0256.log || { echo LAB-GATE-FAIL; exit 1; }
 echo "LAB-GATE native_integral: $(grep -c '^DISCRIMINATIVE\|^SIGNIFICANCE' /tmp/native_integral_release_0256.log) checks, V0243-NATIVE-INTEGRAL-PASS"
 
-# --- proof-state transformer lab gate (0.0244) -------------------------------
-( cd experiments/proof_state_transformer_maru && SEEDS="${LEGACY_SEEDS:-5}" ./run.sh > /tmp/pst_run_0256.log 2>&1 && SEEDS="${LEGACY_SEEDS:-5}" ./verify.sh > /tmp/pst_verify_0256.log 2>&1 ) \
-  || { echo PST-LAB-GATE-FAIL; tail -n 20 /tmp/pst_run_0256.log /tmp/pst_verify_0256.log; exit 1; }
-grep -q '^V0256-SOUNDNESS-PASS$' /tmp/pst_verify_0256.log || { echo PST-SOUNDNESS-GATE-FAIL; exit 1; }
-echo "LAB-GATE proof_state_transformer_maru: $(grep -c '^PARITY\|^GRADCHECK\|^LLVM\|^F1-\|^F4-\|^F2\|^F6\|^F5-\|^GATE-REGRESSION-PASS' /tmp/pst_verify_0256.log) checks, V0256-SOUNDNESS-PASS"
-
-# --- 0.0260 hybrid reasoning-layer gate --------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_hybrid.sh > /tmp/pst_hybrid_run_0260.log 2>&1 \
-    && ./verify_hybrid.sh > /tmp/pst_hybrid_verify_0260.log 2>&1 ) \
-  || { echo HYBRID-LAB-GATE-FAIL; tail -n 20 /tmp/pst_hybrid_run_0260.log /tmp/pst_hybrid_verify_0260.log; exit 1; }
-grep -q '^V0260-HYBRID-PASS$' /tmp/pst_hybrid_verify_0260.log || { echo HYBRID-LAB-GATE-FAIL; exit 1; }
+# --- PST 실험 배터리: 0.0406 에서 RETIRED ------------------------------------
+# 0.0244–0.0284 의 PST 실험 게이트 22종(run.sh/verify.sh, hybrid, eml0275–0278, basis0271–0274,
+# loop0269/simple0269, rel0270, recomb0267/0268, decomp0266, onpath0265, reg0263, scale0264,
+# value0262, pair0261)은 각 버전의 연구 기록이며, 그중 살아있는 PST 커널 수치는 0.0406 부터
+# verify_nightly.sh 의 S0406 이 **50초**에 재검증한다(gate_check 기준 로그 + 17 변이 +
+# pair_viol=0 + M1/M2/M3). 전체 배터리를 그대로 돌리면 verify_release.sh 가 수 시간이 되어
+# 실제로 아무도 실행하지 않았다(0.0261 이후 게이트 부패). C280/281/283 은퇴와 같은 이유다.
+# 개별 기록은 docs/release-02xx.md 와 각 실험의 out/ 에 보존된다.
+# **보호 공백(명시)**: S0406 이 덮는 것은 살아있는 PST 커널 수치(hard 기준 로그 + 17 변이 +
+# pair_viol=0 + M1/M2/M3)뿐이다. 아래 역사적 주장 게이트는 이제 **회귀 미보호** 상태다:
+#   hybrid0260(rocq/silicon/screamer 결합), eml0275–0278(EML 법칙), basis0271–0274(기저 습득),
+#   loop/simple0269, rel0270, recomb0267/0268, decomp0266(라벨 분해), onpath0265(증명경로 라벨),
+#   reg0263(다중 레지스터), scale0264(용량 스케일), value0262(DP 가치), pair0261(학습 계약).
+# 그 수치를 다시 주장하려면 해당 run_*/verify_* 를 개별 실행해 결과를 새 게이트로 승격해야 한다.
+echo "LAB-GATE PST battery (22 gates): retired in 0.0406 -> verify_nightly.sh S0406 (V-0406-SCIENCE-GATE-PASS)"
 # --- 0.0284 redesigned causal corpus gate ----------------------------------
 ( cd experiments/web_causal_0280 && ./verify_causal0284.sh > /tmp/pst_c284.log 2>&1 ) \
   || { echo C284-LAB-GATE-FAIL; tail -n 20 /tmp/pst_c284.log; exit 1; }
 grep -q '^V0284-CORPUS2-PASS$' /tmp/pst_c284.log || { echo C284-LAB-GATE-FAIL; exit 1; }
 echo "LAB-GATE redesigned causal corpus: $(grep -c 'PASS$' /tmp/pst_c284.log) checks, V0284-CORPUS2-PASS"
 
-# --- 0.0283 semantic-normalization negative gate ---------------------------
-( cd experiments/web_causal_0280 && ./verify_causal0283.sh > /tmp/pst_c283.log 2>&1 ) \
-  || { echo C283-LAB-GATE-FAIL; tail -n 20 /tmp/pst_c283.log; exit 1; }
-grep -q '^V0283-SEMNORM-PASS$' /tmp/pst_c283.log || { echo C283-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE semantic normalization (negative): $(grep -c 'PASS$' /tmp/pst_c283.log) checks, V0283-SEMNORM-PASS"
+# --- 0.0283/0.0281/0.0280 causal corpus gates: RETIRED in 0.0405 -------------
+# Superseded by the 0.0284 redesigned 88-page corpus (AXIOMS 476, SENTENCES 44768);
+# the old 0.0280/0281/0283 gates expected the pre-0284 38-page corpus (262 axioms /
+# 18548 sentences) and were left failing since 0.0284. Active gate: V0284-CORPUS2-PASS.
+echo "LAB-GATE causal 0280/0281/0283: retired (superseded by V0284-CORPUS2-PASS)"
 
 # --- 0.0282 Lisp preprocessing / feature-bridge gate ------------------------
 ( cd . && ./experiments/maru_preprocess_0282/verify_prep0282.sh > /tmp/pst_p282.log 2>&1 ) \
@@ -73,149 +90,11 @@ echo "LAB-GATE semantic normalization (negative): $(grep -c 'PASS$' /tmp/pst_c28
 grep -q '^V0282-LISPPREP-PASS$' /tmp/pst_p282.log || { echo P282-LAB-GATE-FAIL; exit 1; }
 echo "LAB-GATE Lisp preprocessing: $(grep -c 'PASS$' /tmp/pst_p282.log) checks, V0282-LISPPREP-PASS"
 
-# --- 0.0281 causal dataset metric-fix gate --------------------------------
-( cd experiments/web_causal_0280 && ./verify_causal0281.sh > /tmp/pst_c281.log 2>&1 ) \
-  || { echo C281-LAB-GATE-FAIL; tail -n 20 /tmp/pst_c281.log; exit 1; }
-grep -q '^V0281-CAUSALDATA2-PASS$' /tmp/pst_c281.log || { echo C281-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE causal metric fix: $(grep -c 'PASS$' /tmp/pst_c281.log) checks, V0281-CAUSALDATA2-PASS"
-
-# --- 0.0280 web causal corpus gate ------------------------------------------
-( cd experiments/web_causal_0280 && ./verify_causal0280.sh > /tmp/pst_c280.log 2>&1 ) \
-  || { echo C280-LAB-GATE-FAIL; tail -n 20 /tmp/pst_c280.log; exit 1; }
-grep -q '^V0280-CAUSALDATA-PASS$' /tmp/pst_c280.log || { echo C280-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE web causal corpus: $(grep -c 'PASS$' /tmp/pst_c280.log) checks, V0280-CAUSALDATA-PASS"
-
 # --- 0.0279 web-axiom fixture gate -------------------------------------------
 ( cd experiments/web_axiom_0279 && ./verify_web0279.sh > /tmp/pst_w279.log 2>&1 ) \
   || { echo W279-LAB-GATE-FAIL; tail -n 20 /tmp/pst_w279.log; exit 1; }
 grep -q '^V0279-WEBAXIOM-PASS$' /tmp/pst_w279.log || { echo W279-LAB-GATE-FAIL; exit 1; }
 echo "LAB-GATE web axiom fixture: $(grep -c 'PASS$' /tmp/pst_w279.log) checks, V0279-WEBAXIOM-PASS"
-
-# --- 0.0278 EML clause-strength gate ----------------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_eml0278.sh > /tmp/pst_e278.log 2>&1 ) \
-  || { echo E278-LAB-GATE-FAIL; tail -n 20 /tmp/pst_e278.log; exit 1; }
-grep -q '^V0278-EMLCLAUSE-PASS$' /tmp/pst_e278.log || { echo E278-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE EML clause strength: $(grep -c 'PASS$' /tmp/pst_e278.log) checks, V0278-EMLCLAUSE-PASS"
-
-# --- 0.0277 EML proposal-order gate -----------------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_eml0277.sh > /tmp/pst_e277.log 2>&1 ) \
-  || { echo E277-LAB-GATE-FAIL; tail -n 20 /tmp/pst_e277.log; exit 1; }
-grep -q '^V0277-EMLPROPOSAL-PASS$' /tmp/pst_e277.log || { echo E277-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE EML proposal order: $(grep -c 'PASS$' /tmp/pst_e277.log) checks, V0277-EMLPROPOSAL-PASS"
-
-# --- 0.0276 EML accumulation-law gate ---------------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_eml0276.sh > /tmp/pst_e276.log 2>&1 ) \
-  || { echo E276-LAB-GATE-FAIL; tail -n 20 /tmp/pst_e276.log; exit 1; }
-grep -q '^V0276-EMLACCUM-PASS$' /tmp/pst_e276.log || { echo E276-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE EML accumulation: $(grep -c 'PASS$' /tmp/pst_e276.log) checks, V0276-EMLACCUM-PASS"
-
-# --- 0.0275 EML profile-compression gate ------------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_eml0275.sh > /tmp/pst_e275.log 2>&1 ) \
-  || { echo E275-LAB-GATE-FAIL; tail -n 20 /tmp/pst_e275.log; exit 1; }
-grep -q '^V0275-EMLPROFILE-PASS$' /tmp/pst_e275.log || { echo E275-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE EML profile: $(grep -c 'PASS$' /tmp/pst_e275.log) checks, V0275-EMLPROFILE-PASS"
-
-# --- 0.0273 basis-induction diagnosis gate ----------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_basis0273.sh > /tmp/pst_b273.log 2>&1 ) \
-  || { echo B273-LAB-GATE-FAIL; tail -n 20 /tmp/pst_b273.log; exit 1; }
-grep -q '^V0273-BASIS3-PASS$' /tmp/pst_b273.log || { echo B273-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE basis diagnosis: $(grep -c 'PASS$' /tmp/pst_b273.log) checks, V0273-BASIS3-PASS"
-
-# --- 0.0274 basis subset-acquisition gate -----------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_basis0274.sh > /tmp/pst_b274.log 2>&1 ) \
-  || { echo B274-LAB-GATE-FAIL; tail -n 20 /tmp/pst_b274.log; exit 1; }
-grep -q '^V0274-BASIS4-PASS$' /tmp/pst_b274.log || { echo B274-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE basis subset acquisition: $(grep -c 'PASS$' /tmp/pst_b274.log) checks, V0274-BASIS4-PASS"
-
-# --- 0.0272 basis growth + abstain gate -------------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_basis0272.sh > /tmp/pst_b272.log 2>&1 ) \
-  || { echo B272-LAB-GATE-FAIL; tail -n 20 /tmp/pst_b272.log; exit 1; }
-grep -q '^V0272-BASIS2-PASS$' /tmp/pst_b272.log || { echo B272-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE basis growth: $(grep -c 'PASS$' /tmp/pst_b272.log) checks, V0272-BASIS2-PASS"
-
-# --- 0.0271 basis-axiom gate ------------------------------------------------
-( cd experiments/proof_state_transformer_maru && ./verify_basis0271.sh > /tmp/pst_b271.log 2>&1 ) \
-  || { echo B271-LAB-GATE-FAIL; tail -n 20 /tmp/pst_b271.log; exit 1; }
-grep -q '^V0271-BASIS-PASS$' /tmp/pst_b271.log || { echo B271-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE basis axioms: $(grep -c 'PASS$' /tmp/pst_b271.log) checks, V0271-BASIS-PASS"
-
-# --- 0.0269 simple-loop gate (G1-G6) -----------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_simple.sh > /tmp/pst_s269_run.log 2>&1 \
-    && SEEDS=5 ./verify_simple0269.sh > /tmp/pst_s269_verify.log 2>&1 ) \
-  || { echo S269-LAB-GATE-FAIL; tail -n 20 /tmp/pst_s269_run.log /tmp/pst_s269_verify.log; exit 1; }
-grep -q '^V0269-SIMPLE-PASS$' /tmp/pst_s269_verify.log || { echo S269-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE simple loop: $(grep -c 'PASS$' /tmp/pst_s269_verify.log) checks, V0269-SIMPLE-PASS"
-
-# --- 0.0269 loop-cell gate (BPTT recurrence + controls) ----------------------
-( cd experiments/proof_state_transformer_maru && ./run_loop0269.sh > /tmp/pst_l269_run.log 2>&1 \
-    && SEEDS=5 ./verify_loop0269.sh > /tmp/pst_l269_verify.log 2>&1 ) \
-  || { echo L269-LAB-GATE-FAIL; tail -n 20 /tmp/pst_l269_run.log /tmp/pst_l269_verify.log; exit 1; }
-grep -q '^V0269-LOOPCELL-PASS$' /tmp/pst_l269_verify.log || { echo L269-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE loop cell: $(grep -c 'PASS' /tmp/pst_l269_verify.log) checks, V0269-LOOPCELL-PASS"
-
-# --- 0.0270 relational fixture + typed structure gate ------------------------
-( cd experiments/proof_state_transformer_maru && ./run_rel0270.sh > /tmp/pst_rel270_run.log 2>&1 \
-    && SEEDS=5 ./verify_rel0270.sh > /tmp/pst_rel270_verify.log 2>&1 ) \
-  || { echo REL270-LAB-GATE-FAIL; tail -n 20 /tmp/pst_rel270_run.log /tmp/pst_rel270_verify.log; exit 1; }
-grep -q '^V0270-RELATIONAL-PASS$' /tmp/pst_rel270_verify.log || { echo REL270-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE relational typed: $(grep -c 'PASS' /tmp/pst_rel270_verify.log) checks, V0270-RELATIONAL-PASS"
-
-# --- 0.0268 corrected recombination gate ------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_recomb0268.sh > /tmp/pst_r268_run.log 2>&1 \
-    && SEEDS=5 ./verify_recomb0268.sh > /tmp/pst_r268_verify.log 2>&1 ) \
-  || { echo R268-LAB-GATE-FAIL; tail -n 20 /tmp/pst_r268_run.log /tmp/pst_r268_verify.log; exit 1; }
-grep -q '^V0268-RECOMB-PASS$' /tmp/pst_r268_verify.log || { echo R268-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE corrected recombination: $(grep -c '^RECOMB-\|^LABEL-INDEPENDENT-PASS\|^HEADER-LABELFLAGS-PASS\|^BUDGET-\|^CEILING-PASS\|^CLAIMS-\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^LLVM-PASS' /tmp/pst_r268_verify.log) checks, V0268-RECOMB-PASS"
-
-# --- 0.0267 recombination gate ----------------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_recomb.sh > /tmp/pst_recomb_run_0267.log 2>&1 \
-    && SEEDS=5 ./verify_recomb.sh > /tmp/pst_recomb_verify_0267.log 2>&1 ) \
-  || { echo RECOMB-LAB-GATE-FAIL; tail -n 20 /tmp/pst_recomb_run_0267.log /tmp/pst_recomb_verify_0267.log; exit 1; }
-grep -q '^V0267-RECOMB-PASS$' /tmp/pst_recomb_verify_0267.log || { echo RECOMB-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE recombination: $(grep -c '^RECOMB-\|^LABEL-BUDGET-PASS\|^BUDGET-LADDER-PASS\|^BUDGET-GUARD-PASS\|^CEILING-PASS\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_recomb_verify_0267.log) checks, V0267-RECOMB-PASS"
-
-# --- 0.0266 label-decomposition gate ----------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_decomp.sh.0266 > /tmp/pst_decomp_run_0266.log 2>&1 \
-    && SEEDS=15 ./verify_decomp0266.sh > /tmp/pst_decomp_verify_0266.log 2>&1 ) \
-  || { echo DECOMP-LAB-GATE-FAIL; tail -n 20 /tmp/pst_decomp_run_0266.log /tmp/pst_decomp_verify_0266.log; exit 1; }
-grep -q '^V0266-LABELDECOMP-PASS$' /tmp/pst_decomp_verify_0266.log || { echo DECOMP-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE label decomposition: $(grep -c '^DECOMP-\|^CENSUS-TRAIN-PASS\|^SHUFFLE-CONTROL-PASS\|^COST-LOCALISATION-PASS\|^CEILING-PASS\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_decomp_verify_0266.log) checks, V0266-LABELDECOMP-PASS"
-
-# --- 0.0265 deductive-label gate --------------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_onpath.sh > /tmp/pst_onpath_run_0265.log 2>&1 \
-    && SEEDS=15 ./verify_onpath.sh > /tmp/pst_onpath_verify_0265.log 2>&1 ) \
-  || { echo ONPATH-LAB-GATE-FAIL; tail -n 20 /tmp/pst_onpath_run_0265.log /tmp/pst_onpath_verify_0265.log; exit 1; }
-grep -q '^V0265-ONPATH-PASS$' /tmp/pst_onpath_verify_0265.log || { echo ONPATH-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE deductive label: $(grep -c '^ONPATH-\|^CONSERVATION-PASS\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_onpath_verify_0265.log) checks, V0265-ONPATH-PASS ($(grep -o 'PROOF-PATH-LABEL-DEMONSTRATED' /tmp/pst_onpath_verify_0265.log | head -1))"
-
-# --- 0.0263/0.0264 architecture gates ---------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_reg.sh > /tmp/pst_reg_run_0263.log 2>&1 \
-    && ./verify_reg.sh > /tmp/pst_reg_verify_0263.log 2>&1 ) \
-  || { echo REG-LAB-GATE-FAIL; tail -n 20 /tmp/pst_reg_run_0263.log /tmp/pst_reg_verify_0263.log; exit 1; }
-grep -q '^V0263-MULTIREG-PASS$' /tmp/pst_reg_verify_0263.log || { echo REG-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE multi-register transformer: $(grep -c '^REG-\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_reg_verify_0263.log) checks, V0263-MULTIREG-PASS ($(grep -o 'MULTIREG-NOT-DEMONSTRATED' /tmp/pst_reg_verify_0263.log | head -1))"
-
-( cd experiments/proof_state_transformer_maru && ./run_scale15.sh > /tmp/pst_scale_run_0264.log 2>&1 \
-    && SEEDS=15 ./verify_scale.sh > /tmp/pst_scale_verify_0264.log 2>&1 ) \
-  || { echo SCALE-LAB-GATE-FAIL; tail -n 20 /tmp/pst_scale_run_0264.log /tmp/pst_scale_verify_0264.log; exit 1; }
-grep -q '^V0264-SCALE-PASS$' /tmp/pst_scale_verify_0264.log || { echo SCALE-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE capacity scaling: $(grep -c '^SCALE-\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_scale_verify_0264.log) checks, V0264-SCALE-PASS ($(grep -o 'SCALE-NOT-DEMONSTRATED' /tmp/pst_scale_verify_0264.log | head -1))"
-
-# --- 0.0262 DP-value gate ----------------------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_value.sh > /tmp/pst_value_run_0262.log 2>&1 \
-    && ./verify_value.sh > /tmp/pst_value_verify_0262.log 2>&1 ) \
-  || { echo VALUE-LAB-GATE-FAIL; tail -n 20 /tmp/pst_value_run_0262.log /tmp/pst_value_verify_0262.log; exit 1; }
-grep -q '^V0262-DPVALUE-PASS$' /tmp/pst_value_verify_0262.log || { echo VALUE-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE DP value labels: $(grep -c '^DP-\|^VAL-\|^CONSERVATION-PASS\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_value_verify_0262.log) checks, V0262-DPVALUE-PASS ($(grep -o 'DP-VALUE-NOT-DEMONSTRATED' /tmp/pst_value_verify_0262.log | head -1))"
-
-# --- 0.0261 learned-contract gate -------------------------------------------
-( cd experiments/proof_state_transformer_maru && ./run_pair.sh > /tmp/pst_pair_run_0261.log 2>&1 \
-    && ./verify_pair.sh > /tmp/pst_pair_verify_0261.log 2>&1 ) \
-  || { echo PAIR-LAB-GATE-FAIL; tail -n 20 /tmp/pst_pair_run_0261.log /tmp/pst_pair_verify_0261.log; exit 1; }
-grep -q '^V0261-PAIRLEARN-PASS$' /tmp/pst_pair_verify_0261.log || { echo PAIR-LAB-GATE-FAIL; exit 1; }
-echo "LAB-GATE learned contracts: $(grep -c '^PAIR-\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_pair_verify_0261.log) checks, V0261-PAIRLEARN-PASS ($(grep -o 'PAIR-LEARN-NOT-DEMONSTRATED' /tmp/pst_pair_verify_0261.log | head -1))"
-
-echo "LAB-GATE hybrid (rocq/silicon/screamer): $(grep -c '^GRADCHECK-PASS\|^PC-PATH-PASS\|^CERT-PASS\|^CERT-MUTATION-PASS\|^FOCUS-\|^FOCUS-COMPLETENESS-PASS\|^LEMMA-PASS\|^HYBRID-TABLE-PASS\|^GATE-REGRESSION-PASS\|^WHDR-PASS\|^LLVM-PASS' /tmp/pst_hybrid_verify_0260.log) checks, V0260-HYBRID-PASS"
 
 # --- relational closure lab gate (0.0253) ----------------------------------
 ( cd experiments/relational_closure_maru && SEEDS="${LEGACY_SEEDS:-5}" ./run.sh > /tmp/rc_run_0256.log 2>&1 && SEEDS="${LEGACY_SEEDS:-5}" ./verify.sh > /tmp/rc_verify_0256.log 2>&1 ) \

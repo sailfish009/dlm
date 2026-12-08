@@ -6,4 +6,4 @@ TD8 revise result=ok policy_retracts=1 obs_ignored=0 P=['b']
 TD8 reverse axiom<obs: retracts=1 ignored=0 (공리 철회 = 실패)
 TD8 reverse policy>obs: ignored=1 policies_used=0 (관측 무시 = 실패)
 TD8 branch-check: cost-constant comparisons=0 (finite/INF 경계만)
-TD8-SUMMARY labels=0 resolver_branches=finite_vs_INF_only extend=24,120 prove=proven compile=depth3 revise=policy_first|reverse_controls_fail wall=0.8s
+TD8-SUMMARY labels=0 resolver_branches=finite_vs_INF_only extend=24,120 prove=proven compile=depth3 revise=policy_first|reverse_controls_fail wall=0.6s

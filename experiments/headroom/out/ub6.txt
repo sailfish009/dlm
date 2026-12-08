@@ -1,0 +1,26 @@
+UB-FIXTURE N=32 worlds=6 graphs=2 |H|=266 fams=src,tgt,bin ms=4,6,8,10,12,16
+UB-UNOBS fam=src m4=168 m6=156 m8=144 m10=132 m12=120 m16=96
+UB-FAMFRAC fam=src m4=923 m6=944 m8=1000 m10=1000 m12=1000 m16=1000 (x1000 정답가족 비율)
+UB-PE fam=src arm=iid         m4=845 m6=740 m8=300 m10=163 m12=79 m16=169
+UB-PE fam=src arm=cover_src   m4=951 m6=410 m8=160 m10=343 m12=514 m16=36
+UB-PE fam=src arm=cover_tgt   m4=1036 m6=601 m8=521 m10=258 m12=272 m16=162
+UB-PE fam=src arm=cover_edge  m4=1800 m6=1737 m8=1231 m10=671 m12=575 m16=186
+UB-PE fam=src arm=halving     m4=709 m6=104 m8=0 m10=0 m12=0 m16=0
+UB-PRE fam=src arm=halving     m4=1166559 m6=1221003 m8=1236026 m10=1236026 m12=1236026 m16=1236026
+UB-UNOBS fam=tgt m4=0 m6=0 m8=0 m10=0 m12=0 m16=0
+UB-FAMFRAC fam=tgt m4=853 m6=1000 m8=1000 m10=1000 m12=1000 m16=1000 (x1000 정답가족 비율)
+UB-PE fam=tgt arm=iid         m4=693 m6=476 m8=283 m10=447 m12=130 m16=68
+UB-PE fam=tgt arm=cover_src   m4=1419 m6=693 m8=324 m10=223 m12=123 m16=98
+UB-PE fam=tgt arm=cover_tgt   m4=945 m6=498 m8=506 m10=53 m12=118 m16=30
+UB-PE fam=tgt arm=cover_edge  m4=1279 m6=339 m8=394 m10=313 m12=161 m16=71
+UB-PE fam=tgt arm=halving     m4=741 m6=155 m8=0 m10=0 m12=0 m16=0
+UB-PRE fam=tgt arm=halving     m4=1166559 m6=1222817 m8=1242859 m10=1242859 m12=1242859 m16=1242859
+UB-UNOBS fam=bin m4=0 m6=0 m8=0 m10=0 m12=0 m16=0
+UB-FAMFRAC fam=bin m4=872 m6=1000 m8=1000 m10=1000 m12=1000 m16=1000 (x1000 정답가족 비율)
+UB-PE fam=bin arm=iid         m4=1458 m6=746 m8=178 m10=297 m12=0 m16=0
+UB-PE fam=bin arm=cover_src   m4=1425 m6=860 m8=452 m10=293 m12=142 m16=175
+UB-PE fam=bin arm=cover_tgt   m4=1185 m6=1192 m8=764 m10=479 m12=150 m16=125
+UB-PE fam=bin arm=cover_edge  m4=1947 m6=1190 m8=909 m10=535 m12=142 m16=0
+UB-PE fam=bin arm=halving     m4=961 m6=604 m8=0 m10=0 m12=0 m16=0
+UB-PRE fam=bin arm=halving     m4=1524546 m6=1647881 m8=1676882 m10=1694964 m12=1713094 m16=1749498
+UB-U1 FAIL 미지 축에서 틀린 축 배분 열세 (tgt 조건 cover_src > src 조건)\nUB-U2 PASS 축 추론: m=10 정답가족 비율 1000,1000,1000 (x1000) · 단조=yes\nUB-B1 PASS 이항: 단일 축 피복 pe>0, halving 우세\nUB-B2 PASS 이항: halving pre_ops 예산 초과 셀 존재(200000 초과)\nUB-C1 FAIL total(pre_ops+query) 기준 halving 우세\nUB-D1 PASS SRC 정의역 미소진 (m=4 미관측 168)\nUB-DONE

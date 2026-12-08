@@ -1,0 +1,8 @@
+E2-SUBSTRATE-PASS O0/O2/O3 출력 동일
+E2-KERNEL-AGREE labeled kernel == plain-closure oracle (6 goals)
+E2-KILL1 additive 무라벨 가산 = 불건전 2 건 (provenance 없이는 residual 유추 불가)
+E2-KILL2 labeled 가산 = 건전 + 작업 15 → 8 (절감 46%)
+E2-BOUNDARY E2-FIXTURE atoms=28 rules=14 hyps=4 goals=6 mode=distinct-assumptions
+E2-BOUNDARY E2-WORK scoped=9 labeled=9 saving=0.0% (가정이 다르면 labeled=scoped)
+E2-WORK E2-WORK scoped=15 labeled=8 saving=46.7%
+E2-DONE

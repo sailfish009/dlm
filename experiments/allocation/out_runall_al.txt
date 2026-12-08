@@ -1,0 +1,65 @@
+AL-EMIT-SUM worlds=140 pe=45 cons_viol=0
+AL-FIXTURE worlds=20 seeds=2 graphs=2 s=1..7 cands<=4096 samples=14140
+AL-CURVE graph=uniform arm=fixed_max m8=399 m12=156 m14=93 m16=53 m20=10 m32=0 m64=0
+AL-CURVE graph=uniform arm=emp_edge  m8=419 m12=165 m14=105 m16=39 m20=11 m32=1 m64=0
+AL-CURVE graph=hub arm=fixed_max m8=313 m12=117 m14=61 m16=33 m20=15 m32=0 m64=0
+AL-CURVE graph=hub arm=emp_edge  m8=301 m12=134 m14=47 m16=31 m20=10 m32=0 m64=0
+AL-ALLOC graph=uniform m=8 iid=313 cover_src=0 cover_tgt=479
+AL-ALLOC-PERSEED graph=uniform m=8 iid=176,137 cover_src=0,0
+AL-ALLOC graph=uniform m=12 iid=129 cover_src=0 cover_tgt=379
+AL-ALLOC-PERSEED graph=uniform m=12 iid=70,59 cover_src=0,0
+AL-ALLOC graph=uniform m=14 iid=91 cover_src=0 cover_tgt=288
+AL-ALLOC-PERSEED graph=uniform m=14 iid=49,42 cover_src=0,0
+AL-ALLOC graph=hub m=8 iid=350 cover_src=0 cover_tgt=388
+AL-ALLOC-PERSEED graph=hub m=8 iid=179,171 cover_src=0,0
+AL-ALLOC graph=hub m=12 iid=126 cover_src=0 cover_tgt=390
+AL-ALLOC-PERSEED graph=hub m=12 iid=66,60 cover_src=0,0
+AL-ALLOC graph=hub m=14 iid=67 cover_src=0 cover_tgt=254
+AL-ALLOC-PERSEED graph=hub m=14 iid=33,34 cover_src=0,0
+AL-FULL graph=uniform pe=0 exact=280/280 | graph=hub pe=0 exact=273/280
+AL-ABST cost_avg_x100=1250 pe=116 worlds=280
+AL-K1 PASS m8=399 m12=156 m14=93 m16=53 mid(12,16)=104 (곡선 매끄러움=관측 수가 설명)
+AL-K2 PASS cover_src 0,0 < iid 70,59 (m=12 두 시드 모두)
+AL-K3 평균비용동일=우세(abst 116 < 보간 141, cost=12.50) 최대예산동일=열세(abst 116 > m14 93)
+AL-K4 PASS 전수관측 pe=0 (uniform 0, hub 0)
+AL-EMPTY empty_cons_set=0/14140
+AL-DONE
+AL-EMIT-SUM worlds=140 pe=36 cons_viol=0
+AL-FIXTURE worlds=20 seeds=2 graphs=2 s=1..7 cands<=4096 samples=14140
+AL-CURVE graph=uniform arm=fixed_max m8=391 m12=121 m14=91 m16=52 m20=13 m32=0 m64=0
+AL-CURVE graph=uniform arm=emp_edge  m8=414 m12=123 m14=73 m16=62 m20=7 m32=0 m64=0
+AL-CURVE graph=hub arm=fixed_max m8=301 m12=120 m14=66 m16=44 m20=4 m32=0 m64=0
+AL-CURVE graph=hub arm=emp_edge  m8=292 m12=110 m14=85 m16=38 m20=8 m32=0 m64=0
+AL-ALLOC graph=uniform m=8 iid=375 cover_src=0 cover_tgt=441
+AL-ALLOC-PERSEED graph=uniform m=8 iid=155,220 cover_src=0,0
+AL-ALLOC graph=uniform m=12 iid=138 cover_src=0 cover_tgt=379
+AL-ALLOC-PERSEED graph=uniform m=12 iid=68,70 cover_src=0,0
+AL-ALLOC graph=uniform m=14 iid=76 cover_src=0 cover_tgt=289
+AL-ALLOC-PERSEED graph=uniform m=14 iid=41,35 cover_src=0,0
+AL-ALLOC graph=hub m=8 iid=321 cover_src=0 cover_tgt=360
+AL-ALLOC-PERSEED graph=hub m=8 iid=179,142 cover_src=0,0
+AL-ALLOC graph=hub m=12 iid=91 cover_src=0 cover_tgt=324
+AL-ALLOC-PERSEED graph=hub m=12 iid=41,50 cover_src=0,0
+AL-ALLOC graph=hub m=14 iid=66 cover_src=0 cover_tgt=248
+AL-ALLOC-PERSEED graph=hub m=14 iid=30,36 cover_src=0,0
+AL-FULL graph=uniform pe=0 exact=280/280 | graph=hub pe=0 exact=269/280
+AL-ABST cost_avg_x100=1251 pe=123 worlds=280
+AL-K1 PASS m8=391 m12=121 m14=91 m16=52 mid(12,16)=86 (곡선 매끄러움=관측 수가 설명)
+AL-K2 PASS cover_src 0,0 < iid 68,70 (m=12 두 시드 모두)
+AL-K3 평균비용동일=열세(abst 123 < 보간 114, cost=12.51) 최대예산동일=열세(abst 123 > m14 91)
+AL-K4 PASS 전수관측 pe=0 (uniform 0, hub 0)
+AL-EMPTY empty_cons_set=0/14140
+AL-DONE
+AL-A-PASS K1 곡선 매끄러움(m12=156,m14=93,m16=53) | K2 cover_src=0 (m=8..14, 두 시드) vs iid=129 | cover_tgt=379 (잘못된 인자 배분은 iid보다 나쁨) | 전수관측 pe=0 | 기권 cost=12.50 pe=116: 평균비용동일 우세(140) 최대예산동일 열세(93)
+AL-EFF-PASS 관측 효율: cover_src m=8 → pe 0, iid 는 m=20 에서 10, m=32 에서 0 (2.5~4배 효율)
+AL-MARU worlds=140 pe=45 cons_viol=0 dir_max_cases=71
+AL-PARITY-PASS
+AL-MARU worlds=140 pe=36 cons_viol=0 dir_max_cases=74
+AL-PARITY-PASS
+AL-MARU worlds=140 pe=47 cons_viol=1 dir_max_cases=71
+AL-PARITY-FAIL
+AL-MARU worlds=140 pe=45 cons_viol=1 dir_max_cases=71
+AL-PARITY-FAIL
+AL-MARU-PASS 101(pe=45) 907(pe=36) 재현, 변이 2종(선택mask·관측부호) 거부
+AL-VERDICT 수=설명(K1) · 배분=채택(K2, 출처 1건씩 8건으로 완전식별) · 기권=비용모델 의존
+AL-DONE-OK

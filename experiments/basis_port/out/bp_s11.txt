@@ -1,0 +1,39 @@
+BP-RET w=0 seed=11 steps=12 ok=0
+BP-GATE w=1 seed=12 forced=1 pe0=4 pe_gate=0 pe_ungated=0
+BP-RET w=1 seed=12 steps=0 ok=1
+BP-RET w=2 seed=13 steps=10 ok=0
+BP-GATE w=3 seed=14 forced=1 pe0=11 pe_gate=0 pe_ungated=0
+BP-RET w=3 seed=14 steps=0 ok=1
+BP-RET w=4 seed=15 steps=17 ok=0
+BP-GATE w=5 seed=16 forced=1 pe0=6 pe_gate=2 pe_ungated=2
+BP-RET w=5 seed=16 steps=0 ok=1
+BP-GATE w=6 seed=17 forced=1 pe0=10 pe_gate=0 pe_ungated=0
+BP-RET w=6 seed=17 steps=0 ok=1
+BP-GATE w=7 seed=18 forced=1 pe0=5 pe_gate=0 pe_ungated=0
+BP-RET w=7 seed=18 steps=0 ok=1
+BP-RET w=8 seed=19 steps=7 ok=0
+BP-GATE w=9 seed=20 forced=1 pe0=3 pe_gate=0 pe_ungated=0
+BP-RET w=9 seed=20 steps=0 ok=1
+BP-GATE w=10 seed=21 forced=1 pe0=7 pe_gate=0 pe_ungated=0
+BP-RET w=10 seed=21 steps=2 ok=1
+BP-GATE w=11 seed=22 forced=1 pe0=2 pe_gate=0 pe_ungated=0
+BP-RET w=11 seed=22 steps=0 ok=1
+BP-RET w=12 seed=23 steps=12 ok=0
+BP-GATE w=13 seed=24 forced=1 pe0=3 pe_gate=0 pe_ungated=0
+BP-RET w=13 seed=24 steps=0 ok=1
+BP-RET w=14 seed=25 steps=13 ok=0
+BP-GATE w=15 seed=26 forced=1 pe0=7 pe_gate=0 pe_ungated=0
+BP-RET w=15 seed=26 steps=0 ok=1
+BP-GATE w=16 seed=27 forced=1 pe0=4 pe_gate=0 pe_ungated=0
+BP-RET w=16 seed=27 steps=0 ok=1
+BP-GATE w=17 seed=28 forced=1 pe0=2 pe_gate=0 pe_ungated=0
+BP-RET w=17 seed=28 steps=0 ok=1
+BP-RET w=18 seed=29 steps=17 ok=0
+BP-GATE w=19 seed=30 forced=1 pe0=4 pe_gate=7 pe_ungated=7
+BP-RET w=19 seed=30 steps=3 ok=1
+BP-AGG worlds=20 seed0=11 forced=13 unforced_changed=0
+BP-GATE-SUM forced_n=13 pe_gate_mean=0.69 pe_ungated_mean=0.69
+BP-RET-SUM ok=13/20 steps_mean=0.38
+BP-K k=0 ncons_mean=5.75 pe_mean=3.40
+BP-K k=1 ncons_mean=9.80 pe_mean=5.45
+BP-K k=2 ncons_mean=16.25 pe_mean=6.75

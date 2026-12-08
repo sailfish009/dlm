@@ -1,0 +1,24 @@
+AR2-ORACLE queries=200 mismatch=0
+AR2-ARM name=none labels=measured lib=0 famB=0 famC=0 mat=0 held=20732 total=20732 ok=200/200
+AR2-ARM name=formula labels=measured lib=5 famB=2 famC=3 mat=1171 held=15172 total=16343 ok=200/200
+AR2-ARM name=marginal labels=measured lib=1 famB=0 famC=1 mat=1121 held=14571 total=15692 ok=200/200
+AR2-ARM name=random labels=measured lib=3 famB=2 famC=1 mat=7563 held=9351 total=16914 ok=200/200
+AR2-DONE
+AR2-ORACLE queries=200 mismatch=0
+AR2-ARM name=none labels=measured lib=0 famB=0 famC=0 mat=0 held=39510 total=39510 ok=200/200
+AR2-ARM name=formula labels=measured lib=6 famB=4 famC=2 mat=1187 held=25821 total=27008 ok=200/200
+AR2-ARM name=marginal labels=measured lib=2 famB=1 famC=1 mat=1190 held=21539 total=22729 ok=200/200
+AR2-ARM name=random labels=measured lib=3 famB=2 famC=1 mat=15438 held=19027 total=34465 ok=200/200
+AR2-DONE
+AR2-ORACLE queries=200 mismatch=0
+AR2-ARM name=none labels=measured lib=0 famB=0 famC=0 mat=0 held=62190 total=62190 ok=200/200
+AR2-ARM name=formula labels=measured lib=6 famB=4 famC=2 mat=1187 held=44885 total=46072 ok=200/200
+AR2-ARM name=marginal labels=measured lib=2 famB=1 famC=1 mat=1014 held=34919 total=35933 ok=200/200
+AR2-ARM name=random labels=measured lib=3 famB=1 famC=2 mat=5137 held=33825 total=38962 ok=200/200
+AR2-DONE
+AR2-ORACLE queries=200 mismatch=0
+AR2-ARM name=none labels=measured lib=0 famB=0 famC=0 mat=0 held=86645 total=86645 ok=200/200
+AR2-ARM name=formula labels=measured lib=6 famB=4 famC=2 mat=1187 held=69340 total=70527 ok=200/200
+AR2-ARM name=marginal labels=measured lib=4 famB=2 famC=2 mat=1188 held=46009 total=47197 ok=200/200
+AR2-ARM name=random labels=measured lib=3 famB=1 famC=2 mat=18549 held=55709 total=74258 ok=200/200
+AR2-DONE

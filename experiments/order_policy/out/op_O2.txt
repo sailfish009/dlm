@@ -1,0 +1,41 @@
+OP-VERSION order_policy (0407a oracle 동결 재사용)
+OP-TUNE tuning_split=K2x4worlds best_w=(cost 1, share 0) sum_total=110
+OP-TABLE world exact dist cost composite total_comp total_dist total_cost
+OP-TABLE Tree-U-K3      6     6     9     8         126        45
+OP-TABLE Tree-U-K4      8     9     12    10        217        60
+OP-TABLE Tree-W-K3      9     18    9     9         138        45
+OP-TABLE Tree-W-K4      12    25    12    12        233        60
+OP-TABLE Shared-U-K3    4     4     7     6         94         37
+OP-TABLE Shared-U-K4    5     6     9     8         149        48
+OP-TABLE Shared-W-K3    7     11    7     7         101        37
+OP-TABLE Shared-W-K4    9     18    9     9         161        48
+OP-HEADROOM shared 점 중 composite > exact: 2/4
+OP-TRAIN tuning_split=K2x4worlds epochs=200 train_ops=9800 w=[6 -1 0 1 -1]
+OP-PAIRED world exact static_comp learned delta_static delta_dist winner
+OP-PAIRED Tree-U-K3      6     comp=8   dist=6   cost=9   bestS=6   learned=6   d_comp=-2 d_dist=+0 d_best=+0 learned
+OP-PAIRED Tree-U-K4      8     comp=10  dist=9   cost=12  bestS=9   learned=9   d_comp=-1 d_dist=+0 d_best=+0 learned
+OP-PAIRED Tree-W-K3      9     comp=9   dist=18  cost=9   bestS=9   learned=9   d_comp=+0 d_dist=-9 d_best=+0 tie
+OP-PAIRED Tree-W-K4      12    comp=12  dist=25  cost=12  bestS=12  learned=12  d_comp=+0 d_dist=-13 d_best=+0 tie
+OP-PAIRED Shared-U-K3    4     comp=6   dist=4   cost=7   bestS=4   learned=5   d_comp=-1 d_dist=+1 d_best=+1 learned
+OP-PAIRED Shared-U-K4    5     comp=8   dist=6   cost=9   bestS=6   learned=6   d_comp=-2 d_dist=+0 d_best=+0 learned
+OP-PAIRED Shared-W-K3    7     comp=7   dist=11  cost=7   bestS=7   learned=7   d_comp=+0 d_dist=-4 d_best=+0 tie
+OP-PAIRED Shared-W-K4    9     comp=9   dist=18  cost=9   bestS=9   learned=9   d_comp=+0 d_dist=-9 d_best=+0 tie
+OP-K1 learned_vs_tuned_composite wins=4 losses=0 ties=4 mean_delta=-6/8
+OP-DIAG learned_vs_hindsight_best_static wins=0/8 (참고용, 선택 규칙 위반이므로 판정에 미사용)
+OP-K1-PASS learned wins
+OP-TRANSFER cost_ratio x K x shared (exact tier, 오라클 재사용)
+OP-TRANSFER R1-Tree-K3     exact=9   dist=9   cost=12  bestS=9   learned=12  d_best=+3
+OP-TRANSFER R1-Tree-K4     exact=12  dist=13  cost=16  bestS=13  learned=16  d_best=+3
+OP-TRANSFER R1-Shared-K3   exact=9   dist=9   cost=13  bestS=9   learned=10  d_best=+1
+OP-TRANSFER R1-Shared-K4   exact=12  dist=12  cost=17  bestS=12  learned=13  d_best=+1
+OP-TRANSFER R3-Tree-K3     exact=9   dist=14  cost=15  bestS=14  learned=9   d_best=-5
+OP-TRANSFER R3-Tree-K4     exact=12  dist=19  cost=22  bestS=19  learned=12  d_best=-7
+OP-TRANSFER R3-Shared-K3   exact=10  dist=15  cost=19  bestS=15  learned=16  d_best=+1
+OP-TRANSFER R3-Shared-K4   exact=13  dist=20  cost=25  bestS=20  learned=21  d_best=+1
+OP-TRANSFER R5-Tree-K3     exact=9   dist=18  cost=9   bestS=9   learned=9   d_best=+0
+OP-TRANSFER R5-Tree-K4     exact=12  dist=25  cost=12  bestS=12  learned=12  d_best=+0
+OP-TRANSFER R5-Shared-K3   exact=10  dist=21  cost=10  bestS=10  learned=22  d_best=+12
+OP-TRANSFER R5-Shared-K4   exact=13  dist=28  cost=13  bestS=13  learned=29  d_best=+16
+OP-TRANSFER-SUMMARY learned_vs_best_static wins=2 losses=8 ties=2 n=12
+OP-G5-NOGAIN learned loses more than it wins on unseen distributions
+OP-DONE

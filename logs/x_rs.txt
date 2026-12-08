@@ -1,0 +1,20 @@
+RS-FIXTURE sentences=42 atoms=69
+RS-COVER level=1 sentences=7 support=7 missing=0
+RS-COVER level=2 sentences=4 support=4 missing=0
+RS-COVER level=3 sentences=14 support=14 missing=0
+RS-COVER level=4 sentences=1 support=9 missing=0
+RS-COVER level=5 sentences=1 support=9 missing=0
+RS-COVER level=6 sentences=5 support=15 missing=0
+RS-COVER level=7 sentences=4 support=4 missing=0
+RS-COVER level=8 sentences=1 support=11 missing=0
+RS-COVER level=9 sentences=5 support=5 missing=0
+RS-SUPPORT-PASS support_atoms_all_present=1 missing=0
+RS-EMIT sentences=42 atoms=69 missing=0 -> /tmp/rs_out/rs.l
+RS-MARU sentences=42 bad=0
+RS-PARITY-PASS
+RS-MARU sentences=42 bad=1
+RS-PARITY-FAIL
+RS-MARU sentences=42 bad=0
+RS-PARITY-FAIL
+RS-MARU-PASS 42문장 support ⊆ atoms 재계산 일치, 변이 2종(원자 제거·기대값 변조) 거부
+RS-DONE-OK

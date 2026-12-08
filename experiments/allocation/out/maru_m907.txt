@@ -1,0 +1,2 @@
+AL-MARU worlds=140 pe=36 cons_viol=0 dir_max_cases=74
+AL-PARITY-PASS

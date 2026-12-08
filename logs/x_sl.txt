@@ -1,0 +1,33 @@
+../class_invent/src/ci.c:299:13: warning: unused function 'pick_gated' [-Wunused-function]
+  299 | static Pick pick_gated(uint32_t cur_mask) {
+      |             ^~~~~~~~~~
+1 warning generated.
+SL-FIXTURE train_worlds=3 train_pairs=61 test_worlds=6 singles/world=34 pairs/world=32
+SL-WEIGHTS w1=4987 w2=2367 w3=469 w4=0 w5=0 w6=0 w7=-4938 w8=0 bias=-22 (4096 scale, centered ridge)
+SL-SINGLE active=203 total=204 permille=995
+SL-PAIR inter=10 total=192 permille=52
+SL-ARM base=69 combined=27 pair_only=38 prop=31 rand=44 scramble=38 oracle=0
+SL-L1 FAIL 집합(쌍) 상호작용 비율이 단일 활성 비율보다 높다 (0415 전제의 재측정)
+SL-L2 PASS 단일판정 기반 제안기와 무작위 쌍 모두 baseline 보다 낮다
+SL-L3 PASS 학습 제안기가 무작위·스크램블 대조를 이긴다
+SL-L4 PASS 결합(쌍+방향 특징)이 pair_only 와 prop 을 이긴다 (0424 H1)
+SL-PICK-DIFF combined/pair_only 선택이 다른 세계 1/6
+SL-DIRFEAT-VAR PASS 후보별 방향 특징(f6=dir*(tgt-src)) 변이 세계 6/6 · w_f6=-4938 (vacuity guard)
+SL-EMIT pair_mask_expect_pe=0 mask_exact=1 -> /tmp/sl_out/sl_state.l
+SL-DONE
+SL-A-PASS 학습 제안기 learn=27 vs prop=31 rand=44 scramble=38 (base 69, oracle 0)
+SL-PREMISE-RECORD single 203/204 (995‰) vs pair interaction 10/192 (52‰) → 0415 의 '집합 라벨이 더 활성' 전제는 이 지표에서 재현되지 않는다
+ARM-EMIT worlds=6 sum_combined=27 sum_pair=38 -> /tmp/sl_out/arm_state.l
+ARM-MARU sum_combined=27 sum_pair=38
+ARM-PARITY-PASS
+ARM-MARU sum_combined=27 sum_pair=38
+ARM-PARITY-FAIL
+ARM-MARU-PASS 팔 합계를 팔별 마스크로 독립 재계산(ARM-MARU sum_combined=27 sum_pair=38), 기대 변이 거부
+CI-MARU worlds=1 pair_err=0 mask_exact=1 badcons=0
+CI-PARITY-PASS
+CI-MARU worlds=1 pair_err=3 mask_exact=0 badcons=1
+CI-PARITY-FAIL
+CI-MARU worlds=1 pair_err=3 mask_exact=0 badcons=0
+CI-PARITY-FAIL
+SL-MARU-PASS 쌍 마스크 pe=0 exact=1 재현, 변이 2종(선택 마스크·참 마스크) 거부
+SL-DONE-OK

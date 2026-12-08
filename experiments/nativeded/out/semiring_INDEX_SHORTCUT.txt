@@ -1,0 +1,3 @@
+SEMIRING labels=C-self-vs-C-BFS bool_match=3751/4960 tropical_match=4960/4960 bool_pos=1357 bool_neg=3603 fwd_unreachable=1166 hop_eq_bminusa=119
+SEMIRING units facts=100 | join: saved/fact=2 breakeven=60 net=80 | hop: saved/fact=1 breakeven=120 net=-20
+SEMIRING-C-FAIL

@@ -7,4 +7,4 @@ TD2 reuseB n=7 nodes base=10079 with_lemma=10079 ratio=1.000
 TD2 control label-hint steps=200 = compiled (동일)
 TD2 semantic n=3 models_checked violations=0
 TD2 semantic n=4 models_checked violations=0
-TD2-SUMMARY labels=0 lemma_depth=3 reuseA=2vs3 budget_solved=100vs0 nodes_ratio=1.000 wrong_lemma=failclosed semantic=0 wall=3.6s
+TD2-SUMMARY labels=0 lemma_depth=3 reuseA=2vs3 budget_solved=100vs0 nodes_ratio=1.000 wrong_lemma=failclosed semantic=0 wall=3.7s

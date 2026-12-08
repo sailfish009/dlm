@@ -1,0 +1,13 @@
+SL-FIXTURE train_worlds=3 train_pairs=61 test_worlds=6 singles/world=34 pairs/world=32
+SL-WEIGHTS w1=4987 w2=2367 w3=469 w4=0 w5=0 w6=0 w7=-4938 w8=0 bias=-22 (4096 scale, centered ridge)
+SL-SINGLE active=203 total=204 permille=995
+SL-PAIR inter=10 total=192 permille=52
+SL-ARM base=69 combined=27 pair_only=38 prop=31 rand=44 scramble=38 oracle=0
+SL-L1 FAIL 집합(쌍) 상호작용 비율이 단일 활성 비율보다 높다 (0415 전제의 재측정)
+SL-L2 PASS 단일판정 기반 제안기와 무작위 쌍 모두 baseline 보다 낮다
+SL-L3 PASS 학습 제안기가 무작위·스크램블 대조를 이긴다
+SL-L4 PASS 결합(쌍+방향 특징)이 pair_only 와 prop 을 이긴다 (0424 H1)
+SL-PICK-DIFF combined/pair_only 선택이 다른 세계 1/6
+SL-DIRFEAT-VAR PASS 후보별 방향 특징(f6=dir*(tgt-src)) 변이 세계 6/6 · w_f6=-4938 (vacuity guard)
+SL-EMIT pair_mask_expect_pe=0 mask_exact=1 -> /research/dlm_v0.0428/experiments/setlabel/out/sl_state.l
+SL-DONE

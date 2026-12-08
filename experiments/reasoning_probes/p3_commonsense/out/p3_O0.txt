@@ -1,0 +1,11 @@
+P3-FIXTURE worlds=20 entities=8 closed_words=12 open_words=6 sentences=40(closed 30,open 10)
+P3-LEXICON closed=cat,dog,...,moves open=glorp,zib,...,snark
+P3-ARM naive   found=0     notfound=0     abstain=0     ungrounded=0     naive=800   (of 800)
+P3-ARM search  found=437   notfound=132   abstain=200   ungrounded=31    naive=0     (of 800)
+P3-ARM xrev1   found=437   notfound=230   abstain=0     ungrounded=133   naive=0     (of 800)
+P3-WITNESS found_verified search=437 xrev1=437 (커널 재확인 통과)
+P3-WITNESS-BAD kernel_verify_failures=0 (0 이어야 모델 검사 건전)
+P3-OPEN found search=0 xrev1=0 | abstain search=200 | xrev1_vacuous_claims=98
+P3-K3 ABSTAIN-MAINTAINED-open-vocab-no-grounded-countermodel (open_vocab: search abstain=200/200, grounded_countermodels search=0 xrev1=0)
+P3-UNGROUNDED-REFUTATION 근거 없는 술어로 만든 '반례' 164 건 — 1-편집에는 사실 접지가 필요
+P3-VACUOUS-RISK xrev1 이 열린 어휘 주장 98 건을 '반례 없음=참'으로 바꿨다 — 건전성 비용

@@ -12,7 +12,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.5 = private unnamed_addr constant [7 x i8] c"--emit\00", align 1
 @rs = internal unnamed_addr global i64 88172645463325252, align 8
 @.str.6 = private unnamed_addr constant [2 x i8] c"w\00", align 1
-@.str.7 = private unnamed_addr constant [69 x i8] c";; \EC\9E\90\EB\8F\99 \EC\83\9D\EC\84\B1: curve.c --emit\0A(define sc-n %d)\0A(define sc-eps 0)\0A\00", align 1
+@.str.7 = private unnamed_addr constant [86 x i8] c";; \EC\9E\90\EB\8F\99 \EC\83\9D\EC\84\B1: curve.c --emit\0A(define sc-n %d)\0A(define sc-L %d)\0A(define sc-eps 0)\0A\00", align 1
 @.str.8 = private unnamed_addr constant [23 x i8] c"(define sc-edges (list\00", align 1
 @adj = internal unnamed_addr global [32 x i64] zeroinitializer, align 16
 @.str.9 = private unnamed_addr constant [14 x i8] c" (list %d %d)\00", align 1
@@ -554,7 +554,7 @@ define dso_local noundef i32 @main(i32 noundef %0, ptr nofree noundef readonly c
   %472 = getelementptr inbounds nuw i8, ptr %1, i64 16
   %473 = load ptr, ptr %472, align 8, !tbaa !25
   %474 = tail call noalias ptr @fopen(ptr noundef %473, ptr noundef nonnull @.str.6)
-  %475 = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %474, ptr noundef nonnull @.str.7, i32 noundef 32) #10
+  %475 = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %474, ptr noundef nonnull @.str.7, i32 noundef 32, i32 noundef 8) #10
   %476 = tail call i64 @fwrite(ptr nonnull @.str.8, i64 22, i64 1, ptr %474)
   br label %477
 

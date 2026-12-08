@@ -1,0 +1,2 @@
+CI-MARU worlds=20 pair_err=0 mask_exact=20 badcons=0
+CI-PARITY-PASS

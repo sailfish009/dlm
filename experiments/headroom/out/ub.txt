@@ -1,0 +1,65 @@
+UB-FIXTURE N=32 worlds=20 graphs=2 |H|=266 fams=src,tgt,bin ms=4,6,8,10,12,16
+UB-UNOBS fam=src m4=560 m6=520 m8=480 m10=440 m12=400 m16=320
+UB-FAMFRAC fam=src m4=877 m6=933 m8=1000 m10=1000 m12=1000 m16=1000 (x1000 정답가족 비율)
+UB-PE fam=src arm=iid         m4=3008 m6=2206 m8=1454 m10=1016 m12=678 m16=409
+UB-PE fam=src arm=cover_src   m4=4022 m6=2182 m8=1088 m10=979 m12=451 m16=215
+UB-PE fam=src arm=cover_tgt   m4=4076 m6=2290 m8=1616 m10=676 m12=318 m16=338
+UB-PE fam=src arm=cover_edge  m4=3059 m6=2229 m8=1296 m10=903 m12=859 m16=387
+UB-PE fam=src arm=halving     m4=3190 m6=626 m8=0 m10=0 m12=0 m16=0
+UB-PE fam=src arm=lut_min     m4=2054 m6=1326 m8=1730 m10=817 m12=910 m16=561
+UB-PE fam=src arm=qbc         m4=3464 m6=1066 m8=50 m10=0 m12=0 m16=0
+UB-PRE fam=src arm=iid         m4=419026 m6=223523 m8=134114 m10=77566 m12=64437 m16=42181
+UB-PRE fam=src arm=cover_src   m4=412408 m6=167487 m8=59956 m10=76402 m12=48542 m16=40467
+UB-PRE fam=src arm=cover_tgt   m4=435461 m6=199895 m8=166112 m10=74003 m12=56559 m16=48829
+UB-PRE fam=src arm=cover_edge  m4=403044 m6=143142 m8=87057 m10=98847 m12=81203 m16=42657
+UB-PRE fam=src arm=halving     m4=4050847 m6=4149120 m8=4184147 m10=4184147 m12=4184147 m16=4184147
+UB-PRE fam=src arm=lut_min     m4=313578 m6=194305 m8=175895 m10=68603 m12=87619 m16=53699
+UB-PRE fam=src arm=qbc         m4=247126 m6=140222 m8=121993 m10=121157 m12=122411 m16=121702
+UB-UNOBS fam=tgt m4=560 m6=520 m8=480 m10=440 m12=400 m16=320
+UB-FAMFRAC fam=tgt m4=783 m6=933 m8=1000 m10=1000 m12=1000 m16=1000 (x1000 정답가족 비율)
+UB-PE fam=tgt arm=iid         m4=3491 m6=2659 m8=1227 m10=491 m12=761 m16=499
+UB-PE fam=tgt arm=cover_src   m4=3526 m6=2028 m8=1201 m10=1060 m12=712 m16=480
+UB-PE fam=tgt arm=cover_tgt   m4=3682 m6=2255 m8=670 m10=758 m12=223 m16=389
+UB-PE fam=tgt arm=cover_edge  m4=3855 m6=2190 m8=1342 m10=565 m12=529 m16=527
+UB-PE fam=tgt arm=halving     m4=2192 m6=542 m8=0 m10=0 m12=0 m16=0
+UB-PE fam=tgt arm=lut_min     m4=2370 m6=1833 m8=1582 m10=1731 m12=319 m16=411
+UB-PE fam=tgt arm=qbc         m4=3006 m6=584 m8=96 m10=26 m12=0 m16=0
+UB-PRE fam=tgt arm=iid         m4=442944 m6=230882 m8=101295 m10=82205 m12=70404 m16=49080
+UB-PRE fam=tgt arm=cover_src   m4=326864 m6=171686 m8=125081 m10=81392 m12=76680 m16=54679
+UB-PRE fam=tgt arm=cover_tgt   m4=328890 m6=158554 m8=87288 m10=67405 m12=42085 m16=44650
+UB-PRE fam=tgt arm=cover_edge  m4=469736 m6=222078 m8=138556 m10=102949 m12=73260 m16=50842
+UB-PRE fam=tgt arm=halving     m4=4051381 m6=4154586 m8=4191019 m10=4191019 m12=4191019 m16=4191019
+UB-PRE fam=tgt arm=lut_min     m4=398965 m6=155466 m8=194388 m10=91536 m12=57904 m16=42536
+UB-PRE fam=tgt arm=qbc         m4=259535 m6=138557 m8=127636 m10=122656 m12=121851 m16=119384
+UB-UNOBS fam=bin m4=0 m6=0 m8=0 m10=0 m12=0 m16=0
+UB-FAMFRAC fam=bin m4=730 m6=919 m8=1000 m10=1000 m12=1000 m16=1000 (x1000 정답가족 비율)
+UB-PE fam=bin arm=iid         m4=4122 m6=3321 m8=1990 m10=338 m12=866 m16=429
+UB-PE fam=bin arm=cover_src   m4=3723 m6=2518 m8=1387 m10=1398 m12=289 m16=135
+UB-PE fam=bin arm=cover_tgt   m4=4107 m6=3301 m8=1779 m10=932 m12=625 m16=134
+UB-PE fam=bin arm=cover_edge  m4=4274 m6=3225 m8=1646 m10=998 m12=151 m16=302
+UB-PE fam=bin arm=halving     m4=3969 m6=2933 m8=0 m10=0 m12=0 m16=0
+UB-PE fam=bin arm=lut_min     m4=1685 m6=1209 m8=1304 m10=967 m12=666 m16=126
+UB-PE fam=bin arm=qbc         m4=3925 m6=2438 m8=0 m10=0 m12=0 m16=0
+UB-PRE fam=bin arm=iid         m4=459030 m6=173544 m8=127909 m10=59027 m12=79508 m16=38084
+UB-PRE fam=bin arm=cover_src   m4=401274 m6=213206 m8=77936 m10=123562 m12=37697 m16=34861
+UB-PRE fam=bin arm=cover_tgt   m4=401315 m6=216125 m8=151754 m10=75624 m12=53448 m16=46365
+UB-PRE fam=bin arm=cover_edge  m4=543828 m6=255756 m8=99826 m10=84519 m12=41755 m16=50421
+UB-PRE fam=bin arm=halving     m4=5149505 m6=5314849 m8=5377192 m10=5435978 m12=5494764 m16=5612336
+UB-PRE fam=bin arm=lut_min     m4=489318 m6=179378 m8=105992 m10=96550 m12=61073 m16=34118
+UB-PRE fam=bin arm=qbc         m4=400362 m6=221077 m8=147439 m10=138323 m12=147812 m16=151505
+UB-U1 PASS 매칭 축 우세 8/12 셀
+UB-U1-EXC fam=tgt m=4 cover_tgt=3682 cover_src=3526
+UB-U1-EXC fam=tgt m=6 cover_tgt=2255 cover_src=2028
+UB-U1-EXC fam=src m=10 cover_src=979 cover_tgt=676
+UB-U1-EXC fam=src m=12 cover_src=451 cover_tgt=318
+UB-U2 PASS 축 추론 m=8 정답가족 비율 1000,1000,1000 (x1000) · 단조=yes
+UB-B1 PASS 이항: m<=10 축 피복 pe>0 (m=8: 1387/1779), halving m=8 = 0 (m>=12 축 피복도 0=포화)
+UB-B2 PASS 이항 halving pre_ops 세계당 최대 280616 (예산 200000, 1.40x) [누적 5612336/20세계]
+UB-C1 PASS m>=8 에서 halving 은 pe 우세·total 열세 (창 존재). 이항 m=8: pe 0 vs 1387, pre 5377192 vs 77936
+UB-C2 PASS 두 그래프에서 이항 halving < cover_src (m=8,10) · <= (m=12)
+UB-Q1 PASS QBC(K=32,C=32) m=8: pe 0, 세계당 pre 7371 vs halving 268859 (36.5x 절감)
+UB-Q1-PRICE NN 착수 기준: m=8 에서 pe≈0 을 유지하며 total(pre_ops+query) 이 QBC 최선을 이겨야 한다 (세계당 QBC 7371).
+UB-D1 PASS 정의역 미소진: SRC m=4 미관측 560, TGT m=4 미관측 560
+UB-LUT INFO lut_min(최소 배제)이 다른 저비용 팔 중 최선인 셀 8/18
+UB-EMIT-SUM worlds=4 cons_viol=0 pe=0
+UB-DONE

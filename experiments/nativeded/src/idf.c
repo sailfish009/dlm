@@ -73,7 +73,7 @@ static int classify(int k,int eps,uint64_t *first,long *vcnt,int margin){
 }
 static void emit(const char*path,uint64_t S,int k,int eps){
     FILE*f=fopen(path,"w");
-    fprintf(f,";; 자동 생성: idf.c --emit\n(define sc-n %d)\n(define sc-eps %d)\n(define sc-k %d)\n",n,eps,k);
+    fprintf(f,";; 자동 생성: idf.c --emit\n(define sc-n %d)\n(define sc-L %d)\n(define sc-eps %d)\n(define sc-k %d)\n",n,n,eps,k);
     fprintf(f,"(define sc-edges (list");
     for(int i=0;i<n;i++) for(int j=0;j<n;j++) if((adj[i]>>j)&1ULL) fprintf(f," (list %d %d)",i,j);
     fprintf(f,"))\n(define sc-obs (list");

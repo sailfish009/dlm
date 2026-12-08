@@ -1,0 +1,2 @@
+AR2-MARU ok=6044 bad=0 msg=
+AR2-CHECK-PASS

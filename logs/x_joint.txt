@@ -14,4 +14,4 @@ JOINT compiled L=8 n=64 T=7 acc=1.00
 JOINT abl_no_compile L2=0.40 L4=0.40 L6=0.40 (n=64)
 JOINT abl_no_proposal formula=indeg>=1 L2=0.44 L4=0.44 L6=0.33
 JOINT permutation_invariance n=64 acc=1.00
-JOINT-SUMMARY formula=outdeg>=2 compiled_L4_64=1.00 no_compile_L4=0.40 no_proposal_L4=0.44 wall=5.9s
+JOINT-SUMMARY formula=outdeg>=2 compiled_L4_64=1.00 no_compile_L4=0.40 no_proposal_L4=0.44 wall=3.2s

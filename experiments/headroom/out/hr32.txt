@@ -1,0 +1,27 @@
+HR-FIXTURE N=32 worlds=20 graphs=2 class=id<8 ms=2,3,4,6,8,12
+HR-ROW graph=uniform m2_unobs=600 m3_unobs=580 m4_unobs=560 m6_unobs=520 m8_unobs=480 m12_unobs=400
+HR-PE graph=uniform arm=iid         m2=3684 m3=2813 m4=2519 m6=1169 m8=886 m12=545
+HR-PRE graph=uniform arm=iid         m2=1980 m3=2444 m4=2693 m6=3327 m8=3471 m12=3989
+HR-PE graph=uniform arm=cover_match m2=4702 m3=2835 m4=1717 m6=1245 m8=771 m12=297
+HR-PRE graph=uniform arm=cover_match m2=1980 m3=2409 m4=2703 m6=3039 m8=3568 m12=3680
+HR-PE graph=uniform arm=cover_other m2=4183 m3=3008 m4=1984 m6=1206 m8=1017 m12=484
+HR-PRE graph=uniform arm=cover_other m2=1980 m3=2378 m4=2793 m6=3242 m8=3709 m12=4066
+HR-PE graph=uniform arm=halving     m2=4579 m3=2003 m4=856 m6=0 m8=0 m12=0
+HR-PRE graph=uniform arm=halving     m2=907764 m3=1056240 m4=1131788 m6=1191724 m8=1191724 m12=1191724
+HR-PE graph=uniform arm=lut(naive)  m2=2128 m3=2009 m4=2004 m6=1867 m8=1561 m12=1324
+HR-ROW graph=hub m2_unobs=600 m3_unobs=580 m4_unobs=560 m6_unobs=520 m8_unobs=480 m12_unobs=400
+HR-PE graph=hub arm=iid         m2=2494 m3=1660 m4=1031 m6=749 m8=540 m12=403
+HR-PRE graph=hub arm=iid         m2=2031 m3=2402 m4=2828 m6=3247 m8=3522 m12=4181
+HR-PE graph=hub arm=cover_match m2=2146 m3=1482 m4=1352 m6=818 m8=511 m12=328
+HR-PRE graph=hub arm=cover_match m2=2031 m3=2420 m4=2771 m6=3177 m8=3483 m12=3905
+HR-PE graph=hub arm=cover_other m2=2637 m3=1725 m4=1432 m6=1195 m8=765 m12=403
+HR-PRE graph=hub arm=cover_other m2=2031 m3=2489 m4=2743 m6=3328 m8=3758 m12=4071
+HR-PE graph=hub arm=halving     m2=2591 m3=1363 m4=556 m6=4 m8=0 m12=0
+HR-PRE graph=hub arm=halving     m2=586573 m3=682513 m4=732112 m6=772646 m8=773331 m12=773331
+HR-PE graph=hub arm=lut(naive)  m2=1325 m3=1339 m4=1204 m6=1140 m8=1101 m12=808
+HR-H1 PASS m<N 셀에서 미관측 활성>0 (일반화 측정 가능)
+HR-H2 PASS m∈[3,N/2] 에서 halving < cover_match
+HR-H2S PASS m>=4 에서 halving < cover_match (전 셀)
+HR-H3 FAIL exact halving 세계당 pre_ops 최대 1191724/20 = 59586 (예산 200000, 0.29x)
+HR-H4 PASS N=32 에서 m>=4 두 그래프 방향 일치
+HR-DONE

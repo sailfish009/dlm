@@ -17,7 +17,7 @@ target triple = "x86_64-pc-linux-gnu"
 @adj = internal unnamed_addr global [64 x i64] zeroinitializer, align 16
 @obs = internal unnamed_addr global [128 x %struct.Obs] zeroinitializer, align 16
 @.str.5 = private unnamed_addr constant [2 x i8] c"w\00", align 1
-@.str.6 = private unnamed_addr constant [85 x i8] c";; \EC\9E\90\EB\8F\99 \EC\83\9D\EC\84\B1: idf.c --emit\0A(define sc-n %d)\0A(define sc-eps %d)\0A(define sc-k %d)\0A\00", align 1
+@.str.6 = private unnamed_addr constant [102 x i8] c";; \EC\9E\90\EB\8F\99 \EC\83\9D\EC\84\B1: idf.c --emit\0A(define sc-n %d)\0A(define sc-L %d)\0A(define sc-eps %d)\0A(define sc-k %d)\0A\00", align 1
 @.str.7 = private unnamed_addr constant [23 x i8] c"(define sc-edges (list\00", align 1
 @.str.8 = private unnamed_addr constant [14 x i8] c" (list %d %d)\00", align 1
 @.str.9 = private unnamed_addr constant [24 x i8] c"))\0A(define sc-obs (list\00", align 1
@@ -125,7 +125,7 @@ define dso_local noundef i32 @main(i32 noundef %0, ptr nofree noundef readonly c
   %63 = load ptr, ptr %62, align 8, !tbaa !15
   %64 = load i64, ptr %3, align 8, !tbaa !9
   %65 = tail call noalias ptr @fopen(ptr noundef readonly %63, ptr noundef nonnull @.str.5)
-  %66 = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %65, ptr noundef nonnull @.str.6, i32 noundef 48, i32 noundef 0, i32 noundef 2) #14
+  %66 = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %65, ptr noundef nonnull @.str.6, i32 noundef 48, i32 noundef 48, i32 noundef 0, i32 noundef 2) #14
   %67 = tail call i64 @fwrite(ptr nonnull @.str.7, i64 22, i64 1, ptr %65)
   br label %68
 

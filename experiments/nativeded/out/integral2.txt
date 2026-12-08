@@ -1,0 +1,1 @@
+INT2 noise=0% | B_lik conf=5/5 false=0 q=11.4 brier=0.001 | C_exact conf=1/5 false=1 q=59.8 brier=1.000 | C_sharp conf=0/5 false=0 q=60.0 brier=0.714 | log10_max_path=2.4\nINT2 noise=5% | B_lik conf=5/5 false=0 q=15.8 brier=0.001 | C_exact conf=1/5 false=1 q=59.4 brier=1.000 | C_sharp conf=0/5 false=0 q=60.0 brier=0.881 | log10_max_path=2.5\nINT2-SUMMARY\n

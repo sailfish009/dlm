@@ -1,0 +1,23 @@
+CS-FIXTURE closure=615 sentences=42 support_tokens=78 support_union=69 sham=1
+CS-COVER level=1 support=7 missing=0
+CS-COVER level=2 support=4 missing=0
+CS-COVER level=3 support=14 missing=0
+CS-COVER level=4 support=9 missing=0
+CS-COVER level=5 support=9 missing=0
+CS-COVER level=6 support=15 missing=0
+CS-COVER level=7 support=4 missing=0
+CS-COVER level=8 support=11 missing=0
+CS-COVER level=9 support=5 missing=0
+CS-SUPPORT-PASS real_missing=0 real_total=78
+CS-SHAM-PASS sham_missing=1 (탐지되어야 한다)
+CS-VACUITY closure=615 support_union=69 closure_larger=1 detection=1
+CS-EMIT real_missing=0 sham_missing=1 -> /tmp/cs_out/cs.l
+CS-B-PASS closure 615 > support union 69 · 실제 결손 0 · sham 결손 1 탐지
+CS-MARU real_missing=0 sham_missing=1
+CS-PARITY-PASS
+CS-MARU real_missing=1 sham_missing=1
+CS-PARITY-FAIL
+CS-MARU real_missing=0 sham_missing=1
+CS-PARITY-FAIL
+CS-MARU-PASS closure 지지·sham 탐지 재계산 일치, 변이 2종(closure 원자 제거·sham 기대 변조) 거부
+CS-DONE-OK

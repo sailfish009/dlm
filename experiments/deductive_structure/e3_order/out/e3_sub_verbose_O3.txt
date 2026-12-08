@@ -1,0 +1,121 @@
+E3-ENGINE W=3 D=3 engine=queue to_goals=5 sat=15 closure=19
+E3-ENGINE W=3 D=3 engine=stack to_goals=15 sat=15 closure=19
+E3-ENGINE W=3 D=3 engine=index to_goals=7 sat=15 closure=19
+E3-ENGINE W=3 D=3 engine=random to_goals=6 sat=15 closure=19
+E3-ENGINE W=3 D=3 engine=goal to_goals=3 sat=15 closure=19
+E3-SWEEP W=3 D=3 mode=subset Khop=6 closure=19 invariant=1 oracle=3 min=3 max=15 ratio=5.00
+E3-ENGINE W=3 D=4 engine=queue to_goals=7 sat=18 closure=22
+E3-ENGINE W=3 D=4 engine=stack to_goals=18 sat=18 closure=22
+E3-ENGINE W=3 D=4 engine=index to_goals=10 sat=18 closure=22
+E3-ENGINE W=3 D=4 engine=random to_goals=15 sat=18 closure=22
+E3-ENGINE W=3 D=4 engine=goal to_goals=4 sat=18 closure=22
+E3-SWEEP W=3 D=4 mode=subset Khop=6 closure=22 invariant=1 oracle=4 min=4 max=18 ratio=4.50
+E3-ENGINE W=3 D=5 engine=queue to_goals=9 sat=21 closure=25
+E3-ENGINE W=3 D=5 engine=stack to_goals=21 sat=21 closure=25
+E3-ENGINE W=3 D=5 engine=index to_goals=13 sat=21 closure=25
+E3-ENGINE W=3 D=5 engine=random to_goals=18 sat=21 closure=25
+E3-ENGINE W=3 D=5 engine=goal to_goals=5 sat=21 closure=25
+E3-SWEEP W=3 D=5 mode=subset Khop=6 closure=25 invariant=1 oracle=5 min=5 max=21 ratio=4.20
+E3-ENGINE W=3 D=6 engine=queue to_goals=11 sat=24 closure=28
+E3-ENGINE W=3 D=6 engine=stack to_goals=24 sat=24 closure=28
+E3-ENGINE W=3 D=6 engine=index to_goals=16 sat=24 closure=28
+E3-ENGINE W=3 D=6 engine=random to_goals=23 sat=24 closure=28
+E3-ENGINE W=3 D=6 engine=goal to_goals=6 sat=24 closure=28
+E3-SWEEP W=3 D=6 mode=subset Khop=6 closure=28 invariant=1 oracle=6 min=6 max=24 ratio=4.00
+E3-ENGINE W=3 D=7 engine=queue to_goals=13 sat=27 closure=31
+E3-ENGINE W=3 D=7 engine=stack to_goals=27 sat=27 closure=31
+E3-ENGINE W=3 D=7 engine=index to_goals=19 sat=27 closure=31
+E3-ENGINE W=3 D=7 engine=random to_goals=26 sat=27 closure=31
+E3-ENGINE W=3 D=7 engine=goal to_goals=7 sat=27 closure=31
+E3-SWEEP W=3 D=7 mode=subset Khop=6 closure=31 invariant=1 oracle=7 min=7 max=27 ratio=3.86
+E3-ENGINE W=4 D=3 engine=queue to_goals=5 sat=18 closure=23
+E3-ENGINE W=4 D=3 engine=stack to_goals=18 sat=18 closure=23
+E3-ENGINE W=4 D=3 engine=index to_goals=9 sat=18 closure=23
+E3-ENGINE W=4 D=3 engine=random to_goals=13 sat=18 closure=23
+E3-ENGINE W=4 D=3 engine=goal to_goals=3 sat=18 closure=23
+E3-SWEEP W=4 D=3 mode=subset Khop=6 closure=23 invariant=1 oracle=3 min=3 max=18 ratio=6.00
+E3-ENGINE W=4 D=4 engine=queue to_goals=7 sat=22 closure=27
+E3-ENGINE W=4 D=4 engine=stack to_goals=22 sat=22 closure=27
+E3-ENGINE W=4 D=4 engine=index to_goals=13 sat=22 closure=27
+E3-ENGINE W=4 D=4 engine=random to_goals=18 sat=22 closure=27
+E3-ENGINE W=4 D=4 engine=goal to_goals=4 sat=22 closure=27
+E3-SWEEP W=4 D=4 mode=subset Khop=6 closure=27 invariant=1 oracle=4 min=4 max=22 ratio=5.50
+E3-ENGINE W=4 D=5 engine=queue to_goals=9 sat=26 closure=31
+E3-ENGINE W=4 D=5 engine=stack to_goals=26 sat=26 closure=31
+E3-ENGINE W=4 D=5 engine=index to_goals=17 sat=26 closure=31
+E3-ENGINE W=4 D=5 engine=random to_goals=26 sat=26 closure=31
+E3-ENGINE W=4 D=5 engine=goal to_goals=5 sat=26 closure=31
+E3-SWEEP W=4 D=5 mode=subset Khop=6 closure=31 invariant=1 oracle=5 min=5 max=26 ratio=5.20
+E3-ENGINE W=4 D=6 engine=queue to_goals=11 sat=30 closure=35
+E3-ENGINE W=4 D=6 engine=stack to_goals=30 sat=30 closure=35
+E3-ENGINE W=4 D=6 engine=index to_goals=21 sat=30 closure=35
+E3-ENGINE W=4 D=6 engine=random to_goals=26 sat=30 closure=35
+E3-ENGINE W=4 D=6 engine=goal to_goals=6 sat=30 closure=35
+E3-SWEEP W=4 D=6 mode=subset Khop=6 closure=35 invariant=1 oracle=6 min=6 max=30 ratio=5.00
+E3-ENGINE W=4 D=7 engine=queue to_goals=13 sat=34 closure=39
+E3-ENGINE W=4 D=7 engine=stack to_goals=34 sat=34 closure=39
+E3-ENGINE W=4 D=7 engine=index to_goals=25 sat=34 closure=39
+E3-ENGINE W=4 D=7 engine=random to_goals=25 sat=34 closure=39
+E3-ENGINE W=4 D=7 engine=goal to_goals=7 sat=34 closure=39
+E3-SWEEP W=4 D=7 mode=subset Khop=6 closure=39 invariant=1 oracle=7 min=7 max=34 ratio=4.86
+E3-ENGINE W=5 D=3 engine=queue to_goals=5 sat=21 closure=27
+E3-ENGINE W=5 D=3 engine=stack to_goals=21 sat=21 closure=27
+E3-ENGINE W=5 D=3 engine=index to_goals=11 sat=21 closure=27
+E3-ENGINE W=5 D=3 engine=random to_goals=19 sat=21 closure=27
+E3-ENGINE W=5 D=3 engine=goal to_goals=3 sat=21 closure=27
+E3-SWEEP W=5 D=3 mode=subset Khop=6 closure=27 invariant=1 oracle=3 min=3 max=21 ratio=7.00
+E3-ENGINE W=5 D=4 engine=queue to_goals=7 sat=26 closure=32
+E3-ENGINE W=5 D=4 engine=stack to_goals=26 sat=26 closure=32
+E3-ENGINE W=5 D=4 engine=index to_goals=16 sat=26 closure=32
+E3-ENGINE W=5 D=4 engine=random to_goals=22 sat=26 closure=32
+E3-ENGINE W=5 D=4 engine=goal to_goals=4 sat=26 closure=32
+E3-SWEEP W=5 D=4 mode=subset Khop=6 closure=32 invariant=1 oracle=4 min=4 max=26 ratio=6.50
+E3-ENGINE W=5 D=5 engine=queue to_goals=9 sat=31 closure=37
+E3-ENGINE W=5 D=5 engine=stack to_goals=31 sat=31 closure=37
+E3-ENGINE W=5 D=5 engine=index to_goals=21 sat=31 closure=37
+E3-ENGINE W=5 D=5 engine=random to_goals=25 sat=31 closure=37
+E3-ENGINE W=5 D=5 engine=goal to_goals=5 sat=31 closure=37
+E3-SWEEP W=5 D=5 mode=subset Khop=6 closure=37 invariant=1 oracle=5 min=5 max=31 ratio=6.20
+E3-ENGINE W=5 D=6 engine=queue to_goals=11 sat=36 closure=42
+E3-ENGINE W=5 D=6 engine=stack to_goals=36 sat=36 closure=42
+E3-ENGINE W=5 D=6 engine=index to_goals=26 sat=36 closure=42
+E3-ENGINE W=5 D=6 engine=random to_goals=31 sat=36 closure=42
+E3-ENGINE W=5 D=6 engine=goal to_goals=6 sat=36 closure=42
+E3-SWEEP W=5 D=6 mode=subset Khop=6 closure=42 invariant=1 oracle=6 min=6 max=36 ratio=6.00
+E3-ENGINE W=5 D=7 engine=queue to_goals=13 sat=41 closure=47
+E3-ENGINE W=5 D=7 engine=stack to_goals=41 sat=41 closure=47
+E3-ENGINE W=5 D=7 engine=index to_goals=31 sat=41 closure=47
+E3-ENGINE W=5 D=7 engine=random to_goals=38 sat=41 closure=47
+E3-ENGINE W=5 D=7 engine=goal to_goals=7 sat=41 closure=47
+E3-SWEEP W=5 D=7 mode=subset Khop=6 closure=47 invariant=1 oracle=7 min=7 max=41 ratio=5.86
+E3-ENGINE W=6 D=3 engine=queue to_goals=5 sat=24 closure=31
+E3-ENGINE W=6 D=3 engine=stack to_goals=24 sat=24 closure=31
+E3-ENGINE W=6 D=3 engine=index to_goals=13 sat=24 closure=31
+E3-ENGINE W=6 D=3 engine=random to_goals=24 sat=24 closure=31
+E3-ENGINE W=6 D=3 engine=goal to_goals=3 sat=24 closure=31
+E3-SWEEP W=6 D=3 mode=subset Khop=6 closure=31 invariant=1 oracle=3 min=3 max=24 ratio=8.00
+E3-ENGINE W=6 D=4 engine=queue to_goals=7 sat=30 closure=37
+E3-ENGINE W=6 D=4 engine=stack to_goals=30 sat=30 closure=37
+E3-ENGINE W=6 D=4 engine=index to_goals=19 sat=30 closure=37
+E3-ENGINE W=6 D=4 engine=random to_goals=19 sat=30 closure=37
+E3-ENGINE W=6 D=4 engine=goal to_goals=4 sat=30 closure=37
+E3-SWEEP W=6 D=4 mode=subset Khop=6 closure=37 invariant=1 oracle=4 min=4 max=30 ratio=7.50
+E3-ENGINE W=6 D=5 engine=queue to_goals=9 sat=36 closure=43
+E3-ENGINE W=6 D=5 engine=stack to_goals=36 sat=36 closure=43
+E3-ENGINE W=6 D=5 engine=index to_goals=25 sat=36 closure=43
+E3-ENGINE W=6 D=5 engine=random to_goals=31 sat=36 closure=43
+E3-ENGINE W=6 D=5 engine=goal to_goals=5 sat=36 closure=43
+E3-SWEEP W=6 D=5 mode=subset Khop=6 closure=43 invariant=1 oracle=5 min=5 max=36 ratio=7.20
+E3-ENGINE W=6 D=6 engine=queue to_goals=11 sat=42 closure=49
+E3-ENGINE W=6 D=6 engine=stack to_goals=42 sat=42 closure=49
+E3-ENGINE W=6 D=6 engine=index to_goals=31 sat=42 closure=49
+E3-ENGINE W=6 D=6 engine=random to_goals=31 sat=42 closure=49
+E3-ENGINE W=6 D=6 engine=goal to_goals=6 sat=42 closure=49
+E3-SWEEP W=6 D=6 mode=subset Khop=6 closure=49 invariant=1 oracle=6 min=6 max=42 ratio=7.00
+E3-ENGINE W=6 D=7 engine=queue to_goals=13 sat=48 closure=55
+E3-ENGINE W=6 D=7 engine=stack to_goals=48 sat=48 closure=55
+E3-ENGINE W=6 D=7 engine=index to_goals=37 sat=48 closure=55
+E3-ENGINE W=6 D=7 engine=random to_goals=40 sat=48 closure=55
+E3-ENGINE W=6 D=7 engine=goal to_goals=7 sat=48 closure=55
+E3-SWEEP W=6 D=7 mode=subset Khop=6 closure=55 invariant=1 oracle=7 min=7 max=48 ratio=6.86
+E3-SUBSET-PASS 목표 부분집합 + 방해 사슬: 폐포 불변 + 하한 준수

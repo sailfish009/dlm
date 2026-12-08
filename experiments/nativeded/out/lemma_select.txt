@@ -1,0 +1,105 @@
+LS-G3-PASS held-out total: none=17920 formula=8157 marginal=6856 random=11423
+LS-G4-PASS 최선 선택팔(6856)이 예산 동일 random(11423)보다 40.0% 우세
+LS-G1-PASS 모든 팔 held-out 200/200
+LS-G2-REJECT-fp LS-MARU ok=7349 bad=1 msg=C1 lemma-false-positive opsum=7098 matsum=1059
+LS-G2-REJECT-missing LS-MARU ok=7347 bad=1 msg=C1b lemma-missing opsum=7098 matsum=1059
+LS-G2-REJECT-ans LS-MARU ok=7347 bad=2 msg=C2 query-answer opsum=7098 matsum=1059
+LS-G2-REJECT-deriv LS-MARU ok=7346 bad=3 msg=C5 op-total opsum=7119 matsum=1059
+LS-G2-PASS 정상 픽스처 통과 + 오염 4종 거부
+LS-G7-PASS 비용 독립 재계산 일치 (eval 7098, mat 1059)
+LS-G7-NEG-PASS op/mat 오염 각각 거부
+LS-LADDER seed=0 d=4 budget=1200 lib_greedy=3 lib_random=3 held_none=3894 held_greedy=2019 held_measured=2019 held_marginal=1767 held_structural=3099 held_static=3099 held_static2=2019 held_g_oracle=1767 held_lookahead=1767 held_random=2019 reduction=0.482 random_reduction=0.482 measured_margin=0.000 marginal_margin=0.125
+LS-LADDER seed=0 d=5 budget=1200 lib_greedy=4 lib_random=3 held_none=9372 held_greedy=5295 held_measured=5295 held_marginal=3890 held_structural=5549 held_static=5549 held_static2=5295 held_g_oracle=3890 held_lookahead=3890 held_random=5549 reduction=0.435 random_reduction=0.408 measured_margin=0.046 marginal_margin=0.299
+LS-LADDER seed=0 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=17920 held_greedy=8157 held_measured=8897 held_marginal=6856 held_structural=11422 held_static=16393 held_static2=8157 held_g_oracle=6856 held_lookahead=6856 held_random=11423 reduction=0.545 random_reduction=0.363 measured_margin=0.221 marginal_margin=0.400
+LS-LADDER seed=0 d=7 budget=1200 lib_greedy=5 lib_random=3 held_none=28088 held_greedy=14865 held_measured=15403 held_marginal=10254 held_structural=18281 held_static=13132 held_static2=14299 held_g_oracle=10254 held_lookahead=10254 held_random=18282 reduction=0.471 random_reduction=0.349 measured_margin=0.157 marginal_margin=0.439
+LS-G5-PASS 선택 라이브러리가 깊이와 함께 증가(구성된 것 아님)
+LS-LADDER seed=0 d=4 budget=800 lib_greedy=3 lib_random=3 held_none=3894 held_greedy=2019 held_measured=2019 held_marginal=1767 held_structural=2019 held_static=2019 held_static2=2019 held_g_oracle=1767 held_lookahead=1767 held_random=2019 reduction=0.482 random_reduction=0.482 measured_margin=0.000 marginal_margin=0.125
+LS-LADDER seed=0 d=5 budget=1000 lib_greedy=4 lib_random=2 held_none=9372 held_greedy=5295 held_measured=5295 held_marginal=5906 held_structural=5363 held_static=5363 held_static2=5295 held_g_oracle=4919 held_lookahead=4919 held_random=5363 reduction=0.435 random_reduction=0.428 measured_margin=0.013 marginal_margin=-0.101
+LS-LADDER seed=0 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=17920 held_greedy=8157 held_measured=8897 held_marginal=6856 held_structural=11422 held_static=16393 held_static2=8157 held_g_oracle=6856 held_lookahead=6856 held_random=11423 reduction=0.545 random_reduction=0.363 measured_margin=0.221 marginal_margin=0.400
+LS-LADDER seed=0 d=7 budget=1400 lib_greedy=6 lib_random=2 held_none=28088 held_greedy=15113 held_measured=12544 held_marginal=9857 held_structural=15332 held_static=13839 held_static2=14486 held_g_oracle=9857 held_lookahead=9857 held_random=15332 reduction=0.462 random_reduction=0.454 measured_margin=0.182 marginal_margin=0.357
+LS-G5B-PASS 예산 200*d 선택 라이브러리 성장: d=4 lib=3(공식 0.0%, 측정 0.0%) d=5 lib=4(공식 1.3%, 측정 1.3%) d=6 lib=5(공식 28.6%, 측정 22.1%) d=7 lib=6(공식 1.4%, 측정 18.2%)
+LS-SCALE 공식 greedy 는 예산에 취약(d=7/11200 에서 random 보다 나쁨). 측정 marginal 팔은 d 전 구간 random 이상.
+LS-LADDER seed=0 d=7 budget=1200 lib_greedy=5 lib_random=3 held_none=28088 held_greedy=14865 held_measured=15403 held_marginal=10254 held_structural=18281 held_static=13132 held_static2=14299 held_g_oracle=10254 held_lookahead=10254 held_random=18282 reduction=0.471 random_reduction=0.349 measured_margin=0.157 marginal_margin=0.439
+LS-LADDER seed=0 d=7 budget=1400 lib_greedy=6 lib_random=2 held_none=28088 held_greedy=15113 held_measured=12544 held_marginal=9857 held_structural=15332 held_static=13839 held_static2=14486 held_g_oracle=9857 held_lookahead=9857 held_random=15332 reduction=0.462 random_reduction=0.454 measured_margin=0.182 marginal_margin=0.357
+LS-LADDER seed=0 d=7 budget=2800 lib_greedy=8 lib_random=3 held_none=28088 held_greedy=11208 held_measured=11208 held_marginal=10770 held_structural=15037 held_static=21332 held_static2=11208 held_g_oracle=9857 held_lookahead=9857 held_random=16672 reduction=0.601 random_reduction=0.406 measured_margin=0.328 marginal_margin=0.354
+LS-LADDER seed=0 d=7 budget=5600 lib_greedy=10 lib_random=7 held_none=28088 held_greedy=15540 held_measured=13417 held_marginal=8816 held_structural=23687 held_static=23663 held_static2=15540 held_g_oracle=10219 held_lookahead=8816 held_random=16160 reduction=0.447 random_reduction=0.425 measured_margin=0.170 marginal_margin=0.454
+LS-LADDER seed=0 d=7 budget=11200 lib_greedy=12 lib_random=7 held_none=28088 held_greedy=22733 held_measured=11284 held_marginal=8816 held_structural=20977 held_static=20977 held_static2=22128 held_g_oracle=10219 held_lookahead=8816 held_random=21001 reduction=0.191 random_reduction=0.252 measured_margin=0.463 marginal_margin=0.580
+LS-G8 budget=1200   formula=14865  measured=15403  marginal=10254  random=18282  최선우세=43.9%
+LS-G8 budget=1400   formula=15113  measured=12544  marginal=9857   random=15332  최선우세=35.7%
+LS-G8 budget=2800   formula=11208  measured=11208  marginal=10770  random=16672  최선우세=35.4%
+LS-G8 budget=5600   formula=15540  measured=13417  marginal=8816   random=16160  최선우세=45.4%
+LS-G8 budget=11200  formula=22733  measured=11284  marginal=8816   random=21001  최선우세=58.0%
+LS-G8-PASS 모든 예산에서 최선 선택팔이 random 이상 (측정 marginal 팔이 예산 견고)
+LS-LADDER seed=0 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=17920 held_greedy=8157 held_measured=8897 held_marginal=6856 held_structural=11422 held_static=16393 held_static2=8157 held_g_oracle=6856 held_lookahead=6856 held_random=11423 reduction=0.545 random_reduction=0.363 measured_margin=0.221 marginal_margin=0.400
+LS-LADDER seed=1 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=17933 held_greedy=8284 held_measured=8776 held_marginal=6833 held_structural=11284 held_static=11284 held_static2=8284 held_g_oracle=6833 held_lookahead=6833 held_random=11287 reduction=0.538 random_reduction=0.371 measured_margin=0.222 marginal_margin=0.395
+LS-LADDER seed=2 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=18562 held_greedy=8129 held_measured=8755 held_marginal=9545 held_structural=12069 held_static=12069 held_static2=8129 held_g_oracle=9545 held_lookahead=7640 held_random=12075 reduction=0.562 random_reduction=0.349 measured_margin=0.275 marginal_margin=0.210
+LS-LADDER seed=3 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=19170 held_greedy=8615 held_measured=8706 held_marginal=7777 held_structural=12196 held_static=12196 held_static2=8615 held_g_oracle=7777 held_lookahead=7777 held_random=12202 reduction=0.551 random_reduction=0.363 measured_margin=0.287 marginal_margin=0.363
+LS-LADDER seed=4 d=6 budget=1200 lib_greedy=5 lib_random=3 held_none=18291 held_greedy=8353 held_measured=8786 held_marginal=7102 held_structural=11570 held_static=16764 held_static2=8353 held_g_oracle=7102 held_lookahead=7102 held_random=11570 reduction=0.543 random_reduction=0.367 measured_margin=0.241 marginal_margin=0.386
+LS-G9-PASS 5시드 d=6/1200: marginal 평균 7623 (범위 6833-9545), formula 평균 8308, random 평균 11711
+LS-G9 margin: marginal vs random 34.9%, marginal vs formula +8.2% (formula 이기 5시드 중 1)
+LS-LADDER seed=0 d=4 budget=200 lib_greedy=1 lib_random=1 held_none=3894 held_greedy=3497 held_measured=3497 held_marginal=3497 held_structural=3497 held_static=3497 held_static2=3497 held_g_oracle=3497 held_lookahead=3497 held_random=3497 reduction=0.102 random_reduction=0.102 measured_margin=0.000 marginal_margin=0.000
+LS-LADDER seed=0 d=4 budget=300 lib_greedy=1 lib_random=1 held_none=3894 held_greedy=3497 held_measured=2875 held_marginal=2875 held_structural=3497 held_static=3497 held_static2=3497 held_g_oracle=2875 held_lookahead=2875 held_random=2875 reduction=0.102 random_reduction=0.262 measured_margin=0.000 marginal_margin=0.000
+LS-LADDER seed=0 d=4 budget=400 lib_greedy=1 lib_random=1 held_none=3894 held_greedy=3497 held_measured=2164 held_marginal=2164 held_structural=3497 held_static=3497 held_static2=3497 held_g_oracle=2164 held_lookahead=2164 held_random=2164 reduction=0.102 random_reduction=0.444 measured_margin=0.000 marginal_margin=0.000
+LS-LADDER seed=0 d=4 budget=600 lib_greedy=2 lib_random=2 held_none=3894 held_greedy=3749 held_measured=1767 held_marginal=1767 held_structural=3749 held_static=3749 held_static2=1767 held_g_oracle=1767 held_lookahead=1767 held_random=3185 reduction=0.037 random_reduction=0.182 measured_margin=0.445 marginal_margin=0.445
+LS-LADDER seed=0 d=4 budget=800 lib_greedy=3 lib_random=3 held_none=3894 held_greedy=2019 held_measured=2019 held_marginal=1767 held_structural=2019 held_static=2019 held_static2=2019 held_g_oracle=1767 held_lookahead=1767 held_random=2019 reduction=0.482 random_reduction=0.482 measured_margin=0.000 marginal_margin=0.125
+LS-G10 budget=200  formula=3497  marginal=3497  random=3497  marginal우세=0.0%
+LS-G10 budget=300  formula=3497  marginal=2875  random=2875  marginal우세=0.0%
+LS-G10 budget=400  formula=3497  marginal=2164  random=2164  marginal우세=0.0%
+LS-G10 budget=600  formula=3749  marginal=1767  random=3185  marginal우세=44.5%
+LS-G10 budget=800  formula=2019  marginal=1767  random=2019  marginal우세=12.5%
+LS-G10-PASS d=4 동점은 예산 특정 현상: budget=600 에서 marginal 이 random 보다 44.5% 우세
+LS-G11 5/5 시드에서 train 기준 marginal == held-out 오라클 (regret 0)
+LS-G11-PASS 선택 규칙의 regret 은 이 후보 공간/예산에서 0 (오라클과 동일 선택)
+LS-G12-PASS 측정 평균 7623 < static2(Π차수) 평균 8308 < structural(support×len) 평균 11708 ≈ random 평균 11711
+LS-G12 측정 vs static2: 4/5 시드에서 측정 우세 — 측정이 사는 것은 잔여 8.2%
+LS-G13-LOSS LS-LADDER seed=2 d=5 budget=400 lib_greedy=2 lib_random=2 held_none=9694 held_greedy=6645 held_measured=5252 held_marginal=5692 held_structural=6645 held_static=6645 held_static2=6645 held_g_oracle=5692 held_lookahead=5252 held_random=5252 reduction=0.315 random_reduction=0.458 measured_margin=0.000 marginal_margin=-0.084
+LS-G13 그리드 108 설정: 오라클 일치 101/108, random 이상 104/108, 최대 regret 60.7% (d=5 budget=1400)
+LS-G13-PASS 탐욕은 대부분 오라클과 일치하나 7/108 설정에서 국소 최적에 갇힌다(최대 60.7%, d=5/budget=1400). 범위 한정 주장.
+LS-G14 budget=400   seed=0 marginal=5316  lookahead=5325  (탐욕오라클=5316 ) random=5325 
+LS-G14 budget=400   seed=1 marginal=5259  lookahead=5504  (탐욕오라클=5259 ) random=5504 
+LS-G14 budget=400   seed=2 marginal=5692  lookahead=5252  (탐욕오라클=5692 ) random=5252 
+LS-G14 budget=1000  seed=0 marginal=5906  lookahead=4919  (탐욕오라클=4919 ) random=5363 
+LS-G14 budget=1000  seed=1 marginal=4868  lookahead=4868  (탐욕오라클=4868 ) random=5533 
+LS-G14 budget=1000  seed=2 marginal=5421  lookahead=5312  (탐욕오라클=5421 ) random=5274 
+LS-G14 budget=1400  seed=0 marginal=5075  lookahead=3493  (탐욕오라클=5075 ) random=5615 
+LS-G14 budget=1400  seed=1 marginal=4922  lookahead=3488  (탐욕오라클=4922 ) random=5782 
+LS-G14 budget=1400  seed=2 marginal=5484  lookahead=3413  (탐욕오라클=3413 ) random=5702 
+LS-G14 평균: marginal 5327 -> lookahead 4619 (탐욕오라클 4987, random 5483)
+LS-G14 예산>=1000: lookahead<=marginal 6/6, 탐욕오라클보다 나음 4/9
+LS-G14-PASS lookahead 는 예산>=1000 에서 marginal 의 국소최적을 닫고, 예산 400 에서는 marginal 이 낫다(혼합)
+LS-G15 none             held= 17920 select=       0 learn_total=   17920 vs_formula_질의당=-48.81 손익분기질의=불가
+LS-G15 greedy-formula   held=  8157 select=       0 learn_total=    8157 vs_formula_질의당=  0.00 손익분기질의=불가
+LS-G15 greedy-marginal  held=  6856 select=  182405 learn_total=  189261 vs_formula_질의당=  6.50 손익분기질의=28041
+LS-G15 greedy-lookahead held=  6856 select=  371879 learn_total=  378735 vs_formula_질의당=  6.50 손익분기질의=57168
+LS-G15 random-budget    held= 11423 select=       0 learn_total=   11423 vs_formula_질의당=-16.33 손익분기질의=불가
+LS-G15-PASS 학습비용 포함 시 최선은 formula(8157). 측정 규칙은 이 과제 크기(200질의)에서 손해 — 재사용 규모가 필요하다.
+LS-G16 적용규모별 learn_total (formula / marginal / lookahead):
+LS-G16 q=200    8157      189261    378735   
+LS-G16 q=1000   38768     214418    403892   
+LS-G16 q=3000   116541    277355    466829   
+LS-G16 q=6000   230396    373017    562491   
+LS-G16 q=30000  1146856   1124425   1313899  
+LS-G16 q=60000  2302032   2074018   2263492  
+LS-G16-PASS 관측 교차점: marginal ~30000 질의, lookahead ~60000 질의 (과제 크기 200 대비 150배)
+LS-G16 주의: 교차점은 격자 간격(6k 다음 30k)으로 거칠다. 질의당 절감 6.6 ops / 선택비용 182,405 -> 예측 ~27,600
+LS-G17 seed=0 S=25:held=8178 select=36364 | S=100:held=6856 select=94425 | S=200:held=6856 select=182405
+LS-G17 seed=1 S=25:held=8301 select=33649 | S=100:held=6833 select=88815 | S=200:held=6833 select=172748
+LS-G17 seed=2 S=25:held=8135 select=31841 | S=100:held=9545 select=83684 | S=200:held=9545 select=170588
+LS-G17 선택비용 S=100 합계 266924 vs S=200 합계 525741 (51%)
+LS-G17-PASS S=100 은 동일 품질로 선택비용 40%+ 절감 (측정 규칙 손익분기 ~13,000질의로 단축)
+src/arity2.c:107:13: warning: unused function 'eval_family' [-Wunused-function]
+  107 | static void eval_family(int fam, int a, const int *ps, const int *pe, int np, const Lib *L) {
+      |             ^~~~~~~~~~~
+1 warning generated.
+LS-G18 d=6: none=39510 formula=27008(lib 6) marginal=22729(lib 2) random=34465(lib 3)
+LS-G18-PASS arity-2 에서 측정 marginal 이 균형 라이브러리로 최선 (formula 대비 15.8%, random 대비 34.1%)
+LS-G18-LADDER arity-2 marginal lib: d=5 lib=1(0/1) d=6 lib=2(1/1) d=7 lib=2(1/1) d=8 lib=4(2/2)
+LS-G18-ARITY arity-2 라이브러리는 깊이와 함께 증가(1,2,2,4) — 크기는 전제수에 1개씩 배분
+AR2-MARU ok=6044
+LS-G19-REJECT-fp AR2-MARU ok=6044 bad=1 msg=D1 lemma
+LS-G19-REJECT-missing AR2-MARU ok=6042 bad=1 msg=D1b lemma-missing
+LS-G19-REJECT-ans AR2-MARU ok=6042 bad=2 msg=D2 answer
+LS-G19-REJECT-deriv AR2-MARU ok=6042 bad=2 msg=D3/D4 deriv
+LS-G19-REJECT-ops AR2-MARU ok=6043 bad=1 msg=D5 qops
+LS-G19-PASS arity-2 Maru 독립 검증 통과 + 오염 5종 거부
+LS-ALL-PASS lemma_select (0402)

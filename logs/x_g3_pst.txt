@@ -1,0 +1,43 @@
+GATE-PASS fixture=hard seeds=5 model=0.7927 beam_model=0.8571 beam_support=0.6410 (model-minus-support +0.2161, reported) bound_goal=0.9414 bound_full=0.8400 search states=1000 cands=22200 closes=300 forwards=1000
+  empty                  want=fail got=exit1
+  no_seed_rows           want=fail got=exit1
+  one_seed_only          want=fail got=exit1
+  model_below_prior      want=fail got=exit1
+  support_stronger_is_data want=pass got=exit0
+  missing_shuffled       want=fail got=exit1
+  shuffled_099           want=fail got=exit1
+  mean_tampered          want=fail got=exit1
+  beam_prior_high        want=fail got=exit1
+  duplicate_seed         want=fail got=exit1
+  perm_not_invariant     want=fail got=exit1
+  proof_rate_101         want=fail got=exit1
+  mean_beam_full_tamper  want=fail got=exit1
+  seed_budget_zero       want=fail got=exit1
+  mean_budget_inf        want=fail got=exit1
+  mean_seeds_mismatch    want=fail got=exit1
+  token_garbage          want=fail got=exit1
+  duplicate_field        want=fail got=exit1
+GATE-REGRESSION-PASS out/gate_probes (17 mutations rejected, baseline accepted)
+== 1. kernel-labelled training set is informative (not vacuous)
+PAIR-LABEL-PASS seeds=5 rows=[6253, 6359, 6315, 6327, 6233] positives=[1217, 1202, 1275, 1240, 1235] density=[0.1946, 0.189, 0.2019, 0.196, 0.1981]
+== 2. matched contract budget
+PAIR-BUDGET-PASS offers/state=16 all proposers; applied per seed learn=887 rand=922 mined=479 pure=0
+NOTE mined covers <=64 pairs from teacher rollouts, proposers cover 16/state from the world ruleset: mined-vs-proposer is a COVERAGE contrast, learn-vs-rand is the matched SELECTION contrast
+== 3. kernel re-check at application time
+PAIR-VERIFY-PASS pair_viol=0 for all arms (contract committed only where the kernel confirms body+head)
+== 4. the decisive contrast: learned vs random at matched count
+HYBRID-CONTRAST learn-rand goal mean=-0.0064 se1=0.0068 2se=0.0137 n=5 INCONCLUSIVE(2SE)
+HYBRID-CONTRAST learn-rand full mean=-0.0080 se1=0.0086 2se=0.0172 n=5 INCONCLUSIVE(2SE)
+HYBRID-CONTRAST learn-mined goal mean=+0.0476 se1=0.0144 2se=0.0288 n=5 SIGNIFICANT(2SE)
+HYBRID-CONTRAST mined-pure goal mean=+0.1619 se1=0.0190 2se=0.0381 n=5 SIGNIFICANT(2SE)
+PAIR-CLAIM-VERDICT PAIR-LEARN-NOT-DEMONSTRATED (learner within 2SE of the matched random proposer)
+== documentation hygiene (review F6)
+DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
+== 5. aggregation schema, table identity, mutation regression
+HYBRID-TABLE-PASS table equals per-seed recomputation (all arms, 5 seeds)
+GATE-REGRESSION-PASS 10 mutations rejected, baseline accepted
+== 6. weight-header variant tag carries the proposer mode
+WHDR-PASS proposer mode in the header; cross-proposer load refused
+== 7. LLVM identity and sanitizers on the learned proposer
+LLVM-PASS O0/O2/O3 byte-identical; ASAN+UBSAN clean (learned proposer, depth 4)
+V0261-PAIRLEARN-PASS

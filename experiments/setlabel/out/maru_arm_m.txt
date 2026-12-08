@@ -1,0 +1,2 @@
+ARM-MARU sum_combined=27 sum_pair=38
+ARM-PARITY-FAIL

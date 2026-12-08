@@ -1,0 +1,6 @@
+E1-CENSUS mode=scan CENSUS split=2 depth=2 worlds=100 genuine=100 fallback=0 scans=110 mode=scan
+E1-CENSUS mode=scan CENSUS split=2 depth=3 worlds=100 genuine=100 fallback=0 scans=224 mode=scan
+E1-CENSUS mode=scan CENSUS split=2 depth=4 worlds=100 genuine=100 fallback=0 scans=1387 mode=scan
+E1-CENSUS mode=noscan CENSUS split=2 depth=2 worlds=100 genuine=91 fallback=9 scans=0 mode=fallback
+E1-CENSUS mode=noscan CENSUS split=2 depth=3 worlds=100 genuine=50 fallback=50 scans=0 mode=fallback
+E1-CENSUS mode=noscan CENSUS split=2 depth=4 worlds=100 genuine=7 fallback=93 scans=0 mode=fallback

@@ -1,0 +1,26 @@
+TP w=0 seed=11 cand2=65 ncons2=3 cand3=78 ncons3=5 | mdl 0->0 max 0->0 min 5->9 oracle3=7
+TP w=1 seed=12 cand2=72 ncons2=3 cand3=86 ncons3=4 | mdl 4->4 max 3->3 min 4->4 oracle3=7
+TP w=2 seed=13 cand2=65 ncons2=9 cand3=73 ncons3=13 | mdl 0->0 max 7->7 min 8->8 oracle3=6
+TP w=3 seed=14 cand2=38 ncons2=3 cand3=46 ncons3=4 | mdl 11->11 max 0->0 min 11->11 oracle3=6
+TP w=4 seed=15 cand2=50 ncons2=9 cand3=59 ncons3=11 | mdl 0->0 max 11->11 min 10->10 oracle3=7
+TP w=5 seed=16 cand2=65 ncons2=7 cand3=70 ncons3=7 | mdl 6->6 max 6->6 min 6->6 oracle3=-1
+TP w=6 seed=17 cand2=74 ncons2=5 cand3=87 ncons3=5 | mdl 10->10 max 0->0 min 9->9 oracle3=-1
+TP w=7 seed=18 cand2=59 ncons2=3 cand3=71 ncons3=4 | mdl 5->5 max 0->0 min 5->5 oracle3=2
+TP w=8 seed=19 cand2=90 ncons2=4 cand3=105 ncons3=4 | mdl 0->0 max 0->0 min 4->4 oracle3=-1
+TP w=9 seed=20 cand2=70 ncons2=5 cand3=84 ncons3=5 | mdl 3->3 max 0->0 min 6->6 oracle3=-1
+TP w=10 seed=21 cand2=64 ncons2=7 cand3=69 ncons3=7 | mdl 7->7 max 8->8 min 5->5 oracle3=-1
+TP w=11 seed=22 cand2=54 ncons2=3 cand3=62 ncons3=4 | mdl 2->2 max 0->0 min 2->2 oracle3=1
+TP w=12 seed=23 cand2=75 ncons2=9 cand3=90 ncons3=12 | mdl 0->0 max 7->7 min 8->8 oracle3=4
+TP w=13 seed=24 cand2=89 ncons2=2 cand3=111 ncons3=2 | mdl 3->3 max 0->0 min 3->3 oracle3=-1
+TP w=14 seed=25 cand2=65 ncons2=11 cand3=79 ncons3=16 | mdl 0->0 max 3->3 min 10->10 oracle3=6
+TP w=15 seed=26 cand2=57 ncons2=3 cand3=68 ncons3=4 | mdl 7->7 max 0->0 min 7->7 oracle3=4
+TP w=16 seed=27 cand2=65 ncons2=4 cand3=83 ncons3=4 | mdl 4->4 max 0->0 min 6->6 oracle3=-1
+TP w=17 seed=28 cand2=68 ncons2=9 cand3=77 ncons3=9 | mdl 2->2 max 15->15 min 2->2 oracle3=-1
+TP w=18 seed=29 cand2=64 ncons2=4 cand3=80 ncons3=4 | mdl 0->0 max 0->0 min 8->8 oracle3=-1
+TP w=19 seed=30 cand2=64 ncons2=12 cand3=69 ncons3=12 | mdl 4->4 max 7->7 min 6->6 oracle3=-1
+TP-AGG worlds=20 seed0=11 cand2_mean=65.7 cand3_mean=77.3 ncons_ratio=1.18 cand_ratio=1.18 oracle3_present=10/20
+TP-RULE mdl pe2_mean=3.40 pe3_mean=3.40 better=0 same=20 worse=0
+TP-RULE maxex pe2_mean=3.35 pe3_mean=3.35 better=0 same=20 worse=0
+TP-RULE minex pe2_mean=6.25 pe3_mean=6.45 better=0 same=19 worse=1
+TP-ORACLE3 mean=5.00
+TP-ORACLE2 mean=0.00 (2-리터럴 집합 내 최소 pe)

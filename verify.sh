@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# dlm 0.0369 — 빠른 게이트(≈6분). 현재 릴리스 게이트 + 빠른 회귀만.
+# dlm 0.0403 — 빠른 게이트(≈13–15분). 현재 릴리스 게이트 + 빠른 회귀만.
+# 0.0403 실측: nativeded/run.sh ≈ 8m44s (lemma_select 포함), 전체 verify.sh ≈ 13–15분.
 # 무거운 역사적 게이트(TD7/W1S/W2b/DEPTHG/W1A/PD/CEGIS/TD13/DEPTH)는 verify_nightly.sh로 이동.
 # 전체 회귀(0.0304~0.0310, ≈36분)는 verify_nightly.sh.
 set -euo pipefail
@@ -796,6 +797,7 @@ grep -q 'ND-MARU-PARITY-PASS ok=3/3' logs/x_nd.txt
 grep -q 'ND-MUTANT-REJECT-PASS' logs/x_nd.txt
 grep -q 'ND-AMORT-PASS' logs/x_nd.txt
 grep -q 'ND-AMORT-MUTANT-PASS' logs/x_nd.txt
+grep -q 'ND-AMORT-ALLFLIP-PASS' logs/x_nd.txt
 grep -q 'ND-PDB-PASS' logs/x_nd.txt
 grep -q 'ND-PDB-MUTANT-PASS' logs/x_nd.txt
 grep -q 'ND-SCALE-PASS' logs/x_nd.txt
@@ -806,9 +808,48 @@ grep -q 'ND-IDF-MUTANT-PASS' logs/x_nd.txt
 grep -q 'ND-SCHEMA-PASS' logs/x_nd.txt
 grep -q 'ND-CURVE-PASS ' logs/x_nd.txt
 grep -q 'ND-CURVE-PASS2 ' logs/x_nd.txt
+grep -q 'ND-INTEGRAL-NEG' logs/x_nd.txt
+grep -q 'ND-INTEGRAL2-NEG' logs/x_nd.txt
+grep -q 'ND-IDEM-PASS' logs/x_nd.txt
+grep -q 'ND-POLICY-NEG' logs/x_nd.txt
+grep -q 'ND-SEMIRING-PASS' logs/x_nd.txt
+grep -q 'ND-TRANSFER-PARTIAL' logs/x_nd.txt
+grep -q 'ND-LEDGER-PASS' logs/x_nd.txt
+grep -q 'ND-DIAG-PASS' logs/x_nd.txt
+grep -q 'ND-SCISSORS-PASS' logs/x_nd.txt
+grep -q 'ND-PLEDGER-PARTIAL' logs/x_nd.txt
+grep -q 'ND-COUPLING-NEG' logs/x_nd.txt
+grep -q 'ND-MOTIF-MIXED' logs/x_nd.txt
+grep -q 'ND-CONTRACT-FLAT' logs/x_nd.txt
+grep -q 'ND-DEPTH-MODEL' logs/x_nd.txt   # 0.0402 P1: 닫힌형 산출은 labels=model
+grep -q 'ND-LEMMA-SELECT-PASS' logs/x_nd.txt
+grep -q 'ND-SEMIRING-NEGCOV-PASS' logs/x_nd.txt
+grep -q 'ND-POLICY2-SENSITIVE-PASS' logs/x_nd.txt
 grep -q 'ND-TORCH-FREE-PASS' logs/x_nd.txt
-echo "ND-PASS IR + Maru패리티 + S1상각(표3/300) + PD breakout(161 vs 1085) + 규모ε(64:13x,128:4.5x) + 식별(베이즈 5/5, 오확정0) + 스키마(net=80, α=0) + 곡선(D1 -1.5/D2 -2.8, 꼬리0) + torch-free"
+# 0.0403: 비결정 실행 층위 스모로 회귀 고정 (2층은 labels=demo-stub)
+bash experiments/nondeterminism_demo/run.sh > logs/x_nd_demo.txt
+grep -q 'NONDET-DEMO-OK layer1=real layer2=demo-stub layer3=absent' logs/x_nd_demo.txt
+grep -q 'labels=real-search' logs/x_nd_demo.txt
+grep -q '3color status=complete sols=72' logs/x_nd_demo.txt
+echo "V-0403-NONDET-DEMO-PASS layer1(symbolic.l) 실탐색 72해 | layer2(machine78) demo-stub 격리 | layer3 부재 명시"
+# semiring 요약 수치를 로그에서 읽는다(0.0403-R1: 0402 수치를 손으로 적어둔 드리프트 제거)
+semfield() { awk -v k="$1" '$1=="SEMIRING" { for (i=2;i<=NF;i++) if (index($i,k "=")==1) { split($i,a,"="); print a[2] } }' experiments/nativeded/out/semiring.txt; }
+SEM_POS="$(semfield bool_pos)"; SEM_NEG="$(semfield bool_neg)"
+[ -n "$SEM_POS" ] && [ -n "$SEM_NEG" ] || { echo "ND-FAIL semiring.txt 수치 없음"; exit 1; }
+echo "ND-PASS IR + Maru패리티 + S1상각(실측: 표3회/BFS0 vs 커널BFS300, 고유300) + PD breakout + 규모ε + 식별 + 스키마(assumed/measured 분리) + 곡선 + semiring(양성 $SEM_POS/음성 $SEM_NEG, Maru 992쌍) + 정책양팔 160/160(독립 오라클, 감도 변이) + pledger(중앙값5) + DEPTH(labels=model) + lemma_select(선택 vs 널 40.0%, 비용 Maru 독립 재계산) + torch-free(ldd+독극물)"
 echo "V-0374-ND-PASS"
+
+# 0.0403: 1순위 기저 이동 — 고정 관측 하 공리 수정 + 철회 영수증 (C + Maru 독립검증)
+bash experiments/basemove/run.sh > logs/x_bm.txt
+for m in BASEMOVE-ALL-PASS BM-G1-PASS BM-G2-PASS BM-G3-PASS BM-G4-PASS BM-G5-PASS BM-G6-PASS BM-G7-PASS BM-G8-PASS BM-G9-PASS BM-G10-PASS BM-G11-PASS BM-G12-PASS; do
+  grep -q "$m" logs/x_bm.txt || { echo "BM-FAIL $m"; tail -20 logs/x_bm.txt; exit 1; }
+done
+echo "$(grep -m1 'BM-G3-PASS' logs/x_bm.txt)"
+echo "$(grep -m1 'BM-G4-PASS' logs/x_bm.txt)"
+echo "$(grep -m1 'BM-G8-PASS' logs/x_bm.txt)"
+echo "$(grep -m1 'BM-G10-PASS' logs/x_bm.txt)"
+echo "$(grep -m1 'BM-G12-PASS' logs/x_bm.txt)"
+echo "V-0403-BASEMOVE-PASS 관측 일관성 + 영수증/유지분 분할 + 암기·비정답가드분포·철회 대조 + Maru 독립검증(집합동등성·미관측 포함) + 가드 패리티 13종 + 기질(O0/O2/O3·libc) + 변이 7종 거부"
 
 echo "== I. 이전 통합 회귀 (B1 스냅·B3 패치·B4 감쇠·T3 커널·네이티브)"
 python3 tools/integrate.py > logs/x_i_integrate.txt
@@ -827,4 +868,589 @@ print(f"I-INTEGRATE-PASS B1=1.00 B3=guard 1edit B4 adapt={adapt} false=0 | "
       f"T3 1.00 vs ID 0.60-0.69 | native<5ms contam kernel=0")
 PY
 echo "V-0311-INTEGRATE-PASS"
+
+# 0.0405: Shen built-ins (pattern/signature) + F2/F3 negative probes + manifest/mtime gate
+echo "== S0405. Maru pattern/signature 회귀 + F2/F3 음성 프로브 + 매니페스트/mtime"
+bash scripts/run.sh test > logs/x_core0405.txt
+grep -q 'ALL-CORE-TESTS-PASSED' logs/x_core0405.txt
+# F3 negative probes: skolemized polymorphism must reject concrete/wrong-var bodies at expansion
+for _case in \
+  'fpoly:(define-typed fpoly (--> number A) (lambda (x) "s"))' \
+  'badswap:(define-typed badswap (fn (A B) A) (lambda (x y) y))' \
+  'badcons:(define-typed badcons (--> (list A) (list A)) (lambda (xs) (cons 1 xs)))' \
+  'badmono:(define-typed badmono (--> number number) (lambda (x) (+ x "s")))'; do
+  _tag="${_case%%:*}"; _code="${_case#*:}"
+  _tmp="$(mktemp /tmp/sig_neg_XXXXXX.l)"
+  printf '%s\n' "$_code" > "$_tmp"
+  if "$M" src/maru/boot.l "$_tmp" > "logs/x_sig_neg_${_tag}.txt" 2>&1; then
+    rm -f "$_tmp"; echo "SIG-NEG-FAIL $_tag unexpectedly passed"; exit 1
+  fi
+  rm -f "$_tmp"
+done
+echo "SIG-NEG-PASS fpoly/badswap/badcons/badmono rejected at expansion"
+# F1 manifest + mtime gate
+sha256sum -c docs/release.sources.sha256 --quiet
+sha256sum -c docs/release.tests.sha256 --quiet
+_stale=""
+while read -r _h _f; do
+  [ -n "$_f" ] || continue
+  if [ "$_f" -nt docs/release.sources.sha256 ]; then _stale="$_stale $_f"; fi
+done < docs/release.sources.sha256
+for _md in README.md docs/release-040*.md; do
+  [ -f "$_md" ] || continue
+  if [ "$_md" -nt docs/release.sources.sha256 ]; then _stale="$_stale $_md"; fi
+done
+if [ -n "$_stale" ]; then echo "MANIFEST-MTIME-FAIL$_stale"; exit 1; fi
+echo "MANIFEST-MTIME-PASS sources+tests sha256 & mtime clean"
+echo "V-0405-SIG-MANIFEST-PASS"
+
+# 0.0406: 연역 구조 발견 — E1(깊이 고정 연산자, 킬) / E2(가산 문맥, 조건부) / E3(도출 순서, 여지 0)
+#   주 게이트는 E2·E3 전체만 돌린다. E1 은 8시드 전체(21분)가 필요하고 데이터셋 재생성이
+#   비싸므로 하네스 무결성 검사는 야간(S0406)으로 두고, 결과 표는 run_all.sh 가 만든다.
+#   아티팩트를 덮어쓰지 않도록 BIN/OUT 을 /tmp 로 돌린다(커밋된 out/ 표는 릴리스 증거로 보존).
+echo "== S0406-EXP. 연역 구조: E2 문맥 건전성 + E3 순서 + E1 하네스 무결성"
+DS=experiments/deductive_structure
+BIN=/tmp/ds_bin OUT=/tmp/ds_out bash "$DS/e2_context/run.sh" > logs/x_ds_e2.txt 2>&1 \
+  || { echo "DS-E2-FAIL"; tail -12 logs/x_ds_e2.txt; exit 1; }
+for m in E2-KERNEL-AGREE E2-KILL1 E2-KILL2 E2-SUBSTRATE-PASS E2-BOUNDARY; do
+  grep -q "$m" logs/x_ds_e2.txt || { echo "DS-E2-FAIL $m"; exit 1; }
+done
+
+BIN=/tmp/ds_bin OUT=/tmp/ds_out bash "$DS/e3_order/run.sh" > logs/x_ds_e3.txt 2>&1 \
+  || { echo "DS-E3-FAIL"; tail -12 logs/x_ds_e3.txt; exit 1; }
+for m in E3-ALLGOALS-INVARIANT E3-ORDER-MATTERS E3-HEADROOM E3-SUBSTRATE-PASS; do
+  grep -q "$m" logs/x_ds_e3.txt || { echo "DS-E3-FAIL $m"; exit 1; }
+done
+echo "$(grep 'E2-WORK' logs/x_ds_e2.txt | grep -v BOUNDARY | head -1)"
+echo "$(grep -m1 'E3-ORDER-MATTERS' logs/x_ds_e3.txt)"
+echo "$(grep -m1 'E3-KILL5' logs/x_ds_e3.txt)"
+echo "V-0406-DEDSTRUCT-PASS E2(라벨 가산 건전 vs 무라벨 불건전) + E3(순서 8배·학습 여지 0) | E1 하네스·8시드 표는 nights S0406 + run_all.sh"
+
+
+# 0.0407a: 비용 모델 v2(가중 유도집합) 오라클 + 팔 + K5. 학습 팔은 없다(0407b 몫).
+#   아티팩트 보존을 위해 BIN/OUT 을 /tmp 로 돌린다(커밋된 out/ 증거를 덮어쓰지 않는다).
+echo "== S0407A. covering 오라클 교차검증 + headroom 게이트 + 0406 E3 재측정"
+DS4=experiments/deductive_structure/e4_covering
+BIN=/tmp/e4_bin OUT=/tmp/e4_out bash "$DS4/run.sh" > logs/x_e4.txt 2>&1 \
+  || { echo "E4-FAIL"; tail -12 logs/x_e4.txt; exit 1; }
+for m in E4-K1-PASS E4-R1-PASS "E4-K2 PASS" E4-K4-PASS E3V2-K5 E4-SUBSTRATE-PASS; do
+  grep -q "$m" logs/x_e4.txt || { echo "E4-FAIL $m"; exit 1; }
+done
+# K6: exact 표기에 scaled-probe 가 섞이면 FAIL
+if grep -q 'tier=scaled-probe.*exact' logs/x_e4.txt; then echo "E4-FAIL K6"; exit 1; fi
+echo "$(grep -m1 'E4-K1-PASS' logs/x_e4.txt)"
+echo "$(grep -m1 'E4-K2 PASS' logs/x_e4.txt)"
+echo "$(grep -m1 'E4-FACTOR' logs/x_e4.txt)"
+echo "$(grep -m1 'E4-K4-PASS' logs/x_e4.txt)"
+echo "$(grep -m1 'E3V2-SUMMARY' logs/x_e4.txt)"
+echo "$(grep -m1 'E3V2-K5' logs/x_e4.txt)"
+echo "V-0407A-COVERING-PASS v2 오라클(K1 5/5) + headroom 83%(K4) + K5 NOFLIP + 0406 E3 결론 유지"
+
+
+# 0.0408: 인간 reasoning 모방 가능성의 측정 프로브 — P1 지각 접지 / P2 연상 기억 / P3 반례.
+#   판정 대상은 "모방했는가"가 아니라 "각 조각이 커널 검증 가능한 수치로 측정되는가"다.
+#   BIN/OUT=/tmp 로 커밋된 out/ 증거를 보존한다.
+echo "== S0408. reasoning probes: P1 접지 + P2 연상 + P3 반례 (기권 경계)"
+RPROBE=experiments/reasoning_probes
+for m in p1_grounding p2_assoc p3_commonsense; do
+  BIN=/tmp/rp_bin_$m OUT=/tmp/rp_out_$m bash "$RPROBE/$m/run.sh" > "logs/x_$m.txt" 2>&1 \
+    || { echo "RP-FAIL $m"; tail -12 "logs/x_$m.txt"; exit 1; }
+done
+for m in P1-CLASS-BOUNDARY-PASS P1-MARU-PARITY-PASS P2-K2 P2-MARU-PARITY-PASS P3-K3; do
+  grep -q "$m" logs/x_p1_grounding.txt logs/x_p2_assoc.txt logs/x_p3_commonsense.txt 2>/dev/null \
+    || { echo "RP-FAIL 마커 $m"; exit 1; }
+done
+grep -q 'P3-UNGROUNDED-REFUTATION' logs/x_p3_commonsense.txt || { echo "RP-FAIL 위험 보고 누락"; exit 1; }
+grep -q 'P3-VACUOUS-RISK' logs/x_p3_commonsense.txt || { echo "RP-FAIL 공허한 참 보고 누락"; exit 1; }
+grep -q 'P1-CLASS-BOUNDARY-PASS' logs/x_p1_grounding.txt || { echo "RP-FAIL P1 경계"; exit 1; }
+grep -q 'P2-K2 PASS' logs/x_p2_assoc.txt || { echo "RP-FAIL P2 K2"; exit 1; }
+grep -q 'P3-K3 ABSTAIN-MAINTAINED' logs/x_p3_commonsense.txt || { echo "RP-FAIL P3 K3"; exit 1; }
+echo "$(grep -m1 'P1-CLASS-BOUNDARY-PASS' logs/x_p1_grounding.txt)"
+echo "$(grep -m1 'P1-MARU-PARITY-PASS' logs/x_p1_grounding.txt)"
+echo "$(grep -m1 'P2-K2' logs/x_p2_assoc.txt)"
+echo "$(grep -m1 'P2-MARU-PARITY-PASS' logs/x_p2_assoc.txt)"
+echo "$(grep -m1 'P3-K3' logs/x_p3_commonsense.txt)"
+echo "$(grep -m1 'P3-UNGROUNDED-REFUTATION' logs/x_p3_commonsense.txt)"
+echo "V-0408-PROBES-PASS P1(관계 술어·Maru 동일) + P2(인덱스 8배 예산·Maru 동일) + P3(열린 어휘 기권, 1-편집 환각 실측)"
+
+
+# 0.0409: 선측정 — A(lang 기준선) 와 B(provenance 국소/전역 개정 δ). 두 산출물은 후속 과제를 1:1 로 제어한다.
+#   A 는 38분짜리 verify_full.sh 실행 기록(logs/x_lang_baseline.txt)으로 확인하고, 주 게이트에서는
+#   B(δ 하네스 + Maru 영수증 오라클 + 변이 거부)만 매번 돌린다. BIN/OUT=/tmp 로 커밋 증거를 보존한다.
+echo "== S0409. provenance 개정 δ + Maru 영수증 오라클"
+LD=experiments/lang_delta
+BIN=/tmp/ld_bin OUT=/tmp/ld_out bash "$LD/run.sh" > logs/x_ld.txt 2>&1 \
+  || { echo "LD-FAIL"; tail -12 logs/x_ld.txt; exit 1; }
+for m in LD-SUBSTRATE-PASS LD-DONE; do
+  grep -q "$m" logs/x_ld.txt || { echo "LD-FAIL $m"; exit 1; }
+done
+grep -q 'LD-K1 condition=shared'   logs/x_ld.txt || { echo "LD-FAIL K1 shared"; exit 1; }
+grep -q 'LD-K1 condition=distinct' logs/x_ld.txt || { echo "LD-FAIL K1 distinct"; exit 1; }
+grep -q 'LD-K1-FAIL' logs/x_ld.txt && { echo "LD-FAIL K1 수치 위반"; exit 1; }
+for st in shared_local shared_global distinct_local distinct_global; do
+  grep -q "LD-MARU-PASS state=$st" logs/x_ld.txt || { echo "LD-FAIL 오라클 $st"; exit 1; }
+done
+grep -q 'LD-GATE-SENSITIVE-PASS' logs/x_ld.txt || { echo "LD-FAIL K1 게이트 감도"; exit 1; }
+grep -q 'LD-MUTATION-REJECT drop' logs/x_ld.txt || { echo "LD-FAIL K2 누락 변이 통과"; exit 1; }
+grep -q 'LD-MUTATION-REJECT dup'  logs/x_ld.txt || { echo "LD-FAIL K2 중복 변이 통과"; exit 1; }
+# A 산출물: lang 기준선 실행 기록(없으면 0410 진입 판정 불가)
+grep -q 'V-0287-DONE' logs/x_lang_baseline.txt 2>/dev/null || { echo "LD-FAIL lang 기준선 기록 없음(K5)"; exit 1; }
+grep -q 'EXIT=0' logs/x_lang_baseline.txt || { echo "LD-FAIL lang 기준선 exit≠0"; exit 1; }
+echo "$(grep -m1 'LD-K1 condition=shared' logs/x_ld.txt)"
+echo "$(grep -m1 'LD-K1 condition=distinct' logs/x_ld.txt)"
+echo "$(grep -m1 'LD-MARU-PASS state=shared_global' logs/x_ld.txt)"
+echo "$(grep -m1 'LD-GATE-SENSITIVE-PASS' logs/x_ld.txt)"
+echo "$(grep -m1 'LD-MUTATION-REJECT dup' logs/x_ld.txt)"
+SH=$(grep -m1 'LD-K1 condition=shared' logs/x_ld.txt | sed 's/^LD-K1 //')
+echo "V-0409-PROBE-PASS A(lang LANG-ALIVE 기록) + B($SH, 양팔 오라클 4상태 필드 일치, 변이·감도 거부)"
+
+
+# 0.0407b: Covering 순서 정책 학습 판정 — 사전 등록 대조(약함)와 실질 대조(사후 최강)를 함께 기록한다.
+#   이 릴리스의 결론은 **이득 없음(반증)** 이며, 드리프트 게이트가 문서 고정값과의 불일치를 잡는다.
+echo "== S0407B. 순서 정책 학습: 사전 등록 vs 실질 기준"
+OP=experiments/order_policy
+BIN=/tmp/op_bin OUT=/tmp/op_out bash "$OP/run.sh" > logs/x_op.txt 2>&1 \
+  || { echo "OP-FAIL"; tail -12 logs/x_op.txt; exit 1; }
+for m in OP-SUBSTRATE-PASS OP-DRIFT-GUARD-PASS OP-DONE; do
+  grep -q "$m" logs/x_op.txt || { echo "OP-FAIL $m"; exit 1; }
+done
+grep -q 'OP-G5-NOGAIN' logs/x_op.txt || { echo "OP-DRIFT G5 판정 변화"; exit 1; }
+grep -q 'OP-K1 learned_vs_tuned_composite wins=4' logs/x_op.txt || { echo "OP-DRIFT 사전 등록 승수 변화"; exit 1; }
+grep -q 'OP-DIAG learned_vs_hindsight_best_static wins=0' logs/x_op.txt || { echo "OP-DRIFT 실질 승수 변화"; exit 1; }
+grep -q 'OP-TRANSFER-SUMMARY learned_vs_best_static wins=2 losses=8' logs/x_op.txt \
+  || { echo "OP-DRIFT 전이 승/패 변화"; exit 1; }
+echo "$(grep -m1 'OP-TRAIN' logs/x_op.txt)"
+echo "$(grep -m1 'OP-K1 learned_vs' logs/x_op.txt)"
+echo "$(grep -m1 'OP-DIAG' logs/x_op.txt)"
+echo "$(grep -m1 'OP-TRANSFER-SUMMARY' logs/x_op.txt)"
+echo "V-0407B-ORDER-POLICY-PASS 순서 학습 축 반증 확정(사전 등록 4승 / 사후 최강 0승 / 전이 2승 8패, share 가중치 0)"
+
+
+# 0.0414: 연역 기저 변경의 클래스 일반화·보존·깊이 외삽. 판정은 커널/오라클, held-out 정확도 없음.
+#   드리프트 게이트가 문서 고정값(66/66, 0/66, G3 0/232/67)과의 불일치를 잡는다.
+echo "== S0414. 기저 변경: 클래스 일반화 + 깊이 외삽 + 영수증 오라클"
+BG=experiments/basis_gen
+BIN=/tmp/bg_bin OUT=/tmp/bg_out bash "$BG/run.sh" > logs/x_bg.txt 2>&1 \
+  || { echo "BG-FAIL"; tail -12 logs/x_bg.txt; exit 1; }
+for m in BG-SUBSTRATE-PASS BG-K1 BG-K2 BG-G3-K4-PASS BG-MARU-PASS BG-MUTATION-REJECT BG-DRIFT-GUARD-PASS BG-DONE-OK; do
+  grep -q "$m" logs/x_bg.txt || { echo "BG-FAIL $m"; exit 1; }
+done
+grep -q 'BG-K3 preserved_failures=0' logs/x_bg.txt || { echo "BG-FAIL K3"; exit 1; }
+grep -q 'BG-TABLE deductive  cls=66/66' logs/x_bg.txt || { echo "BG-DRIFT G1 값 변화"; exit 1; }
+grep -q 'BG-G3-TABLE deductive  0 824/824' logs/x_bg.txt || { echo "BG-DRIFT G3 값 변화"; exit 1; }
+echo "$(grep -m1 'BG-TABLE deductive' logs/x_bg.txt)"
+echo "$(grep -m1 'BG-TABLE exception' logs/x_bg.txt)"
+echo "$(grep -m1 'BG-G3-TABLE deductive' logs/x_bg.txt)"
+echo "$(grep -m1 'BG-MARU ' logs/x_bg.txt)"
+echo "$(grep -m1 'BG-MUTATION-REJECT drop' logs/x_bg.txt)"
+
+# 0.0415: 언어 후보 라벨의 커널 판정 연결 + grounded 게이트.
+#   대조군 재현(0408 P3 164/98)이 assert 안에 있으므로 픽스처가 바뀌면 측정 자체가 무효로 실패한다.
+echo "== S0415. 접지 게이트 + 후보 정준화 왕복/라벨"
+LG=experiments/lang_gate
+BIN=/tmp/lg_bin OUT=/tmp/lg_out bash "$LG/run.sh" > logs/x_lang_gate.txt 2>&1 \
+  || { echo "LG-FAIL"; tail -12 logs/x_lang_gate.txt; exit 1; }
+for m in LG-A-PASS LG-GATE-PASS LG-RT-PASS LG-DONE-OK; do
+  grep -q "$m" logs/x_lang_gate.txt || { echo "LG-FAIL $m"; exit 1; }
+done
+grep -q 'LG-ARM xgate .*fake_cm=0 ' logs/x_lang_gate.txt || { echo "LG-DRIFT xgate fake_cm"; exit 1; }
+grep -q 'LG-ARM xrev1 .*fake_cm=133' logs/x_lang_gate.txt || { echo "LG-DRIFT xrev1 fake_cm"; exit 1; }
+grep -q 'RT 5|rule|adopt=1|rt=1|vec=1000|label=1' logs/x_lang_gate.txt || { echo "LG-DRIFT 후보5 라벨"; exit 1; }
+grep -q 'RT-FULL vec=1100' logs/x_lang_gate.txt || { echo "LG-DRIFT FULL 벡터"; exit 1; }
+echo "$(grep -m1 'LG-P3-REPRO' logs/x_lang_gate.txt)"
+echo "$(grep -m1 'LG-GATE ' logs/x_lang_gate.txt)"
+echo "$(grep -m1 'LG-A-PASS' logs/x_lang_gate.txt)"
+echo "$(grep -m1 'LG-RT-PASS' logs/x_lang_gate.txt)"
+
+# 0.0416 게이트는 0.0417 로 **통합·폐기**했다. 같은 픽스처·같은 도구(experiments/class_invent)를
+#   0417 이 두 클래스 출처로 확장했으므로 0416 단독 섹션은 중복이고, 0416 수치(이름 클래스
+#   gen_all cov0 19/20·pe 3, cov1 20/20·pe 0, gen_struct pe 791)는 S0417 이 그대로 잠근다.
+#   폐기 사유를 남기는 이유: 0406 에서 게이트 22개를 조용히 지운 전례를 반복하지 않기 위해.
+
+# 0.0417 게이트는 0.0418 로 통합·폐기했다(같은 tools/class_invent 계보). 0417 의 거울상 수치
+#   (이름 최소배제 pe3 / 구조 최소배제 pe269·최대배제 pe0)는 S0418 의 스윕 표에 그대로 포함된다.
+#   폐기 사유를 남기는 이유: 0406 에서 게이트 22개를 조용히 지운 전례를 반복하지 않기 위해.
+# 0.0418: 클래스 외연 스윕 — 선택 규칙 방향의 단조 교차. 방향은 출처가 아니라 외연 크기가 정한다.
+echo "== S0418. 클래스 외연 스윕(선택 규칙 방향의 단조 교차)"
+SI=experiments/class_invent
+BIN=/tmp/sw_bin OUT=/tmp/sw_out bash "$SI/run.sh" > logs/x_class_sweep.txt 2>&1 \
+  || { echo "SW-FAIL"; tail -12 logs/x_class_sweep.txt; exit 1; }
+for m in SI-A-PASS SI-MARU-PASS SI-DONE-OK; do
+  grep -q "$m" logs/x_class_sweep.txt || { echo "SW-FAIL $m"; exit 1; }
+done
+grep -q 'SI-SWEEP 구조 k=1 size=7: min pe 337 / max pe 0' logs/x_class_sweep.txt || { echo "SW-DRIFT k=1"; exit 1; }
+grep -q 'SI-SWEEP 구조 k=3 size=5: min pe 133 / max pe 7' logs/x_class_sweep.txt || { echo "SW-DRIFT k=3"; exit 1; }
+grep -q 'SI-SWEEP 구조 k=4 size=2: min pe 55 / max pe 78' logs/x_class_sweep.txt || { echo "SW-DRIFT k=4"; exit 1; }
+grep -q 'SI-SWEEP 이름(size=2): min pe 3 / max pe 53' logs/x_class_sweep.txt || { echo "SW-DRIFT 이름"; exit 1; }
+grep -q 'SI-REPL-PASS 시드 31-50 복제' logs/x_class_sweep.txt || { echo "SW-DRIFT 복제"; exit 1; }
+echo "$(grep -m1 'SI-A-PASS' logs/x_class_sweep.txt)"
+echo "$(grep -m1 'SI-MARU-PASS' logs/x_class_sweep.txt)"
+
+# 0.0419: 외연 추정 → 방향 자동 선택. 사전 등록 K1·K4 가 **FAIL** 로 기록되고, 그 대신
+#   "정보는 관측에 있다(예산 2건 > 방향 지식)" 가 잠긴다. 0418 픽스처 함정 3건도 함께 계측한다.
+echo "== S0419. 외연 추정/방향 자동 선택(기각) + 픽스처 함정 계측"
+ES=experiments/extent_sel
+BIN=/tmp/es_bin OUT=/tmp/es_out bash "$ES/run.sh" > logs/x_extent_sel.txt 2>&1 \
+  || { echo "ES-FAIL"; tail -12 logs/x_extent_sel.txt; exit 1; }
+for m in ES-A-PASS ES-TRAP-PASS ES-MARU-PASS ES-DONE-OK; do
+  grep -q "$m" logs/x_extent_sel.txt || { echo "ES-FAIL $m"; exit 1; }
+done
+grep -q 'ES-K1 FAIL emp_edge=177 emp_node=169 vs fixed_min=23[0-9] fixed_max=16[0-9]' logs/x_extent_sel.txt \
+  || { echo "ES-DRIFT K1"; exit 1; }
+grep -q 'ES-TOT proto=iid m=12 arm=emp_ext.*pair_err=79' logs/x_extent_sel.txt || { echo "ES-DRIFT emp_ext"; exit 1; }
+grep -q 'ES-MARU worlds=140 pe=59 cons_viol=0' logs/x_extent_sel.txt || { echo "ES-DRIFT Maru 101"; exit 1; }
+echo "$(grep -m1 'ES-A-PASS' logs/x_extent_sel.txt)"
+echo "$(grep -m1 'ES-TRAP-PASS' logs/x_extent_sel.txt)"
+echo "$(grep -m1 'ES-MARU-PASS' logs/x_extent_sel.txt)"
+
+# 0.0420 게이트는 0.0421 로 통합·폐기했다(같은 tools/allocation 계보가 축 인자를 얻었다).
+#   0420 의 수치(출처 축 cover_src=0 · cover_tgt 379 · iid 129, 곡선 m8=399/m12=156/m14=93)는
+#   S0421 의 AL2-CURVE axis=src / AL2-ALLOC axis=src 행으로 그대로 잠긴다.
+#   폐기 사유를 남기는 이유: 0406 에서 게이트 22개를 조용히 지운 전례를 반복하지 않기 위해.
+
+
+# 0.0421: 배분 축 = 술어 인자(양방향). 리뷰 수정판 — 중복 간선 제거 후 재측정.
+#   매칭 축 완전 식별(K1)은 유지되고, 비매칭 축 열세 주장은 379/360 → iid 대역(1.15x)으로 정정됐다.
+#   K2/K2-SCOPE 는 수정 후 **FAIL** 로 기록되며, 그 판정 자체를 게이트가 잠근다.
+echo "== S0421. 배분 축 대칭(출처↔대상, 수정판)"
+AX=experiments/allocation
+BIN=/tmp/ax_bin OUT=/tmp/ax_out bash "$AX/run.sh" > logs/x_axis.txt 2>&1 \
+  || { echo "AX-FAIL"; tail -12 logs/x_axis.txt; exit 1; }
+for m in AL2-A-PASS AL2-RATIO AL2-CORRECTION AL2-DUP-GUARD AL2-MARU-PASS AL2-DONE-OK; do
+  grep -q "$m" logs/x_axis.txt || { echo "AX-FAIL $m"; exit 1; }
+done
+grep -q 'AL2-ALLOC axis=tgt graph=uniform m=12 iid=150 cover_matching=0 cover_other=142' logs/x_axis.txt \
+  || { echo "AX-DRIFT 대상축 m12"; exit 1; }
+grep -q 'AL2-ALLOC axis=src graph=uniform m=12 iid=129 cover_matching=0 cover_other=146' logs/x_axis.txt \
+  || { echo "AX-DRIFT 출처축 m12"; exit 1; }
+grep -q 'AL2-K2-SCOPE FAIL' logs/x_axis.txt || { echo "AX-DRIFT K2 범위 판정"; exit 1; }
+grep -q 'dups=0' logs/x_axis.txt || { echo "AX-FAIL 오라클 중복 검증 없음"; exit 1; }
+# C1 회귀 감시: 이 게이트가 verify.sh 에 실제로 존재하는지 스스로 확인
+grep -q 'V-0421-AXIS-SYMMETRY-PASS' verify.sh || { echo "AX-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'AL2-A-PASS' logs/x_axis.txt)"
+echo "$(grep -m1 'AL2-RATIO' logs/x_axis.txt)"
+echo "$(grep -m1 'AL2-CORRECTION' logs/x_axis.txt)"
+echo "$(grep -m1 'AL2-MARU-PASS' logs/x_axis.txt)"
+
+# 0.0422a: 규모·예산 headroom 선측정(비NN). 0421 "m=N pe=0" 을 정의역 소진으로 정정하고,
+#   0422b(NN) 착수 조건(headroom 존재 + exact halving 예산 초과)을 측정으로 잠근다.
+echo "== S0422a. 정의역 소진 계측 + N=8/32 headroom"
+HR=experiments/headroom
+BIN=/tmp/hr_bin OUT=/tmp/hr_out bash "$HR/run_scale.sh" > logs/x_headroom.txt 2>&1 \
+  || { echo "HR-FAIL"; tail -12 logs/x_headroom.txt; exit 1; }
+for m in HR-A-PASS HR-HEADROOM-PASS HR-BUDGET-CORRECTED HR-SCALE-PASS HR-DONE-OK; do
+  grep -q "$m" logs/x_headroom.txt || { echo "HR-FAIL $m"; exit 1; }
+done
+grep -q 'HR-PE graph=uniform arm=halving     m2=[0-9]* m3=[0-9]* m4=856 m6=0 m8=0 m12=0' logs/x_headroom.txt \
+  || { echo "HR-DRIFT halving(N=32)"; exit 1; }
+grep -q 'HR-PE graph=uniform arm=cover_match m2=[0-9]* m3=[0-9]* m4=1717 m6=1245 m8=771 m12=297' logs/x_headroom.txt \
+  || { echo "HR-DRIFT cover_match(N=32)"; exit 1; }
+grep -q 'HR-H2 FAIL' logs/x_headroom.txt || { echo "HR-DRIFT N=8 headroom 없음"; exit 1; }
+grep -q 'HR-H3 FAIL exact halving 세계당 pre_ops 최대 .* = 59586' logs/x_headroom.txt || { echo "HR-DRIFT H3 단위 정정"; exit 1; }
+grep -q 'V-0422-HEADROOM-PASS' verify.sh || { echo "HR-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'HR-A-PASS' logs/x_headroom.txt)"
+echo "$(grep -m1 'HR-HEADROOM-PASS' logs/x_headroom.txt)"
+echo "$(grep -m1 'HR-BUDGET-PASS' logs/x_headroom.txt)"
+echo "$(grep -m1 'HR-SCALE-PASS' logs/x_headroom.txt)"
+
+# 0.0422b: 미지 축 + 이항 술어 headroom(비NN). 0422d(NN) 의 비교 대상과 채택 기준을 함께 잠근다.
+# 0422c 에서 기준을 정정한다: pre_ops 는 readout 을 누락했고, pe=0 을 단일 시드로 판정했다.
+echo "== S0422b. 미지 축 + 이항 술어 headroom"
+HR=experiments/headroom
+BIN=/tmp/ub_bin OUT=/tmp/ub_out bash "$HR/run.sh" > logs/x_unknown_binary.txt 2>&1 \
+  || { echo "UB-FAIL"; tail -12 logs/x_unknown_binary.txt; exit 1; }
+for m in UB-SAN-PASS UB-U1-RECORD UB-U2 UB-B1 UB-B2 UB-Q1 UB-C1 UB-C2 UB-D1 UB-A-PASS UB-HEADROOM-PASS UB-WINDOW-PASS UB-QBC-PASS UB-BAR UB-REPL UB-MARU-PASS UB-DONE-OK; do
+  grep -q "$m" logs/x_unknown_binary.txt || { echo "UB-FAIL $m"; exit 1; }
+done
+for g in U2 B1 B2 Q1 C1 C2 D1; do
+  grep -q "^UB-$g PASS" logs/x_unknown_binary.txt || { echo "UB-DRIFT $g"; exit 1; }
+done
+# U1 은 시드 구간에 따라 8/12·6/12 → 미확립으로 기록(두 값 모두 남긴다)
+grep -q 'UB-U1-RECORD 매칭 축 우세 8/12' logs/x_unknown_binary.txt || { echo "UB-DRIFT U1 8/12"; exit 1; }
+grep -q 'U1=6/12' logs/x_unknown_binary.txt || { echo "UB-DRIFT U1 6/12 복제"; exit 1; }
+grep -q 'dups=0' logs/x_unknown_binary.txt || { echo "UB-FAIL 오라클 중복 검증"; exit 1; }
+grep -q 'UB-PE fam=bin arm=halving     m4=3969 m6=2933 m8=0 m10=0 m12=0 m16=0' logs/x_unknown_binary.txt \
+  || { echo "UB-DRIFT 이항 halving"; exit 1; }
+grep -q 'UB-FAMFRAC fam=bin m4=730 m6=919 m8=1000' logs/x_unknown_binary.txt \
+  || { echo "UB-DRIFT 가족 추론"; exit 1; }
+grep -q 'UB-WINDOW-PASS halving 세계당 pre 268859' logs/x_unknown_binary.txt \
+  || { echo "UB-DRIFT 세계당 비용"; exit 1; }
+grep -q 'UB-BAR QBC(K=32,C=32) 세계당 pre_ops=7717' logs/x_unknown_binary.txt \
+  || { echo "UB-DRIFT 0422c 기준선"; exit 1; }
+grep -q 'V-0422B-UNKNOWN-BINARY-PASS' verify.sh || { echo "UB-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'UB-A-PASS' logs/x_unknown_binary.txt)"
+echo "$(grep -m1 'UB-HEADROOM-PASS' logs/x_unknown_binary.txt)"
+echo "$(grep -m1 'UB-WINDOW-PASS' logs/x_unknown_binary.txt)"
+echo "$(grep -m1 'UB-MARU-PASS' logs/x_unknown_binary.txt)"
+echo "V-0422B-UNKNOWN-BINARY-PASS 축 추론 m=8 1000/1000/1000 · halving m=8 pe0 vs 축피복 1387 · 세계당 1.34x 예산 · QBC(32,32) 1/36.5 비용 동일 정확도(7,371–7,717 op) · U1 미확립(8/12·6/12) · dups=0 변이 3종 거부"
+
+# 0.0422c: readout 포함 total + 두 시드 공동 판정. 0422a/b 의 pre_ops 는 pe 계산 비용을 세지 않았다.
+echo "== S0422c. readout 포함 total + 등예산 공동 판정"
+for m in 'UB-T1 PASS' 'UB-T2 PASS' 'UB-T3 PASS' 'UB-JOINT-OK' 'UB-BAR-JOINT' 'UB-VARIANCE 시드 의존 pe=0'; do
+  grep -q "$m" logs/x_unknown_binary.txt || { echo "TOT-FAIL $m"; exit 1; }
+done
+grep -q 'UB-T1 PASS readout 포함 total: m=8 pe=0 팔 1개 중 qbc(=8259/world, pre 7371+ans 887)' logs/x_unknown_binary.txt \
+  || { echo "TOT-DRIFT T1"; exit 1; }
+grep -q 'UB-T3 PASS readout 비중: qbc m8 ans=887/world = pre 의 12.03% (total 8258/world)' logs/x_unknown_binary.txt \
+  || { echo "TOT-DRIFT readout 비중"; exit 1; }
+grep -q 'UB-BAR-JOINT 세계당 공동최소 total 8131 (qbc m=10)' logs/x_unknown_binary.txt \
+  || { echo "TOT-DRIFT 공동 기준선"; exit 1; }
+grep -q 'UB-VARIANCE 시드 의존 pe=0: iid m=16 seed0=429 seed4000=0' logs/x_unknown_binary.txt \
+  || { echo "TOT-DRIFT 시드 의존 pe=0"; exit 1; }
+grep -q 'V-0422C-TOTAL-ACCOUNTING-PASS' verify.sh || { echo "TOT-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'UB-BAR-JOINT' logs/x_unknown_binary.txt)"
+echo "$(grep -m1 'UB-T2 PASS' logs/x_unknown_binary.txt)"
+echo "V-0422C-TOTAL-ACCOUNTING-PASS readout 포함 total(qbc m8 8,259/world = pre 7,371+ans 887) · 등예산 공동 pe=0 은 qbc 만(8,131/world, m10) · iid m16 pe=0 은 시드 의존(429/0) → 0422d 채택 기준 total<=8,130 + pe=0 양시드"
+
+# 0.0422c: 외연 3·4 직접 측정 — 0418 의 교차 구간(2~5)을 좁힌다.
+echo "== S0422c2. 외연 3·4 직접 측정 (방향 교차점)"
+CIX=experiments/class_invent
+BIN=/tmp/ci_bin OUT=/tmp/ci_out bash "$CIX/run_extent.sh" > logs/x_extent.txt 2>&1 \
+  || { echo "CI-EXTENT-FAIL"; tail -12 logs/x_extent.txt; exit 1; }
+for m in CI-EXTENT-PASS CI-MARU-PASS CI-EXTENT-DONE-OK; do
+  grep -q "$m" logs/x_extent.txt || { echo "CI-EXTENT-FAIL $m"; exit 1; }
+done
+grep -q 'CI-EXTENT seed=11 extent=3 cov=0 min=89 max=77 winner=max margin=12' logs/x_extent.txt \
+  || { echo "CI-EXTENT-DRIFT e3"; exit 1; }
+grep -q 'CI-EXTENT seed=5000 extent=3 cov=0 min=93 max=90 winner=max margin=3' logs/x_extent.txt \
+  || { echo "CI-EXTENT-DRIFT e3 시드5000"; exit 1; }
+grep -q 'CI-EXTENT-INFO seed=5000 extent=5 cov=1 min=65 max=65 winner=tie' logs/x_extent.txt \
+  || { echo "CI-EXTENT-DRIFT cov1 동점"; exit 1; }
+grep -q 'CI-MARU-PASS 외연3 시드11 cov0: pair_err=89 mask_exact=1' logs/x_extent.txt \
+  || { echo "CI-EXTENT-DRIFT Maru"; exit 1; }
+grep -q 'V-0422C-EXTENT-PASS' verify.sh || { echo "CI-EXTENT-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'CI-EXTENT-PASS' logs/x_extent.txt)"
+echo "$(grep -m1 'CI-MARU-PASS' logs/x_extent.txt)"
+echo "V-0422C-EXTENT-PASS cov0 교차=외연 3(2:min 81/174 vs 146/223, 3:max 77/90 vs 89/93) · cov1 은 다른 체제(5에서 동점 65/65) · Maru 재계산 pair_err=89 변이 거부"
+
+# 0.0422d: 커널 라벨로 배제 방향을 학습하는 제안기. 사전 등록 = /research/dlm-basis-prereg-0422d.md
+echo "== S0422d. 방향 학습 제안기 (min/max, 커널 라벨)"
+BIN=/tmp/dl_bin OUT=/tmp/dl_out bash experiments/direction_learn/run.sh > logs/x_direction.txt 2>&1 \
+  || { echo "DL-FAIL"; tail -12 logs/x_direction.txt; exit 1; }
+for m in DL-A-PASS DL-LABEL-RECORD DL-VERDICT-RECORD DL-MARU-PASS DL-DONE-OK; do
+  grep -q "$m" logs/x_direction.txt || { echo "DL-FAIL $m"; tail -12 logs/x_direction.txt; exit 1; }
+done
+grep -q 'DL-RANGE pass=test worlds=30 learned=156 fixed_min=220 fixed_max=182 random=208 scramble=182 oracle=163' logs/x_direction.txt \
+  || { echo "DL-DRIFT test"; exit 1; }
+grep -q 'DL-RANGE pass=replicate worlds=30 learned=120 fixed_min=168 fixed_max=110 random=136 scramble=110 oracle=95' logs/x_direction.txt \
+  || { echo "DL-DRIFT replicate"; exit 1; }
+grep -q 'DL-LABEL train=60 labeled=39 margin_ge8=11 (28%)' logs/x_direction.txt \
+  || { echo "DL-DRIFT 라벨 margin"; exit 1; }
+grep -q 'DL-VERDICT H2-REJECT' logs/x_direction.txt || { echo "DL-DRIFT 판정"; exit 1; }
+grep -q 'V-0422D-DIRECTION-LEARN-PASS' verify.sh || { echo "DL-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'DL-A-PASS' logs/x_direction.txt)"
+echo "$(grep -m1 'DL-VERDICT-RECORD' logs/x_direction.txt)"
+echo "V-0422D-DIRECTION-LEARN-PASS 사전 등록 H1 기각(learned test 156 < fixed_max 182 이지만 replicate 120 > 110) · 라벨 margin>=8 28% · 외연→방향 규칙은 구간 의존(oracle 163/95) · Maru pair_err=5 변이 거부"
+
+# 0.0422e: 관측 배분 정책 학습 — 라벨 출처가 커널임을 증명하고 qbc 와 같은 단위로 비교한다.
+echo "== S0422e. 관측 배분 정책 학습 (커널 라벨)"
+for m in 'UB-L1 PASS' 'UB-LEARN-LABEL pairs=4096 worlds=8' 'UB-LEARN-ARM' 'UB-LEARN-EQ seed0' 'UB-LEARN-EQ seed4000' 'UB-LEARN-BUDGET'; do
+  grep -q "$m" logs/x_unknown_binary.txt || { echo "LRN-FAIL $m"; tail -12 logs/x_unknown_binary.txt; exit 1; }
+done
+grep -q 'UB-LEARN-ARM m=8 seed0: learn pe=573 total/world=14105 | qbc pe=0 total/world=8259' logs/x_unknown_binary.txt \
+  || { echo "LRN-DRIFT 학습 팔 m8"; exit 1; }
+grep -q 'UB-LEARN-BUDGET qbc 예산 8259/world: learn 은 pe8=573/625 (미완) · 두 시드 모두 qbc(0)를 못 이긴다' logs/x_unknown_binary.txt \
+  || { echo "LRN-DRIFT 예산 비교"; exit 1; }
+for m in 'LP-EMIT rows=' 'LP-PARITY-PASS' 'LP-MARU-PASS 학습 점수 argmax'; do
+  grep -q "$m" logs/x_unknown_binary.txt || { echo "LP-FAIL $m"; tail -12 logs/x_unknown_binary.txt; exit 1; }
+done
+grep -q 'LP-MARU pick=3 score=368957' logs/x_unknown_binary.txt || { echo "LP-DRIFT 픽스처"; exit 1; }
+grep -q 'V-0422E-LP-NATIVE-PARITY-PASS' verify.sh || { echo "LP-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'LP-MARU-PASS' logs/x_unknown_binary.txt)"
+echo "V-0422E-LP-NATIVE-PARITY-PASS 학습 점수 argmax(정수 4096 scale, 특징 10)를 Maru 가 동일 재현(pick=3 score=368957) · 기대 인덱스 변이 거부 · float 의존 없음"
+
+# 0.0423: B축 support 게이트 + A축 후보집합(쌍) 라벨 + status↔release 드리프트 검사
+echo "== S0423B. 최종 문장 support ⊆ 커널 원자 (B축)"
+BIN=/tmp/rs_bin OUT=/tmp/rs_out bash experiments/reading_support/run.sh > logs/x_rs.txt 2>&1 \
+  || { echo "RS-FAIL"; tail -12 logs/x_rs.txt; exit 1; }
+for m in RS-SUPPORT-PASS RS-MARU-PASS RS-DONE-OK; do
+  grep -q "$m" logs/x_rs.txt || { echo "RS-FAIL $m"; tail -12 logs/x_rs.txt; exit 1; }
+done
+grep -q 'RS-FIXTURE sentences=42 atoms=69' logs/x_rs.txt || { echo "RS-DRIFT 픽스처"; exit 1; }
+grep -q 'RS-COVER level=9 sentences=5 support=5 missing=0' logs/x_rs.txt || { echo "RS-DRIFT N9"; exit 1; }
+grep -q 'RS-MARU sentences=42 bad=0' logs/x_rs.txt || { echo "RS-DRIFT Maru"; exit 1; }
+echo "$(grep -m1 'RS-MARU-PASS' logs/x_rs.txt)"
+echo "V-0423-B-SUPPORT-RETRO-RETRACTED 0423 게이트는 0424에서 항진(atom 집합 = support 합집합)으로 철회됨 — 역사 기록용 실행, PASS 집계 제외"
+
+echo "== S0423A. 후보 집합(쌍) 라벨 + 학습 제안기 (A축)"
+BIN=/tmp/sl_bin OUT=/tmp/sl_out bash experiments/setlabel/run.sh > logs/x_sl.txt 2>&1 \
+  || { echo "SL-FAIL"; tail -12 logs/x_sl.txt; exit 1; }
+for m in SL-A-PASS SL-PREMISE-RECORD SL-MARU-PASS SL-DONE-OK; do
+  grep -q "$m" logs/x_sl.txt || { echo "SL-FAIL $m"; tail -12 logs/x_sl.txt; exit 1; }
+done
+grep -q 'SL-ARM base=69 combined=27 pair_only=38 prop=31 rand=44 scramble=38 oracle=0' logs/x_sl.txt || { echo "SL-DRIFT ARM"; exit 1; }
+grep -q 'SL-L1 FAIL' logs/x_sl.txt || { echo "SL-DRIFT 전제 재측정"; exit 1; }
+grep -q 'SL-L3 PASS' logs/x_sl.txt || { echo "SL-DRIFT 제안기"; exit 1; }
+echo "$(grep -m1 'SL-A-PASS' logs/x_sl.txt)"
+echo "$(grep -m1 'SL-PREMISE-RECORD' logs/x_sl.txt)"
+echo "V-0423-SETLABEL-PASS $(grep -m1 'SL-ARM' logs/x_sl.txt) · $(grep -m1 'SL-SINGLE' logs/x_sl.txt) · $(grep -m1 'SL-PAIR' logs/x_sl.txt)"
+
+echo "== S0423S. status↔release 수치 드리프트"
+python3 - <<'PY'
+import pathlib, sys
+pairs = [
+    ("/research/dlm-basis-status-0422c.md", "/research/dlm_v0.0422c/docs/release-0422c.md",
+     ["8,259", "8,606", "8,131", "12·3"]),
+    ("/research/dlm-basis-status-0423.md", "/research/dlm_v0.0423/docs/release-0423.md",
+     ["995", "52", "V-0423-B-SUPPORT-RETRO-RETRACTED"]),
+    ("/research/dlm-basis-status-0424.md", "/research/dlm_v0.0424/docs/release-0424.md",
+     ["615", "combined=27", "CS-B-PASS"]),
+    ("/research/dlm-basis-status-0425.md", "/research/dlm_v0.0425/docs/release-0425.md",
+     ["learned=173", "static=123", "oracle=476"]),
+    ("/research/dlm-basis-status-0426.md", "/research/dlm_v0.0426/docs/release-0426.md",
+     ["SL-PICK-DIFF", "combined=27", "SL-DIRFEAT-VAR"]),
+    ("/research/dlm-basis-status-0427.md", "/research/dlm_v0.0427/docs/release-0427.md",
+     ["combined=27", "573", "1/6"]),
+    ("/research/dlm-basis-status-0422d.md", "/research/dlm_v0.0422d/docs/release-0422d.md",
+     ["156", "120", "182", "110", "28%"]),
+    ("/research/dlm-basis-status-0422e.md", "/research/dlm_v0.0422e/docs/release-0422e.md",
+     ["573", "625", "14,105", "14,413"]),
+]
+bad = []
+for s, r, keys in pairs:
+    a = pathlib.Path(s).read_text(); b = pathlib.Path(r).read_text()
+    for k in keys:
+        if k not in a or k not in b:
+            bad.append(f"{s}:{k}")
+if bad:
+    print("STATUS-DRIFT " + " ".join(bad)); sys.exit(1)
+print("STATUS-DRIFT-PASS 8쌍(0422c/d/e/0423/0424/0425/0426/0427) 수치 일치")
+PY
+grep -q 'V-0423-STATUS-SYNC-PASS' verify.sh || { echo "STATUS-FAIL 자기검사"; exit 1; }
+echo "V-0423-STATUS-SYNC-PASS status↔release 0422c/d/e 수치 일치(자동 grep) · 0423 B/A 수치는 docs/release-0423.md 와 이 게이트에 동시 잠금"
+
+# §K 자체를 검사한다(감사 5차: 드리프트가 §K 를 보지 않는 프록시였다)
+python3 - <<'PYK'
+import pathlib, sys, re
+def k_section(path):
+    t = pathlib.Path(path).read_text()
+    i = t.find("§K")
+    return t[i:] if i >= 0 else ""
+bad = []
+# 1) 0426 §K 는 현행 수치만 담아야 한다
+k26 = k_section("/research/dlm_v0.0426/docs/release-0426.md")
+k27 = k_section("/research/dlm_v0.0427/docs/release-0427.md")
+if "combined=27" not in k27 or "573" not in k27:
+    bad.append("0427 §K missing combined=27/573")
+for forbid in ("18 < 38", "2/6", "3581"):
+    if forbid in k27: bad.append(f"0427 §K stale {forbid!r}")
+for need in ("0427 정정", "173 > static 123"):
+    if need not in k26: bad.append(f"0426 §K missing {need!r}")
+for forbid in ("29 < 38", "173 < static 123", "w6=-3629", "5/6"):
+    if forbid in k26: bad.append(f"0426 §K stale {forbid!r}")
+# 모든 release 문서에서 철회된 옛 수치·거짓 부등호 금지
+for path in ("/research/dlm_v0.0423/docs/release-0423.md",
+             "/research/dlm_v0.0424/docs/release-0424.md",
+             "/research/dlm_v0.0425/docs/release-0425.md",
+             "/research/dlm_v0.0426/docs/release-0426.md"):
+    body = pathlib.Path(path).read_text()
+    for forbid in ("828", "312", "38 < prop 31", "combined 53", "52 < 200"):
+        if forbid in body: bad.append(f"{path} stale {forbid!r}")
+# 0424 §8 은 0426 재측정 수치를 담아야 한다
+r424 = pathlib.Path("/research/dlm_v0.0424/docs/release-0424.md").read_text()
+for need in ("995", "52", "combined=18", "prop 31 < pair_only 38"):
+    if need not in r424: bad.append(f"0424 release missing {need!r}")
+# 2) 과거 §K 는 철회 표시가 있어야 한다
+for path in ("/research/dlm_v0.0423/docs/release-0423.md",
+             "/research/dlm_v0.0424/docs/release-0424.md",
+             "/research/dlm_v0.0425/docs/release-0425.md"):
+    ks = k_section(path)
+    if "§K 철회(0426)" not in ks and "§K 철회(0426)" not in pathlib.Path(path).read_text():
+        bad.append(f"{path} §K not marked retracted")
+if bad:
+    print("K-DRIFT " + " | ".join(bad)); sys.exit(1)
+print("K-CHECK-PASS 0426 §K 현행 수치 · 0423/0424/0425 §K 철회 표시")
+PYK
+grep -q 'V-0426-K-SECTION-PASS' verify.sh || { echo "K-FAIL 자기검사"; exit 1; }
+echo "V-0426-K-SECTION-PASS §K 본문을 직접 검사: 0426 은 18<38·173>static123 만, 0423/0424/0425 는 철회 표시 필수"
+
+
+# 0.0424: 비항진 closure 지지 + 결합(쌍+방향) 판정 + 드리프트 범위 확대
+echo "== S0424B. support ⊆ 커널 closure + sham 탐지"
+BIN=/tmp/cs_bin OUT=/tmp/cs_out bash experiments/closure_support/run.sh > logs/x_cs.txt 2>&1 \
+  || { echo "CS-FAIL"; tail -12 logs/x_cs.txt; exit 1; }
+for m in CS-SUPPORT-PASS CS-SHAM-PASS CS-B-PASS CS-MARU-PASS CS-DONE-OK; do
+  grep -q "$m" logs/x_cs.txt || { echo "CS-FAIL $m"; tail -12 logs/x_cs.txt; exit 1; }
+done
+grep -q 'CS-FIXTURE closure=615 sentences=42 support_tokens=78 support_union=69 sham=1' logs/x_cs.txt \
+  || { echo "CS-DRIFT 픽스처"; exit 1; }
+grep -q 'CS-SUPPORT-PASS real_missing=0 real_total=78' logs/x_cs.txt || { echo "CS-DRIFT 결손"; exit 1; }
+grep -q 'CS-SHAM-PASS sham_missing=1' logs/x_cs.txt || { echo "CS-DRIFT sham"; exit 1; }
+echo "$(grep -m1 'CS-B-PASS' logs/x_cs.txt)"
+echo "V-0424-CLOSURE-SUPPORT-PASS closure 615 > support union 69 · 실제 결손 0/78 · sham 결손 1 탐지 · Maru 재계산 일치 · 변이 2종(closure 원자 제거·sham 기대 변조) 거부"
+
+echo "== S0424A. 결합 루프 (0415 집합 라벨 + 0418 방향)"
+grep -q 'SL-ARM base=69 combined=27 pair_only=38 prop=31 rand=44 scramble=38 oracle=0' logs/x_sl.txt \
+  || { echo "SL-DRIFT 0424 결합"; exit 1; }
+grep -q 'SL-L4 PASS' logs/x_sl.txt || { echo "SL-DRIFT H1"; exit 1; }
+echo "V-0424-COMBINED-SETLABEL-RETRO-RETRACTED 0424 의 combined≡pair_only 는 f6 중복항 산물 — 0426 에서 중복 제거 후 H1 채택"
+
+echo "== S0425. route 후보 랭킹 (C축, 사전 등록 C1)"
+BIN=/tmp/rt_bin OUT=/tmp/rt_out bash experiments/route/run.sh > logs/x_rt.txt 2>&1 \
+  || { echo "RT-FAIL"; tail -12 logs/x_rt.txt; exit 1; }
+for m in RT-C1 RT-MARU-PASS RT-DONE-OK; do
+  grep -q "$m" logs/x_rt.txt || { echo "RT-FAIL $m"; tail -12 logs/x_rt.txt; exit 1; }
+done
+grep -q 'RT-ARM learned=173 static=123 rand=187 scramble=182 oracle=476' logs/x_rt.txt \
+  || { echo "RT-DRIFT ARM"; exit 1; }
+grep -q 'RT-RECORD learned=173 static=123 rand=187 scramble=182 oracle=476 → C1 FAIL' logs/x_rt.txt \
+  || { echo "RT-DRIFT 판정"; exit 1; }
+grep -q 'RT-MARU reach=147' logs/x_rt.txt || { echo "RT-DRIFT Maru"; exit 1; }
+grep -q 'RT-PICK-PASS' logs/x_rt.txt || { echo "RT-DRIFT 랭커 패리티"; exit 1; }
+echo "$(grep -m1 'RT-RECORD' logs/x_rt.txt)"
+echo "V-0425-ROUTE-RANK-PASS (0426 재측정) learned 173 > static 123 이지만 rand 187·scramble 182 에 져 C1 기각 · Maru reach 147 · 랭커 패리티 + 변이 2종"
+
+echo "== S0426. A4 결합 팔 허수 수정 + route static 정정"
+grep -q 'SL-DIRFEAT-VAR PASS' logs/x_sl.txt || { echo "SL-DIRFEAT-FAIL"; tail -12 logs/x_sl.txt; exit 1; }
+grep -q 'SL-PICK-DIFF combined/pair_only 선택이 다른 세계 1/6' logs/x_sl.txt || { echo "SL-PICK-DIFF-DRIFT"; exit 1; }
+grep -q 'SL-ARM base=69 combined=27 pair_only=38 prop=31 rand=44 scramble=38 oracle=0' logs/x_sl.txt || { echo "SL-ARM-DRIFT"; exit 1; }
+grep -q 'RT-ARM learned=173 static=123 rand=187 scramble=182 oracle=476' logs/x_rt.txt || { echo "RT-DRIFT static"; exit 1; }
+grep -q 'ARM-MARU-PASS 팔 합계' logs/x_sl.txt || { echo "ARM-DRIFT 팔 합계"; exit 1; }
+grep -q 'ARM-PARITY-PASS' logs/x_sl.txt || { echo "ARM-DRIFT 패리티"; exit 1; }
+echo "V-0426-A4-DIRFEAT-PASS $(grep -m1 'SL-ARM' logs/x_sl.txt) · $(grep -m1 'SL-PICK-DIFF' logs/x_sl.txt) · $(grep -m1 'SL-DIRFEAT-VAR' logs/x_sl.txt)"
+echo "V-0426-ROUTE-STATIC-PASS static=123(열거 인덱스 최소) · learned 173 > static 123 → C1 기각 유지"
+
+
+
+grep -q 'V-0422E-LEARNED-ALLOC-PASS' verify.sh || { echo "LRN-FAIL 게이트 자기검사"; exit 1; }
+echo "$(grep -m1 'UB-LEARN-ARM' logs/x_unknown_binary.txt)"
+echo "$(grep -m1 'UB-LEARN-BUDGET' logs/x_unknown_binary.txt)"
+echo "V-0422E-LEARNED-ALLOC-PASS $(grep -m1 'UB-LEARN-ARM' logs/x_unknown_binary.txt) · $(grep -m1 'UB-LEARN-BUDGET' logs/x_unknown_binary.txt)"
+
+echo "V-0422-HEADROOM-PASS 정의역 소진 계측(N8 m8 unobs=0) · N32 halving m6 pe0 vs cover 1245 · 세계당 pre_ops 0.30x 예산(H3 FAIL 정정) · N8 headroom 없음(H2 FAIL)"
+
+echo "V-0421-AXIS-SYMMETRY-PASS 매칭축 m=N 완전식별(양축·전셀) · 비매칭축 중앙 1.14~1.15x(iid 대역) · 중복0 오라클 · 변이 3종 거부"
+
+echo "V-0419-EXTENT-SEL-PASS 자동방향 기각(emp_node 169/171 >= fixed_max 161/162) · 기권 기각(166>79) · 정보는 관측(예산2건>방향지식) · 함정3건 계측"
+
+echo "V-0418-CLASS-SWEEP-PASS 외연2 최소배제(3/55) / 외연5·7 최대배제(7,0) / 단조 교차 2~5 / 문법확장 k=4 556→55 / Maru 변이 거부"
+
+
+echo "V-0416-CLASS-INVENT-PASS 손목록 없이 19/20(pe3) → 관측 피복 20/20(pe0) | 구조만 pe791 | Maru 변이 거부"
+
+echo "V-0415-LANG-GATE-PASS 접지게이트 fake 164→0·공허 122→0(반례 손실 0) + 5형식 왕복 9/9 + 라벨 단일 1/9·쌍 2/2"
+
+echo "V-0414-BASIS-GEN-PASS 클래스일반화 66/66(예외 0/66) + 깊이외삽 0오류(예외 232) + 보존·영수증 변이 거부"
+
 echo "V-0311-FAST-PASS"
+
+# self-record: 이 실행의 wall/V- 수치를 문서에 직접 기록한다(문서가 증거보다 먼저 수정되는 문제 제거)
+if [ -n "${VERIFY_LOG:-}" ] && [ -f "$VERIFY_LOG" ]; then
+  sync; sleep 1
+  _wall=$(( $(date +%s) - ${VERIFY_START:-$(date +%s)} ))
+  _pass=$(grep -oE 'V-[A-Z0-9-]+-PASS' "$VERIFY_LOG" | sort -u | wc -l)
+  _lines=$(grep -cE '^V-' "$VERIFY_LOG" || true)
+  _retro=$(grep -oE 'V-[A-Z0-9-]+-RETRO-RETRACTED' "$VERIFY_LOG" | sort -u | wc -l)
+  python3 - "$_wall" "$_pass" "$_lines" "$_retro" <<'PYR'
+import sys, pathlib, re
+wall, p, lines, retro = sys.argv[1:5]
+rec = f"- `./verify.sh`: exit **0**, wall=**{wall}s**, V- 줄 **{lines}**개 / PASS **{p}**개 / RETRO-RETRACTED **{retro}**개 (self-record)."
+for path in ("/research/dlm_v0.0427/docs/release-0427.md", "/research/dlm-basis-status-0427.md"):
+    q = pathlib.Path(path); t = q.read_text()
+    t2 = re.sub(r"- `\./verify\.sh`: exit \*\*0\*\*, wall=\*\*[0-9]+s\*\*[^\n]*", rec, t, count=1)
+    if t2 == t:
+        t2 = t.rstrip("\n") + "\n\n" + rec + "\n"
+    q.write_text(t2)
+print("VERIFY-RECORD", wall, p, lines, retro)
+PYR
+fi

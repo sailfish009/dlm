@@ -1,0 +1,6 @@
+P2 baseline chain=127.2 tree=98.2 grid=161.3 randdag=120.2
+P2 arm=A | chain 119.6 (6.0%,acc=100%) | tree 102.5 (-4.4%,acc=100%) | grid 158.3 (1.8%,acc=100%) | randdag 104.2 (13.3%,acc=100%)
+P2 arm=B | chain 53.8 (57.7%,acc=100%) | tree 94.7 (3.6%,acc=100%) | grid 117.9 (26.9%,acc=100%) | randdag 57.1 (52.5%,acc=100%)
+P2 arm=C | chain 119.6 (6.0%,acc=100%) | tree 102.5 (-4.4%,acc=100%) | grid 158.3 (1.8%,acc=100%) | randdag 104.2 (13.3%,acc=100%)
+P2-CAPBOUND n=0 (<=DMAX 캡이 물린 질의 수; 0 이면 캡 미개입)
+P2-SUMMARY

@@ -1,0 +1,5 @@
+DIAG chain goals=94 2hop_hit=0.207 edge_hit=0.145 cv=0.256 splits=4.9 corr_rank_cost=0.025
+DIAG tree goals=17 2hop_hit=0.076 edge_hit=0.083 cv=0.475 splits=2.4 corr_rank_cost=-0.195
+DIAG grid goals=105 2hop_hit=0.113 edge_hit=0.124 cv=0.185 splits=5.1 corr_rank_cost=0.028
+DIAG randdag goals=72 2hop_hit=0.201 edge_hit=0.155 cv=0.232 splits=2.9 corr_rank_cost=0.059
+DIAG-SUMMARY

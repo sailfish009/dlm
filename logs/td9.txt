@@ -7,4 +7,4 @@ TD9 C2 continuous verifier_calls=1 hit=(8, 9)
 TD9 C2 beam verifier_calls=26 hit=(8,)
 TD9 C2 transfer brute=1 cont=1 beam=1
 TD9 C2 verdict=MERGE (cont_calls=1 beam_calls=26 cont_depth=2 cont_transfer=1 brute_first_hit_depth=1)
-TD9-SUMMARY labels=0 C1_consistent=0 space=156955 brute_checked=9 cont_calls=1 beam_calls=26 verdict=MERGE wall=2.0s
+TD9-SUMMARY labels=0 C1_consistent=0 space=156955 brute_checked=9 cont_calls=1 beam_calls=26 verdict=MERGE wall=2.1s

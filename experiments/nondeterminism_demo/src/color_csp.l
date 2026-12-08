@@ -1,0 +1,11 @@
+;; 3-coloring: 명시적 비결정 탐색 (symbolic.l), 모든 해 열거
+(define-function mkdom (i k acc)
+  (if (= i 6) acc (mkdom (+ i 1) k (cons (list i (if (= k 2) (list 0 1) (list 0 1 2))) acc))))
+(define cons3 (list (list 'neq 0 1) (list 'neq 1 2) (list 'neq 2 0) (list 'neq 3 4) (list 'neq 1 3)))
+(let ((r (symbolic-solutions (mkdom 0 3 ()) cons3 100000)))
+  (print "3color status=" (symbolic-nth r 1) " sols=" (symbolic-length (symbolic-nth r 2))
+         " nodes=" (symbolic-nth r 3) " checks=" (symbolic-nth r 4) " pruned=" (symbolic-nth r 5) "\n"))
+(let ((r (symbolic-solutions (mkdom 0 2 ()) cons3 100000)))
+  (print "2color status=" (symbolic-nth r 1) " sols=" (symbolic-length (symbolic-nth r 2))
+         " nodes=" (symbolic-nth r 3) " checks=" (symbolic-nth r 4) " pruned=" (symbolic-nth r 5) "\n"))
+(define *done* 0)

@@ -821,4 +821,99 @@
        (equal (nl-kind (nl-parse "a dataset")) 'nl-unknown)
        (equal (nl-kind (nl-parse "a zorblax is a flimflam")) 'nl-fact)))
 
+;;; Shen-derived built-ins (0.0404): pattern.l + signature.l
+(check "pat protocol: ok/no-match/invalid/exhausted distinguished"
+  (and (equal (pat-match 'X 42) '(ok ((X . 42))))
+       (equal (pat-match '(X X) '(4 5)) '(no-match))
+       (equal (pat-match '(X X) '(4 4)) '(ok ((X . 4))))
+       (equal (pat-match '() '()) '(ok ()))
+       (equal (pat-match '(quote) 1) '(invalid quote-pattern))
+       (equal (pat-match/budget '(X . Y) '(1 2 3) 1) '(exhausted))))
+(check "pat dotted tail and wildcard"
+  (and (equal (pat-match '(X . Y) '(1 2 3)) '(ok ((Y 2 3) (X . 1))))
+       (equal (pat-match '(_ 2) '(9 2)) '(ok ()))
+       (equal (pat-match '(X Y) '(1 2 3)) '(no-match))))
+(define-rules shen-id
+  ((X X) -> true)
+  ((_ _) -> false))
+(define-rules shen-gter
+  ((X Y) where (> X Y) -> X)
+  ((X Y) where (> Y X) -> Y)
+  ((_ _) -> 'unknown))
+(define-rules shen-total
+  ((()) -> 0)
+  (((X . Y)) -> (let ((r (shen-total Y)))
+                  (if (and (pair? r) (equal (car r) 'no-match)) r (+ X r)))))
+(define-rules shen-triples
+  ((()) -> ())
+  (((W X Y . Z)) -> (cons (list W X Y) (shen-triples Z))))
+(check "define-rules: repeated vars, guards, recursion, tagged total failure"
+  (and (shen-id 4 4) (not (shen-id 4 5))
+       (= (shen-gter 4 5) 5) (= (shen-gter 14 5) 14)
+       (equal (shen-gter 14 14) 'unknown)
+       (= (shen-total '(12 45 28)) 85)
+       (equal (shen-total '(1 . 2)) '(no-match shen-total (2)))
+       (equal (shen-triples '(1 2 3 4 5 6)) '((1 2 3) (4 5 6)))
+       (equal (match-case 7 (0 -> 'zero)) '(no-match))
+       (equal (match-case 7 (0 -> 'zero) (X where (> X 0) -> 'pos)) 'pos)))
+(check "signature: validation and registration"
+  (and (sig-valid? '(--> (list A) (list (list A))))
+       (not (sig-valid? '(--> number)))
+       (equal (signature shen-swap (--> (pair A B) (pair B A))) '(ok))
+       (equal (sig-of 'shen-swap) '(fn ((pair A B)) (pair B A)))
+       (equal (signature shen-badsig (--> number)) '(invalid signature (--> number)))))
+(check "signature: static inference ok and mismatch"
+  (and (equal (sig-check '(+ 1 2) () 'number) '(ok number))
+       (equal (sig-check '(+ 1 "x") () 'number) '(mismatch number string))
+       (equal (sig-check '(cons 1 ()) () '(list number)) '(ok (list number)))))
+(define-typed shen-total-t (--> (list number) number)
+  (lambda (xs) (if xs (+ (car xs) (shen-total-t (cdr xs))) 0)))
+(check "define-typed: recursive signed function computes"
+  (= (shen-total-t '(12 45 28)) 85))
+(tc +)
+(check "tc+: runtime contract returns invalid data, valid call passes"
+  (and (equal (shen-total-t '(1 "x" 3))
+              '(invalid shen-total-t (invalid arg 0 (list number))))
+       (= (shen-total-t '(1 2 3)) 6)))
+(tc -)
+(check "tc-: contracts disabled"
+  (not *tc*))
+
+;;; 0.0405 audit fixes: F2 runtime list budget (no fail-open), F3 skolemized polymorphism, sig-fresh sharing
+(define-function shen-make-bad-list (n)
+  (let ((acc (list "bad")) (i 1))
+    (while (< i n) (set acc (cons i acc)) (set i (+ i 1)))
+    acc))
+(define-function shen-make-good-list (n)
+  (let ((acc ()) (i 0))
+    (while (< i n) (set acc (cons i acc)) (set i (+ i 1)))
+    acc))
+(define-typed shen-len-num (--> (list number) number) (lambda (xs) (list-length xs)))
+(tc +)
+(check "F2: runtime list contract rejects tail violation at n=40, 66, 200 and passes good 200"
+  (and (equal (shen-len-num (shen-make-bad-list 40))  '(invalid shen-len-num (invalid arg 0 (list number))))
+       (equal (shen-len-num (shen-make-bad-list 66))  '(invalid shen-len-num (invalid arg 0 (list number))))
+       (equal (shen-len-num (shen-make-bad-list 200)) '(invalid shen-len-num (invalid arg 0 (list number))))
+       (= (shen-len-num (shen-make-good-list 200)) 200)))
+(check "F2: budget exhaustion returns (too-deep N), never fail-open"
+  (let ((old *sig-rt-budget*) (res ()))
+    (set *sig-rt-budget* 10)
+    (set res (shen-len-num (shen-make-good-list 15)))
+    (set *sig-rt-budget* old)
+    (equal res '(invalid shen-len-num (too-deep 10)))))
+(tc -)
+(define-typed shen-id-poly (--> A A) (lambda (x) x))
+(define-typed shen-head-poly (--> (list A) A) (lambda (xs) (car xs)))
+(define-typed shen-copy-poly (--> (list A) (list A))
+  (lambda (xs) (if xs (cons (car xs) (shen-copy-poly (cdr xs))) ())))
+(check "F3: valid polymorphic functions pass skolemized body check and instantiate at call sites"
+  (and (= (shen-id-poly 42) 42)
+       (= (shen-head-poly '(9 8)) 9)
+       (equal (shen-copy-poly '(1 2 3)) '(1 2 3))
+       (equal (sig-check '(shen-id-poly 1) () 'number) '(ok number))
+       (equal (sig-check '(shen-id-poly 1) () 'string) '(mismatch string number))))
+(check "sig-fresh preserves shared type variable and rejects mixed cons"
+  (and (equal (sig-check '(cons 1 (cons "a" ())) () '(list number)) '(mismatch (list number) (list string)))
+       (equal (sig-check '(cons 1 (cons 2 ())) () '(list number)) '(ok (list number)))))
+
 (if (= *failures* 0) (print "ALL-CORE-TESTS-PASSED\n") (print "FAILURES " *failures* "\n"))

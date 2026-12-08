@@ -1,0 +1,6 @@
+E3-SUBSTRATE-PASS O0/O2/O3 출력 동일
+E3-ALLGOALS-INVARIANT all-goals ratio 1.00 (목표=층 전체면 발화 수 = 폐포 크기 - 사실 수)
+E3-ORDER-MATTERS subset+방해: 최대 ratio 8.00 배 (순서 구조 실재)
+E3-HEADROOM goal_heuristic_equals_tree_ref=20/20 points (worse=0)
+E3-KILL5 학습 여지 0(참조값 기준) — 거리 휴리스틱이 tree_cost_ref 에 도달. 진짜 하한은 유도집합 전수/ILP 로 재검증 필요(R1)
+E3-DONE

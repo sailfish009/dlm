@@ -1,0 +1,4 @@
+LD-MARU unsound=0 lost=1 receipts=1 dup=0 ungrounded=0 missing=0
+LD-MARU-FIELDS touched_recalc=20 ledger_touched=20 preserved_recalc=2 ledger_preserved=2 obs_after_field=0 recomputed_after=0
+LD-MARU-LEDGER ledger_receipts=1 recomputed=1 ledger_unsound=0 recomputed_unsound=0
+LD-PARITY-PASS

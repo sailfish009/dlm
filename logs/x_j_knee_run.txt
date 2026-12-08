@@ -1,11 +1,11 @@
 # tag facts rules depth atoms build_s query_s proof_s edit_s unify look append scans probes inc atoms_before atoms_after
-KNEE s1 48 4 6 168 4.4589 0.0676 2.6084 0.0535 60800 82924 2876 1344 43264 4 168 170
-KNEE s2 64 4 8 288 11.4523 0.0844 17.6564 0.3755 147424 273212 8920 2304 295936 8 288 292
-NEURAL P=1000000 flops_per_task=2000000 ms_per_task=0.0186
-AMORT s1 Q=1 sec_per_task=7.1349 J_per_task=107.024 ratio_vs_neural=383194
-AMORT s1 Q=8 sec_per_task=0.8919 J_per_task=13.378 ratio_vs_neural=47899
-AMORT s1 Q=64 sec_per_task=0.1115 J_per_task=1.672 ratio_vs_neural=5987
-AMORT s2 Q=1 sec_per_task=29.1931 J_per_task=437.897 ratio_vs_neural=1567866
-AMORT s2 Q=8 sec_per_task=3.6491 J_per_task=54.737 ratio_vs_neural=195983
-AMORT s2 Q=64 sec_per_task=0.4561 J_per_task=6.842 ratio_vs_neural=24498
+KNEE s1 48 4 6 168 3.5157 0.1292 2.2100 0.0587 60800 82924 2876 1344 43264 4 168 170
+KNEE s2 64 4 8 288 9.3986 0.2364 13.8880 0.2738 147424 273212 8920 2304 295936 8 288 292
+NEURAL P=1000000 flops_per_task=2000000 ms_per_task=0.0073
+AMORT s1 Q=1 sec_per_task=5.8549 J_per_task=87.824 ratio_vs_neural=798335
+AMORT s1 Q=8 sec_per_task=0.7319 J_per_task=10.978 ratio_vs_neural=99792
+AMORT s1 Q=64 sec_per_task=0.0915 J_per_task=1.372 ratio_vs_neural=12474
+AMORT s2 Q=1 sec_per_task=23.5229 J_per_task=352.844 ratio_vs_neural=3207406
+AMORT s2 Q=8 sec_per_task=2.9404 J_per_task=44.106 ratio_vs_neural=400926
+AMORT s2 Q=64 sec_per_task=0.3675 J_per_task=5.513 ratio_vs_neural=50116
 KNEE-SUMMARY scales=2 query_only_best=s1

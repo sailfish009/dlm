@@ -1,5 +1,6 @@
 ;; 자동 생성: idf.c --emit
 (define sc-n 48)
+(define sc-L 48)
 (define sc-eps 0)
 (define sc-k 2)
 (define sc-edges (list (list 0 1) (list 0 3) (list 0 5) (list 1 2) (list 2 3) (list 3 4) (list 4 5) (list 5 6) (list 5 8) (list 6 7) (list 7 8) (list 7 12) (list 8 9) (list 9 10) (list 10 11) (list 10 13) (list 11 12) (list 12 13) (list 13 14) (list 14 15) (list 14 19) (list 15 16) (list 15 18) (list 16 17) (list 17 18) (list 18 19) (list 19 20) (list 20 21) (list 20 23) (list 21 22) (list 21 26) (list 22 23) (list 23 24) (list 24 25) (list 25 26) (list 25 28) (list 26 27) (list 27 28) (list 28 29) (list 28 33) (list 29 30) (list 30 31) (list 30 33) (list 31 32) (list 32 33) (list 33 34) (list 34 35) (list 35 36) (list 35 38) (list 35 40) (list 36 37) (list 37 38) (list 38 39) (list 39 40) (list 40 41) (list 40 43) (list 41 42) (list 42 43) (list 42 47) (list 43 44) (list 44 45) (list 45 46) (list 46 47)))

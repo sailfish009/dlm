@@ -1,0 +1,2 @@
+ES-MARU worlds=140 pe=59 cons_viol=1 dir_max_cases=81
+ES-PARITY-FAIL

@@ -1,0 +1,2 @@
+AR2-MARU ok=6044 bad=1 msg=D1 lemma
+AR2-CHECK-FAIL

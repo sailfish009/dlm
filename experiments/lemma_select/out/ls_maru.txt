@@ -1,0 +1,2 @@
+LS-MARU ok=7349 bad=0 msg= opsum=7098 matsum=1059
+LS-CHECK-PASS

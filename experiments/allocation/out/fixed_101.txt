@@ -1,0 +1,39 @@
+AL2-EMIT axis=src worlds=140 pe=45 cons_viol=0
+AL2-EMIT axis=tgt worlds=140 pe=46 cons_viol=0
+AL2-FIXTURE worlds=20 seeds=2 graphs=2 s=1..7 axes=src,tgt
+AL2-CURVE axis=src graph=uniform m8=399 m12=156 m14=93 full=0
+AL2-CURVE axis=src graph=hub m8=313 m12=117 m14=61 full=0
+AL2-CURVE axis=tgt graph=uniform m8=382 m12=163 m14=88 full=0
+AL2-CURVE axis=tgt graph=hub m8=392 m12=83 m14=67 full=0
+AL2-ALLOC axis=src graph=uniform m=8 iid=313 cover_matching=0 cover_other=472
+AL2-ALLOC axis=src graph=uniform m=12 iid=129 cover_matching=0 cover_other=146
+AL2-ALLOC axis=src graph=uniform m=14 iid=91 cover_matching=0 cover_other=95
+AL2-ALLOC axis=src graph=hub m=8 iid=350 cover_matching=0 cover_other=382
+AL2-ALLOC axis=src graph=hub m=12 iid=126 cover_matching=0 cover_other=145
+AL2-ALLOC axis=src graph=hub m=14 iid=67 cover_matching=0 cover_other=70
+AL2-ALLOC axis=tgt graph=uniform m=8 iid=414 cover_matching=0 cover_other=469
+AL2-ALLOC axis=tgt graph=uniform m=12 iid=150 cover_matching=0 cover_other=142
+AL2-ALLOC axis=tgt graph=uniform m=14 iid=60 cover_matching=0 cover_other=84
+AL2-ALLOC axis=tgt graph=hub m=8 iid=319 cover_matching=0 cover_other=379
+AL2-ALLOC axis=tgt graph=hub m=12 iid=95 cover_matching=0 cover_other=125
+AL2-ALLOC axis=tgt graph=hub m=14 iid=43 cover_matching=0 cover_other=73
+AL2-PERSEED axis=src m=8 iid=176,137 match=0,0
+AL2-PERSEED axis=src m=12 iid=70,59 match=0,0
+AL2-PERSEED axis=src m=14 iid=49,42 match=0,0
+AL2-PERSEED axis=src m=8 iid=179,171 match=0,0
+AL2-PERSEED axis=src m=12 iid=66,60 match=0,0
+AL2-PERSEED axis=src m=14 iid=33,34 match=0,0
+AL2-PERSEED axis=tgt m=8 iid=205,209 match=0,0
+AL2-PERSEED axis=tgt m=12 iid=75,75 match=0,0
+AL2-PERSEED axis=tgt m=14 iid=30,30 match=0,0
+AL2-PERSEED axis=tgt m=8 iid=174,145 match=0,0
+AL2-PERSEED axis=tgt m=12 iid=38,57 match=0,0
+AL2-PERSEED axis=tgt m=14 iid=25,18 match=0,0
+AL2-K1 PASS 대상 축 cover_tgt=0 (m=8,12,14 · 2그래프 · 2시드)
+AL2-K2-CELL graph=0 seedidx=0 m=12 iid=75 cover_src=64
+AL2-K2 FAIL 대상 축 cover_src > iid 전 구간(사전 등록)
+AL2-K2-SCOPE FAIL m>=12 에서만 (m=8 은 잡음 구간)
+AL2-K3 FAIL 출처 축 cover_src=0 이고 cover_tgt > iid (0420 재현)
+AL2-K4 PASS 전수 관측 pe=0 두 축
+AL2-EMPTY empty_cons_set=0(축별 누적)
+AL2-DONE

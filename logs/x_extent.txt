@@ -1,0 +1,112 @@
+src/ci.c:299:13: warning: unused function 'pick_gated' [-Wunused-function]
+  299 | static Pick pick_gated(uint32_t cur_mask) {
+      |             ^~~~~~~~~~
+1 warning generated.
+seed=11 extent=2 CI-SIZE cov=0 class_size_avg=2/n
+seed=11 extent=2 CI-ARM gen_all     cov=0 consistent_avg=5 mask_exact=4/20 pair_err=81   unobs_cls=2/11 unobs_non=60/80
+seed=11 extent=2 CI-ARM gen_al_max  cov=0 consistent_avg=5 mask_exact=1/20 pair_err=146  unobs_cls=5/11 unobs_non=38/80
+seed=11 extent=2 CI-SIZE cov=1 class_size_avg=2/n
+seed=11 extent=2 CI-ARM gen_all     cov=1 consistent_avg=3 mask_exact=5/20 pair_err=155  unobs_cls=0/0 unobs_non=46/77
+seed=11 extent=2 CI-ARM gen_al_max  cov=1 consistent_avg=3 mask_exact=1/20 pair_err=211  unobs_cls=0/0 unobs_non=31/77
+seed=11 extent=3 CI-SIZE cov=0 class_size_avg=3/n
+seed=11 extent=3 CI-ARM gen_all     cov=0 consistent_avg=4 mask_exact=1/20 pair_err=89   unobs_cls=7/31 unobs_non=55/63
+seed=11 extent=3 CI-ARM gen_al_max  cov=0 consistent_avg=4 mask_exact=8/20 pair_err=77   unobs_cls=26/31 unobs_non=40/63
+seed=11 extent=3 CI-SIZE cov=1 class_size_avg=3/n
+seed=11 extent=3 CI-ARM gen_all     cov=1 consistent_avg=1 mask_exact=15/20 pair_err=21   unobs_cls=0/0 unobs_non=53/63
+seed=11 extent=3 CI-ARM gen_al_max  cov=1 consistent_avg=1 mask_exact=11/20 pair_err=49   unobs_cls=0/0 unobs_non=44/63
+seed=11 extent=4 CI-SIZE cov=0 class_size_avg=4/n
+seed=11 extent=4 CI-ARM gen_all     cov=0 consistent_avg=6 mask_exact=13/20 pair_err=47   unobs_cls=38/51 unobs_non=37/40
+seed=11 extent=4 CI-ARM gen_al_max  cov=0 consistent_avg=6 mask_exact=19/20 pair_err=8    unobs_cls=50/51 unobs_non=38/40
+seed=11 extent=4 CI-SIZE cov=1 class_size_avg=4/n
+seed=11 extent=4 CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=19/20 pair_err=4    unobs_cls=19/20 unobs_non=40/40
+seed=11 extent=4 CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=19/20 pair_err=8    unobs_cls=19/20 unobs_non=38/40
+seed=11 extent=5 CI-SIZE cov=0 class_size_avg=5/n
+seed=11 extent=5 CI-ARM gen_all     cov=0 consistent_avg=7 mask_exact=0/20 pair_err=166  unobs_cls=21/71 unobs_non=14/18
+seed=11 extent=5 CI-ARM gen_al_max  cov=0 consistent_avg=7 mask_exact=0/20 pair_err=78   unobs_cls=50/71 unobs_non=16/18
+seed=11 extent=5 CI-SIZE cov=1 class_size_avg=5/n
+seed=11 extent=5 CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=0/20 pair_err=77   unobs_cls=19/40 unobs_non=18/18
+seed=11 extent=5 CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=0/20 pair_err=78   unobs_cls=19/40 unobs_non=16/18
+seed=11 extent=6 CI-SIZE cov=0 class_size_avg=6/n
+seed=11 extent=6 CI-ARM gen_all     cov=0 consistent_avg=9 mask_exact=0/20 pair_err=207  unobs_cls=25/91 unobs_non=3/4
+seed=11 extent=6 CI-ARM gen_al_max  cov=0 consistent_avg=9 mask_exact=0/20 pair_err=126  unobs_cls=55/91 unobs_non=0/4
+seed=11 extent=6 CI-SIZE cov=1 class_size_avg=6/n
+seed=11 extent=6 CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=0/20 pair_err=136  unobs_cls=19/60 unobs_non=4/4
+seed=11 extent=6 CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=0/20 pair_err=122  unobs_cls=22/60 unobs_non=4/4
+seed=11 extent=7 CI-SIZE cov=0 class_size_avg=7/n
+seed=11 extent=7 CI-ARM gen_all     cov=0 consistent_avg=12 mask_exact=0/20 pair_err=275  unobs_cls=25/111 unobs_non=0/1
+seed=11 extent=7 CI-ARM gen_al_max  cov=0 consistent_avg=12 mask_exact=2/20 pair_err=57   unobs_cls=93/111 unobs_non=1/1
+seed=11 extent=7 CI-SIZE cov=1 class_size_avg=7/n
+seed=11 extent=7 CI-ARM gen_all     cov=1 consistent_avg=4 mask_exact=0/20 pair_err=201  unobs_cls=19/80 unobs_non=1/1
+seed=11 extent=7 CI-ARM gen_al_max  cov=1 consistent_avg=4 mask_exact=2/20 pair_err=57   unobs_cls=62/80 unobs_non=1/1
+seed=5000 extent=2 CI-SIZE cov=0 class_size_avg=2/n
+seed=5000 extent=2 CI-ARM gen_all     cov=0 consistent_avg=6 mask_exact=0/20 pair_err=174  unobs_cls=2/16 unobs_non=56/76
+seed=5000 extent=2 CI-ARM gen_al_max  cov=0 consistent_avg=6 mask_exact=0/20 pair_err=223  unobs_cls=7/16 unobs_non=33/76
+seed=5000 extent=2 CI-SIZE cov=1 class_size_avg=2/n
+seed=5000 extent=2 CI-ARM gen_all     cov=1 consistent_avg=3 mask_exact=1/20 pair_err=187  unobs_cls=0/0 unobs_non=36/76
+seed=5000 extent=2 CI-ARM gen_al_max  cov=1 consistent_avg=3 mask_exact=0/20 pair_err=226  unobs_cls=0/0 unobs_non=22/76
+seed=5000 extent=3 CI-SIZE cov=0 class_size_avg=3/n
+seed=5000 extent=3 CI-ARM gen_all     cov=0 consistent_avg=5 mask_exact=4/20 pair_err=93   unobs_cls=7/36 unobs_non=55/57
+seed=5000 extent=3 CI-ARM gen_al_max  cov=0 consistent_avg=5 mask_exact=6/20 pair_err=90   unobs_cls=27/36 unobs_non=36/57
+seed=5000 extent=3 CI-SIZE cov=1 class_size_avg=3/n
+seed=5000 extent=3 CI-ARM gen_all     cov=1 consistent_avg=1 mask_exact=19/20 pair_err=2    unobs_cls=0/0 unobs_non=56/57
+seed=5000 extent=3 CI-ARM gen_al_max  cov=1 consistent_avg=1 mask_exact=13/20 pair_err=45   unobs_cls=0/0 unobs_non=43/57
+seed=5000 extent=4 CI-SIZE cov=0 class_size_avg=4/n
+seed=5000 extent=4 CI-ARM gen_all     cov=0 consistent_avg=7 mask_exact=15/20 pair_err=40   unobs_cls=44/56 unobs_non=37/37
+seed=5000 extent=4 CI-ARM gen_al_max  cov=0 consistent_avg=7 mask_exact=16/20 pair_err=20   unobs_cls=54/56 unobs_non=31/37
+seed=5000 extent=4 CI-SIZE cov=1 class_size_avg=4/n
+seed=5000 extent=4 CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=19/20 pair_err=5    unobs_cls=19/20 unobs_non=37/37
+seed=5000 extent=4 CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=18/20 pair_err=3    unobs_cls=20/20 unobs_non=35/37
+seed=5000 extent=5 CI-SIZE cov=0 class_size_avg=5/n
+seed=5000 extent=5 CI-ARM gen_all     cov=0 consistent_avg=10 mask_exact=0/20 pair_err=164  unobs_cls=21/76 unobs_non=19/20
+seed=5000 extent=5 CI-ARM gen_al_max  cov=0 consistent_avg=10 mask_exact=0/20 pair_err=78   unobs_cls=56/76 unobs_non=13/20
+seed=5000 extent=5 CI-SIZE cov=1 class_size_avg=5/n
+seed=5000 extent=5 CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=0/20 pair_err=65   unobs_cls=19/40 unobs_non=20/20
+seed=5000 extent=5 CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=0/20 pair_err=65   unobs_cls=21/40 unobs_non=16/20
+seed=5000 extent=6 CI-SIZE cov=0 class_size_avg=6/n
+seed=5000 extent=6 CI-ARM gen_all     cov=0 consistent_avg=12 mask_exact=0/20 pair_err=223  unobs_cls=22/96 unobs_non=5/5
+seed=5000 extent=6 CI-ARM gen_al_max  cov=0 consistent_avg=12 mask_exact=1/20 pair_err=107  unobs_cls=65/96 unobs_non=0/5
+seed=5000 extent=6 CI-SIZE cov=1 class_size_avg=6/n
+seed=5000 extent=6 CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=0/20 pair_err=132  unobs_cls=19/60 unobs_non=5/5
+seed=5000 extent=6 CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=1/20 pair_err=115  unobs_cls=24/60 unobs_non=4/5
+seed=5000 extent=7 CI-SIZE cov=0 class_size_avg=7/n
+seed=5000 extent=7 CI-ARM gen_all     cov=0 consistent_avg=16 mask_exact=0/20 pair_err=290  unobs_cls=22/116 unobs_non=1/1
+seed=5000 extent=7 CI-ARM gen_al_max  cov=0 consistent_avg=16 mask_exact=4/20 pair_err=39   unobs_cls=100/116 unobs_non=1/1
+seed=5000 extent=7 CI-SIZE cov=1 class_size_avg=7/n
+seed=5000 extent=7 CI-ARM gen_all     cov=1 consistent_avg=4 mask_exact=0/20 pair_err=199  unobs_cls=19/80 unobs_non=1/1
+seed=5000 extent=7 CI-ARM gen_al_max  cov=1 consistent_avg=4 mask_exact=4/20 pair_err=42   unobs_cls=64/80 unobs_non=1/1
+CI-EXTENT seed=11 extent=2 cov=0 min=81 max=146 winner=min margin=65
+CI-EXTENT seed=11 extent=3 cov=0 min=89 max=77 winner=max margin=12
+CI-EXTENT seed=11 extent=4 cov=0 min=47 max=8 winner=max margin=39
+CI-EXTENT seed=11 extent=5 cov=0 min=166 max=78 winner=max margin=88
+CI-EXTENT seed=11 extent=6 cov=0 min=207 max=126 winner=max margin=81
+CI-EXTENT seed=11 extent=7 cov=0 min=275 max=57 winner=max margin=218
+CI-EXTENT seed=5000 extent=2 cov=0 min=174 max=223 winner=min margin=49
+CI-EXTENT seed=5000 extent=3 cov=0 min=93 max=90 winner=max margin=3
+CI-EXTENT seed=5000 extent=4 cov=0 min=40 max=20 winner=max margin=20
+CI-EXTENT seed=5000 extent=5 cov=0 min=164 max=78 winner=max margin=86
+CI-EXTENT seed=5000 extent=6 cov=0 min=223 max=107 winner=max margin=116
+CI-EXTENT seed=5000 extent=7 cov=0 min=290 max=39 winner=max margin=251
+CI-EXTENT-INFO seed=11 extent=2 cov=1 min=155 max=211 winner=min (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=11 extent=3 cov=1 min=21 max=49 winner=min (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=11 extent=4 cov=1 min=4 max=8 winner=min (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=11 extent=5 cov=1 min=77 max=78 winner=min (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=11 extent=6 cov=1 min=136 max=122 winner=max (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=11 extent=7 cov=1 min=201 max=57 winner=max (판정 제외: 관측 피복 조건)
+CI-EXTENT-SIZE seed=11 e2=81 e3=89 e4=47 e5=166 e6=207 e7=275
+CI-EXTENT-INFO seed=5000 extent=2 cov=1 min=187 max=226 winner=min (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=5000 extent=3 cov=1 min=2 max=45 winner=min (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=5000 extent=4 cov=1 min=5 max=3 winner=max (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=5000 extent=5 cov=1 min=65 max=65 winner=tie (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=5000 extent=6 cov=1 min=132 max=115 winner=max (판정 제외: 관측 피복 조건)
+CI-EXTENT-INFO seed=5000 extent=7 cov=1 min=199 max=42 winner=max (판정 제외: 관측 피복 조건)
+CI-EXTENT-SIZE seed=5000 e2=174 e3=93 e4=40 e5=164 e6=223 e7=290
+CI-EXTENT-PASS cov=0 에서 외연 2 = 최소배제 우세, 외연 3..7 = 최대배제 우세 (시드 11·5000 공통) → 교차는 외연 3 (0418 의 '2~5 사이' 를 2→3 으로 좁힘)
+CI-EMIT cov=0 worlds=20 -> /tmp/ci_out/state_e3.l
+CI-MARU worlds=20 pair_err=89 mask_exact=1 badcons=0
+CI-PARITY-PASS
+CI-MARU worlds=20 pair_err=91 mask_exact=1 badcons=1
+CI-PARITY-FAIL
+CI-MARU-PASS 외연3 시드11 cov0: pair_err=89 mask_exact=1 재현, 변이 2종(선택·참 마스크) 거부
+CI-MARU worlds=20 pair_err=92 mask_exact=1 badcons=0
+CI-PARITY-FAIL
+CI-EXTENT-DONE-OK

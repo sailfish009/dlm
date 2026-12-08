@@ -1,0 +1,316 @@
+src/ci.c:299:13: warning: unused function 'pick_gated' [-Wunused-function]
+  299 | static Pick pick_gated(uint32_t cur_mask) {
+      |             ^~~~~~~~~~
+1 warning generated.
+CI-FIXTURE worlds=20 entities=8 class=deg_in>=K(구조) obs=3neg+5pos cov=off,on
+CI-CLASSK k=1
+CI-MISS arm=gen_struct world=0 pick=deg_in>=2 lits=1 mask=0xef (true=0xff)
+CI-MISS arm=gen_all world=0 pick=id<4 lits=1 mask=0x0f (true=0xff)
+CI-MISS arm=gen_first world=0 pick=deg_out>=2 lits=1 mask=0xdf (true=0xff)
+CI-MISS arm=gen_struct world=1 pick=!deg_out>=3 lits=1 mask=0x0b (true=0xff)
+CI-MISS arm=gen_all world=1 pick=!deg_out>=3 lits=1 mask=0x0b (true=0xff)
+CI-MISS arm=given world=2 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=2 pick=deg_out>=3 lits=1 mask=0x95 (true=0xff)
+CI-MISS arm=gen_all world=2 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_first world=2 pick=deg_out>=2 lits=1 mask=0xb7 (true=0xff)
+CI-MISS arm=given world=3 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_all world=3 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=given world=4 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=4 pick=!deg_in>=4 lits=1 mask=0xb9 (true=0xff)
+CI-MISS arm=gen_all world=4 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=given world=5 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0xff)
+CI-MISS arm=gen_all world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0xff)
+CI-MISS arm=gen_first world=5 pick=deg_out>=2 lits=1 mask=0x7f (true=0xff)
+CI-MISS arm=gen_struct world=6 pick=!deg_out>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=gen_all world=6 pick=!deg_out>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=given world=7 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=7 pick=deg_in>=3 lits=1 mask=0xb7 (true=0xff)
+CI-MISS arm=gen_all world=7 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=8 pick=deg_in>=3 lits=1 mask=0x93 (true=0xff)
+CI-MISS arm=gen_all world=8 pick=deg_in>=3 lits=1 mask=0x93 (true=0xff)
+CI-MISS arm=gen_first world=8 pick=deg_out>=2 lits=1 mask=0x7f (true=0xff)
+CI-MISS arm=given world=9 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=9 pick=!deg_in>=3 lits=1 mask=0x23 (true=0xff)
+CI-MISS arm=gen_all world=9 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_first world=9 pick=deg_out>=2 lits=1 mask=0xdf (true=0xff)
+CI-MISS arm=gen_struct world=10 pick=!deg_in>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=gen_all world=10 pick=!deg_in>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=given world=11 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=11 pick=!deg_in>=3 lits=1 mask=0x75 (true=0xff)
+CI-MISS arm=gen_all world=11 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_first world=11 pick=deg_out>=2 lits=1 mask=0xb9 (true=0xff)
+CI-MISS arm=given world=12 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=12 pick=deg_in>=3 lits=1 mask=0x53 (true=0xff)
+CI-MISS arm=gen_all world=12 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_first world=12 pick=deg_out>=2 lits=1 mask=0xcd (true=0xff)
+CI-MISS arm=gen_struct world=13 pick=!deg_out>=3 lits=1 mask=0x53 (true=0xff)
+CI-MISS arm=gen_all world=13 pick=!deg_out>=3 lits=1 mask=0x53 (true=0xff)
+CI-MISS arm=gen_first world=13 pick=deg_in>=2 lits=1 mask=0x7b (true=0xff)
+CI-MISS arm=gen_struct world=14 pick=deg_in>=2 lits=1 mask=0xaf (true=0xef)
+CI-MISS arm=gen_all world=14 pick=id<4 lits=1 mask=0x0f (true=0xef)
+CI-MISS arm=gen_first world=14 pick=deg_in>=2 lits=1 mask=0xaf (true=0xef)
+CI-MISS arm=given world=15 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0xff)
+CI-MISS arm=gen_all world=15 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=16 pick=!deg_out>=3 lits=1 mask=0x07 (true=0xff)
+CI-MISS arm=gen_all world=16 pick=!deg_out>=3 lits=1 mask=0x07 (true=0xff)
+CI-MISS arm=gen_struct world=17 pick=!deg_out>=3 lits=1 mask=0x17 (true=0xff)
+CI-MISS arm=gen_all world=17 pick=!deg_out>=3 lits=1 mask=0x17 (true=0xff)
+CI-MISS arm=gen_struct world=18 pick=deg_in>=4 lits=1 mask=0x53 (true=0xff)
+CI-MISS arm=gen_all world=18 pick=id<4 lits=1 mask=0x0f (true=0xff)
+CI-MISS arm=given world=19 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=19 pick=deg_in>=4 lits=1 mask=0x03 (true=0xff)
+CI-MISS arm=gen_all world=19 pick=deg_in>=4 lits=1 mask=0x03 (true=0xff)
+CI-SIZE cov=0 class_size_avg=7/n
+CI-ARM given       cov=0 consistent_avg=2 mask_exact=9/20 pair_err=249  unobs_cls=64/124 unobs_non=0/0
+CI-ARM gen_struct  cov=0 consistent_avg=5 mask_exact=1/20 pair_err=251  unobs_cls=53/130 unobs_non=0/0
+CI-ARM gen_all     cov=0 consistent_avg=18 mask_exact=0/20 pair_err=337  unobs_cls=26/130 unobs_non=0/0
+CI-ARM gen_first   cov=0 consistent_avg=18 mask_exact=11/20 pair_err=22   unobs_cls=115/130 unobs_non=0/0
+CI-ARM gen_st_max  cov=0 consistent_avg=5 mask_exact=20/20 pair_err=0    unobs_cls=130/130 unobs_non=0/0
+CI-ARM gen_al_max  cov=0 consistent_avg=18 mask_exact=20/20 pair_err=0    unobs_cls=130/130 unobs_non=0/0
+CI-PICK cov=0 given=deg<2 | gen_struct=deg_in>=2 | gen_all=id<4 | gen_first=deg_out>=2 | gen_st_max=deg_in>=1 | gen_al_max=deg_in>=1
+CI-SIZE cov=1 class_size_avg=7/n
+CI-ARM given       cov=1 consistent_avg=1 mask_exact=19/20 pair_err=64   unobs_cls=95/95 unobs_non=0/0
+CI-ARM gen_struct  cov=1 consistent_avg=2 mask_exact=4/20 pair_err=104  unobs_cls=66/99 unobs_non=0/0
+CI-ARM gen_all     cov=1 consistent_avg=5 mask_exact=0/20 pair_err=259  unobs_cls=19/99 unobs_non=0/0
+CI-ARM gen_first   cov=1 consistent_avg=5 mask_exact=13/20 pair_err=13   unobs_cls=91/99 unobs_non=0/0
+CI-ARM gen_st_max  cov=1 consistent_avg=2 mask_exact=20/20 pair_err=0    unobs_cls=99/99 unobs_non=0/0
+CI-ARM gen_al_max  cov=1 consistent_avg=5 mask_exact=20/20 pair_err=0    unobs_cls=99/99 unobs_non=0/0
+CI-PICK cov=1 given=deg<2 | gen_struct=deg_in>=2 | gen_all=id<4 | gen_first=deg_out>=2 | gen_st_max=deg_in>=1 | gen_al_max=deg_in>=1
+CI-FIXTURE worlds=20 entities=8 class=deg_in>=K(구조) obs=3neg+5pos cov=off,on
+CI-CLASSK k=2
+CI-MISS arm=gen_all world=0 pick=id<4 lits=1 mask=0x0f (true=0xef)
+CI-MISS arm=given world=2 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=2 pick=deg_out>=3 lits=1 mask=0x95 (true=0xff)
+CI-MISS arm=gen_all world=2 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_first world=2 pick=deg_out>=2 lits=1 mask=0xb7 (true=0xff)
+CI-MISS arm=given world=3 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_all world=3 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=given world=4 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=4 pick=!deg_in>=4 lits=1 mask=0xb9 (true=0xff)
+CI-MISS arm=gen_all world=4 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=given world=5 pick=cls==1 lits=1 mask=0x22 (true=0xfe)
+CI-MISS arm=gen_struct world=5 pick=deg_in>=3 lits=1 mask=0xba (true=0xfe)
+CI-MISS arm=gen_all world=5 pick=id%4==1 lits=1 mask=0x22 (true=0xfe)
+CI-MISS arm=gen_struct world=6 pick=!deg_out>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=gen_all world=6 pick=!deg_out>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=given world=7 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=7 pick=deg_in>=3 lits=1 mask=0xb7 (true=0xff)
+CI-MISS arm=gen_all world=7 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=8 pick=deg_in>=3 lits=1 mask=0x93 (true=0xdb)
+CI-MISS arm=gen_all world=8 pick=deg_in>=3 lits=1 mask=0x93 (true=0xdb)
+CI-MISS arm=given world=9 pick=cls==0 lits=1 mask=0x11 (true=0xdd)
+CI-MISS arm=gen_all world=9 pick=id%4==0 lits=1 mask=0x11 (true=0xdd)
+CI-MISS arm=gen_struct world=10 pick=!deg_in>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=gen_all world=10 pick=!deg_in>=3 lits=1 mask=0x83 (true=0xff)
+CI-MISS arm=given world=11 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=11 pick=!deg_in>=3 lits=1 mask=0x75 (true=0xff)
+CI-MISS arm=gen_all world=11 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_first world=11 pick=deg_out>=2 lits=1 mask=0xb9 (true=0xff)
+CI-MISS arm=given world=12 pick=cls==0 lits=1 mask=0x11 (true=0xf7)
+CI-MISS arm=gen_struct world=12 pick=deg_in>=3 lits=1 mask=0x53 (true=0xf7)
+CI-MISS arm=gen_all world=12 pick=id%4==0 lits=1 mask=0x11 (true=0xf7)
+CI-MISS arm=gen_struct world=13 pick=!deg_out>=3 lits=1 mask=0x53 (true=0x7b)
+CI-MISS arm=gen_all world=13 pick=!deg_out>=3 lits=1 mask=0x53 (true=0x7b)
+CI-MISS arm=gen_all world=14 pick=id<4 lits=1 mask=0x0f (true=0xaf)
+CI-MISS arm=given world=15 pick=cls==0 lits=1 mask=0x11 (true=0xfb)
+CI-MISS arm=gen_struct world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0xfb)
+CI-MISS arm=gen_all world=15 pick=id%4==0 lits=1 mask=0x11 (true=0xfb)
+CI-MISS arm=gen_struct world=16 pick=deg_in>=4 lits=1 mask=0xa5 (true=0xfd)
+CI-MISS arm=gen_all world=16 pick=deg_in>=4 lits=1 mask=0xa5 (true=0xfd)
+CI-MISS arm=gen_struct world=17 pick=!deg_out>=3 lits=1 mask=0x17 (true=0xff)
+CI-MISS arm=gen_all world=17 pick=!deg_out>=3 lits=1 mask=0x17 (true=0xff)
+CI-MISS arm=gen_struct world=18 pick=deg_in>=4 lits=1 mask=0x53 (true=0xff)
+CI-MISS arm=gen_all world=18 pick=id<4 lits=1 mask=0x0f (true=0xff)
+CI-MISS arm=given world=19 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_struct world=19 pick=deg_in>=4 lits=1 mask=0x03 (true=0xff)
+CI-MISS arm=gen_all world=19 pick=deg_in>=4 lits=1 mask=0x03 (true=0xff)
+CI-SIZE cov=0 class_size_avg=7/n
+CI-ARM given       cov=0 consistent_avg=1 mask_exact=4/20 pair_err=552  unobs_cls=34/89 unobs_non=1/1
+CI-ARM gen_struct  cov=0 consistent_avg=4 mask_exact=5/20 pair_err=168  unobs_cls=64/116 unobs_non=1/1
+CI-ARM gen_all     cov=0 consistent_avg=14 mask_exact=1/20 pair_err=273  unobs_cls=31/116 unobs_non=1/1
+CI-ARM gen_first   cov=0 consistent_avg=14 mask_exact=18/20 pair_err=5    unobs_cls=111/116 unobs_non=1/1
+CI-ARM gen_st_max  cov=0 consistent_avg=4 mask_exact=20/20 pair_err=0    unobs_cls=116/116 unobs_non=1/1
+CI-ARM gen_al_max  cov=0 consistent_avg=14 mask_exact=20/20 pair_err=0    unobs_cls=116/116 unobs_non=1/1
+CI-PICK cov=0 given= | gen_struct=deg_in>=2 | gen_all=id<4 | gen_first=deg_in>=2 | gen_st_max=deg_in>=2 | gen_al_max=deg_in>=2
+CI-SIZE cov=1 class_size_avg=7/n
+CI-ARM given       cov=1 consistent_avg=1 mask_exact=10/20 pair_err=579  unobs_cls=53/54 unobs_non=0/0
+CI-ARM gen_struct  cov=1 consistent_avg=2 mask_exact=11/20 pair_err=64   unobs_cls=67/85 unobs_non=1/1
+CI-ARM gen_all     cov=1 consistent_avg=4 mask_exact=4/20 pair_err=170  unobs_cls=35/85 unobs_non=1/1
+CI-ARM gen_first   cov=1 consistent_avg=4 mask_exact=19/20 pair_err=2    unobs_cls=83/85 unobs_non=1/1
+CI-ARM gen_st_max  cov=1 consistent_avg=2 mask_exact=20/20 pair_err=0    unobs_cls=85/85 unobs_non=1/1
+CI-ARM gen_al_max  cov=1 consistent_avg=4 mask_exact=20/20 pair_err=0    unobs_cls=85/85 unobs_non=1/1
+CI-PICK cov=1 given= | gen_struct=deg_in>=2 | gen_all=id<4 | gen_first=deg_in>=2 | gen_st_max=deg_in>=2 | gen_al_max=deg_in>=2
+CI-FIXTURE worlds=20 entities=8 class=deg_in>=K(구조) obs=3neg+5pos cov=off,on
+CI-CLASSK k=3
+CI-MISS arm=given world=2 pick=cls==0 lits=1 mask=0x11 (true=0x37)
+CI-MISS arm=gen_all world=2 pick=id%4==0 lits=1 mask=0x11 (true=0x37)
+CI-MISS arm=given world=3 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_all world=3 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_all world=4 pick=id<4 lits=1 mask=0x0f (true=0xef)
+CI-MISS arm=given world=5 pick=cls==1 lits=1 mask=0x22 (true=0xba)
+CI-MISS arm=gen_all world=5 pick=id%4==1 lits=1 mask=0x22 (true=0xba)
+CI-MISS arm=given world=7 pick=cls==0 lits=1 mask=0x11 (true=0xb7)
+CI-MISS arm=gen_all world=7 pick=id%4==0 lits=1 mask=0x11 (true=0xb7)
+CI-MISS arm=given world=9 pick=cls==2 lits=1 mask=0x44 (true=0xdc)
+CI-MISS arm=gen_struct world=9 pick=articulation lits=1 mask=0x04 (true=0xdc)
+CI-MISS arm=gen_all world=9 pick=articulation lits=1 mask=0x04 (true=0xdc)
+CI-MISS arm=given world=10 pick=cls==2 lits=1 mask=0x44 (true=0x7c)
+CI-MISS arm=gen_all world=10 pick=id%4==2 lits=1 mask=0x44 (true=0x7c)
+CI-MISS arm=gen_al_max world=11 pick=id%2==1 lits=1 mask=0xaa (true=0x8a)
+CI-MISS arm=given world=12 pick=cls==0 lits=1 mask=0x11 (true=0x53)
+CI-MISS arm=gen_all world=12 pick=id%4==0 lits=1 mask=0x11 (true=0x53)
+CI-MISS arm=given world=14 pick=cls==1 lits=1 mask=0x22 (true=0xae)
+CI-MISS arm=gen_struct world=14 pick=deg_in>=4 lits=1 mask=0x8e (true=0xae)
+CI-MISS arm=gen_all world=14 pick=id%4==1 lits=1 mask=0x22 (true=0xae)
+CI-MISS arm=gen_al_max world=14 pick=!id%4==0 lits=1 mask=0xee (true=0xae)
+CI-MISS arm=given world=15 pick=cls==0 lits=1 mask=0x11 (true=0xdb)
+CI-MISS arm=gen_struct world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0xdb)
+CI-MISS arm=gen_all world=15 pick=id%4==0 lits=1 mask=0x11 (true=0xdb)
+CI-MISS arm=gen_struct world=16 pick=deg_in>=4 lits=1 mask=0xa5 (true=0xad)
+CI-MISS arm=gen_all world=16 pick=deg_in>=4 lits=1 mask=0xa5 (true=0xad)
+CI-MISS arm=gen_struct world=18 pick=deg_in>=4 lits=1 mask=0x53 (true=0xf7)
+CI-MISS arm=gen_all world=18 pick=deg_in>=4 lits=1 mask=0x53 (true=0xf7)
+CI-MISS arm=given world=19 pick=cls==0 lits=1 mask=0x11 (true=0x93)
+CI-MISS arm=gen_struct world=19 pick=deg_in>=4 lits=1 mask=0x03 (true=0x93)
+CI-MISS arm=gen_all world=19 pick=deg_in>=4 lits=1 mask=0x03 (true=0x93)
+CI-SIZE cov=0 class_size_avg=5/n
+CI-ARM given       cov=0 consistent_avg=0 mask_exact=0/20 pair_err=744  unobs_cls=10/43 unobs_non=9/9
+CI-ARM gen_struct  cov=0 consistent_avg=2 mask_exact=14/20 pair_err=43   unobs_cls=58/72 unobs_non=18/18
+CI-ARM gen_all     cov=0 consistent_avg=7 mask_exact=7/20 pair_err=133  unobs_cls=31/72 unobs_non=18/18
+CI-ARM gen_first   cov=0 consistent_avg=7 mask_exact=20/20 pair_err=0    unobs_cls=72/72 unobs_non=18/18
+CI-ARM gen_st_max  cov=0 consistent_avg=2 mask_exact=20/20 pair_err=0    unobs_cls=72/72 unobs_non=18/18
+CI-ARM gen_al_max  cov=0 consistent_avg=7 mask_exact=18/20 pair_err=7    unobs_cls=72/72 unobs_non=16/18
+CI-PICK cov=0 given= | gen_struct=deg_in>=3 | gen_all=deg_in>=3 | gen_first=deg_in>=3 | gen_st_max=deg_in>=3 | gen_al_max=deg_in>=3
+CI-SIZE cov=1 class_size_avg=5/n
+CI-ARM given       cov=1 consistent_avg=0 mask_exact=1/20 pair_err=1155 unobs_cls=7/7 unobs_non=0/1
+CI-ARM gen_struct  cov=1 consistent_avg=1 mask_exact=19/20 pair_err=2    unobs_cls=40/41 unobs_non=18/18
+CI-ARM gen_all     cov=1 consistent_avg=2 mask_exact=15/20 pair_err=39   unobs_cls=30/41 unobs_non=17/18
+CI-ARM gen_first   cov=1 consistent_avg=2 mask_exact=20/20 pair_err=0    unobs_cls=41/41 unobs_non=18/18
+CI-ARM gen_st_max  cov=1 consistent_avg=1 mask_exact=20/20 pair_err=0    unobs_cls=41/41 unobs_non=18/18
+CI-ARM gen_al_max  cov=1 consistent_avg=2 mask_exact=18/20 pair_err=7    unobs_cls=41/41 unobs_non=16/18
+CI-PICK cov=1 given= | gen_struct=deg_in>=3 | gen_all=deg_in>=3 | gen_first=deg_in>=3 | gen_st_max=deg_in>=3 | gen_al_max=deg_in>=3
+CI-FIXTURE worlds=20 entities=8 class=deg_in>=K(구조) obs=3neg+5pos cov=off,on
+CI-CLASSK k=4
+CI-MISS arm=gen_st_max world=0 pick=!deg_out>=3 lits=1 mask=0x31 (true=0x21)
+CI-MISS arm=gen_al_max world=0 pick=!deg_out>=3 lits=1 mask=0x31 (true=0x21)
+CI-MISS arm=gen_al_max world=1 pick=id>=4 lits=1 mask=0xf0 (true=0xd0)
+CI-MISS arm=gen_st_max world=2 pick=!deg_in>=3 lits=1 mask=0xc8 (true=0x00)
+CI-MISS arm=gen_al_max world=2 pick=id>=4 lits=1 mask=0xf0 (true=0x00)
+CI-MISS arm=given world=3 pick=cls==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=gen_all world=3 pick=id%4==0 lits=1 mask=0x11 (true=0xff)
+CI-MISS arm=given world=4 pick=cls==1 lits=1 mask=0x22 (true=0x46)
+CI-MISS arm=gen_all world=4 pick=id%4==1 lits=1 mask=0x22 (true=0x46)
+CI-MISS arm=gen_al_max world=5 pick=id>=4 lits=1 mask=0xf0 (true=0x90)
+CI-MISS arm=given world=7 pick=cls==1 lits=1 mask=0x22 (true=0x06)
+CI-MISS arm=gen_al_max world=7 pick=id%4==1 lits=1 mask=0x22 (true=0x06)
+CI-MISS arm=given world=8 pick=cls==0 lits=1 mask=0x11 (true=0x01)
+CI-MISS arm=gen_al_max world=8 pick=id%4==0 lits=1 mask=0x11 (true=0x01)
+CI-MISS arm=given world=9 pick=cls==2 lits=1 mask=0x44 (true=0x4c)
+CI-MISS arm=gen_struct world=9 pick=articulation lits=1 mask=0x04 (true=0x4c)
+CI-MISS arm=gen_all world=9 pick=articulation lits=1 mask=0x04 (true=0x4c)
+CI-MISS arm=gen_first world=9 pick=deg_in>=3 lits=1 mask=0xdc (true=0x4c)
+CI-MISS arm=gen_st_max world=9 pick=deg_in>=3 lits=1 mask=0xdc (true=0x4c)
+CI-MISS arm=gen_al_max world=9 pick=deg_in>=3 lits=1 mask=0xdc (true=0x4c)
+CI-MISS arm=gen_first world=10 pick=deg_in>=3 lits=1 mask=0x7c (true=0x38)
+CI-MISS arm=gen_st_max world=10 pick=deg_in>=3 lits=1 mask=0x7c (true=0x38)
+CI-MISS arm=gen_al_max world=10 pick=deg_in>=3 lits=1 mask=0x7c (true=0x38)
+CI-MISS arm=given world=11 pick=cls==3 lits=1 mask=0x88 (true=0x08)
+CI-MISS arm=gen_al_max world=11 pick=id%4==3 lits=1 mask=0x88 (true=0x08)
+CI-MISS arm=given world=13 pick=cls==0 lits=1 mask=0x11 (true=0x01)
+CI-MISS arm=gen_first world=13 pick=deg_in>=3 lits=1 mask=0x61 (true=0x01)
+CI-MISS arm=gen_st_max world=13 pick=deg_in>=3 lits=1 mask=0x61 (true=0x01)
+CI-MISS arm=gen_al_max world=13 pick=deg_in>=3 lits=1 mask=0x61 (true=0x01)
+CI-MISS arm=given world=14 pick=cls==1 lits=1 mask=0x22 (true=0x8e)
+CI-MISS arm=gen_all world=14 pick=id%4==1 lits=1 mask=0x22 (true=0x8e)
+CI-MISS arm=gen_first world=14 pick=deg_in>=3 lits=1 mask=0xae (true=0x8e)
+CI-MISS arm=gen_st_max world=14 pick=deg_in>=3 lits=1 mask=0xae (true=0x8e)
+CI-MISS arm=gen_al_max world=14 pick=!id%4==0 lits=1 mask=0xee (true=0x8e)
+CI-MISS arm=given world=15 pick=cls==0 lits=1 mask=0x11 (true=0x91)
+CI-MISS arm=gen_all world=15 pick=id%4==0 lits=1 mask=0x11 (true=0x91)
+CI-MISS arm=gen_al_max world=16 pick=id%2==0 lits=1 mask=0x55 (true=0xa5)
+CI-MISS arm=given world=19 pick=cls==0 lits=1 mask=0x11 (true=0x03)
+CI-MISS arm=gen_first world=19 pick=deg_in>=3 lits=1 mask=0x93 (true=0x03)
+CI-MISS arm=gen_st_max world=19 pick=deg_in>=3 lits=1 mask=0x93 (true=0x03)
+CI-MISS arm=gen_al_max world=19 pick=deg_in>=3 lits=1 mask=0x93 (true=0x03)
+CI-SIZE cov=0 class_size_avg=2/n
+CI-ARM given       cov=0 consistent_avg=0 mask_exact=1/20 pair_err=646  unobs_cls=3/18 unobs_non=31/38
+CI-ARM gen_struct  cov=0 consistent_avg=2 mask_exact=19/20 pair_err=5    unobs_cls=25/27 unobs_non=64/64
+CI-ARM gen_all     cov=0 consistent_avg=7 mask_exact=15/20 pair_err=55   unobs_cls=13/27 unobs_non=62/64
+CI-ARM gen_first   cov=0 consistent_avg=7 mask_exact=15/20 pair_err=26   unobs_cls=27/27 unobs_non=55/64
+CI-ARM gen_st_max  cov=0 consistent_avg=2 mask_exact=13/20 pair_err=33   unobs_cls=27/27 unobs_non=51/64
+CI-ARM gen_al_max  cov=0 consistent_avg=7 mask_exact=7/20 pair_err=78   unobs_cls=24/27 unobs_non=41/64
+CI-PICK cov=0 given= | gen_struct=deg_in>=4 | gen_all=deg_in>=4 | gen_first=deg_in>=4 | gen_st_max=!deg_out>=3 | gen_al_max=!deg_out>=3
+CI-SIZE cov=1 class_size_avg=2/n
+CI-ARM given       cov=1 consistent_avg=0 mask_exact=2/20 pair_err=909  unobs_cls=6/6 unobs_non=16/21
+CI-ARM gen_struct  cov=1 consistent_avg=1 mask_exact=20/20 pair_err=0    unobs_cls=8/8 unobs_non=64/64
+CI-ARM gen_all     cov=1 consistent_avg=4 mask_exact=19/20 pair_err=16   unobs_cls=4/8 unobs_non=64/64
+CI-ARM gen_first   cov=1 consistent_avg=4 mask_exact=15/20 pair_err=26   unobs_cls=8/8 unobs_non=55/64
+CI-ARM gen_st_max  cov=1 consistent_avg=1 mask_exact=13/20 pair_err=33   unobs_cls=8/8 unobs_non=51/64
+CI-ARM gen_al_max  cov=1 consistent_avg=4 mask_exact=9/20 pair_err=56   unobs_cls=8/8 unobs_non=44/64
+CI-PICK cov=1 given= | gen_struct=deg_in>=4 | gen_all=deg_in>=4 | gen_first=deg_in>=4 | gen_st_max=!deg_out>=3 | gen_al_max=!deg_out>=3
+CI-FIXTURE worlds=20 entities=8 class=cls(x)==0 ids={0,4}(이름) obs=3neg+5pos cov=off,on
+CI-MISS arm=gen_struct world=0 pick=!deg_out>=3 lits=1 mask=0x31 (true=0x11)
+CI-MISS arm=gen_st_max world=0 pick=!deg_out>=3 lits=1 mask=0x31 (true=0x11)
+CI-MISS arm=gen_al_max world=0 pick=!deg_out>=3 lits=1 mask=0x31 (true=0x11)
+CI-MISS arm=gen_first world=3 pick=id%2==0 lits=1 mask=0x55 (true=0x11)
+CI-MISS arm=gen_al_max world=3 pick=!id%4==1 lits=1 mask=0xdd (true=0x11)
+CI-MISS arm=gen_struct world=4 pick=!deg_in>=4 lits=1 mask=0xb9 (true=0x11)
+CI-MISS arm=gen_st_max world=4 pick=!deg_in>=4 lits=1 mask=0xb9 (true=0x11)
+CI-MISS arm=gen_al_max world=4 pick=!deg_in>=4 lits=1 mask=0xb9 (true=0x11)
+CI-MISS arm=gen_struct world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0x11)
+CI-MISS arm=gen_all world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0x11)
+CI-MISS arm=gen_st_max world=5 pick=!deg_in>=2 lits=1 mask=0x01 (true=0x11)
+CI-MISS arm=gen_struct world=7 pick=!deg_in>=4 lits=1 mask=0xf9 (true=0x11)
+CI-MISS arm=gen_st_max world=7 pick=!deg_in>=4 lits=1 mask=0xf9 (true=0x11)
+CI-MISS arm=gen_al_max world=7 pick=!deg_in>=4 lits=1 mask=0xf9 (true=0x11)
+CI-MISS arm=gen_struct world=9 pick=deg_in>=2 & !deg_in>=3 lits=2 mask=0x01 (true=0x11)
+CI-MISS arm=gen_st_max world=9 pick=deg_in>=2 & !articulation lits=2 mask=0xd9 (true=0x11)
+CI-MISS arm=gen_struct world=11 pick=deg_out>=2 & !deg_in>=3 lits=2 mask=0x31 (true=0x11)
+CI-MISS arm=gen_st_max world=11 pick=deg_out>=2 & !deg_in>=4 lits=2 mask=0xb1 (true=0x11)
+CI-MISS arm=gen_struct world=12 pick=deg_in>=3 & !deg_in>=4 lits=2 mask=0x01 (true=0x11)
+CI-MISS arm=gen_st_max world=12 pick=deg_out>=2 & deg_in>=3 lits=2 mask=0x41 (true=0x11)
+CI-MISS arm=gen_st_max world=13 pick=deg>=4 & !deg_out>=3 lits=2 mask=0x51 (true=0x11)
+CI-MISS arm=gen_struct world=14 pick=!deg_in>=3 lits=1 mask=0x51 (true=0x11)
+CI-MISS arm=gen_st_max world=14 pick=!deg_in>=4 lits=1 mask=0x71 (true=0x11)
+CI-MISS arm=gen_al_max world=14 pick=!deg_in>=4 lits=1 mask=0x71 (true=0x11)
+CI-MISS arm=gen_struct world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0x11)
+CI-MISS arm=gen_first world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0x11)
+CI-MISS arm=gen_st_max world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0x11)
+CI-MISS arm=gen_al_max world=15 pick=deg_in>=4 lits=1 mask=0x91 (true=0x11)
+CI-MISS arm=gen_struct world=17 pick=deg_out>=2 & !deg_in>=4 lits=2 mask=0xf1 (true=0x11)
+CI-MISS arm=gen_st_max world=17 pick=deg_out>=2 & !deg_in>=4 lits=2 mask=0xf1 (true=0x11)
+CI-MISS arm=gen_struct world=19 pick=deg_out>=3 & deg_in>=3 lits=2 mask=0x01 (true=0x11)
+CI-MISS arm=gen_st_max world=19 pick=deg_out>=3 & deg_in>=3 lits=2 mask=0x01 (true=0x11)
+CI-SIZE cov=0 class_size_avg=2/n
+CI-ARM given       cov=0 consistent_avg=1 mask_exact=20/20 pair_err=0    unobs_cls=11/11 unobs_non=76/76
+CI-ARM gen_struct  cov=0 consistent_avg=1 mask_exact=1/20 pair_err=569  unobs_cls=5/9 unobs_non=30/44
+CI-ARM gen_all     cov=0 consistent_avg=4 mask_exact=19/20 pair_err=3    unobs_cls=10/11 unobs_non=76/76
+CI-ARM gen_first   cov=0 consistent_avg=4 mask_exact=18/20 pair_err=13   unobs_cls=11/11 unobs_non=73/76
+CI-ARM gen_st_max  cov=0 consistent_avg=1 mask_exact=0/20 pair_err=586  unobs_cls=6/9 unobs_non=23/44
+CI-ARM gen_al_max  cov=0 consistent_avg=4 mask_exact=14/20 pair_err=53   unobs_cls=11/11 unobs_non=61/76
+CI-PICK cov=0 given=cls==0 | gen_struct=!deg_out>=3 | gen_all=id%4==0 | gen_first=id%4==0 | gen_st_max=!deg_out>=3 | gen_al_max=!deg_out>=3
+CI-SIZE cov=1 class_size_avg=2/n
+CI-ARM given       cov=1 consistent_avg=1 mask_exact=20/20 pair_err=0    unobs_cls=0/0 unobs_non=76/76
+CI-ARM gen_struct  cov=1 consistent_avg=0 mask_exact=1/20 pair_err=756  unobs_cls=0/0 unobs_non=18/33
+CI-ARM gen_all     cov=1 consistent_avg=3 mask_exact=20/20 pair_err=0    unobs_cls=0/0 unobs_non=76/76
+CI-ARM gen_first   cov=1 consistent_avg=3 mask_exact=18/20 pair_err=13   unobs_cls=0/0 unobs_non=73/76
+CI-ARM gen_st_max  cov=1 consistent_avg=0 mask_exact=0/20 pair_err=767  unobs_cls=0/0 unobs_non=13/33
+CI-ARM gen_al_max  cov=1 consistent_avg=3 mask_exact=14/20 pair_err=53   unobs_cls=0/0 unobs_non=61/76
+CI-PICK cov=1 given=cls==0 | gen_struct=!deg_out>=3 | gen_all=id%4==0 | gen_first=id%4==0 | gen_st_max=!deg_out>=3 | gen_al_max=!deg_out>=3
+SI-SWEEP 이름(size=2): min pe 3 / max pe 53
+SI-SWEEP 구조 k=1 size=7: min pe 337 / max pe 0
+SI-SWEEP 구조 k=2 size=7: min pe 273 / max pe 0
+SI-SWEEP 구조 k=3 size=5: min pe 133 / max pe 7
+SI-SWEEP 구조 k=4 size=2: min pe 55 / max pe 78
+SI-A-PASS 크기2 이름 min 3 vs max 53 / 구조 k=4 min 55 vs max 78 || 크기5 최소133 vs 최대 7 | 크기7 최소 273 vs 최대 0 → 교차는 크기 2~5 사이 | k=4 문법확장(deg_in>=4 원자) 후 최소배제 55 (확장 전 최대배제 556)
+SI-REPL-PASS 시드 31-50 복제: size2 min5/max67 | size7 min350/max0 | size7 min292/max0 | size5 min154/max9 | size3 min37/max77
+CI-MARU worlds=20 pair_err=3 mask_exact=19 badcons=0
+CI-PARITY-PASS
+CI-MARU worlds=20 pair_err=273 mask_exact=1 badcons=0
+CI-PARITY-PASS
+CI-MARU worlds=20 pair_err=5 mask_exact=18 badcons=1
+CI-PARITY-FAIL
+SI-MARU-PASS 이름(cov0) pe3/exact19 + 구조 k=2(cov0) pe269/exact1 재현, 변이 거부
+SI-DONE-OK

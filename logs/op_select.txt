@@ -10,4 +10,4 @@ OPSEL U∘U sound=1 - T=[4, 5, 6]
 OPSEL selected=U∘U T=[4, 5, 6] (sound=1/9)
 OPSEL clean n=64 T=6 exact=1
 OPSEL blocked guarded=0.85 unguarded=0.50 edge=0.71
-OPSEL-SUMMARY selected=U∘U sound=1/9 wall=4.2s
+OPSEL-SUMMARY selected=U∘U sound=1/9 wall=3.9s

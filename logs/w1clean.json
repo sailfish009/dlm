@@ -5,7 +5,7 @@
   "W1C total n=48 valid=0/10 repair=5/10 E_mean=0.001 ties=0.001 flips=5.0",
   "W1C partial n=8 valid=9/10 held_acc=0.69",
   "W1C partial n=12 valid=5/10 held_acc=0.80",
-  "W1C-SUMMARY total_valid=['10/10', '1/10', '0/10'] partial_valid=['9/10', '5/10'] wall=48.8s"
+  "W1C-SUMMARY total_valid=['10/10', '1/10', '0/10'] partial_valid=['9/10', '5/10'] wall=49.6s"
  ],
- "wall": 48.79043457500029
+ "wall": 49.572688487999585
 }

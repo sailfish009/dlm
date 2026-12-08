@@ -13,4 +13,4 @@ TD4 invariance n=6 transposition_violations=0
 TD4 invariance n=7 transposition_violations=0
 TD4 orbit n=5 distinct_models=120 n!=120 injective=1
 TD4 symmetry n=7 representative_nodes=1 models_restored=5040 (n!=5040) baseline_decisions=10078 ratio=0.00010
-TD4-SUMMARY labels=0 tree_conflicts=0 tree_learned=0 | blocking_ratio=0.0456 (within-run) transfer_models=70/120 | theory_lemmas=0 symmetry_ratio=0.00010 models_restored=5040 wall=2.2s
+TD4-SUMMARY labels=0 tree_conflicts=0 tree_learned=0 | blocking_ratio=0.0456 (within-run) transfer_models=70/120 | theory_lemmas=0 symmetry_ratio=0.00010 models_restored=5040 wall=2.5s

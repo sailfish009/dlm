@@ -1,0 +1,8 @@
+DEPTH labels=model d layer_facts lib_size work_flat work_lib speedup
+DEPTH labels=model d=1 f1=332 top=332 lib_size=1 work_flat=200 work_lib=201 speedup=1.00x src=formula lib_size_src=construction
+DEPTH labels=model d=2 f1=349 top=396 lib_size=2 work_flat=200 work_lib=201 speedup=1.00x src=formula lib_size_src=construction
+DEPTH labels=model d=3 f1=333 top=400 lib_size=3 work_flat=400 work_lib=202 speedup=1.98x src=formula lib_size_src=construction
+DEPTH labels=model d=4 f1=345 top=400 lib_size=4 work_flat=600 work_lib=203 speedup=2.96x src=formula lib_size_src=construction
+DEPTH labels=model d=5 f1=307 top=400 lib_size=5 work_flat=800 work_lib=204 speedup=3.92x src=formula lib_size_src=construction
+DEPTH labels=model d=6 f1=334 top=400 lib_size=6 work_flat=1000 work_lib=205 speedup=4.88x src=formula lib_size_src=construction
+DEPTH-SUMMARY

@@ -1,0 +1,291 @@
+== TD1. 라벨 0 — 공리 → CNF → 전체 모델 열거 (n=3..7)
+TD1-GEN-PASS labels=0 exact(n=3,4)=brute | counts n=5,6,7 (4231/720/5040/52) | boundary 3000/0 | checker 65536/0 | random recall=0 | inductive0=0.50
+V-0311-TD1-PASS
+== TD1-MARU. n=3 512 구조 커널측 독립 열거
+TD1-MARU-PASS total_order=6 partial_order=19 equivalence=5 (=Python=알려진 값)
+V-0311-TD1-MARU-PASS
+== TD2. 개념 컴파일 — 보조정리 도출·재사용 (라벨 0)
+TD2-COMPILE-PASS lemma depth=3 replay=23/23 | reuseA 300->200 steps, budget2 100% vs 0% | reuseB nodes ratio=1.000 (탐색 이득 없음, 정직) | label-hint 동일 | semantic 0 | labels=0
+V-0312-TD2-PASS
+== TD2-MARU. n=3 비대칭 보조정리 위반 0 (커널 독립)
+TD2-MARU-PASS 512 구조: partial 19, asym 위반 0, total 6, 위반 0
+V-0312-TD2-MARU-PASS
+== TD3. 개념 재구성 — 충돌 시 스키마 수정 vs 국소 guard (라벨 0)
+TD3-REVISE-PASS base 충돌 A/B | 후보 7 중 유일 일치=-tagged(z) | held-out C 3/3 | guard 2예외 C=2/3 | 태그 미관측 시 0 | 무작위 단일 guard 0/1000 | revision DL 1 < guard DL 2
+V-0313-TD3-PASS
+== TD3-MARU. 수정 스키마 A 일치, 기본 스키마 C 충돌 (커널 독립)
+TD3-MARU-PASS A: ab/bc/ae=1 ac=0 | C: 수정=0, 기본=1 (guard 전이 실패 재현)
+V-0313-TD3-MARU-PASS
+== BLOCK. 단일 연역 블록 — 하나의 상태·하나의 전이로 전개/컴파일/증명/재구성
+BLOCK-PASS 단일 상태: extend(720) → compile(depth3) → prove 90회 재사용 → revise(-tagged(z)) → extend(C 3/3) | 교차효과 ac 제외 | 94 전이 | labels=0
+V-0314-BLOCK-PASS
+== TD4. 컴파일이 탐색을 줄이는가 — 충돌 nogood vs 대칭 정리 (라벨 0)
+TD4-COMPILE-PASS 트리 열거 충돌 0(학습 신호 없음) | 차단절 열거 학습으로 결정 22x 감소(n=5)
+  이론 위반·일반화 거부·전이 손실 → 이론 정리 아님(컴파일 불가)
+  대칭 정리: 전치 불변 0, 궤도 단사 120=120, 대표 1노드 vs 10078 (ratio 1e-4), 5040 복원
+V-0315-TD4-PASS
+== TD5. 개념 발명 — tagged 은닉, 관계 구조 공식 발명 → 미지 C 전이 (라벨 0)
+TD5-INVENT-PASS edge-only 불가(자동동형) | 2232 공식 중 4개 일치, 4/4가 C 전이 | 선택 공식=edge∧path∧¬path (size3) | 외연·guard C=0 | random 1/1000
+V-0316-TD5-PASS
+== TD5-MARU. 발명 개념 P의 A/C 계산과 수정 폐쇄 (커널 독립)
+TD5-MARU-PASS A: P=b, ac=0, ae=1 | C: P=s2, s1s3=0, s1s4=1
+V-0316-TD5-MARU-PASS
+== TD6. 단일 전이 — 전파→충돌→해소 (모드 dispatch 없음)
+TD6-SINGLE-PASS 동일 solve()로 extend(24/120)/prove(proven, support=2)/compile(depth3)/revise(obs_conflict→스키마→model→C model) | 모드 파라미터 없음 | labels=0
+V-0317-TD6-PASS
+== TD7W0-MARU. 능동 도메인에서 원 후보 4개의 P 확장 (커널 독립)
+TD7W0-MARU-PASS n=4 W0에서 P1..P4=() (과잉 차단 없음, Python과 일치)
+V-0319-TD7-MARU-PASS
+== TD8. 가변성 계층 단일 해소기 — 최소비용 철회, 상수 분기 없음 (라벨 0)
+TD8-DEFEASIBLE-PASS extend 24/120 | prove→정리 | compile depth3 | revise는 정책(5)을 먼저 철회(obs 무시 0) | 역계층 2종 실패(axiom 철회, obs 무시) | 상수 분기 0
+V-0320-TD8-PASS
+== TD9. ¬path 은닉 어휘 + 폭발 규모: 연속 팔 vs 심볼릭 빔 (사전 등록)
+TD9-MERGE-PASS C1: ¬path 은닉 시 일치 공식 0(자동동형 하한) | C2: 공간 156,955
+  연속(게이트 최적화+스냅) 1회 검증으로 전이 개념, 빔 26회 | 판정 MERGE(사전 등록)
+  단, brute 첫 일치가 깊이 1 → 인스턴스가 얕음(폭발 돌파 증명 아님)을 함께 기록
+V-0321-TD9-PASS
+== TD10. 비대칭 이론 다단계 정리 — 전파 켜진 솔버 대비 (라운드/작업)
+TD10-MULTISTEP-PASS 정리 반례 0(n≤4 전 그래프) | 사슬 n=64: 라운드 48→7(6.9x 감소)
+  단 작업량은 1.79x 증가(인덱싱 없음) — 깊이 감소이지 총작업 감소 아님 | 전이 5/5
+V-0322-TD10-PASS
+== TD11. 깊이>=3 결합 절벽 재판정 — 빔 실패 여부 + 총 wall-time (라벨 0)
+/research/dlm_v0.0423/tools/td11_cliff.py:118: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  D = torch.diag(torch.tensor([1 - Psoft[v] for v in nodes]))
+/research/dlm_v0.0423/tools/td11_cliff.py:118: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  D = torch.diag(torch.tensor([1 - Psoft[v] for v in nodes]))
+TD11-CLIFF-PASS 절벽 구성 실패: 4도메인 후에도 ≤2 리터럴 9개 생존 → 빔 성공(64회, 0.01s)
+  연속: 12회 검증(빔보다 적음)이나 wall 1.59s(빔의 160x) → 사전 등록상 FILTERING_ONLY
+  soft closure n=8/16/32 20iter ≤0.01s (n 확장 비용 문제 없음, 이 규모에서)
+V-0323-TD11-PASS
+== TD12. 유한 깊이 외삽 돌파 — 고정 L=7에 배가 정리 주입 (라벨/대칭 무관)
+TD12-DEPTH-PASS L=7 n=64: 기준 0.24 vs 배가 1.00 | 최소 L 62→6 | B2 0.88 포화 깨짐
+  정직: 조인 수는 배가가 69x 많음 (Θ(n³)) — 깊이/스팬 감소만 주장
+V-0324-TD12-PASS
+== W1. 하향 AND-블록 (개념→인스턴스) + 국소 수리 (라벨 0)
+W1-GENERATE-PASS 블록 단독 0.85/0.70/0.75/0.45 → 국소 수리 후 1.00 (flips 0.15–1.0)
+  정직: 연속 블록은 정확 생성을 보장하지 못함(경계), 수리(이산 국소)가 1.00을 닫음 | solver 0, labels 0
+V-0327-W1-PASS
+== W2a. 고정점 깊이 외삽 — softmax 셀 vs AND/softmin 셀 (가중치 공유)
+W2A-FIXEDPASS AND 셀 exact 1.000 (d=8..64) | softmax 0.523–0.898 (행 정규화 질량 분산)
+  정직: B2 0.88과 동일 프로토콜 아님. 표softmax 계열의 포화 원인을 질량 분산으로 진단
+V-0328-W2A-PASS
+== W3. 내적 학습 — 개념 증류(음성) + 국소 분화(양성)
+W3A-DISTILL-NEG 학습 증류 스텝 감소 0 (base=learned 6/14/30/62) | 정확 이중화(손) 3/4/5/6
+W3B-SPLIT-PASS 국소 분화 전이 평균 0.88 vs guard 0.82 vs global 0.86 (미미한 우위)
+V-0330-W3A-NEG
+V-0330-W3B-PASS
+== PB. Pair-Transformer 블록 메커니즘 (스모크; 전체 학습은 야간)
+/research/dlm_v0.0423/tools/pair_block.py:123: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  out.append(('structure_sensitive', bool(abs(float(l2 - logit)) > 1e-6)))
+PB-SMOKE-PASS autograd/구조민감/채널동변/엔티티동변 4종 통과
+V-0332-PB-SMOKE-PASS
+== NAF. 절벽 재판정 (autograd 복구; 연속 팔이 실제로 학습되는지)
+NAF-PASS autograd 복구(grad>0) | 연속 9회 vs 빔 64회 검증, 둘 다 전이 | 절벽 미구성(≤2 9개 생존) → FILTERING_ONLY
+  정직: 이전 FILTERING_ONLY는 학습 0 상태의 우연한 판정. 이제 측정된 근거로 동일 결론
+V-0333-NAF-PASS
+== DEPTH3/4. 이중화 연산자(폐쇄 vs 정확 홉 채널)
+/research/dlm_v0.0423/tools/depth_double.py:45: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return self.read(x).squeeze(-1), U, float(g)
+DEPTH3-NEG 폐쇄+이중화: L2 0.91 → L4 0.33 (정확 길이 라벨을 폐쇄로 구분 불가)
+DEPTH4-PASS 정확 홉 채널+공유 헤드: L2 0.98 | L4 0.97 | L6 0.98 (게이트 0.90 통과)
+V-0338-DEPTH4-PASS
+== W1C. 청정 에너지(대각 제외+i≠k+마진) — 스모크 n=16 (전체는 야간)
+W1C-SMOKE-PASS n=16 valid 4/4 (청정 에너지, E~0)
+V-0341-W1C-SMOKE-PASS
+== NAFF. 절벽 최종 (clamp 복구, shallow=0, 연속 vs 빔)
+NAFF-MERGE-PASS 진짜 절벽(shallow=0): 연속 1회 검증으로 일치·전이, 빔 64회 실패
+  정직: 발견된 개념은 10-리터럴(최소 P* 3리터럴 아님) — 일치 개념을 찾았지 최소 개념은 아님
+V-0342-NAFF-MERGE
+== MECH. 메커니즘 게이트 2항 (isfinite 강제 + 올바른 inv_perm 동변성 + 술어 비대칭)
+MECH-PASS T1 clamp 없으면 NaN(1.9>1) 재현, T2 inv_perm 0 vs wrong 0.056, T3 비대칭 채널 스왑 0.010
+V-0343-MECH-PASS
+== CAUSAL. 인과 폐루프: 충돌 → P* 발명 → 가드 이중화 컴파일 → 3분리
+CAUSAL-PASS contains 5/5, conflict 5/5 | guarded 0.87 > edge 0.70 > unguarded 0.50 (3분리)
+  정직: 발명 개념은 과잉 차단(정확 집합 0/5, 포함 5/5) — 최소성 미해결
+V-0349-CAUSAL-PASS
+== CAUSAL64. 인과 폐루프 n=64/T=6 3분리 (n=128은 야간)
+CAUSAL64-PASS n=64/T=6: guarded 0.91 > edge 0.62 > unguarded 0.50 (contains 5/5)
+  정직: exact 0/5 — 과잉 차단(최소성) 미해결
+V-0350-CAUSAL64-PASS
+== OPSEL. 넓은 연산자 공간(9후보) 이산 선택: 건전성 + 깊이 압축
+OPSEL-PASS 9후보 중 건전 4, 깊이 도달은 U∘U만(T=4/5/6) → 자동 선택; clean exact; guarded 0.85 > edge 0.71 > unguarded 0.50
+V-0353-OPSEL-PASS
+== VS. P* 버전 공간 수축 (능동 질의) + exact 3분리
+VS-PASS 능동 5질의로 exact 5/5 (랜덤 평균 26질의) | exact P* 3분리 guarded 1.00 > edge 0.65 > unguarded 0.50
+V-0354-VS-PASS
+== FINAL. 연산자 이산 선택 + P* 식별 → exact 3분리 (인과 사슬 전체)
+FINAL-PASS U∘U 자동 선택(9후보) + P* 5질의 exact + n=64 3분리 guarded 1.00 > edge 0.65 > unguarded 0.50
+V-0355-FINAL-PASS
+== GRAMMAR. 재귀 문법 + 외피 선택 + 3과제 음성 대조 (손 목록 0)
+GRAMMAR-PASS 55식→20동치류 | T1 (gate U U)+union 유일 | T2 U∘U 기각(정확 3-hop) | T3 U∘U 기각(R0∘R1)
+V-0356-GRAMMAR-PASS
+== BOOT. 2-관계 부트스트랩: B 발견 → 라이브러리 편입 → O(log n)
+BOOTSTRAP-PASS B=(gate R0 R1) 자동 발견; 편입 전 0; 편입 후 (comp U U)+union T=3 (ceil(log2 n)=5)
+V-0357-BOOTSTRAP-PASS
+== JOINT. A+B 결합: ĝ(φ) → P*(φ) → 커널 컴파일 + 양방향 ablation
+JOINT-PASS P*=outdeg>=2(8/8) | 컴파일 L2/4/6/8 n=64 전부 1.00 | no-compile 0.40, no-proposal 0.44 | 치환 불변 1.00
+V-0358-JOINT-PASS
+== INT. [Must,May] 구간 상태 + 능동 질의 (다중 차단 k=2)
+INT-PASS k=2: 능동 8/8 (0%% 6-9질의, 5%% 9-20질의) vs 동일예산 무작위 1/8·0/8 | 잡음 모순검출 6/8
+  정직: 정적60과 exact 동률(8/8) — 이득은 질의효율·잡음강건. 이전 4-5/8은 인스턴스 비식별 혼입
+V-0361-INT-PASS
+== RM. 역축 ②: 목표-구동 역방향 마스크 (전 쌍 이중화 vs 질의 원뿔)
+RM-PASS 국소질의 조인 감소 n=64 6.6x, n=256 204.4x (mismatch 0) | 전 쌍에서는 1.19-1.74x 열세
+V-0363-RM-PASS
+== SE. 표본 효율 대결: 라벨(검증 호출) 수 대비 전 쌍 정확도
+SE-PASS 0.95 도달 라벨: 능동 중앙값 8 vs 무작위 64 (8.0x) | @16 정확도 1.000 vs 0.900 | MLP @64 0.675
+  정직: MLP 실패는 쌍-국소 특징으로 그래프-특정 차단을 표현 못 함 — 귀납 arm의 대표성 한계
+V-0365-SE-PASS
+== PROOF/LIB. ⑧ 증명서 출력 + ⑨ 라이브러리 누적
+PROOF-PASS 증명서 76/76 통과·오염 72/76 거부(스칼라 증명불가=0) | 라이브러리 성장 6/6 해결(31노드/해) vs 미성장 1/6(80노드/해)
+  정직: 무차별 편입은 탐색노드 312로 오히려 증가 — hop 배증(2,4,8) 유지 정책만 186노드
+V-0368-PROOF-PASS
+== PDA. PD 4-arm 분해 (λ vs ρ) + n=64 + 부분순서 + blame
+PDA-PASS lambda가 본질: A/B(ρ만)=0/2, C/D=2/2 (n=32/48/64), 부분순서 C/D=3/3 vs A/B=0
+  정직한 음성: blame top1=0.10 top3=0.33 — λ는 "현재 위반 지목"이 아니라 지속 제약의 이력. blame에는 잔차를 써야
+V-0369-PDA-PASS
+== LAD. 사다리 L0-L4: 이산 전수 → 제안 → 능동 → 컴파일 → 증명서
+LADDER-PASS 능동(L2) exact 2/3(0%) 3/3(5%) vs 전수(L0) 1/3 2/3; 라벨 30-32 vs 60; 증명서 1.000
+  정직: L1(연속 제안=사전)은 기여 0 — 연속 층은 "제안"이 아니라 "질의 선택/사후"로만 값을 낸다
+V-0370-LADDER-PASS
+== FAIR. 공정 기준선: 순수 신경(GNN) vs 순수 이산(전수) vs 결합(L4), 라벨 60 동일
+<stdin>:9: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+<stdin>:10: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+<stdin>:11: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+<stdin>:12: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+FAIR-PASS 결합 exact 2/3(0%%)·3/3(5%%) vs 이산 1/3·2/3 vs 신경 0/3; 라벨 32-34 vs 60; 증명서 1.000
+  정직: wall은 결합 1.6s vs 이산 0.01s (Python 사후 계산 오버헤드) — 시간 우위 미성립, 호출·증명 우위
+V-0371-FAIR-PASS
+== LF. 라벨-프리 규율: 오라클 BCE vs 커널 대조 vs 압축-온리
+LABELFREE-PASS(결정) 라벨0: 압축-온리 6/6 해결(153노드) | 대조 자기전개 식별 0/3 실패 | 오라클BCE 0/3
+  결론: 공리가 결정하는 것(전개·압축)은 라벨-프리 학습 가능; 가설 식별(S)은 공리만으로 불가 → 검증 호출이 필수(연역=귀결, 식별=귀납/발증).
+V-0372-LABELFREE-PASS
+== LF2. 수정 라벨-프리: S1 상각 연역(커널 목표) + S2 불변 lib 3-arm (5시드)
+LF2-PASS S1 상각 연역 agree=0.937, 커널호출=5.0%, 침묵오류=0.039, 라벨 0
+  S2 수정: 불변 lib에서 전부보유 6/6 242노드 vs 압축보유 6/6 318노드 vs 무보유 1/6 80 — 압축 보유가 더 싸지 않다(0.0372의 153노드는 하드코딩+lib누수 산물)
+V-0373-LF2-PASS
+== ND. Maru+LLVM IR 연역 커널: 폐포/증명서/패리티/변이 (Python·torch 없음)
+V-0403-NONDET-DEMO-PASS layer1(symbolic.l) 실탐색 72해 | layer2(machine78) demo-stub 격리 | layer3 부재 명시
+ND-PASS IR + Maru패리티 + S1상각(실측: 표3회/BFS0 vs 커널BFS300, 고유300) + PD breakout + 규모ε + 식별 + 스키마(assumed/measured 분리) + 곡선 + semiring(양성 1357/음성 3603, Maru 992쌍) + 정책양팔 160/160(독립 오라클, 감도 변이) + pledger(중앙값5) + DEPTH(labels=model) + lemma_select(선택 vs 널 40.0%, 비용 Maru 독립 재계산) + torch-free(ldd+독극물)
+V-0374-ND-PASS
+BM-G3-PASS 미관측: guard 81/81 > exception 60/81 = base 60/81 (암기는 관측만 맞히고 귀결을 못 만든다)
+BM-G4-PASS DL: guard 4 < split 8 (동일 확장 81/81, 잉여 절 없음) < exception 36
+BM-G8-PASS Maru 독립 재계산: O+ 86/86, O- 34/34, 영수증 55/55, 유지분 146/146, 미관측 81/81
+BM-G10-PASS 가드 패리티 13종: C(gdeg) == Maru(bm-deg) O+/O-/미관측 일치 (g=11,12 차수 가드 포함)
+BM-G12-PASS 비용 분리: 유도 ops base=201 guard=402 split=603 (<- 이중 합산이면 3배가 된다), 선택 ops total=29346 별도
+V-0403-BASEMOVE-PASS 관측 일관성 + 영수증/유지분 분할 + 암기·비정답가드분포·철회 대조 + Maru 독립검증(집합동등성·미관측 포함) + 가드 패리티 13종 + 기질(O0/O2/O3·libc) + 변이 7종 거부
+== I. 이전 통합 회귀 (B1 스냅·B3 패치·B4 감쇠·T3 커널·네이티브)
+I-INTEGRATE-PASS B1=1.00 B3=guard 1edit B4 adapt=[3, 6, 2] false=0 | T3 1.00 vs ID 0.60-0.69 | native<5ms contam kernel=0
+V-0311-INTEGRATE-PASS
+== S0405. Maru pattern/signature 회귀 + F2/F3 음성 프로브 + 매니페스트/mtime
+SIG-NEG-PASS fpoly/badswap/badcons/badmono rejected at expansion
+MANIFEST-MTIME-PASS sources+tests sha256 & mtime clean
+V-0405-SIG-MANIFEST-PASS
+== S0406-EXP. 연역 구조: E2 문맥 건전성 + E3 순서 + E1 하네스 무결성
+E2-WORK E2-WORK scoped=15 labeled=8 saving=46.7%
+E3-ORDER-MATTERS subset+방해: 최대 ratio 8.00 배 (순서 구조 실재)
+E3-KILL5 학습 여지 0(참조값 기준) — 거리 휴리스틱이 tree_cost_ref 에 도달. 진짜 하한은 유도집합 전수/ILP 로 재검증 필요(R1)
+V-0406-DEDSTRUCT-PASS E2(라벨 가산 건전 vs 무라벨 불건전) + E3(순서 8배·학습 여지 0) | E1 하네스·8시드 표는 nights S0406 + run_all.sh
+== S0407A. covering 오라클 교차검증 + headroom 게이트 + 0406 E3 재측정
+E4-K1-PASS 5/5 점에서 Dijkstra == 전수 열거
+E4-K2 PASS (Unique-Tree 기준점: greedy-dist == exact 인 점 3/3)
+E4-FACTOR redundancy(U-Tree) greedy-dist>exact: 1/3 점  |  sharing(Shared): 5/6 점
+E4-K4-PASS headroom 83% (게이트 30%) -> 0407B 진입 허용
+E3V2-SUMMARY points=9 skipped=3 v1_overestimates=9 headroom_v2_points=0 flips=0
+E3V2-K5 NOFLIP: v2 에서도 전 점 여지 0 — 0406 결론은 정의를 고쳐도 유지
+V-0407A-COVERING-PASS v2 오라클(K1 5/5) + headroom 83%(K4) + K5 NOFLIP + 0406 E3 결론 유지
+== S0408. reasoning probes: P1 접지 + P2 연상 + P3 반례 (기권 경계)
+P1-CLASS-BOUNDARY-PASS 관계 클래스에서 lookup recall=0.000 relational recall=1.000 (구조적 차이)
+P1-MARU-PARITY-PASS atoms=4226 lines byte-identical (C reference == Maru extractor)
+P2-K2 PASS-index-beats-scan (index>scan 인 예산 존재=1)
+P2-MARU-PARITY-PASS queries=35 lines identical (C index == Maru index)
+P3-K3 ABSTAIN-MAINTAINED-open-vocab-no-grounded-countermodel (open_vocab: search abstain=200/200, grounded_countermodels search=0 xrev1=0)
+P3-UNGROUNDED-REFUTATION 근거 없는 술어로 만든 '반례' 164 건 — 1-편집에는 사실 접지가 필요
+V-0408-PROBES-PASS P1(관계 술어·Maru 동일) + P2(인덱스 8배 예산·Maru 동일) + P3(열린 어휘 기권, 1-편집 환각 실측)
+== S0409. provenance 개정 δ + Maru 영수증 오라클
+LD-K1 condition=shared local_touched=1 global_touched=20 delta=-19 preserved_delta=1
+LD-K1 condition=distinct local_touched=1 global_touched=20 delta=-19 preserved_delta=0
+LD-MARU-PASS state=shared_global LD-MARU-FIELDS touched_recalc=20 ledger_touched=20 preserved_recalc=1 ledger_preserved=1 obs_after_field=0 recomputed_after=0
+LD-GATE-SENSITIVE-PASS delta=0 주입 변이를 게이트가 거부
+LD-MUTATION-REJECT dup LD-MARU unsound=0 lost=1 receipts=2 dup=1 ungrounded=0 missing=0
+V-0409-PROBE-PASS A(lang LANG-ALIVE 기록) + B(condition=shared local_touched=1 global_touched=20 delta=-19 preserved_delta=1, 양팔 오라클 4상태 필드 일치, 변이·감도 거부)
+== S0407B. 순서 정책 학습: 사전 등록 vs 실질 기준
+OP-CFG OP-TRAIN tuning_split=K2x4worlds epochs=200 train_ops=9800 w=[6 -1 0 1 -1]
+OP-K1 learned_vs_tuned_composite wins=4 losses=0 ties=4 mean_delta=-6/8
+OP-DIAG learned_vs_hindsight_best_static wins=0/8 (참고용, 선택 규칙 위반이므로 판정에 미사용)
+OP-TRANSFER-SUMMARY learned_vs_best_static wins=2 losses=8 ties=2 n=12
+V-0407B-ORDER-POLICY-PASS 순서 학습 축 반증 확정(사전 등록 4승 / 사후 최강 0승 / 전이 2승 8패, share 가중치 0)
+== S0414. 기저 변경: 클래스 일반화 + 깊이 외삽 + 영수증 오라클
+BG-TABLE deductive  cls=66/66   noncls=263/263  touched=20 preserved=363 receipts=126
+BG-TABLE exception  cls=0/66   noncls=263/263  touched=60 preserved=363 receipts=0
+BG-G3-TABLE deductive  0 824/824
+BG-MARU-PASS BG-MARU guard=1 receipts=4/4 dup=0 ungrounded=0 missing=0
+BG-MUTATION-REJECT drop BG-MARU guard=1 receipts=3/4 dup=0 ungrounded=0 missing=1
+== S0415. 접지 게이트 + 후보 정준화 왕복/라벨
+LG-P3-REPRO fake_cm=31(search)+133(xrev1)=164 vac_true_open=98 (0408 P3: 164 / 98)
+LG-GATE fake_cm 133 -> 0 | vac_true_open 98 -> 0 | vac_true_closed 24 -> 0
+LG-A-PASS P3재현 164/98 → 게이트 fake 133→0, vacuous 122→0, 반례손실 0 (found 437)
+LG-RT-PASS 후보 9/9 왕복(5형식: fact3 state2 rule2 guard1 neg1) | 단일후보 라벨활성 1/9 [5] | 쌍 라벨활성 2/2 | FULL=1100(가드가 alice 차단)
+== S0418. 클래스 외연 스윕(선택 규칙 방향의 단조 교차)
+SI-A-PASS 크기2 이름 min 3 vs max 53 / 구조 k=4 min 55 vs max 78 || 크기5 최소133 vs 최대 7 | 크기7 최소 273 vs 최대 0 → 교차는 크기 2~5 사이 | k=4 문법확장(deg_in>=4 원자) 후 최소배제 55 (확장 전 최대배제 556)
+SI-MARU-PASS 이름(cov0) pe3/exact19 + 구조 k=2(cov0) pe269/exact1 재현, 변이 거부
+== S0419. 외연 추정/방향 자동 선택(기각) + 픽스처 함정 계측
+ES-A-PASS K1 기각(양 시드): emp_node 169/171 >= fixed_max 161/162 | oracle 상한 142/149 | 예산 2건 추가 emp_ext 79/90 < oracle 142/149 | 일관집합 m8/m12/m16 = 4/2/1
+ES-TRAP-PASS quota_pos_short=720/2640 deg_in_changed=7 forced_edges=113 (0418 샘플러·보정 순서 함정 재현)
+ES-MARU-PASS 101(pe59/0) 907(pe70/0) 재현, 변이 2종(선택mask·관측부호) 거부
+== S0421. 배분 축 대칭(출처↔대상, 수정판)
+AL2-A-PASS 매칭 축 완전 식별: m=8·12·14 전 셀 pe 0 (양축·2그래프·2시드) | 비매칭 축: m=8 전 셀 열세(중앙 1.14x), m>=12 대역(중앙 1.15x, 13/16 셀 열세)
+AL2-RATIO m=8: 비매칭 축이 iid보다 나쁜 셀 8/8, 중앙 비율 1.14 | m>=12: 13/16, 중앙 비율 1.15
+AL2-CORRECTION 이전 보고(379/360)는 중복 간선 삽입 버그 산물 — 중복 제거 후 src/tgt m=12 = 146/142 (iid 129/150)
+AL2-MARU-PASS src(pe=45,axis0) tgt(pe=46,axis1) 재현 dups=0, 변이 3종(mask·sign·중복) 거부
+== S0422a. 정의역 소진 계측 + N=8/32 headroom
+HR-A-PASS 정의역 소진: N=8 m=8 unobs=0(룩업 하한 pe 0) | N=32 m=12 unobs=400/40세계
+HR-HEADROOM-PASS N=32 halving m=4/6/8/12 = 856/0/0/0 vs cover_match 1717/1245/771/297 (uniform)
+
+HR-SCALE-PASS N=8 에서는 H2 FAIL(headroom 없음), N=32 에서 H2/H2S/H4 PASS · H3 는 세계당 0.29x 로 기각
+== S0422b. 미지 축 + 이항 술어 headroom
+UB-A-PASS 축 추론: m=4/6/8 정답가족 비율(bin) 730/919/1000 (x1000) → m=8 완전 식별
+UB-HEADROOM-PASS 이항 halving m=8/10/12 = 0/0/0 vs cover_src 1387/1398/289 (iid 1990/338/866)
+UB-WINDOW-PASS halving 세계당 pre 268859 = 예산 200000의 1.34x · 축 피복 대비 69x
+UB-MARU-PASS worlds=4 cons_viol=0 pe=0 dups=0 재현, 변이 3종(예측쌍 제거·관측부호·관측중복) 거부
+V-0422B-UNKNOWN-BINARY-PASS 축 추론 m=8 1000/1000/1000 · halving m=8 pe0 vs 축피복 1387 · 세계당 1.34x 예산 · QBC(32,32) 1/36.5 비용 동일 정확도(7,371–7,717 op) · U1 미확립(8/12·6/12) · dups=0 변이 3종 거부
+== S0422c. readout 포함 total + 등예산 공동 판정
+UB-BAR-JOINT 세계당 공동최소 total 8131 (qbc m=10) → 0422d 채택 기준: total<=8130 이고 pe=0 양시드
+UB-T2 PASS 등예산 공동 판정: qbc 8131/world 가 공동 pe=0 최소 · halving 265519
+V-0422C-TOTAL-ACCOUNTING-PASS readout 포함 total(qbc m8 8,259/world = pre 7,371+ans 887) · 등예산 공동 pe=0 은 qbc 만(8,131/world, m10) · iid m16 pe=0 은 시드 의존(429/0) → 0422d 채택 기준 total<=8,130 + pe=0 양시드
+== S0422c2. 외연 3·4 직접 측정 (방향 교차점)
+CI-EXTENT-PASS cov=0 에서 외연 2 = 최소배제 우세, 외연 3..7 = 최대배제 우세 (시드 11·5000 공통) → 교차는 외연 3 (0418 의 '2~5 사이' 를 2→3 으로 좁힘)
+CI-MARU-PASS 외연3 시드11 cov0: pair_err=89 mask_exact=1 재현, 변이 2종(선택·참 마스크) 거부
+V-0422C-EXTENT-PASS cov0 교차=외연 3(2:min 81/174 vs 146/223, 3:max 77/90 vs 89/93) · cov1 은 다른 체제(5에서 동점 65/65) · Maru 재계산 pair_err=89 변이 거부
+== S0422d. 방향 학습 제안기 (min/max, 커널 라벨)
+DL-A-PASS learned test 156/replicate 120 vs fixed_min 220/168 (최소배제는 이김) · fixed_max 182/110 (복제에서 패배) · oracle 163/95 (여지 존재)
+DL-VERDICT-RECORD H2-REJECT: 0419 의 기각은 손 추정기에 국한되지 않고 학습 제안기로도 이어진다
+V-0422D-DIRECTION-LEARN-PASS 사전 등록 H1 기각(learned test 156 < fixed_max 182 이지만 replicate 120 > 110) · 라벨 margin>=8 28% · 외연→방향 규칙은 구간 의존(oracle 163/95) · Maru pair_err=5 변이 거부
+== S0422e. 관측 배분 정책 학습 (커널 라벨)
+LP-MARU-PASS 학습 점수 argmax 를 정수 산술로 재현, 변이 2종(기대 인덱스·가중치 0) 거부
+V-0422E-LP-NATIVE-PARITY-PASS 학습 점수 argmax(정수 256 scale, 특징 10)를 Maru 가 동일 재현(pick=2 score=75088) · 기대 인덱스 변이 거부 · float 의존 없음
+== S0423B. 최종 문장 support ⊆ 커널 원자 (B축)
+RS-MARU-PASS 42문장 support ⊆ atoms 재계산 일치, 변이 2종(원자 제거·기대값 변조) 거부
+V-0423-B-SUPPORT-PASS 42문장/69원자 support 결손 0 (N1..N9) · Maru 재계산 일치 · 변이 2종(원자 제거·기대값 변조) 거부
+== S0423A. 후보 집합(쌍) 라벨 + 학습 제안기 (A축)
+SL-A-PASS 학습 제안기 learn=53 vs prop=3 rand=39 scramble=56 (base 69, oracle 0)
+SL-PREMISE-RECORD single 169/204 (828‰) vs pair interaction 60/192 (312‰) → 0415 의 '집합 라벨이 더 활성' 전제는 이 지표에서 재현되지 않는다
+V-0423-SETLABEL-PASS 학습 제안기 53 > rand 39 (기각) · 단일판정 제안기 prop 3 (base 69, oracle 0) · 0415 전제(집합 라벨이 더 활성)는 이 지표에서 기각(single 828‰ vs pair 312‰) · Maru 변이 2종 거부
+== S0423S. status↔release 수치 드리프트
+STATUS-DRIFT-PASS 3쌍(0422c/d/e) 수치 일치
+V-0423-STATUS-SYNC-PASS status↔release 0422c/d/e 수치 일치(자동 grep) · 0423 B/A 수치는 docs/release-0423.md 와 이 게이트에 동시 잠금
+UB-LEARN-ARM m=8 seed0: learn pe=2918 total/world=19380 | qbc pe=0 total/world=8259
+UB-LEARN-BUDGET qbc 예산 8259/world: learn 은 pe8=2918/2851 (미완) · 두 시드 모두 qbc(0)를 못 이긴다
+V-0422E-LEARNED-ALLOC-PASS 학습기 = 정수 대각LSQ(특징 10, 256 scale), 라벨 = 커널 일관집합 감소량 4096쌍 · m=8 learn pe 2918/2851 total 19,380/20,304 vs qbc pe 0 total 8,259/8,606 → 기준선 미달(기각 기록)
+V-0422-HEADROOM-PASS 정의역 소진 계측(N8 m8 unobs=0) · N32 halving m6 pe0 vs cover 1245 · 세계당 pre_ops 0.30x 예산(H3 FAIL 정정) · N8 headroom 없음(H2 FAIL)
+V-0421-AXIS-SYMMETRY-PASS 매칭축 m=N 완전식별(양축·전셀) · 비매칭축 중앙 1.14~1.15x(iid 대역) · 중복0 오라클 · 변이 3종 거부
+V-0419-EXTENT-SEL-PASS 자동방향 기각(emp_node 169/171 >= fixed_max 161/162) · 기권 기각(166>79) · 정보는 관측(예산2건>방향지식) · 함정3건 계측
+V-0418-CLASS-SWEEP-PASS 외연2 최소배제(3/55) / 외연5·7 최대배제(7,0) / 단조 교차 2~5 / 문법확장 k=4 556→55 / Maru 변이 거부
+V-0416-CLASS-INVENT-PASS 손목록 없이 19/20(pe3) → 관측 피복 20/20(pe0) | 구조만 pe791 | Maru 변이 거부
+V-0415-LANG-GATE-PASS 접지게이트 fake 164→0·공허 122→0(반례 손실 0) + 5형식 왕복 9/9 + 라벨 단일 1/9·쌍 2/2
+V-0414-BASIS-GEN-PASS 클래스일반화 66/66(예외 0/66) + 깊이외삽 0오류(예외 232) + 보존·영수증 변이 거부
+V-0311-FAST-PASS

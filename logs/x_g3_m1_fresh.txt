@@ -1,0 +1,69 @@
+/opt/miniconda3/envs/py314/lib/python3.14/site-packages/torch/nn/modules/transformer.py:533: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+DATA train=607 val=136 test=133
+EP 000 loss=2.9643 val_top1=1.7831 val_hit=0.360
+EP 010 loss=2.3195 val_top1=2.1673 val_hit=0.456
+EP 020 loss=2.1716 val_top1=2.4735 val_hit=0.522
+EP 030 loss=2.0551 val_top1=2.2143 val_hit=0.449
+EP 040 loss=1.9596 val_top1=2.0805 val_hit=0.449
+EP 050 loss=1.8869 val_top1=1.8533 val_hit=0.449
+EP 060 loss=1.8396 val_top1=2.0820 val_hit=0.449
+EP 070 loss=1.8161 val_top1=2.2324 val_hit=0.456
+EP 080 loss=1.7972 val_top1=2.1934 val_hit=0.471
+EP 090 loss=1.7787 val_top1=2.1654 val_hit=0.441
+EP 100 loss=1.7704 val_top1=2.2324 val_hit=0.441
+EP 110 loss=1.7609 val_top1=2.2180 val_hit=0.441
+EP 119 loss=1.7565 val_top1=2.1154 val_hit=0.412
+{
+  "data": {
+    "train": 607,
+    "val": 136,
+    "test": 133
+  },
+  "model": {
+    "top1_utility": 2.8078947368421057,
+    "hit": 0.5413533834586466,
+    "regret": 0.8593984962406014,
+    "max_regret": 6.5
+  },
+  "prior_only": {
+    "top1_utility": 0.287218045112782,
+    "hit": 0.15037593984962405,
+    "regret": 3.3800751879699247,
+    "max_regret": 15.45
+  },
+  "support_only": {
+    "top1_utility": 1.7101503759398495,
+    "hit": 0.2781954887218045,
+    "regret": 1.9571428571428573,
+    "max_regret": 9.399999999999999
+  },
+  "random": {
+    "top1_utility": -0.6082706766917294,
+    "hit": 0.06766917293233082,
+    "regret": 4.275563909774437,
+    "max_regret": 15.45
+  },
+  "untrained": {
+    "top1_utility": -1.189097744360902,
+    "hit": 0.03759398496240601,
+    "regret": 4.85639097744361,
+    "max_regret": 16.05
+  },
+  "shuffled_features": {
+    "top1_utility": -0.7902255639097745,
+    "hit": 0.06015037593984962,
+    "regret": 4.457518796992481,
+    "max_regret": 16.2
+  }
+}
+M1-SPLIT-PASS entities train/val/test disjoint by construction
+M1-NO-LEAKAGE-PASS candidate features use current proof state only
+M1-MODEL top1=2.8079 hit=0.541
+M1-RANDOM top1=-0.6083
+M1-PRIOR top1=0.2872
+M1-SUPPORT top1=1.7102
+M1-SHUFFLED top1=-0.7902
+M1-HELD-OUT-UTILITY-PASS
+M1-PARITY-CONTROL-PASS
+M1-PASS

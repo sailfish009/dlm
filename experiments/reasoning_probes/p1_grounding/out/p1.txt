@@ -1,0 +1,16 @@
+P1-FIXTURE worlds=40 grid=10x10 arms=random,lookup,relational
+P1-WORLD0 arm=random     tp=40 fp=10 fn=66 ops=50 atoms=50 truth=106
+P1-WORLD0 arm=lookup     tp=102 fp=0 fn=4 ops=102 atoms=102 truth=106
+P1-WORLD0 arm=relational tp=106 fp=0 fn=0 ops=510 atoms=106 truth=106
+P1-ARM random     precision=0.7865 recall=0.3722 f1=0.5053 exact_match=0/40 ops_per_world=50
+P1-ARM lookup     precision=1.0000 recall=0.9655 f1=0.9824 exact_match=0/40 ops_per_world=102
+P1-ARM relational precision=1.0000 recall=1.0000 f1=1.0000 exact_match=40/40 ops_per_world=510
+P1-CLASS cell      truth=4000  lookup_recall=1.000 relational_recall=1.000
+P1-CLASS agent     truth=40    lookup_recall=1.000 relational_recall=1.000
+P1-CLASS goal      truth=40    lookup_recall=1.000 relational_recall=1.000
+P1-CLASS nearwall  truth=66    lookup_recall=0.000 relational_recall=1.000
+P1-CLASS path      truth=40    lookup_recall=0.000 relational_recall=1.000
+P1-CLASS pathlen   truth=40    lookup_recall=0.000 relational_recall=1.000
+P1-RELSCORE relational_atoms=146 lookup_recall=0.000 relational_recall=1.000 share_of_atoms=3.5%
+P1-K1 PASS-relational-beats-lookup (relational f1=1.0000 vs lookup f1=0.9824)
+P1-RELATIONAL-ATOMS 4 (nearwall+path+pathlen)

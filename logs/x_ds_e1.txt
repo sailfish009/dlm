@@ -1,0 +1,44 @@
+E1-SETUP seeds=3 epochs=40 depths=[2 3 4 6] evalbudget=6
+CENSUS split=2 depth=2 worlds=20 genuine=19 fallback=1 scans=0 mode=fallback
+CENSUS split=2 depth=4 worlds=20 genuine=1 fallback=19 scans=0 mode=fallback
+E1-WORLD-IDENTICAL facts/rules/candidates depth2==depth4 (60 lines)
+E1-TRAIN-DONE arms=tied,untied,untrained seeds=11 12 13
+E1-CENSUS mode=scan CENSUS split=2 depth=2 worlds=100 genuine=100 fallback=0 scans=110 mode=scan
+E1-CENSUS mode=scan CENSUS split=2 depth=3 worlds=100 genuine=100 fallback=0 scans=224 mode=scan
+E1-CENSUS mode=scan CENSUS split=2 depth=4 worlds=100 genuine=100 fallback=0 scans=1387 mode=scan
+E1-CENSUS mode=scan CENSUS split=2 depth=6 worlds=100 genuine=100 fallback=0 scans=1387 mode=scan
+E1-CENSUS mode=noscan CENSUS split=2 depth=2 worlds=100 genuine=91 fallback=9 scans=0 mode=fallback
+E1-CENSUS mode=noscan CENSUS split=2 depth=3 worlds=100 genuine=50 fallback=50 scans=0 mode=fallback
+E1-CENSUS mode=noscan CENSUS split=2 depth=4 worlds=100 genuine=7 fallback=93 scans=0 mode=fallback
+E1-CENSUS mode=noscan CENSUS split=2 depth=6 worlds=100 genuine=7 fallback=93 scans=0 mode=fallback
+E1-EVAL-DONE runs=72
+E1-TABLE mode arm depth goal_mean full_mean nodes_mean cands_mean n
+E1-TABLE scan   tied      2 0.9976 0.9933 4773 33628 3
+E1-TABLE scan   tied      3 0.9790 0.9633 4984 35065 3
+E1-TABLE scan   tied      4 0.9233 0.9133 5901 41205 3
+E1-TABLE scan   tied      6 0.9206 0.9100 5877 41043 3
+E1-TABLE scan   untied    2 0.9975 0.9933 4918 34653 3
+E1-TABLE scan   untied    3 0.9790 0.9633 5006 35195 3
+E1-TABLE scan   untied    4 0.8942 0.8700 5841 40823 3
+E1-TABLE scan   untied    6 0.8889 0.8667 5825 40714 3
+E1-TABLE scan   untrained 2 0.4274 0.2033 4148 28636 3
+E1-TABLE scan   untrained 3 0.3486 0.2800 4294 29661 3
+E1-TABLE scan   untrained 4 0.2354 0.1900 4719 32474 3
+E1-TABLE scan   untrained 6 0.2222 0.1867 4698 32334 3
+E1-TABLE noscan tied      2 0.9976 0.9933 4658 32809 3
+E1-TABLE noscan tied      3 0.9870 0.9733 4873 34276 3
+E1-TABLE noscan tied      4 0.9915 0.9833 4797 33737 3
+E1-TABLE noscan tied      6 0.9882 0.9767 4783 33631 3
+E1-TABLE noscan untied    2 0.9976 0.9933 4801 33827 3
+E1-TABLE noscan untied    3 0.9838 0.9667 4753 33436 3
+E1-TABLE noscan untied    4 0.9865 0.9733 4706 33099 3
+E1-TABLE noscan untied    6 0.9832 0.9667 4674 32863 3
+E1-TABLE noscan untrained 2 0.4497 0.2100 4083 28199 3
+E1-TABLE noscan untrained 3 0.4531 0.2833 4113 28442 3
+E1-TABLE noscan untrained 4 0.4529 0.2867 4151 28735 3
+E1-TABLE noscan untrained 6 0.4849 0.3200 4099 28378 3
+E1-NONVACUOUS-PASS trained(tied=0.9976 untied=0.9975) != untrained(0.4274) at depth2
+E1-CONTRAST-ACTIVE tied/untied 지표가 구분됨
+E1-KILL-RULE tied(goal_mean) <= untied(goal_mean) at depth>=4 이면 tying 무효로 기록
+E1-ARTIFACTS out/e1_table.txt out/e1_raw.txt out/wtc_d2.txt out/wtc_d4.txt
+E1-DONE
