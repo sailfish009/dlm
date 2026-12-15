@@ -1,0 +1,8 @@
+;;; 문자열 직접 수용 + 미지 어휘 거부 + 금지/충돌 (0444 의 토큰 경로와 같은 커널)
+(emit "RS-STR" (dlm 'read "alice can read report"))
+(emit "RS-HOLDS" (dlm 'holds "can" "alice" "read" "report"))
+(emit "RS-UNK" (dlm 'read "zzz can foo report"))
+(emit "RS-STATUS" (dlm 'status))
+(emit "RS-NEG" (dlm 'read "no one can write report"))
+(emit "RS-NEGS" (l-len (dlm 'negs)))
+(emit "RS-CONFLICT" (dlm 'read "alice can write report"))

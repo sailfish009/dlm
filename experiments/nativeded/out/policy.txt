@@ -1,4 +1,0 @@
-POLICY held-in LIFO exp=125.6 ok=160/160 | policy exp=44.0 ok=160/160 | reduction=65.0%
-POLICY OOD     LIFO exp=88.9 ok=160/160 | policy exp=80.5 ok=160/160 | reduction=9.4%
-POLICY weights=-1749,4613,-746,-812,-7054
-POLICY-C-NEG

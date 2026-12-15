@@ -1,2 +1,0 @@
-CI-MARU worlds=20 pair_err=5 mask_exact=18 badcons=1
-CI-PARITY-FAIL

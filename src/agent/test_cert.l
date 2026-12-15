@@ -1,0 +1,12 @@
+;; 증명서 게이트: 채택된 규칙은 검사 가능한 증명서를 낳고, 변조된 증명은 거부된다.
+(dlm 'observe "a" "b") (dlm 'observe "b" "c") (dlm 'observe "c" "d")
+(emit "ADMIT" (dlm 'admit "grandparent:parent,parent"))
+(define rs (l-append pv-rules (list pv-g)))
+(define table (p-close pv-facts rs 20000))
+(define g (l-atom 'grandparent (list "a" "c")))
+(define r (p-prove pv-facts rs g 20000))
+(emit "PROVED" (l-nth r 1))
+(emit "CHECK" (p-proof-check table rs g (l-nth r 2)))
+(define pf (l-nth r 2))
+(emit "CHECK-TAMPERED" (p-proof-check table rs g (list 'pr 0 (l-nth pf 2) (l-nth pf 3))))
+(emit "CHECK-WRONGGOAL" (p-proof-check table rs (l-atom 'grandparent (list "b" "d")) (l-nth r 2)))

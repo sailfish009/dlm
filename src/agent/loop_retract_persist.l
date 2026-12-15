@@ -1,0 +1,11 @@
+;; 채택(태그 경로) -> 기여 -> 철회 회귀 -> 재채택 -> 저장
+(dlm 'observe "a" "b") (dlm 'observe "b" "c") (dlm 'observe "c" "d")
+(emit "S0" (list 'atoms (dlm 'close) 'rules (l-len pv-rules)))
+(emit "ADMIT" (dlm 'admit "grandparent:parent,parent"))
+(emit "S1" (list 'atoms (dlm 'close) 'rules (l-len pv-rules) 'gp_ac (dlm 'has "grandparent" "a" "c")))
+(emit "SAVE" (dlm 'save "/tmp/agent_state.sexp"))
+(emit "RETRACT" (dlm 'retract-rule "grandparent"))
+(emit "S2" (list 'atoms (dlm 'close) 'rules (l-len pv-rules) 'gp_ac (dlm 'has "grandparent" "a" "c")))
+(emit "READMIT" (dlm 'admit "grandparent:parent,parent"))
+(emit "S3" (list 'atoms (dlm 'close) 'rules (l-len pv-rules) 'anc_ad (dlm 'has "ancestor" "a" "d")))
+(emit "TAGS" pv-admitted)

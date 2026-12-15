@@ -1,2 +1,0 @@
-MOTIF-MARU total=50 distinct=18
-MOTIF-PARITY-PASS

@@ -1,0 +1,13 @@
+;;; 재조회 멱등성: 같은 문서를 두 번, 이어서 다른 문서를 한 번.
+(emit "I-F1" (dlm 'https-strip 2130706433 4443 "/data/www/v2_html.txt"))
+(emit "I-R1" (l-len (pv-closed)))
+(emit "I-U1" (l-len (uniq (pv-closed) ())))
+(emit "I-S1" (l-len pv-sentences))
+(emit "I-F2" (dlm 'https-strip 2130706433 4443 "/data/www/v2_html.txt"))
+(emit "I-R2" (l-len (pv-closed)))
+(emit "I-U2" (l-len (uniq (pv-closed) ())))
+(emit "I-S2" (l-len pv-sentences))
+(emit "I-U2L" (uniq (pv-closed) ()))
+(emit "I-F3" (dlm 'https 2130706433 4443 "/data/www/v2_neg.txt"))
+(emit "I-U3" (l-len (uniq (pv-closed) ())))
+(emit "I-S3" (l-len pv-sentences))

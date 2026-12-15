@@ -1,0 +1,21 @@
+;;; 0486: 엄격 감사 (형태 계약 + 공허 통과 차단)
+(define B1 (l-atom 'can (list "alice" "read" "report")))
+(define B2 (l-atom 'can (list "bob" "read" "report")))
+(define BF (list (l-fact "f0" B1) (l-fact "f1" B2)))
+(define OBS (list "f0" "f1"))
+(define P-GEN (list (list 'memorize BF) (list 'lg (list B1 B2))))
+(define TH (meta-run P-GEN (meta-theory () ())))
+(define Q (deduce-query (meta-facts TH) (meta-rules TH) (l-atom 'can (list "carol" "read" "report")) 20000))
+(define PR (car (cdr Q)))
+(emit "AUX-SHAPE" (p-shape? PR))
+(emit "AUX-DEPS" (p-deps PR ()))
+(emit "AUX-GEN" (audit-strict PR OBS))
+;; 형태 위반 음성 대조
+(emit "AUX-BAD" (audit-strict (list 'pr 0 () (list (list 'mystery 'x))) OBS))
+(emit "AUX-BAD2" (audit-strict (list 'weird 'thing) OBS))
+;; 빈 자식 증명: 의존성 0개
+(emit "AUX-EMPTY" (audit-strict (list 'pr 0 () ()) OBS))
+(emit "AUX-EMPTY-SHAPE" (p-shape? (list 'pr 0 () ())))
+;; 정상(관측 내) 증명
+(define QM (deduce-query BF () B1 20000))
+(emit "AUX-OK" (audit-strict (car (cdr QM)) OBS))

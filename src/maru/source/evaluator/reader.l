@@ -137,6 +137,40 @@
 
 (define-constant +end-of-list+ 0x22233455) ; just a unique constant
 
+;;; ---- dlm 0.0470: Arc 스타일 [...] 암묵적 람다 ----
+;;; [...] 는 즉시 (lambda (params...) (begin ...)) 로 전개된다. reader 가 코어 s-expression 만
+;;; 만들기 때문에 이후 단계(expander/평가기)는 새 AST 노드를 보지 않는다.
+;;; reader 계층에서는 equal 이 아직 없다(boot.l:217 은 eval.l 보다 뒤). string-compare 사용.
+(define-function arc-str= (a b) (= 0 (string-compare a b)))
+(define-function arc-ph? (x)
+  (and (symbol? x)
+       (let ((n (symbol->string x)))
+         (or (arc-str= n "_") (arc-str= n "_1") (arc-str= n "_2") (arc-str= n "_3")))))
+(define-function arc-mem? (x ys)
+  (if (not (pair? ys)) false
+      (if (arc-str= (symbol->string x) (symbol->string (car ys))) true (arc-mem? x (cdr ys)))))
+(define-function arc-rev (xs acc)
+  (if (not (pair? xs)) acc (arc-rev (cdr xs) (cons (car xs) acc))))
+(define-function arc-params-nested (forms acc)
+  ;; 중첩 리스트까지 placeholder 를 찾는다(Arc 규약). quote 는 제외.
+  (if (not (pair? forms)) acc
+      (let ((x (car forms)))
+        (cond
+          ((and (pair? x) (symbol? (car x)) (arc-str= (symbol->string (car x)) "quote"))
+           (arc-params-nested (cdr forms) acc))
+          ((arc-ph? x)
+           (arc-params-nested (cdr forms)
+             (if (arc-mem? x acc) acc (cons x acc))))
+          ((pair? x) (arc-params-nested (cdr forms) (arc-params-nested x acc)))
+          (else (arc-params-nested (cdr forms) acc))))))
+;;; [...] 의 내용은 하나의 식이다: [f a b] -> (f a b), [x] -> x.
+(define-function arc-body (forms)
+  (if (not (pair? forms)) ()
+      (if (pair? (cdr forms)) forms (car forms))))
+(define-function arc-lambda (forms)
+  (cons (string->symbol "lambda")
+        (cons (arc-rev (arc-params-nested forms ()) ()) (cons (arc-body forms) ()))))
+
 (define-function read/list (delim stream)
   ($next stream)                         ; drop opening paren
   (let* ((head (cons () ()))
@@ -189,7 +223,7 @@
                                     (read/quote symbol/unquote stream)))))
         ((is_letter c)  (return (read/symbol ($next stream) stream)))
         ((= ?\( c)      (return (read/list ?\) stream)))        ((= ?\) c) (return +end-of-list+))
-        ((= ?\[ c)      (return (read/list ?\] stream)))        ((= ?\] c) (return +end-of-list+))
+        ((= ?\[ c)      (return (arc-lambda (read/list ?\] stream)))) ((= ?\] c) (return +end-of-list+))
         ((= ?\{ c)      (return (read/list ?\} stream)))        ((= ?\} c) (return +end-of-list+))
         ((is_digit10 c) (return (read/number ($next stream) stream)))
         ((= ?\; c)      (while (and (!= ?\n (set c ($next stream)))
@@ -199,11 +233,12 @@
         ((= c +end+)    (return +end+))
         (else           (fatal "illegal character: "c))))))
 
+
 (define-function read-toplevel (stream)
   (let ((c ($peek stream)))
     (cond
       ((= ?\( c)      (return (read/list ?\) stream)))
-      ((= ?\[ c)      (return (read/list ?\] stream)))
+      ((= ?\[ c)      (return (arc-lambda (read/list ?\] stream))))
       ((= ?\{ c)      (return (read/list ?\} stream)))
       ((or (= ?\) c)
            (= ?\] c)

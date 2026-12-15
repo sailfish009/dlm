@@ -1,6 +1,0 @@
-(load "data/native_a1/ttt-native.l")
-(load "src/dlm/id3.l")
-(define FS (list 1 2 3 4 5 6 7 8 9))
-(define T (i-tree TTT-TRAIN FS 0))
-(print "ID3 train=" (i-acc T TTT-TRAIN) "/" (i-len TTT-TRAIN)
-       " test=" (i-acc T TTT-TEST) "/" (i-len TTT-TEST) "\n")

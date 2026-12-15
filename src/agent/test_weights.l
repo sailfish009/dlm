@@ -1,0 +1,216 @@
+;;; 0508: 관측 특징 조건부 가중치 + 4-arm (정적 / 혼합전역 / 특징조건부 / 오라클)
+;;; 3 가족: chain(정답 cell5), star(정답 cell3), revstar(정답 cell4).
+;;; 특징은 pv-pairs 에서 직접 추출(2-hop 연쇄, 최대 외차수, 최대 내차수) — 가족 라벨 비공개.
+
+(define-function cell-rule (idx)
+  (let* ((x (list 'var (string->symbol (concat-strings "x" (number->string idx)))))
+         (y (list 'var (string->symbol (concat-strings "y" (number->string idx)))))
+         (z (list 'var (string->symbol (concat-strings "z" (number->string idx)))))
+         (P (l-atom 'parent (list x y)))
+         (Q (l-atom 'parent (list y z)))
+         (PXZ (l-atom 'parent (list x z)))
+         (PZY (l-atom 'parent (list z y)))
+         (PZX (l-atom 'parent (list z x)))
+         (PYX (l-atom 'parent (list y x)))
+         (PYZ (l-atom 'parent (list y z)))
+         (G (l-atom 'grandparent (list x z)))
+         (S (l-atom 'sib (list x z)))
+         (C (l-atom 'child (list x z))))
+    (cond
+      ((= idx 0) (l-rule G (list PXZ)))
+      ((= idx 1) (l-rule G (list P PXZ)))
+      ((= idx 2) (l-rule G (list P PZY)))
+      ((= idx 3) (l-rule S (list PYX PYZ)))
+      ((= idx 4) (l-rule C (list (l-atom 'parent (list z x)))))
+      (true (l-rule G (list P Q))))))
+
+(define-function chain-pairs (ns acc)
+  (if (not (pair? (cdr ns))) acc
+      (chain-pairs (cdr ns) (l-append acc (list (list (car ns) (car (cdr ns))))))))
+(define-function star-pairs (ns)
+  (if (not (pair? (cdr ns))) () (l-map (lambda (m) (list (car ns) m)) (cdr ns))))
+(define-function rev-pairs (ns)
+  (if (not (pair? (cdr ns))) () (l-map (lambda (m) (list m (car ns))) (cdr ns))))
+(define-function all-pairs* (all ns pred acc)
+  (if (not (pair? ns)) acc
+      (all-pairs* all (cdr ns) pred
+        (l-append acc (l-map (lambda (m) (l-atom pred (list (car ns) m))) all)))))
+(define-function all-pairs (ns pred acc) (all-pairs* ns ns pred acc))
+(define-function allowed-gp (ns acc)
+  (if (not (pair? (cdr (cdr ns)))) acc
+      (allowed-gp (cdr ns) (l-append acc (list (l-atom 'grandparent (list (car ns) (car (cdr (cdr ns))))))))))
+(define-function without (as bs) (l-filter (lambda (a) (not (l-member? a bs))) as))
+
+(define-function ktask (ns fam)
+  (set pv-pairs (if (equal fam 'chain) (chain-pairs ns ())
+                    (if (equal fam 'star) (star-pairs ns) (rev-pairs ns))))
+  (set pv-prohibited
+    (l-append
+      (l-append
+        (without (all-pairs ns 'grandparent ()) (if (equal fam 'chain) (allowed-gp ns ()) ()))
+        (without (all-pairs ns 'sib ()) (if (equal fam 'star) (all-pairs (cdr ns) 'sib ()) ())))
+      (without (all-pairs ns 'child ())
+               (if (equal fam 'revstar) (l-map (lambda (m) (l-atom 'child (list (car ns) m))) (cdr ns)) ()))))
+  (set pv-sfacts ()) (set pv-srules ()) (set pv-rules (list pv-base pv-rec))
+  (set pv-warrant ()) (set pv-withdrawn ()) (set pv-sguards ()) (rebuild))
+
+;;; ---------- 관측 특징 (류: facts 만 본다) ----------
+(define-function cnt-car (x ps) (let ((n 0)) (list-do p ps (if (equal (car p) x) (set n (+ n 1)))) n))
+(define-function cnt-cadr (x ps) (let ((n 0)) (list-do p ps (if (equal (car (cdr p)) x) (set n (+ n 1)))) n))
+(define-function add-distinct (xs acc)
+  (if (not (pair? xs)) acc
+      (add-distinct (cdr xs) (if (l-member? (car xs) acc) acc (l-append acc (list (car xs)))))))
+(define-function pair-nodes (ps acc)
+  (if (not (pair? ps)) acc
+      (pair-nodes (cdr ps) (add-distinct (list (car (car ps)) (car (cdr (car ps)))) acc))))
+(define-function max-over (f xs m)
+  (if (not (pair? xs)) m
+      (let ((v (f (car xs)))) (max-over f (cdr xs) (if (> v m) v m)))))
+(define-function has-2hop (ps)
+  (let ((hit false))
+    (list-do p1 ps
+      (list-do p2 ps
+        (if (equal (car (cdr p1)) (car p2)) (set hit true))))
+    hit))
+(define-function feature-of (ps)
+  (if (has-2hop ps) "chain"
+      (if (>= (max-over (lambda (x) (cnt-car x ps)) (pair-nodes ps ()) 0) 3) "starout"
+          (if (>= (max-over (lambda (y) (cnt-cadr y ps)) (pair-nodes ps ()) 0) 3) "starin"
+              "other"))))
+
+(define-function verdict-of (ns fam idx)
+  (ktask ns fam)
+  (let ((r (admit-rule (cell-rule idx))))
+    (if (equal (car r) 'accept) "accept" "reject")))
+(define CELLS (list 0 1 2 3 4 5))
+
+(define-function feature-of-task (ns fam) (ktask ns fam) (feature-of pv-pairs))
+(define-function verdicts-task (ns fam ti pre cs acc)
+  (if (not (pair? cs)) acc
+      (verdicts-task ns fam ti pre (cdr cs)
+        (l-append acc (list (list (car cs) ti (verdict-of ns fam (car cs)) pre))))))
+(define-function train-all (ts fam ti acc)
+  (if (not (pair? ts)) acc
+      (train-all (cdr ts) fam (+ ti 1)
+        (verdicts-task (car ts) fam ti (feature-of-task (car ts) fam) CELLS acc))))
+
+(define TR_CHAIN (list (list "a" "b" "c" "d") (list "e" "f" "g" "h")
+                      (list "i" "j" "k" "l") (list "m" "n" "o" "p")))
+(define TR_STAR (list (list "s1" "a1" "a2" "a3") (list "s2" "b1" "b2" "b3")
+                     (list "s3" "d1" "d2" "d3") (list "s4" "e1" "e2" "e3")))
+(define TR_REV (list (list "v1" "A1" "A2" "A3") (list "v2" "B1" "B2" "B3")
+                    (list "v3" "D1" "D2" "D3") (list "v4" "E1" "E2" "E3")))
+(define VD_CHAIN (train-all TR_CHAIN 'chain 0 ()))
+(define VD_STAR (train-all TR_STAR 'star 100 ()))
+(define VD_REV (train-all TR_REV 'revstar 200 ()))
+(define VDALL (l-append (l-append VD_CHAIN VD_STAR) VD_REV))
+(emit "W-VD-N" (l-len VDALL))
+(emit "W-FEATS" (l-map (lambda (e) (l-nth e 3)) (list (car VD_CHAIN) (car VD_STAR) (car VD_REV))))
+(emit "W-VD-ACCEPTS" (l-len (l-filter (lambda (e) (equal (car (cdr (cdr e))) "accept")) VDALL)))
+(emit "W-VD-GOODCELL" (l-map (lambda (e) (car e))
+                        (l-filter (lambda (e) (equal (car (cdr (cdr e))) "accept")) VDALL)))
+;;; ---------- 판정 -> 커널 사실(verdict/4) -> pref(feat|pooled, cell, score) -> 순서 ----------
+(define-function v-atom4 (e)
+  (l-atom 'verdict (list (number->string (car e)) (number->string (car (cdr e)))
+                         (car (cdr (cdr e))) (l-nth e 3))))
+(define-function vfacts4 (xs i acc)
+  (if (not (pair? xs)) acc
+      (vfacts4 (cdr xs) (+ i 1)
+        (l-append acc (list (l-fact (concat-strings "v" (number->string i)) (v-atom4 (car xs))))))))
+(define-function kstate (sf)
+  (set pv-pairs ()) (set pv-prohibited ()) (set pv-sfacts sf) (set pv-srules ())
+  (set pv-rules (list pv-base pv-rec)) (set pv-warrant ()) (set pv-withdrawn ()) (set pv-sguards ())
+  (rebuild))
+(kstate (vfacts4 VDALL 0 ()))
+(emit "W-KCLOS" (l-len (pv-closed)))
+(define CELLSTR (l-map [number->string _] CELLS))
+(define-function cnt-verdict (cl cell tag feat)
+  (let ((n 0))
+    (list-do a cl
+      (if (and (equal (l-pred a) 'verdict)
+               (equal (l-nth (l-args a) 0) cell)
+               (equal (l-nth (l-args a) 2) tag)
+               (if (equal feat "pooled") true (equal (l-nth (l-args a) 3) feat)))
+          (set n (+ n 1))))
+    n))
+(define-function score-of (cl cell feat)
+  (- (cnt-verdict cl cell "accept" feat) (cnt-verdict cl cell "reject" feat)))
+(define FEATS (list "pooled" "chain" "starout" "starin"))
+(define-function pref-atoms-for (feat cs cl acc)
+  (if (not (pair? cs)) acc
+      (pref-atoms-for feat (cdr cs) cl
+        (l-append acc (list (l-atom 'pref (list feat (car cs)
+                                               (number->string (score-of cl (car cs) feat)))))))))
+(define-function pref-atoms-all (fs cl acc)
+  (if (not (pair? fs)) acc
+      (pref-atoms-all (cdr fs) cl (l-append acc (pref-atoms-for (car fs) CELLSTR cl ())))))
+(define PREF4 (pref-atoms-all FEATS (pv-closed) ()))
+(emit "W-PREF-N" (l-len PREF4))
+(set pv-sfacts (l-append pv-sfacts
+  (l-map (lambda (a) (l-fact (concat-strings "p" (l-nth (l-args a) 0) "_" (l-nth (l-args a) 1)) a)) PREF4)))
+(rebuild)
+(define-function pref-lookup (cl feat cell)
+  (let ((v -999))
+    (list-do a cl
+      (if (and (equal (l-pred a) 'pref)
+               (equal (l-nth (l-args a) 0) feat) (equal (l-nth (l-args a) 1) cell))
+          (set v (string->number (l-nth (l-args a) 2)))))
+    v))
+(emit "W-PREF-IN-CLOSURE" (list (pref-lookup (pv-closed) "chain" "5") (pref-lookup (pv-closed) "chain" "0")))
+(define-function pick-best (feat cs best bestsc cl)
+  (if (not (pair? cs)) best
+      (let ((sc (pref-lookup cl feat (number->string (car cs)))))
+        (if (or (> sc bestsc) (and (= sc bestsc) (< (car cs) best)))
+            (pick-best feat (cdr cs) (car cs) sc cl)
+            (pick-best feat (cdr cs) best bestsc cl)))))
+(define-function sort-feat (feat cs acc)
+  (if (not (pair? cs)) acc
+      (let ((b (pick-best feat cs 999 -999999 (pv-closed))))
+        (sort-feat feat (l-filter (lambda (c) (not (equal c b))) cs) (l-append acc (list b))))))
+(define ORDER (sort-feat "chain" CELLS ()))
+(emit "W-ORDER" ORDER)
+(define ORDER_STAR (sort-feat "starout" CELLS ()))
+(define ORDER_REV (sort-feat "starin" CELLS ()))
+(define ORDER_POOLED (sort-feat "pooled" CELLS ()))
+(emit "W-ORDERS" (list (list "chain" ORDER) (list "starout" ORDER_STAR)
+                       (list "starin" ORDER_REV) (list "pooled" ORDER_POOLED)))
+
+;;; ---------- 홀드아웃 시도 수 ----------
+(define-function attempts (ns fam ord)
+  (let ((n 0) (hit 0) (cur ord))
+    (while (and (pair? cur) (= hit 0))
+      (set n (+ n 1))
+      (ktask ns fam)
+      (if (equal (car (admit-rule (cell-rule (car cur)))) 'accept) (set hit 1))
+      (set cur (cdr cur)))
+    n))
+(define HELD (list (list "q" "r" "s" "t") (list "u" "v" "w" "z")
+                   (list "A" "B" "C" "D") (list "E" "F" "G" "H")))
+(define-function total-att (ts ord)
+  (let ((s 0)) (list-do t ts (set s (+ s (attempts t 'chain ord)))) s))
+(emit "W-HELD-WEIGHT" (total-att HELD ORDER))
+(emit "W-HELD-STATIC" (total-att HELD CELLS))
+;;; 3 가족 혼합 홀드아웃: 각 2과제
+(define HCH (list (list "q1" "q2" "q3" "q4") (list "r1" "r2" "r3" "r4")))
+(define HST (list (list "p1" "m1" "m2" "m3") (list "p2" "n1" "n2" "n3")))
+(define HRV (list (list "z1" "k1" "k2" "k3") (list "z2" "l1" "l2" "l3")))
+(define MIX3 (l-append (l-map (lambda (n) (list n 'chain)) HCH)
+                       (l-append (l-map (lambda (n) (list n 'star)) HST)
+                                 (l-map (lambda (n) (list n 'revstar)) HRV))))
+(define-function total-att-mix (m ord) (let ((s 0)) (list-do p m (set s (+ s (attempts (car p) (car (cdr p)) ord)))) s))
+(emit "W-MIX-STATIC" (total-att-mix MIX3 CELLS))
+(emit "W-MIX-POOLED" (total-att-mix MIX3 ORDER_POOLED))
+(define FEAT_ORDERS (list (list "chain" ORDER) (list "starout" ORDER_STAR) (list "starin" ORDER_REV)))
+(define-function total-att-cond (m)
+  (let ((s 0))
+    (list-do p m
+      (let* ((ns (car p)) (fam (car (cdr p)))
+             (feat (feature-of-task ns fam))
+             (hit (l-assoc feat FEAT_ORDERS))
+             (ord (if (pair? hit) (car (cdr hit)) CELLS)))
+        (set s (+ s (attempts ns fam ord)))))
+    s))
+(emit "W-MIX-COND" (total-att-cond MIX3))
+(emit "W-MIX-ORACLE" (+ (total-att HCH ORDER)
+                        (total-att-mix (l-map (lambda (n) (list n 'star)) HST) ORDER_STAR)
+                        (total-att-mix (l-map (lambda (n) (list n 'revstar)) HRV) ORDER_REV)))

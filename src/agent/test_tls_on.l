@@ -1,0 +1,11 @@
+;;; TLS 왕복: CN=maru-test 자체 서명 인증서를 앵커로 고정, HTTP GET 후 응답 회수.
+(define tseed (memory-block 64))
+(define ur (file-open "/dev/urandom" "r"))
+(define-function tfill (i) (if (< i 32) (begin (set-memory-block/at tseed i (file-read-byte ur)) (tfill (+ i 1))) 0))
+(tfill 0)
+(emit "TLS-SEED" (mb-tls-seed tseed 32))
+(emit "TLS-TIME" (mb-tls-time (mb-epoch 0 0) 0))
+(emit "TLS-ON-RET" (mb-tls-fetch 2130706433 4443))
+(emit "TLS-ON-ERR" (mb-tls-error 0 0))
+(emit "TLS-ON-RESP" (mb-tls-stat 3 0))
+(emit "TLS-ON-PREFIX" (list (mb-tls-byte 0 0) (mb-tls-byte 1 0) (mb-tls-byte 2 0) (mb-tls-byte 3 0) (mb-tls-byte 4 0)))

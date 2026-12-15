@@ -1,1 +1,0 @@
-CANDIDATE — 0.0284: co-collecting concept-paired documents raised vocabulary overlap 2->45 and produced the first directional evidence (confirmations causal=39 vs shuffle=3 vs reverse=0, 476 axioms, 4.0% suspicious). Scope: cross-document consistency, direction read from text cues.

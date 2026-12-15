@@ -43,7 +43,7 @@
 
 (define-function l-var (name) (list 'var name))
 (define-function l-var? (x)
-  (and (l-shape? x 2) (equal (car x) 'var) (symbol? (l-nth x 1))))
+  (match (var N) x (symbol? N) false))
 (define-function l-constant? (x)
   (or (string? x) (and (symbol? x) (not (equal x ())))))
 (define-function l-term? (x) (or (l-constant? x) (l-var? x)))
@@ -53,9 +53,10 @@
       (if (f (car cur)) (set hit true)) (set cur (cdr cur)))
     hit))
 (define-function l-atom? (a)
-  (and (l-shape? a 3) (equal (car a) 'atom)
-       (symbol? (l-nth a 1)) (l-list? (l-nth a 2))
-       (not (l-any? (lambda (x) (not (l-term? x))) (l-nth a 2)))))
+  (match (atom P Args) a
+         (and (symbol? P) (l-list? Args)
+              (not (l-any? (lambda (x) (not (l-term? x))) Args)))
+         false))
 (define-function l-pred (a) (l-nth a 1))
 (define-function l-args (a) (l-nth a 2))
 (define-function l-atom (p args) (list 'atom p args))
@@ -65,9 +66,10 @@
 
 (define-function l-rule (head body) (list 'rule head body))
 (define-function l-rule? (r)
-  (and (l-shape? r 3) (equal (car r) 'rule)
-       (l-atom? (l-nth r 1)) (l-list? (l-nth r 2))
-       (not (l-any? (lambda (a) (not (l-atom? a))) (l-nth r 2)))))
+  (match (rule H B) r
+         (and (l-atom? H) (l-list? B)
+              (not (l-any? (lambda (a) (not (l-atom? a))) B)))
+         false))
 (define-function l-head (r) (l-nth r 1))
 (define-function l-body (r) (l-nth r 2))
 
@@ -75,8 +77,7 @@
   (or (string? x) (and (symbol? x) (not (equal x ())))))
 (define-function l-fact (id atom) (list 'fact id atom))
 (define-function l-fact? (f)
-  (and (l-shape? f 3) (equal (car f) 'fact)
-       (l-name? (l-nth f 1)) (l-ground-atom? (l-nth f 2))))
+  (match (fact I A) f (and (l-name? I) (l-ground-atom? A)) false))
 (define-function l-fact-id (f) (l-nth f 1))
 (define-function l-fact-atom (f) (l-nth f 2))
 

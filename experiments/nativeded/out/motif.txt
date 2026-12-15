@@ -1,5 +1,0 @@
-MOTIF chain samples=546 distinct=16 k95=12 entropy=3.38
-MOTIF tree samples=158 distinct=3 k95=3 entropy=1.58
-MOTIF grid samples=695 distinct=4 k95=3 entropy=1.56
-MOTIF randdag samples=412 distinct=44 k95=31 entropy=4.53
-MOTIF-SUMMARY

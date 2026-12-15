@@ -1,0 +1,1 @@
+alice can read summary; carol can read budget; bob can read archive; bob is blocked

@@ -1,0 +1,6 @@
+alice can read summary
+Stakeholders should align on priorities before the roadmap is finalized.
+carol can read budget
+Asynchronous communication reduces misunderstandings across time zones.
+bob can read archive
+Learning curves flatten when feedback arrives promptly.

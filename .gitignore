@@ -5,6 +5,8 @@ __pycache__/
 reports/
 output.json
 
+out/
+
 # Publish only the promoted runtime, including its manifest-referenced LLVM files.
 /runtime/releases/*
 !/runtime/releases/20261114T001318Z-27176/
@@ -42,3 +44,17 @@ experiments/native_integral/verify.log
 # proof_state_transformer_maru generated artifacts
 experiments/proof_state_transformer_maru/out/
 experiments/proof_state_transformer_maru/bin/
+
+# Credentials must never be committed. The LLM proxy reads the provider config at
+# runtime from outside the tree (LLM_MODELS_JSON), or from environment variables.
+models.json
+*models*.json
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Pre-registration scripts: one-off per version, carried forward by `cp -a`.
+# Their text is merged into docs/prereg-history.md (0477, 0502). Keep local, never publish.
+/00-prereg*.sh

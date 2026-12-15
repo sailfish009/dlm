@@ -1,2 +1,0 @@
-UB-MARU worlds=4 cons_viol=0 pe=0 dups=1
-UB-PARITY-FAIL

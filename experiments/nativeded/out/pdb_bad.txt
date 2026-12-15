@@ -1,2 +1,0 @@
-PDB-MARU viol=2
-PDB-PARITY-FAIL

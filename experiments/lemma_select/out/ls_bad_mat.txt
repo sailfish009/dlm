@@ -1,2 +1,0 @@
-LS-MARU ok=7347 bad=2 msg=C6 mat-total opsum=7098 matsum=1121
-LS-CHECK-FAIL

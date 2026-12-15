@@ -1,0 +1,7 @@
+;;; 발화 단위 철회: 폐포와 금지가 함께 줄어든다 (기계적 재생)
+(emit "RT-F1" (dlm 'ingest "t0" (list "alice" "can" "write" "report")))
+(emit "RT-F2" (dlm 'ingest "t1" (list "bob" "can" "read" "report")))
+(emit "RT-BOTH" (dlm 'holds "can" "bob" "read" "report"))
+(emit "RT-RET" (dlm 'retract-turn "t1"))
+(emit "RT-AFTER" (dlm 'holds "can" "bob" "read" "report"))
+(emit "RT-KEPT" (dlm 'holds "can" "alice" "write" "report"))

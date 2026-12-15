@@ -1,0 +1,8 @@
+;;; 로그 중복 제거 후 영속화: load 두 번 -> 개수/의미 불변 (저장은 test_log_a 가 한다)
+(emit "L-L1" (dlm 'load "out/log_store.txt"))
+(emit "L-S1" (l-len pv-sentences))
+(emit "L-L2" (dlm 'load "out/log_store.txt"))
+(emit "L-S2" (l-len pv-sentences))
+(emit "L-HOLDS" (dlm 'holds "can" "carol" "read" "budget"))
+(emit "L-NEGS" (l-len (dlm 'negs)))
+(emit "L-GUARDS" (l-len pv-sguards))

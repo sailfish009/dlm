@@ -1,4 +1,0 @@
-INT noise=0% | B_lik conf=5/5 false=0 q=15.6 brier=0.001 | C_smooth conf=2/5 false=2 q=86.8 brier=1.000 | C_sharp conf=0/5 false=0 q=100.0 brier=0.948
-INT noise=5% | B_lik conf=5/5 false=0 q=24.0 brier=0.001 | C_smooth conf=2/5 false=2 q=85.0 brier=1.000 | C_sharp conf=0/5 false=0 q=100.0 brier=0.981
-INT noise=10% | B_lik conf=5/5 false=0 q=27.0 brier=0.001 | C_smooth conf=2/5 false=2 q=79.8 brier=1.000 | C_sharp conf=0/5 false=0 q=100.0 brier=0.984
-INT-SUMMARY

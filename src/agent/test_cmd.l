@@ -1,0 +1,11 @@
+;;; 영문 REPL 명령: 개정 모드와 게이트를 영문 표면에서 전환한다.
+(emit "C-REVISE-ON" (meta-line (ds-tokens ":revise on")))
+(emit "C-FACT" (dlm 'read "alice can write report"))
+(emit "C-NEG" (dlm 'read "no one can write report"))
+(emit "C-HOLDS" (dlm 'holds "can" "alice" "write" "report"))
+(emit "C-REVISE-OFF" (meta-line (ds-tokens ":revise off")))
+(emit "C-GATE-OFF" (meta-line (ds-tokens ":gate off")))
+(emit "C-FACT2" (dlm 'read "carol can write report"))
+(emit "C-HOLDS2" (dlm 'holds "can" "carol" "write" "report"))
+(emit "C-UNKNOWN" (meta-line (ds-tokens ":nope")))
+(emit "C-STATUS" (meta-line (ds-tokens ":status")))

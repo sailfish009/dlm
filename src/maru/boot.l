@@ -310,5 +310,6 @@
 (require "source/printing.l")
 (require "source/generic.l")
 (require "source/symbolic.l")
+(require "source/patc.l")
 (require "source/pattern.l")
 (require "source/signature.l")

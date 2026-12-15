@@ -1,3 +1,0 @@
-BAD-AMORT 0 17 ans=9 pred=0
-AMORT-MARU labels=measured q=300 unique=300 table_builds=3 amort_bfs=0 baseline_bfs=300 lookups=300 agree_amort=299/300 agree_bfs=299/300 cross_agree=300/300
-AMORT-PARITY-FAIL

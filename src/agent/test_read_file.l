@@ -1,0 +1,6 @@
+(emit "RF-SENTS" (dlm 'read-file "data/read/sentences.txt"))
+(emit "RF-H1" (dlm 'holds "can" "alice" "read" "report"))
+(emit "RF-MIXED" (dlm 'read-file "data/read/mixed.txt"))
+(emit "RF-NEGS" (l-len (dlm 'negs)))
+(emit "RF-GUARDS" (l-len pv-sguards))
+(emit "RF-BLOCKED" (dlm 'holds "can" "bob" "read" "budget"))

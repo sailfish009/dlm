@@ -1,0 +1,11 @@
+;;; 0479 H2: 증명서 판정이 계약 위에 올라가 exhausted 를 구분한다
+(emit "EX-F1" (dlm 'read "alice can read report"))
+(emit "EX-F2" (dlm 'read "bob can read report"))
+(emit "EX-1" (admit-rule (l-rule (l-atom 'can (list "alice" "write" "report"))
+                                 (list (l-atom 'can (list "alice" "read" "report"))))))
+(set *cert-budget* 0)
+(emit "EX-2" (admit-rule (l-rule (l-atom 'can (list "bob" "write" "report"))
+                                 (list (l-atom 'can (list "bob" "read" "report"))))))
+(set *cert-budget* 20000)
+(emit "EX-3" (admit-rule (l-rule (l-atom 'can (list "bob" "write" "report"))
+                                 (list (l-atom 'can (list "bob" "read" "report"))))))

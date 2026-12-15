@@ -1,9 +1,0 @@
-== 1. 기구 타당성
-SYNTH true_basis=6 grown|B|=8 recovered=6/6 noise_in_B=2 recognition=20/20 |S|mean=1.40
-SYNTH-PASS
-== 2. 0.0272 실험 재현
-REPRO-PASS in-span=49/50 out-span=34/50 (0.0272와 동일)
-== 3. 문서 정합 (실패 진단이 명시되고 주장과 일치)
-DOC-PASS 1 release notes: prose only, tokens in context (fenced commands allowed)
-DOC-PASS
-V0273-BASIS3-PASS

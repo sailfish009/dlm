@@ -1,4 +1,0 @@
-SCHEMA labels=assumed A_facts=100 R_facts=100 micro=400 macro=200 saved=200 extract=120 net=80
-SCHEMA breakeven_facts=60.0 (extract/saved_per_fact)
-SCHEMA-OPS labels=measured unit=optest deriveA_ops=2000 countR_ops=2000 extract_ops=298 au_pairs=20 nr=100
-SCHEMA-C-PASS

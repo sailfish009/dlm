@@ -1,0 +1,12 @@
+;;; 0487: 명령 경계 — 비정상 입력은 rejected, 프로세스 생존, 상태 불변
+(emit "BD-OBS-BAD" (dlm 'observe 'notalist))
+(emit "BD-PAIRS" pv-pairs)
+(emit "BD-ADMIT-TYPE" (admit-rule 42))
+(emit "BD-LG-TYPE" (meta-lg 1 2))
+(emit "BD-GOAL" (deduce-query () () 'x 100))
+(emit "BD-HOLDS-ARITY" (dlm 'holds))
+(emit "BD-INGEST-ARITY" (dlm 'ingest))
+(emit "BD-NOARGS" (dlm))
+(emit "BD-RETRACT-BAD" (dlm 'retract 'notalist))
+(emit "BD-SAVE-TYPE" (dlm 'save 42))
+(emit "BD-ALIVE" true)

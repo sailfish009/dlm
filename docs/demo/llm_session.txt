@@ -1,0 +1,28 @@
+alice can read report
+  -> ingested  (facts 1, atoms 1)
+:ask In one short English sentence, state that alice may read the report.
+  model: Alice may read the report.
+  -> abstained (not in the vocabulary)
+:ask Reply with exactly one line, all lowercase, no final period, using only these tokens: bob can read summary
+  model: bob can read summary
+  -> ingested  (facts 1, atoms 2)
+:round
+  model proposes a rule: grandparent:parent,parent
+  -> REJECTED by kernel  (reject vacuous)
+:observe a b
+  ok facts 1
+:observe b c
+  ok facts 2
+:observe c d
+  ok facts 3
+:round
+  model proposes a rule: grandparent:parent,parent
+  -> ADMITTED by kernel  (accept 2)
+:warrant
+  warrant: 1 rule(s) recorded · tier base
+no one can write report
+  -> ingested  (prohibitions 3)
+alice can write report
+  -> REJECTED  conflict (atom can (alice write report))
+:status
+  status facts 3 derived 13 rules 3 negs 3 guards 0 sentences 3 fromModel 1

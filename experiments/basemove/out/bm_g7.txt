@@ -1,3 +1,0 @@
-BM-MARU opos=61/86 ominus_ok=0/34 receipts=43/43 keep=158/158 hold=42/81
-BM-COMPLETE base=201 keep=158/158 receipts=43/43 set_bad=0
-BM-PARITY-FAIL

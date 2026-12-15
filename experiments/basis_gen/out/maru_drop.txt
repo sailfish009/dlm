@@ -1,3 +1,0 @@
-BG-MARU guard=1 receipts=3/4 dup=0 ungrounded=0 missing=1
-BG-MARU-FIELDS preserved=20/20 ledger=20/20 unsound_class_atoms=0
-BG-PARITY-FAIL

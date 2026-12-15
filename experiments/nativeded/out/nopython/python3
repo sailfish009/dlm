@@ -1,4 +1,0 @@
-#!/bin/sh
-touch "/research/dlm_v0.0428/experiments/nativeded/out/PYTHON_CALLED"
-echo "PYTHON-ON-GATE-PATH" >&2
-exit 97

@@ -1,0 +1,4 @@
+alice can read report
+bob can read summary
+if someone can read summary then someone can read budget
+carol can read archive

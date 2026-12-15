@@ -1,0 +1,22 @@
+;;; dlm 0.0474: Shen defprolog 스타일 절 표면 + DLM 계약(예산/증명서/계층화)
+(define D-F (list (l-fact "f0" (l-atom 'parent (list "0" "1")))
+                  (l-fact "f1" (l-atom 'parent (list "1" "2")))
+                  (l-fact "f2" (l-atom 'parent (list "2" "3")))))
+(define D-R (list
+  (clause (l-atom 'ancestor (list (l-var 'x) (l-var 'y))) <- (l-atom 'parent (list (l-var 'x) (l-var 'y))))
+  (clause (l-atom 'ancestor (list (l-var 'x) (l-var 'z))) <- (l-atom 'parent (list (l-var 'x) (l-var 'y)))
+                                                         (l-atom 'ancestor (list (l-var 'y) (l-var 'z))))))
+(define E-R (list
+  (clause (l-atom 'loop (list (l-var 'x))) <- (l-atom 'loop2 (list (l-var 'x))))
+  (clause (l-atom 'loop2 (list (l-var 'x))) <- (l-atom 'loop (list (l-var 'x))))))
+(define U-R (list
+  (l-rule (l-atom 'q (list (l-var 'x))) (list (l-atom 'parent (list (l-var 'x) (l-var 'y)))))
+  (l-rule (l-atom 'p (list (l-var 'x))) (list (list 'not (l-atom 'q (list (l-var 'x))))))))
+(emit "DD-RULES" (l-len D-R))
+(emit "DD-OK" (car (deduce-query D-F D-R (l-atom 'ancestor (list "0" "3")) 20000)))
+(emit "DD-PROOF-DEPTH" (l-len (car (cdr (deduce-query D-F D-R (l-atom 'ancestor (list "0" "3")) 20000)))))
+(emit "DD-NO" (deduce-query D-F D-R (l-atom 'ancestor (list "0" "9")) 20000))
+(emit "DD-EXH" (deduce-query D-F E-R (l-atom 'loop (list "0")) 0))
+(emit "DD-CERT" (deduce-proved D-F D-R (l-atom 'ancestor (list "0" "2")) 20000))
+(emit "DD-CLOSED" (deduce-closed D-F D-R (l-atom 'ancestor (list "0" "3")) 2000))
+(emit "DD-UNSTRAT" (deduce-closed D-F U-R (l-atom 'p (list "0")) 2000))

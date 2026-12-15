@@ -1,3 +1,0 @@
-LEDGER-MARU rows=9 bad=0 neg=3 pos=6
-LEDGER-MEASURED-MARU rows=3 bad=0 slope_ok=1
-LEDGER-PARITY-PASS

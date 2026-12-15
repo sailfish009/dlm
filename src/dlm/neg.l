@@ -14,11 +14,6 @@
 (define-function n-neg? (x) (and (l-shape? x 2) (equal (car x) 'not)))
 (define-function n-inner (x) (l-nth x 1))
 
-(define-function n-rule? (r)
-  (and (l-shape? r 3) (equal (car r) 'rule)
-       (l-atom? (l-nth r 1)) (l-list? (l-nth r 2))
-       (not (l-any? (lambda (x) (not (n-lit? x))) (l-nth r 2)))))
-
 ;; ---------- 계층화 검사 ----------
 (define-function n-head-preds (rules acc)
   (if (not (pair? rules)) acc

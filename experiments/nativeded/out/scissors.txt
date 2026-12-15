@@ -1,5 +1,0 @@
-SCISSORS n=64 cold=83.3ms warm=2.6ms speedup=32.30x cand=2016 kept=31 np=33 negobs=33 ledger_net=-56 both=0
-SCISSORS n=128 cold=1277.0ms warm=23.0ms speedup=55.61x cand=8128 kept=79 np=34 negobs=34 ledger_net=8 both=1
-SCISSORS n=200 cold=6360.3ms warm=81.4ms speedup=78.13x cand=19900 kept=165 np=34 negobs=34 ledger_net=80 both=1
-SCISSORS n=256 cold=16453.7ms warm=197.9ms speedup=83.13x cand=32640 kept=290 np=33 negobs=33 ledger_net=136 both=1
-SCISSORS-SUMMARY

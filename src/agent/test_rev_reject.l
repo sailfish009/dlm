@@ -1,0 +1,7 @@
+;;; 대조군(neg-mode 0): 기존 폐포와 충돌하는 금지는 명시적으로 거부된다 (모순 잔존 금지)
+(emit "RV0-MODE" (dlm 'neg-mode 0))
+(emit "RV0-FACT" (dlm 'ingest "t0" (list "alice" "can" "write" "report")))
+(emit "RV0-NEG" (dlm 'ingest "t1" (list "no" "one" "can" "write" "report")))
+(emit "RV0-HOLDS" (dlm 'holds "can" "alice" "write" "report"))
+(emit "RV0-NEGS" (l-len (dlm 'negs)))
+(emit "RV0-SENTS" (l-len pv-sentences))

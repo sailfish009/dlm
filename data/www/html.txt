@@ -1,0 +1,6 @@
+<html><head><title>Access notes</title></head>
+<body>
+<p>alice can read report</p>
+<div class="note">bob can read summary</div>
+<p>if someone can read summary then someone can read budget</p>
+</body></html>

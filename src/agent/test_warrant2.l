@@ -1,0 +1,21 @@
+;;; 0492: 영장 사슬 깊이 + 철회 견고성 (규칙 기준 키)
+;;; 코퍼스: 사슬 8쌍. grandparent/gg/ggg 가 모두 비어있지 않도록 길게 잡는다.
+(set pv-pairs (list (list "a" "b") (list "b" "c") (list "c" "d") (list "d" "e")
+                    (list "e" "f") (list "f" "g") (list "g" "h") (list "h" "i")))
+(rebuild)
+(emit "W2-A1" (admit-rule pv-g))
+(define i1 (list 'var 'i1)) (define i2 (list 'var 'i2)) (define i3 (list 'var 'i3))
+(define gg (l-rule (l-atom 'gg (list i1 i2))
+                   (list (l-atom 'grandparent (list i1 i3)) (l-atom 'grandparent (list i3 i2)))))
+(emit "W2-A2" (admit-rule gg))
+(define j1 (list 'var 'j1)) (define j2 (list 'var 'j2)) (define j3 (list 'var 'j3))
+(define ggg (l-rule (l-atom 'ggg (list j1 j2))
+                    (list (l-atom 'gg (list j1 j3)) (l-atom 'gg (list j3 j2)))))
+(emit "W2-A3" (admit-rule ggg))
+(emit "W2-TIERS" (list (warrant-of-rule pv-g) (warrant-of-rule gg) (warrant-of-rule ggg)))
+(emit "W2-DEPTH" (list (warrant-depth pv-g 0) (warrant-depth gg 0) (warrant-depth ggg 0)))
+;;; 철회해도 등급이 남는다: 키가 위치 인덱스가 아니라 규칙이다
+(emit "W2-RETRACT" (retract-rule 'grandparent))
+(emit "W2-AFTER" (list (warrant-of-rule gg) (warrant-of-rule ggg) (l-len pv-warrant)))
+;;; indice 표면도 유지된다
+(emit "W2-OP" (l-len (dlm 'warrant)))

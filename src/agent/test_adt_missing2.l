@@ -1,0 +1,7 @@
+;;; 의도적으로 exhaustiveness 위반 (STALE 에서 supported 누락)
+(define-function bad-label (w)
+  (match-data STALE (stale-tag w)
+    ((none) "ok")
+    ((fact) "missing-fact")
+    ((rule) "missing-rule")))
+(emit "ADT-SHOULD-NOT-RUN2" (bad-label ()))

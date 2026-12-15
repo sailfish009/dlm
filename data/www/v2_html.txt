@@ -1,0 +1,6 @@
+<!doctype html><html><body>
+<h1>Notes</h1>
+<li>carol can read budget</li>
+<li>bob can read archive</li>
+<li>alice can read summary</li>
+</body></html>

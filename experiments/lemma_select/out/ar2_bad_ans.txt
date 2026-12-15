@@ -1,2 +1,0 @@
-AR2-MARU ok=6042 bad=2 msg=D2 answer
-AR2-CHECK-FAIL

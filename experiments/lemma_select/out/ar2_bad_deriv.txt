@@ -1,2 +1,0 @@
-AR2-MARU ok=6042 bad=2 msg=D3/D4 deriv
-AR2-CHECK-FAIL

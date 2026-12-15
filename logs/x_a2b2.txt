@@ -1,8 +1,0 @@
-A2b seed=0 base=1.00 ALL_HEADS=0.48 FFN=0.24 heads_max=0.01
-A2b seed=1 base=1.00 ALL_HEADS=0.51 FFN=0.23 heads_max=0.04
-A2b seed=2 base=1.00 ALL_HEADS=0.47 FFN=0.20 heads_max=0.01
-A2b seed=3 base=1.00 ALL_HEADS=0.50 FFN=0.25 heads_max=0.00
-A2b seed=4 base=0.99 ALL_HEADS=0.50 FFN=0.25 heads_max=0.01
-BASE acc mean=1.00 min=0.99 max=1.00 (seeds=5)
-ID-MLP acc=0.51 (치환 통제)
-A2B-SUMMARY seeds=5 base_med=0.998 ALL_HEADS_med=0.495 [0.47-0.51] FFN_med=0.243 [0.20-0.25] heads_max=0.04

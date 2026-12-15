@@ -1,0 +1,5 @@
+;;; C: 역순 직접 투입 (순서 무관성)
+(emit "C-1" (dlm 'read "alice can read summary"))
+(emit "C-2" (dlm 'read "bob can read archive"))
+(emit "C-3" (dlm 'read "carol can read budget"))
+(emit "C-ATOMS" (pv-closed))

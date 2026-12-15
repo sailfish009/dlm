@@ -1,5 +1,0 @@
-SAMETASK edges=26 atoms=182 steps=507 queries=140 build_s=0.792 query_s=0.2210
-DLM hits train=60/60 extrap=40/40 neg=40/40 all_ok=1
-DLM query_ms_per_task=1.5784
-MLP train_s=0.51 acc_train=1.000 acc_extrap=0.900 acc_neg=1.000 fwd_ms_per_task=0.001109
-AMORT Q=1 dlm=1.0132s mlp=0.5094s ; Q=16 dlm=0.0633s mlp=0.0318s ; Q=64 dlm=0.0158s mlp=0.0080s ; Q=1024 dlm=0.0010s mlp=0.0005s

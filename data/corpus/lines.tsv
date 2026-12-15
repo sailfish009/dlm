@@ -1,0 +1,120 @@
+d00	0	bob can read archive
+d00	1	bob can read archive
+d00	2	alice can read summary
+d00	3	alice can read budget
+d00	4	carol can read summary
+d00	5	carol can read summary
+d00	6	bob can read report
+d00	7	carol can read summary
+d00	8	bob can read summary
+d00	9	alice can read summary
+d01	0	The quarterly review process requires stakeholder alignment before the roadmap is finalized
+d01	1	Teams working across time zones often discover that asynchronous communication reduces misunderstanding
+d01	2	The quarterly review process requires stakeholder alignment before the roadmap is finalized
+d01	3	Distribution shift makes offline metrics optimistic in ways that surprise operators later
+d01	4	Reviewers who disagree should record the disagreement rather than average it away silently
+d01	5	Teams working across time zones often discover that asynchronous communication reduces misunderstanding
+d01	6	Reviewers who disagree should record the disagreement rather than average it away silently
+d01	7	A curriculum that rewards explicit reasoning tends to produce better transfer across tasks
+d01	8	Distribution shift makes offline metrics optimistic in ways that surprise operators later
+d01	9	Reviewers who disagree should record the disagreement rather than average it away silently
+d02	0	<li>carol can read summary</li>
+d02	1	<li>alice can read budget</li>
+d02	2	<li>bob can read report</li>
+d02	3	<li>carol can read report</li>
+d02	4	<li>alice can read report</li>
+d02	5	<li>bob can read summary</li>
+d02	6	<li>carol can read budget</li>
+d02	7	<li>bob can read report</li>
+d02	8	<li>carol can read budget</li>
+d02	9	<li>carol can read report</li>
+d03	0	bob can read summary; carol can read archive; carol can read archive; alice can read report
+d03	1	bob can read report; bob can read report; carol can read report; bob can read report
+d03	2	alice can read budget; alice can read archive; alice can read archive; alice can read archive
+d03	3	bob can read summary; bob can read summary; carol can read summary; carol can read summary
+d03	4	alice can read summary; carol can read archive; carol can read summary; carol can read archive
+d03	5	alice can read report; carol can read summary; carol can read summary; alice can read archive
+d03	6	bob can read archive; carol can read report; carol can read report; alice can read summary
+d03	7	alice can read archive; carol can read report; alice can read budget; carol can read archive
+d03	8	bob can read budget; alice can read budget; alice can read budget; alice can read report
+d03	9	alice can read summary; bob can read budget; carol can read archive; bob can read budget
+d04	0	bob can read summary
+d04	1	Teams working across time zones often discover that asynchronous communication reduces misunderstanding
+d04	2	bob can read summary
+d04	3	Distribution shift makes offline metrics optimistic in ways that surprise operators later
+d04	4	bob can read summary
+d04	5	The quarterly review process requires stakeholder alignment before the roadmap is finalized
+d04	6	alice can read summary
+d04	7	Teams working across time zones often discover that asynchronous communication reduces misunderstanding
+d04	8	alice can read archive
+d04	9	A curriculum that rewards explicit reasoning tends to produce better transfer across tasks
+d05	0	Bob can read archive.
+d05	1	Carol can read budget.
+d05	2	Carol can read archive.
+d05	3	Alice can read budget.
+d05	4	Alice can read report.
+d05	5	Bob can read budget.
+d05	6	Bob can read budget.
+d05	7	Alice can read budget.
+d05	8	Carol can read archive.
+d05	9	Alice can read budget.
+d06	0	bob can read summary,
+d06	1	bob can read summary,
+d06	2	carol can read report,
+d06	3	alice can read summary,
+d06	4	carol can read archive,
+d06	5	alice can read report,
+d06	6	bob can read budget,
+d06	7	carol can read report,
+d06	8	bob can read report,
+d06	9	alice can read report,
+d07	0	if someone can read report then someone can read summary
+d07	1	if someone can read budget then someone can read summary
+d07	2	if someone can read summary then someone can read report
+d07	3	if someone can read summary then someone can read report
+d07	4	if someone can read archive then someone can read budget
+d07	5	if someone can read report then someone can read report
+d07	6	if someone can read archive then someone can read summary
+d07	7	if someone can read summary then someone can read report
+d07	8	if someone can read report then someone can read report
+d07	9	if someone can read budget then someone can read archive
+d08	0	no one can write report
+d08	1	no one can write report
+d08	2	no one can write report
+d08	3	no one can write report
+d08	4	no one can write report
+d08	5	no one can write report
+d08	6	no one can write report
+d08	7	no one can write report
+d08	8	no one can write report
+d08	9	no one can write report
+d09	0	someone can read summary unless someone is blocked
+d09	1	someone can read report unless someone is blocked
+d09	2	someone can read archive unless someone is blocked
+d09	3	someone can read report unless someone is blocked
+d09	4	someone can read archive unless someone is blocked
+d09	5	someone can read summary unless someone is blocked
+d09	6	someone can read summary unless someone is blocked
+d09	7	someone can read summary unless someone is blocked
+d09	8	someone can read budget unless someone is blocked
+d09	9	someone can read report unless someone is blocked
+d10	0	carol is blocked
+d10	1	carol is blocked
+d10	2	alice is blocked
+d10	3	carol is blocked
+d10	4	alice is blocked
+d10	5	bob is blocked
+d10	6	bob is blocked
+d10	7	bob is blocked
+d10	8	alice is blocked
+d10	9	alice is blocked
+d11	0	bob can read report
+d11	1	bob can read archive
+d11	2	bob can read budget
+d11	3	alice can read archive
+d11	4	carol can read archive
+d11	5	carol can read budget
+d11	6	alice can read archive
+d11	7	carol can read archive
+d11	8	alice can read summary
+d11	9	carol can read budget

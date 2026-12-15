@@ -1,0 +1,6 @@
+;;; 대조군: 금지 게이트 OFF -> 대화의 금지가 이후 사실을 막지 못한다 (0445 거동)
+(emit "N-OFF-MODE" (dlm 'negs-mode 0))
+(emit "N-OFF-NEG" (dlm 'ingest "t0" (list "no" "one" "can" "write" "report")))
+(emit "N-OFF-NEGS" (l-len (dlm 'negs)))
+(emit "N-OFF-FACT" (dlm 'ingest "t1" (list "alice" "can" "write" "report")))
+(emit "N-OFF-HOLDS" (dlm 'holds "can" "alice" "write" "report"))

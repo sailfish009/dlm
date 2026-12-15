@@ -1,0 +1,8 @@
+;;; 처리군(neg-mode 1): 원인 turn 을 철회하고 금지를 수용한다 (개정 영수증)
+(emit "RV1-MODE" (dlm 'neg-mode 1))
+(emit "RV1-FACT" (dlm 'ingest "t0" (list "alice" "can" "write" "report")))
+(emit "RV1-NEG" (dlm 'ingest "t1" (list "no" "one" "can" "write" "report")))
+(emit "RV1-HOLDS" (dlm 'holds "can" "alice" "write" "report"))
+(emit "RV1-NEGS" (l-len (dlm 'negs)))
+(emit "RV1-SENTS" (l-len pv-sentences))
+(emit "RV1-SAVE" (dlm 'save "out/rev_store.txt"))

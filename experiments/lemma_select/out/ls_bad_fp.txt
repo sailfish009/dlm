@@ -1,2 +1,0 @@
-LS-MARU ok=7349 bad=1 msg=C1 lemma-false-positive opsum=7098 matsum=1059
-LS-CHECK-FAIL

@@ -1,0 +1,4 @@
+alice can read report
+The quarterly review process requires stakeholder alignment.
+bob can read summary
+Teams working across time zones reduce misunderstandings.

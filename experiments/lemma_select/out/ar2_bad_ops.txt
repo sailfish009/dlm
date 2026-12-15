@@ -1,2 +1,0 @@
-AR2-MARU ok=6043 bad=1 msg=D5 qops
-AR2-CHECK-FAIL

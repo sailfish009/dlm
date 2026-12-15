@@ -1,0 +1,7 @@
+;;; 0462: 태그 제거가 마크업 내부 문장을 회수하는가 (사전등록 00-prereg-0462.sh)
+(emit "S-HTML-RAW"   (dlm 'https 2130706433 4443 "/data/www/v2_html.txt"))
+(emit "S-HTML-STRIP" (dlm 'https-strip 2130706433 4443 "/data/www/v2_html.txt"))
+(emit "S-CAROL" (dlm 'holds "can" "carol" "read" "budget"))
+(emit "S-BOB"   (dlm 'holds "can" "bob" "read" "archive"))
+(emit "S-ALICE" (dlm 'holds "can" "alice" "read" "summary"))
+(emit "S-VOCAB-STRIP" (dlm 'https-strip 2130706433 4443 "/data/www/v2_vocab.txt"))

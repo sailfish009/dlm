@@ -1,0 +1,12 @@
+;; 기계적 언어 -> 정준형 -> 커널: 수용/기권, 직접 사실, 규칙 도출, turn 귀속
+(emit "I1" (dlm 'ingest "t1" (list "alice" "can" "read" "report")))
+(emit "I2" (dlm 'ingest "t2" (list "bob" "can" "read" "report")))
+(emit "I3" (dlm 'ingest "t3" (list "if" "someone" "can" "read" "report" "then" "someone" "can" "read" "summary")))
+(emit "I4" (dlm 'ingest "t4" (list "report" "read" "can" "alice")))
+(emit "Q-DIRECT" (dlm 'holds "can" "alice" "read" "report"))
+(emit "Q-DERIVED" (dlm 'holds "can" "bob" "read" "summary"))
+(emit "Q-NEG" (dlm 'holds "can" "carol" "read" "summary"))
+(emit "IDS" (l-map l-fact-id (all-facts)))
+(emit "STATUS" (dlm 'status))
+(emit "SAY-DIRECT" (dlm 'say "can" "alice" "read" "report"))
+(emit "SAY-STATE" (dlm 'say "blocked" "bob"))

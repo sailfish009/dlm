@@ -1,3 +1,0 @@
-W1B-MARU n=288 tp=97 fp=3 fn=3 tn=185 acc=0.9792
-NECESSITY 11 14 5 7 11 14 16 16 3 agree=1.000
-V-0285-W1B-MARU-PASS (dlm 0.0285 커널이 Tic-Tac-Toe 규칙/철회를 재현)

@@ -1,0 +1,7 @@
+;; 파서 결정적 테스트 (모델 불필요)
+(define-function ptest (label s) (putbuf s rb 0) (emit label (parse-rule rb (string-length s))))
+(ptest "P1" "grandparent:parent,parent")
+(ptest "P2" "ancestor:parent,ancestor")
+(ptest "P3" "bogus:parent,parent")
+(ptest "P4" "grandparent-parent,parent")
+(ptest "P5" "grandparent:parent,parent,X")

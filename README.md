@@ -1,202 +1,418 @@
-# DLM 0.0429 — deductive learning on a native Maru + LLVM IR stack
+# dlm 0.0513
 
-DLM is a research program that dismantles the transformer, the reference *inductive* learner, and
-rebuilds its components in the *deductive* direction. This tree is the latest milestone of that
-track. It is **not** a general-purpose theorem prover: every claim below is backed by a re-runnable
-gate in `verify.sh`, and every earlier illusion that failed an audit was retired rather than kept.
+A native deductive-learning workbench on the **Maru** Lisp runtime. Everything runs on CPU:
+no GPU, no Python ML stack, no external libraries inside the Maru binary.
 
-The current focus is not "beating induction". Induction and deduction are different paradigms with
-different resource profiles. The axis measured here is: **can the deductive mechanisms
-(amortized deduction, violation-pressure, epsilon-pruned identification, schema anti-unification)
-be separated and made to work without gradients, without accelerators, and without external
-labels?**
+It has three layers:
 
-## Resource contract
+1. **A deductive kernel** (`src/dlm/*.l`) — terms, atoms, rules, facts, unification, Horn closure
+   with stratified negation, budgeted SLD proof search, proof certificates, rule admission and
+   retraction.
+2. **A learning/agent layer** (`src/agent/agent.l`) — a closed loop: propose a rule, let the kernel
+   certify or reject it, track a *warrant* for every admitted rule, and retract when the evidence
+   goes away. Drive it from `(dlm 'op ...)` or from the English sentence REPL (`./repl.sh`).
+3. **A measured experiment** (`src/*.c`, `src/measure.py`) — rule-based theory revision scored
+   against backpropagation on a kernel-verified basis.
 
-| Component | Implementation |
+The Maru dialect used here (Arc surface, Shen-style pattern matching, `clause`) is documented in
+[`maru_dialect.md`](maru_dialect.md).
+
+---
+
+## Status: small today, built to compound
+
+The loop is deliberately asymmetric: **admitting is expensive, retracting is cheap and verified.**
+Admission needs non-vacuity, no counterexample, and a checkable certificate; retraction is one
+operation followed by a regression check.
+
+| Capability | Scale today |
 |---|---|
-| Kernel, identification, schemas, curves | **Maru (`.l`) + LLVM IR** (`C -> clang -S -emit-llvm -> opt -> llc`) |
-| Web search / data download | **Python only** (stdlib adapters; Maru cannot fetch web data) |
-| Accelerators | **none** — no torch, no numpy, no GPU on the gate path |
-| Determinism | `-O0/-O2/-O3` outputs are **byte-identical**; seeds are fixed |
+| Read controlled sentences into kernel structures | 5 templates, 3 users / 2 acts / 4 resources / 1 state |
+| Close a Horn theory and answer queries | closure over facts + rules, budgeted; stratified negation |
+| Admit a rule only if certified | non-vacuous, counterexample-free, `p-proof-check` passes |
+| Track why a rule was admitted | warrant tier `base`/`chained`, dependency rule set, depth, certificate atoms |
+| Report or withdraw a rule whose evidence is gone | staleness (`rule`/`fact`/`supported`) + mode 0/1 |
+| Generate rule candidates | `meta.l`: memorize, `lg` (LGG), `delete`, **`compose`** (body-condition synthesis) |
+| Narrow candidates by asking | closure-difference query loop (0499), 2 queries vs 10 pre-given counterexamples |
+| Call an external LLM | Maru's own TCP socket → local proxy → HTTPS; TLS 1.2 + pinned certificate in-process |
+| Read HTTPS pages into the kernel | tag-strip → same atom set as typed input (gates `V0513-ATOMS`) |
+| Speak a canonical atom back to surface tokens | same 5 templates, round trip 9/9 |
+| Record a three-way demo | human + `deepseek-v4.1-flash-1214` + kernel, `docs/demo/dlm_llm_repl.png` |
 
-Maru supports self-hosting, so the long-term goal is to move most of the remaining Python
-functionality into Maru itself.
+### What it cannot do yet
 
-## Milestone verdict (0.0374 -> 0.0403)
+- Understand general English. Anything outside the five templates abstains.
+- Rank candidates under **incomplete** negative evidence — when several candidates are admissible
+  and no distinguishing atom exists (the "no distinguishing atom" case), selection is undefined.
+- Compile a learned theory into a Maru program (the theory is data interpreted by proof search).
+- Hold a tool loop with the model (no tool schema, no tool-result messages).
+- Terminate general TLS trust chains other than the pinned certificate anchor.
 
-| Axis | Result (gate) | Boundary / negative |
-|---|---|---|
-| **Base movement (0.0403)** | **Non-conservative axiom revision under fixed observations**: search adds a guard to the rule, recovering the hidden guard (`class(x)!=0`): `O+` **86/86**, `O-` violations **0/34**, unseen pairs **81/81**; **55 retraction receipts + 146 preserved derivations = all 201 base consequences**, recomputed independently in Maru | Exception-table memorisation matches the observations (86/86, 0/34) yet stays at **60/81** on unseen pairs with **DL 36 vs 4**; rule retraction alone gives **O+ 0/86**. Unseen 81/81 is *consequence agreement* with a by-construction semantics, **not** inductive generalisation |
-| Amortized deduction (S1) | **Measured two-arm comparison**: doubling tables answer **300 unique queries** with **3 table builds / 0 BFS** while the pure-kernel arm runs **300 BFS calls** (counters parsed by the gate, `ND-AMORT-PASS`) | Amortizes *consequences*, not hypotheses |
-| Violation pressure (lambda) | **Breakout 161 vs min-conflicts 1085 steps** (6.7x); infeasible instance 3 vs 5 violations (`ND-PDB-PASS`) | Lambda is *history*, not blame (0.0369: top-3 0.33) |
-| Scale + noise | epsilon-soft hitting set: **13x (n=64), 4.5x (n=128)** full-wall (`ND-SCALE-PASS`) | n=128 gain shrinks: scoring dominates |
-| Identification (3-valued) | Active + Bayesian posterior: **5/5 confirmed, 0 false confirms**, 14-19 queries (`ND-IDF-PASS`) | Hard epsilon: 3/5 false confirms (recorded negative) |
-| Schema extraction | Anti-unification: `ND-SCHEMA-PASS`; **ledger** (`ND-LEDGER-PASS`): theoretical table **labels=assumed** (break-even 120, net -20/+80/+280 — constant arithmetic, unit-invariance is structural), plus a **measured arm** fed by actual predicate-evaluation counts from `schema.c` (unit=optest). Promotion gate = slope>0 AND terminal>0, with negative controls (saved<=0 must not promote) | Below break-even, compression is a losing cache |
-| Scale (scissors) | `ND-SCISSORS-PASS`: threshold gate — ledger net **-56 -> +136** for n=64 -> 256, wall speedup **>30x at n=256** (typical runs ~31x -> ~84x; wall varies run-to-run, the gate checks thresholds, not literals) | Cold path is O(n^4): n<=256 is the measurement ceiling |
-| Representation diagnosis | `ND-DIAG-PASS`: cost CV 0.185-0.475 in every family (signal exists); tree has the highest CV (0.475) and the lowest 2-hop activation (0.076) | Tree failure is a **representation blind spot**, not a topological limit |
-| Policy ledger | `ND-PLEDGER-PARTIAL` (median of 5 runs, unit **ms**): randdag **net_med > 0** (~+0.4ms), grid/tree **net_med < 0** (~-1.5/-3.0ms) at 400 tasks | **chain sign retracted**: |net_med| < 1ms is noise-level; the 0.0400 "+0.203ms gain" was a single-run sample |
-| Coupling loop | `ND-COUPLING-NEG`: policy cuts expansions to **0.46x** of LIFO after one pass | Curve is flat (slope -0.001), signature library saturates at 9, extra feature gives **-2.0%** |
-| Motif census (M1) | `ND-MOTIF-MIXED`: k95 = 3 (tree), 3 (grid), 12 (chain), **31 (randdag)** | Library saturation is a **task property** for tree/grid, a **feature deficit** for randdag |
-| Contraction (M2) | `ND-CONTRACT-FLAT`: macro edges give new features (corr **0.310**, 40 signatures) | Extra search reduction only **1.9% / 1.7%**: contraction changes *what is seen*, not *how much must be searched* |
-| Depth task (M3) | `ND-DEPTH-PASS`: library size **= d** (1..6), per-query speedup **4.88x** at d=6 | Growth is proportional to **task depth**; flat tasks saturate regardless of architecture |
-| Representation transfer (T2) | Schema features transfer to **grid 26.9%** and **randdag 52.5%** (in-distribution 57.7%) | **tree 3.6%**: structure-fit condition still missing |
-| Transfer / learning curve | Slope **-1.51 / -2.82**, tail **0.00 / -0.04** (`ND-CURVE-PASS`) | One-time **step**, then saturation: no continual learning |
-| Evidence integral | Brier **1.000 vs 0.001** vs likelihood (`ND-INTEGRAL-NEG`) | Path-count measures saturate to 1/2 and lose discrimination |
-| Idempotency (T1) | Boolean core **invariant** under path multiplicity m=1..16 (5/5·0·q15.8); real-sum core turns **confidently wrong** (5/5 false at m>=2) | Non-idempotent aggregation must not judge truth |
-| Learned policy (T2) | Label-free policy cuts expansions **65%** in-distribution (125.6 -> 44.0); **both arms 160/160** against a <=6-hop oracle (0.0400's 159/160 was an oracle-semantics bug: unbounded reach vs bounded task) | OOD transfer **9.4%**: policy is a **within-distribution heuristic** |
-| Semiring (T3) | C-self vs C-BFS **4960/4960** (labeled `C-self-vs-C-BFS`, all ordered pairs); **Maru independent parity on 992 ordered pairs incl. 496 unreachable** (negative coverage gate: fixture must contain >=496 `-1` answers); the same schema is **+80 (join unit) or -20 (hop unit)** | Compression claims must declare the cost unit and ledger |
-| **Exploratory lemma selection (0.0402)** | **Measured selection loop**: with a fixed op budget, a library chosen by *executed marginal cost* answers held-out queries at **6,856 ops vs 17,920 (none) and 11,423 (budget-matched random)** — **40.0% better than the null arm**, 5/5 seeds (21.0–40.0%) | Selection **costs 182,405 ops to learn**; counting it, the zero-learning static rule (**8,157**) wins at this task size. Break-even needs **~28,000 queries of reuse** (≈13,000 with 100-query sub-sampling). Best single-shot improvement over the best static rule: **8.2%** |
-| **arity-2 (two premises, 0.0402)** | **One lemma per premise**: marginal buys |B|/|C| = **1/1** and reaches **22,729**; a family-blind ranking over-buys (6 lemmas, 4/2) for 27,008 and a budget-matched random library pays 15,438 in materialisation for 34,465 | Greedy traps at d=5 mid-budget (worst **60.7%** regret vs a *greedy* oracle over 108 configurations) |
-| **Cost verified independently (0.0402)** | Maru recomputes every derivation/tables op count: eval **7,098 = 7,098**, materialisation **1,059 = 1,059**; arity-2 lemmas checked exhaustively (3,083 + 2,961 rows) | arity-2 query checks are a **40/200 sample**; the cost *definition* (bit expansions) remains a modelling choice |
-| Independent verification | 9 mutant families rejected (certificate, answer, R, S, ID, AU controls, curve, duplicate edges, distance) | Checkers are non-vacuous by construction |
+---
 
-## 0.0429 change set — kernel-gated selection (Phase 9-11)
-
-This milestone keeps the whole tree CPU-only (`clang` C harnesses and NumPy; no GPU, no torch on
-the gate path) and adds one mainline-selection mechanism behind an environment gate that is
-**off by default**. Every claim below is a *lab* measurement with a pre-registered gate; judging
-used DLM's own coordinates only, and numbers from the reference implementation are cited as
-motivation, never as a criterion.
-
-| Item | Verdict | Measured in DLM coordinates | Boundary |
-|---|---|---|---|
-| **`CI_FIXPOINT` (active query + reselect)** | **adopted, default 0** | With the gate off, output is byte-identical to 0.0427 (diff 0); with it on, 44 lines change and the `gen_all` arm improves `mask_exact` **1/20 -> 8/20**, `pair_err` **273 -> 129**, consistent candidates 14 -> 3 | The same lab arm loses to a *single-shot* policy at equal observation spend (#291, #297), so the gate stays off |
-| Active disagreement query (QBC) | adopted (lab) | Uniform +3 observations: cs=2 exact **27 -> 39** at equal spend (120/120); with no-good rewinding `unsound` **0.175 -> 0.025**, recovery **0.762 -> 0.963** | Concrete-ceiling (40/40) needs 8 observations/world, 4x the +3 cost (#298) |
-| Fixpoint elimination loop | **rejected** | Dominance pass: cs=1 **2/40**, cs=2 **18/40** vs single-shot **39/26**; pass curve p=1/2/4/8 flat at 18/40 while spend rises 40 -> 67 | The literal "remove only observation-contradicting candidates" rule is vacuous here: the selector already applies that filter (#297) |
-| Asymmetric soundness loss (8x/32x) | **rejected** | 6-feature logistic **14,490 -> 16,364 -> 35,706**; MLP h=4 **13,813 -> 16,699 -> 39,439**; no arm wins 3/4 `ext` slices | Kernel labels are exact, so the noise-suppression channel this weighting exploits is absent (#284) |
-| Collapse (inconsistent-kernel) head | **rejected as non-discriminative** | Noisy coordinates (k in {0,1,2}): collapse rate 0.000 / 0.963 / 1.000; the head reproduces the constant rule `k>=1` exactly (tp/fp/fn/tn 157/3/0/80) and degenerates to always-positive when `k` is removed | `ktol=1` routing itself does recover 157/157 collapses (#294, held) |
-| Homogeneous seed ensemble | **rejected** | Bootstrap 5-seed **14,526** vs single **14,490**; initialization-seed 5-seed **14,491** vs **14,487**; 1/4 `ext` wins in both | Diversity is not the binding constraint; the 6-feature model is saturated (#286, #295) |
-| Abstention reallocation / 2-stage | **rejected** | Reallocation at equal spend: cs=1 **0**, cs=2 **+3**; concentrated 2-stage **21 -> 24**/40 at 0.50 observations/world | Uniform allocation beat concentrated allocation three times (#280, #287, #288) |
-
-Two corrections are part of the record: the earlier `113/120` spend was an index bug in the budget
-allocator (`w < rem` instead of an abstention counter; fixed, now 120/120, #277/#278), and an earlier
-"fixpoint +5" was re-attributed to the extra observations rather than the loop (#292).
-
-## Three-gate re-adjudication
-
-| Gate | Verdict | Evidence |
-|---|---|---|
-| 1. Causal loop | **Pass** | 0.0349-0.0355: guarded 1.00 > edge 0.65 > unguarded 0.50 |
-| 2. Component separation (grammar, amortization, lambda, identification) | **Pass** | 0.0356-0.0378: each principle isolated by ablation |
-| 3. Noise + scale **dual advantage** | **Conditional** | Call/accuracy/certificate advantage holds; wall advantage is scale-dependent (4.5x at n=128) |
-
-## What is established, honestly
-
-- **Deduction determines consequences; it does not determine hypotheses.** Identification needs
-  observations, and the stopping rule must be *confidence* (posterior 0.95), not consistency
-  (0.0370 -> 0.0378, re-derived on the native stack).
-- **Lambda pressure is gradient-independent**: a discrete breakout weight reproduces the
-  primal-dual benefit with no autograd.
-- **Compression pays only past a break-even** (60 facts here); the earlier "compression is more
-  expensive" observation (0.0373, 318 vs 242 nodes) was an accounting artifact plus sub-break-even
-  scale, not a property of compression.
-- **The learning curve is a step, not a decay**: the schema covers the whole domain, so there is no
-  further learning signal. Growth requires new domains / new arity.
-- **Idempotent aggregation is a precondition for truth judging**: under path multiplicity the boolean
-  core is bit-for-bit invariant while the real-sum core becomes confidently wrong.
-- **A label-free learned policy is possible but does not transfer** (65% in-distribution, 9.4% OOD),
-  so it is a heuristic over a sound core, not a new learning species.
-- **Compression verdicts are unit-invariant only under a consistent ledger**: converting the
-  extraction cost into the declared unit and charging a matching overhead makes the break-even
-  **120 facts in every unit** — this is a *structural property of the assumed cost table*
-  (all terms scale by the same conversion), labeled `assumed` since 0.0401. The measured arm
-  (actual predicate-evaluation counts, unit=optest) is reported separately.
-- **Schema promotion is gated quantitatively**: promote only if net grows with n (slope>0) and
-  net > 0 at the largest n, in every declared unit. The 0.0400 gate contained a vacuous
-  disjunction (`n1>=0 || n2>n1`); 0.0401 removes it and adds negative controls (saved<=0 cost
-  tables must yield promote=0).
-- **The policy works once and then plateaus**: 54% fewer expansions than LIFO, flat learning curve,
-  and a schema-signature feature that adds nothing. The system is therefore a **set of parts**
-  (idempotent core + one-shot policy + schema library), not a self-reinforcing structure.
-- **Representation, not computation, is the current bottleneck**: where cost variance is largest
-  (trees), the 2-hop features are silent, so better structural features are the next lever.
-- **Deductive growth is proportional to task depth**: on a flat reachability task the schema library
-  saturates at 9 regardless of the architecture; on a layered task (depth d) the same kernel grows
-  a library of size d and cuts per-query work by about d-1. Saturation is a property of the task,
-  not of the learner.
-- **Contraction alone does not compress search**: macro edges enrich the feature space (corr 0.31,
-  40 signatures) but leave expansion counts unchanged (1.9%), because the forward search already
-  runs near the minimum on these graphs.
-
-## 0.0402 follow-ups (response to /research/code-review-0401.md)
-
-| Finding | Fix | Discriminative probe |
-|---|---|---|
-| P1 DEPTH arm printed closed-form work/speedup unlabelled | output now `DEPTH labels=model ... src=formula lib_size_src=construction`; the gate rejects a `labels=measured` line | reverting the label → `ND-DEPTH-LABEL-FAIL` |
-| P2 `policy2.c` scored itself against LIFO | independent oracle `p2_ground` (BFS ≤ DMAX on the base graph); `P2-CAPBOUND n=0` printed | 20% oracle corruption → accuracy 72–85% (`ND-POLICY2-SENSITIVE-PASS`) |
-| P3 boolean semiring had no negative pairs | `bool_pos/bool_neg` printed (2480/2480 of 4960); pass requires `neg>0 && pos>0` | `-DALWAYS_TRUE` construction → `SEMIRING-C-FAIL` (2635/4960) |
-| Review's F7 unit claim (my own) | accepted as wrong: `ms()` returns milliseconds; the real defect was single-sample sign instability | median-of-5 protocol retained |
-
-## 0.0401 audit fixes (response to /research/code-review-0400.md)
-
-| Finding | Fix | Discriminative probe (all exit 1 / FAIL as required) |
-|---|---|---|
-| F1 literal `kernel_bfs=0` | Real BFS arm in `amort.l` (`am-bfs-reach`, counter), table-build counter in `am-compose`; gate parses counters and checks numeric relations | zeroing the BFS counter -> gate exit 1 |
-| F2 tautological C check (`>=0`) | C cross-checks BFS vs independent Boolean doubling; `--verify` re-computes every fixture answer | all-300-answers-flipped -> `AMORT-C-VERIFY-FAIL`; blocked-ignoring BFS mutation -> `AMORT-C-FAIL` (250/300) |
-| F3 300 queries = 16 unique | N=20 graph, bijective query map `(131k+17) mod 400`: **unique=300**, gate checks unique>=250 | oracle recount: unique=300 |
-| F4 `#define` ledger presented as measurement | theoretical table labeled `assumed`; measured arm fed by `SCHEMA-OPS` instrumented counts; vacuous promotion disjunction removed; negative controls | saved<=0 controls promote=0; fixture net tamper -> Maru `LEDGER-PARITY-FAIL` |
-| F5 2480 self-comparison read as kernel parity | labeled `C-self-vs-C-BFS`; Maru parity extended 20 -> 496 -> **992 ordered pairs (496 unreachable)** after the negative-coverage probe: with a<b-only pairs an always-reachable implementation passed 2480/2480 | always-true bool mutation -> 2480/4960 FAIL; Maru never-(-1) mutation -> 496 bad, PARITY-FAIL |
-| F6 policy grep satisfied by other arm | root cause fixed (oracle now <=6-hop, matching the task); greps anchored per arm, both 160/160 | reverting oracle to unbounded -> 159/160 -> gate exit 1 |
-| F7 PLEDGER single-run wall numbers | median-of-5 protocol, unit ms explicit, min/med/max shipped; gate re-checks median signs; **chain sign claim retracted** (noise-level) | fabricated grid-positive median -> gate exit 1 |
-| F8 torch-free = source grep only | source grep + `ldd` on every native binary + **poison python shim** on PATH (any python call leaves a marker and fails); PDB mutant rewritten in awk (gate path is Python-free) | injected `python3` call -> `ND-PYTHON-GATE-FAIL`, exit 1 |
-
-Note on F7's unit claim: `policy_ledger.c`'s `ms()` already returned **milliseconds**, so the
-0.0400 README "+0.203ms" was unit-correct; the real defects were single-run sampling and the
-unstable chain sign (one of five reruns flipped it negative). Both are fixed by the median protocol.
-
-## Verification
+## Quick start
 
 ```bash
-cd /research/dlm_v0.0429
-./verify.sh                              # fast gate: native gates + fast legacy regression
-./verify_nightly.sh                      # nightly: fast + full W1C/PB + fresh seeds + heavy history
-bash experiments/nativeded/run.sh        # native stack incl. lemma_select (~8m27s)
-bash experiments/lemma_select/run.sh     # selection experiment only (23 gates, ~7m30s)
+cd /research/dlm_v0.0513
+
+bash verify_all.sh        # everything, ~6 min: agent 57 + offline + TLS + lang + secrets + self-host
+bash verify_agent.sh      # agent gates only (66, offline)
+bash verify.sh            # offline experiment + agent + lang + secrets
+bash verify_tls.sh        # TLS 1.2 handshake + HTTPS + tag-strip + atom identity (9 blocks)
+bash tools/selfhost_fixedpoint.sh   # Maru rebuilds itself to a fixed point
 ```
 
-Environment: `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1` are exported by `verify.sh` (torch is only
-used by retired research snapshots outside the native gates).
+### The English sentence REPL
+
+```bash
+./repl.sh
+```
+
+```
+alice can read report                         -> (ingested r1 facts 1 rules 0 atoms 1)
+:observe a b                                  -> (ok facts 1)
+:round                                        -> model proposes a rule, kernel verdict
+no one can write report                       -> (ingested r4 prohibitions 3)
+alice can write report                        -> (reject conflict (atom can (alice write report)))
+:status                                       -> facts/derived/rules/negs/guards/sentences/fromModel
+```
+
+One line is one utterance or one command (a line starting with `:`). Commands:
+
+| command | effect |
+|---|---|
+| `:ask <prompt>` | ask the LLM; reply lines go through the same parser/kernel; turns tagged `m` (model) |
+| `:round` | ask the LLM for a `HEAD:BODY1,BODY2` rule; parse; `admit-rule` |
+| `:observe A B` | add a `parent(A,B)` fact |
+| `:warrant` | show warrant records (tier, dependency rules, certificate atoms) |
+| `:stale` | show rules whose evidence is missing or rederivable |
+| `:revise on\|off` | late prohibitions revise instead of rejecting |
+| `:gate on\|off` | kernel prohibition gate on/off |
+| `:save <path>` / `:load <path>` | persist / replay the basis and the sentence log |
+| `:status` / `:help` / `:quit` | status, command list, stop |
+
+`Ctrl-D` ends the session and prints the learned state. The same path is available non-interactively
+with `(dlm 'read "<sentence>")` and `(dlm 'read-file "<path>")`.
+
+### Three-way demo (human + LLM + kernel)
+
+![dlm repl: English sentences and a live model](docs/demo/dlm_llm_repl.png)
+
+Recorded against `deepseek-v4.1-flash-1214` through the local proxy
+(`docs/demo/llm_session.txt`, regenerate with `python3 tools/make_png_llm.py`):
+
+- `alice can read report` — typed English is tokenised inside Maru and admitted by the kernel.
+- `:ask In one short English sentence, state that alice may read the report.` — the model answers
+  *"Alice may read the report."* and the kernel **abstains**: the reader requires exact vocabulary.
+- `:ask ... using only these tokens: bob can read summary` — the same model, constrained, answers
+  `bob can read summary`; ingested with a model turn (`m`) so `fromModel` counts it.
+- `:round` (before any parent facts) — the model proposes `grandparent:parent,parent`; the kernel
+  **rejects it as vacuous** (`reject vacuous`): with no facts the rule adds no atom.
+- `:observe a b` / `b c` / `c d` — the human supplies the missing parent facts.
+- `:round` again — the same proposal is now **admitted** (`accept 2`) with a warrant
+  (`tier base`). This is the dialogue-driven loop: model proposes → kernel rejects → human supplies
+  evidence → model re-proposes → kernel admits.
+- `no one can write report` adds three prohibitions; `alice can write report` is **rejected**.
+- `:status` — `facts 3 derived 13 rules 3 negs 3 guards 0 sentences 3 fromModel 1`.
+
+The model is a participant, not an oracle: every reply goes through the same parser and the same
+kernel as a typed sentence.
+
+---
+
+## The deductive-learning loop
+
+```
+facts / sentences ──► kernel closure ──► candidate rule (meta.l)
+                                             │
+                        admit-rule ◄─────────┘   (non-vacuous, no counterexample,
+                            │                    p-proof-check certificate)
+                            ├─ accept ──► warrant (tier base/chained, deps, certificate atoms)
+                            └─ reject ──► vacuous / counterexample / no-certificate / exhausted
+
+later: fact or rule retracted ──► warrant staleness (rule | fact | supported)
+                                  ├─ mode 0: report only
+                                  └─ mode 1: withdraw (cascade to fixed point)
+```
+
+Measured milestones (each has a release note under `docs/release-0xxx.md` and a gate):
+
+| release | result |
+|---|---|
+| 0489 | validators single-sourced; boundary crash closed (`G-DUP`) |
+| 0490→0491 | proof search reached derived predicates in body position; `closure == provable` 18/18 |
+| 0492 | warrant keyed by rule content; chain depth `(0 1 2)`; `G-UNIQUE` gate hygiene |
+| 0493 | staleness reporting; `audit?` has zero discriminating power at admission (negative) |
+| 0495→0496 | over-withdrawal confirmed, then fixed: judge by the leftover theory's closure |
+| 0497 | `meta.l` operators cannot propose an admissible rule (`lg` 10 proposals, 0 admitted) |
+| 0498 | `meta-compose`: 3 proposals → 3 admitted, acc 10; precision depends on counterexample completeness |
+| 0499 | closure-difference query: 2 queries to converge from zero counterexamples (vs 10 pre-given) |
+| 0504 | decomposition rules became a data library (`data/lang/decomp_rules.l` + `decomp.l`); `fgrammar`/`fgw` back in the channel |
+| 0505 | decomposition observations → basis axioms admitted via `admit-rule` (warrants base); held-out 0/4 → 4/4; experience log replay |
+| 0506 | 7 spatial libraries (`grid2`/`grid3`/`torus2`/`sparse`/`nbhd`/`layer3`/`matrix`) + weights as kernel facts |
+| 0508 | 3 families; feature-conditional weights: static 30 / pooled 12 / bucket 6 / learned 6 |
+| 0509 | raw integer features + 6×5 integer linear weights learned from kernel verdicts — OOD 4 (size), 2 (noise) vs bucket 11/10 |
+| 0510 | imbalance 8:2:2 (sum 6→10, perceptron stays 6); 3-family noise exposes the `n-2hop` confounding |
+| 0511 | candidate-order ranker in `p-rule-candidates`: probes 2140 → 316 (order-insensitive, matches best static heuristic) |
+| 0512 | `defdata` + `match-data`: sum types with expansion-time exhaustiveness (deduce 4-outcome, STALE 4-verdict) |
+
+### The three surfaces and the synergy measurement (0500/0501)
+
+Three dialable surfaces are available (all documented in `maru_dialect.md`):
+
+- **Arc** — `[...]` implicit lambdas (`_`, `_1.._3`), `fn`/`def`/`mac`/`with`/`aif`/`awhen`,
+  combinators `keep/rem/some/all/dedup/mappend`.
+- **Shen pattern** — `match` (compiled by `patc.l`, 0 interpreter steps), `match-case`/`pat-match`
+  (`pattern.l`, runtime interpreter).
+- **Shen clause** — `(clause HEAD <- BODY ...)` for rule construction.
+
+Measured on two 7-arm workloads: token savings are **exactly additive** (gap 0 for all
+combinations; workload A 200 → 107 tokens = −46.5%; workload B 168 → 81), load time identical
+(125–128 ms), runtime identical (853–939 ms). No superadditivity: each surface rewrites a different
+node and none produces a template another rewrites — except one interference: `[...]` inside a
+`match` pattern position is read first by the reader and silently becomes a literal pattern
+(`G-SYNERGY`).
+
+---
+
+## Decomposition rules as a library (0504)
+
+`data/lang/decomp_rules.l` holds the five sentence templates as data records
+`(kind tpl sem pattern)` plus `*dr-vocab*`; pattern items are `"literal"`, `(slot NAME KIND)`,
+`(cat clause)`, `(split "lit" LHS RHS)`. `src/dlm/lang/decomp.l` interprets them:
+`dr-term` returns the same 5-field result as `deep_sem`'s `ds-term` and `dr-cert` returns
+`(tpl consumed bindings)`. `G-DECOMP` asserts identical results on 5 sentences + 7 abstain inputs.
+`fgrammar.l` (feature grammar) is back in the channel with `fgw.l` forward declarations
+(`G-FGRAMMAR`: declaration → recognizer accepts `cat`, rejects `the`).
+
+## Basis axioms and experience (0505)
+
+Decomposition observations become kernel facts (`in_slot(kind, word)`), candidate axioms
+`K(X) :- in_slot(K, X)` are admitted only through `admit-rule` (warrants `base`), and derived classes
+extend the decomposition vocabulary. Measured: held-out 0/4 → 4/4, negative controls stay 0, a noisy
+observation is rejected `(reject counterexample)`, retraction drops derived atoms 1 → 0, and an
+append-only experience log (7 entries) replays to the same 4/4 (`G-BASIS`).
+
+## Spatial libraries and nondeterministic weights (0506–0510)
+
+`src/dlm/spatial.l` provides seven 2D/3D libraries with index invariants (`grid2`, `grid3`,
+`torus2`, `sparse`, `nbhd`, `layer3`, `matrix`), `choose-all` and an explicit agenda (`ag-run`).
+Candidate cells are ranked by `pref(feat, cell, score)` **facts derived from kernel verdicts**.
+Measurements: 3-family mixed held-out attempts static 30 / pooled 12 / bucket 6 / learned 6
+(`G-WEIGHT`); raw integer features `(1, n-2hop, max-out, max-in, n-edges)` with a 6×5 integer
+matrix trained by perceptron from the kernel verdict alone give size-OOD 4 and noise-OOD 2
+(`G-LINEAR`); imbalance 8:2:2 degrades the 1-pass sum rule (6 → 10) while the perceptron stays 6
+(`G-LINEAR2`); the `n-2hop` feature is confounded by a single extra edge.
+
+## Proof-search candidate ranker (0511)
+
+`p-rule-candidates` in `src/dlm/proof.l` sorts candidates by `dot(*rl-w*, feats)` when `*rl-on*` is
+set (`(1, body length, fact-supported literals, recursive)`). Trained by integer perceptron on
+"cost if this candidate is tried first" from the kernel's own proof cost, it learns `(0 -1 1 -1)`.
+Held-out (depths 5–7 × 4 input orders): input order 2140 probes → **316**, equal to the oracle
+ordering and to the best static heuristic (H3 316; single heuristics 1126/1168) — the ranker makes
+the search order-insensitive (`G-RANKER`).
+
+## Sum types with expansion-time exhaustiveness (0512)
+
+`src/maru/source/adt.l` adds `defdata` and `match-data`: patterns are desugared at load time into
+`let` + nested `if` with constructor argument binding; a missing constructor (without a `_` clause)
+fails at expansion (`match-data: non-exhaustive TYPE missing CTOR`, load rc 18). Applied to
+`deduce.l` (`DEDUCE-RESULT`: ok/no-match/exhausted/invalid) and `agent.l` (`STALE`:
+none/supported/fact/rule); two negative fixtures assert the load failure (`G-ADT`).
+
+---
+
+## What is actually verified
+
+`bash verify_all.sh` runs every suite and prints `SYNERGY-ALL-PASS` (see 0502/0503/0513).
+
+### Agent gates (`verify_agent.sh`, 66, fully offline)
+
+| group | gates |
+|---|---|
+| kernel & language | `G-INGEST` `G-SENT` `G-READ` `G-READ-FILE` `G-REPL` `G-REPLSH` `G-REPL2` `G-CMD` `G-CMD-PERSIST` `G-CMD-QUIT` `G-PARSE` `G-CERT` |
+| negation & guards | `G-NEG` `G-NEG-RULE` `G-NEG-PERSIST` `G-NEG-ORDER` `G-RETRACT-TURN` `G-ADMIT-NEG` `G-GUARD` `G-GUARD-RETRACT` `G-GUARD-LOAD2` `G-GUARD-ORDER` `G-UNSTRAT` |
+| admission & persistence | `G-ADMIT` `G-ADMIT-EXH` `G-PERSIST` `G-BOUNDARY` `G-DUP` |
+| warrant | `G-WARRANT` `G-STALE` `G-WITHDRAW` `G-REDERIVE` |
+| deduction & meta | `G-DEDUCE` `G-META` `G-DUAL` `G-DUAL-RATIO` `G-UNEVAL` `G-AUDIT` `G-AUDIT2` `G-COMPACT` |
+| surfaces | `G-ARC` `G-PATC` `G-ALIAS` `G-DEDUCE` |
+| learning loop | `G-LOOP` `G-QUERY` |
+| decomp & basis | `G-DECOMP` `G-FGRAMMAR` `G-BASIS` |
+| space & weights | `G-SPATIAL` `G-WEIGHT` `G-LINEAR` `G-LINEAR2` `G-RANKER` |
+| types | `G-ADT` |
+| synergy | `G-SYNERGY` `G-SYNERGY-B` |
+| sockets & crypto | `G-SYM` `G-SOCK` `G-SOCK-NEG` `G-SOCK-EOF` `G-CRYPTO` `G-BEARSSL` `G-RNG` |
+| LLM | `G-LLM-MOCK` `G-ASK` |
+| hygiene | `G-UNIQUE` (fails if a gate name appears twice) |
+
+### TLS suite (`verify_tls.sh`, 9 blocks)
+
+`V0513-TLS-ON` (pinned anchor → HTTP response, prefix `HTTP/`, `BR_ERR 0`),
+`V0513-HTTPS` (response lines → kernel, derivation true), `V0513-ACCEPT` (acceptance boundary),
+`V0513-CONFIRM` (6 predictions), `V0513-STRIP` (markup 0→3 recovered),
+`V0513-ATOMS` (stripped path == typed path atom set), `V0513-IDEM` (dedup),
+`V0513-LOG` (save/load), `V0513-TLS-OFF` (no anchor → `BR_ERR_X509_NOT_TRUSTED 62`).
+
+### Other suites
+
+- `verify.sh` — offline experiment (`V0513-DETERMINISM`, `GRAD`, `COMPILE`, `ORACLE`, `PY`, `C1-EXT`,
+  `REGIME`, `C2`, `MODEL`, `HEADROOM`, `TOKENS`, `MATCH`) + agent + lang + secrets.
+- `verify_lang.sh` — `L-GROUND` (grounding gate removes unfounded counterexamples), `L-ROUNDTRIP`
+  (9/9 terms round-trip through parse/render).
+- `verify_secrets.sh` — `S1`–`S5`: no `sk-`-shaped literal in the tree, no provider config inside
+  the tree, external config path, proxy redacts, no credential files tracked.
+
+All gates run offline; the only network path is the manual `:ask`/`:round` demo with a real model.
+
+---
 
 ## Layout
 
-- `experiments/nativeded/` — native deductive stack
-  - `src/ded.c` closure + path certificates, `src/check.l` Maru replay
-  - `src/amort.c` / `src/amort.l` amortized deduction (doubling tables)
-  - `src/pdb.c` / `src/pdb_check.l` constraint satisfaction (breakout vs min-conflicts)
-  - `src/scale.c` / `src/scale_check.l` epsilon-soft hitting set (n=64/128, 5% noise)
-  - `src/idf.c` 3-valued identification (confirmed / undetermined / unexplainable)
-  - `src/schema.c` / `src/au.l` ternary anti-unification + extraction-cost accounting
-  - `src/curve.c` transfer and learning-curve measurement
-  - `src/idem.c` idempotency A/B under path multiplicity (T1)
-  - `src/policy.c` label-free search policy, in-distribution vs OOD (T2)
-  - `src/semiring.c` + `src/dist_check.l` boolean vs tropical (T3)
-- `experiments/lemma_select/` — 0.0402 exploratory lemma selection (`REPORT.md`, `docs/release-0402.md`)
-  - `src/lemma_select.c` 12 arms (none / formula / measured / marginal / beam-3 / static / structural / random / all)
-  - `src/ls_check.l` Maru checker: lemma content + completeness, answers, derivations, op counts
-  - `src/arity2.c` + `src/ar2_check.l` two-premise task (two relation families) and its Maru checker
-  - `src/policy2.c` representation decomposition across OOD families (T2 follow-up)
-  - `src/ledger.c` + `src/ledger_check.l` conservative cost ledger and promotion gate
-  - `src/scissors.c` ledger-vs-wall scaling (n=64..256)
-  - `src/tree_diag.c` + `src/diag_check.l` representation diagnosis (cost CV vs feature activation)
-  - `src/policy_ledger.c` policy cost accounting (feature build + scoring)
-  - `src/coupling.c` self-reinforcement loop test (schema signature -> policy -> new schemas)
-  - `src/motif.c` + `src/motif_check.l` motif census (how many reusable patterns the task contains)
-  - `src/contract.c` contraction / re-representation test (macro edges, cost-preserving vs amortized)
-  - `src/depth3.c` + `src/depth_check.l` layered task: library size and work versus depth
-- `experiments/class_invent/` — 0.0428-0.0429 kernel-gated definition selection
-  - `src/ci.c` candidate grammar, `pick_gen`/`pick_main`, `pick_extent`, `CI_FIXPOINT` (off by default)
-  - `src/ci_check.l` Maru replay of the emitted selection state
-- `experiments/{setlabel,basis_port,triple_port,extent_sel}/` — selection, k-tolerant, 3-literal and extent arms
-- `src/dlm/` — kernel (inference, proof, index join, DRed, invention) and language boundary
-- `tools/` — earlier deductive experiments (TD1-TD13, depth, W1, NAF, loop v0, mechanism checks)
-- `adapters/` — Python stdlib adapters retained **only** for web data acquisition
-- `docs/release-03xx.md` — per-release gates and boundaries
+```
+.
+├── repl.sh                    English sentence REPL (Maru only)
+├── verify.sh                  offline suite (experiment + agent + lang + secrets)
+├── verify_agent.sh            66 agent gates (offline)
+├── verify_tls.sh              TLS/HTTPS suite (9 blocks)
+├── verify_lang.sh             language gates
+├── verify_secrets.sh          credential gates S1–S5
+├── verify_all.sh              everything + self-host fixed point (~6 min)
+├── maru_dialect.md            Maru dialect syntax manual
+├── data/lang/decomp_rules.l   decomposition rule library (5 records + vocab)
+├── src/
+│   ├── dlm/logic.l            terms, atoms, rules, facts, unification primitives
+│   ├── dlm/infer.l            closure helpers, budgeted step gate
+│   ├── dlm/neg.l              stratified negation closure
+│   ├── dlm/proof.l            SLD proof search, proof check, certificates
+│   ├── dlm/deduce.l           clause surface + deduce-query/proved contracts
+│   ├── dlm/meta.l             theory transforms: memorize, lg, delete, compose
+│   ├── dlm/uneval.l           (un x) generator: (eval (un x)) == x
+│   ├── dlm/audit.l            proof dependency audit, strict audit
+│   ├── dlm/boundary.l         boundary validation (bd-check)
+│   ├── dlm/spatial.l          grid2/grid3/torus2/sparse/nbhd/layer3/matrix + choose-all/agenda
+│   ├── dlm/lang/decomp.l      decomposition rule interpreter (data: data/lang/decomp_rules.l)
+│   ├── dlm/lang/*.l           understanding/generation stack (deep_sem, conversion, …)
+│   ├── agent/agent.l          REPL agent: kernel state, warrant, commands, LLM path
+│   ├── agent/test_*.l         deterministic gate fixtures
+│   ├── maru/source/arc.l      Arc surface (+ reader [...] in evaluator/reader.l)
+│   ├── maru/source/patc.l     compiled pattern match
+│   ├── maru/source/pattern.l  runtime pattern matcher
+│   ├── maru/source/adt.l      defdata + match-data (expansion-time exhaustiveness)
+│   ├── maru/source/fgrammar.l feature grammar (+ fgw.l forward declarations)
+│   └── c/, *.c, measure*.py   experiment (theory revision vs backprop)
+├── runtime/
+│   ├── maru-socket            Maru binary with socket vm-functions
+│   ├── maru-socket.ll         emitted LLVM IR
+│   ├── seed/maru-seed         ordinary seed used for rebuilding
+│   └── releases/              pinned Maru runtime
+├── tools/
+│   ├── build_maru_socket.sh   rebuild runtime/maru-socket
+│   ├── selfhost_fixedpoint.sh self-host fixed point check
+│   ├── llm_proxy.py           plaintext ↔ HTTPS boundary, mock mode
+│   ├── make_png_llm.py        record the three-way REPL demo to a PNG
+│   ├── gen_synergy_corpus.py  / measure_synergy.py   (0500 workload A)
+│   └── gen_synergy2.py        / measure_synergy2.py  (0501 workload B)
+├── docs/
+│   ├── release-0xxx.md        per-version notes (0446 … 0512)
+│   ├── prereg-history.md      all pre-registrations
+│   └── demo/                  recorded demo (png, transcripts)
+└── 00-prereg*.sh              pre-registration scripts (gitignored, folded into docs)
+```
 
-## Notes
+---
 
-- All native results are CPU-only, deterministic, and small-scale synthetic domains. Scale, noise,
-  and real web data remain the open frontier.
-- Labels are disallowed inside the deductive loop; the kernel is used as an external verifier only.
-- Anti-unification is alpha-invariant (`dp = 0`) and subsumption-checked (20/20) with negative
-  controls (3/3 rejected).
+## Rebuilding the socket-enabled Maru
+
+```bash
+bash tools/build_maru_socket.sh          # writes runtime/maru-socket
+bash tools/selfhost_fixedpoint.sh        # 3 generations, .ll identical, stripped binary equal
+```
+
+The build uses `runtime/seed/maru-seed`, an **ordinary seed without embedded payloads**. Using the
+shipped `maru-compiler` as the seed would silently ignore source edits (it prefers its own embedded
+sources).
+
+Socket support lives in `src/maru/source/platforms/linux/streams.l` as `define-vm-function` forms
+lowered to inline-asm syscalls (`linux/SYS_socket 41`, `linux/SYS_connect 42`); the binary stays
+freestanding (`-nostdlib -nostartfiles -ffreestanding`).
+
+TLS is BearSSL linked into the same image (294 sources, `-mstackrealign`), with HMAC-DRBG seeded from
+Maru entropy; the trust anchor is a pinned certificate. `br_x509_minimal_set_time` days are counted
+from 1 Jan year 0 AD (Un*x epoch = 719528).
+
+---
+
+## LLM boundary
+
+Maru speaks plaintext TCP to a local proxy; the proxy terminates TLS and calls the HTTPS endpoint.
+
+```bash
+python3 tools/llm_proxy.py                       # reads provider config, calls the real model
+LLM_MOCK=1 python3 tools/llm_proxy.py            # offline mock, used by the gate suite
+LLM_MODEL=deepseek-v4.1-flash-1214 python3 tools/llm_proxy.py
+LLM_EFFORT=high python3 tools/llm_proxy.py       # sends reasoning effort fields (effect unverified)
+LLM_URL=... LLM_KEY=... python3 tools/llm_proxy.py
+```
+
+The proxy reads `providers[<LLM_PROVIDER>].apiKey` from the file named by `LLM_MODELS_JSON` (default
+`/research/models.json`, outside the tree) or `LLM_KEY` from the environment. The key stays in memory,
+is never logged, never written to a session file or the Maru socket, and every error string passes a
+redactor.
+
+---
+
+## Design notes and pitfalls (measured)
+
+**Maru runtime**
+
+- `(define x ...)` is expand-time; `set` for later updates. Every `define-function` must precede its
+  use — forward references and mutual recursion fail with `encode/symbol: failed for <name>`.
+- `define-form` macros expand at load time; `[...]` expands in the **reader**; pattern/clause at load.
+- `loop` is a built-in macro name; defining a function named `loop` crashes at load.
+- `cond`/`case` support `else`; `match` is exactly `(match pat expr then else)`.
+- `(for (i init limit step) body ...)` — first argument is a list (4 elements).
+- Variables are compared **by value**: `(list 'var 'w)` shared across two rules collapses them into
+  one variable — build fresh variable objects per rule.
+- `<data>` arguments are copied into vm-functions; return values go through a stack cell
+  (`sock-recv1`), one byte per call.
+- `[...]` in a `match` pattern position is silently a literal list pattern (always false).
+- No `try`/`catch`; `error` aborts the run.
+
+**Kernel**
+
+- proof search: non-ground body goals now also try rules (0491); `closure == provable` 18/18.
+- `admit-rule` requires non-vacuity, no counterexample, and a `p-proof-check` certificate.
+- warrant records depend on **content** keys (rule expression, fact atoms), not positions: a
+  positional key was invalidated by `rebuild` (0465/0490/0493).
+- `audit?` (`audit-strict`) has zero discriminating power at admission on this corpus (0493) and is
+  not wired into admission.
+
+**Measurement**
+
+- Always compare against the same checksum and separate formatting from syntax changes.
+- Word count / proxy tokens ≠ BPE tokens; a token saving claim is a *proxy* claim.
+- `[(and ...)]` costs 2 tokens more than `[and ...]` — use the minimal bracket form.
+
+---
+
+## Boundaries
+
+- **One fixture** for the experiment: 10 inputs, 5 units, 14 literals; measured coordinate is
+  80 train / 64 test at `EPOCHS=64` (`run.sh` passes `-DNTRAIN=80 -DEPOCHS=64`).
+- **Language layer covers a controlled fragment**: 5 sentence templates, closed lexicon.
+- **Prohibited atom set is a fixture design value**, not learned.
+- **Synergy**: surface combinations are additive in token cost; no superadditive effect measured.
+- **REPL state is one process**: `:save`/`:load` round-trip the basis and sentence log; there is no
+  multi-session transcript beyond that.
+
+---
+
+## Requirements
+
+- Linux x86_64, `clang`, `python3` (3.10+); `ffmpeg` and `python3-pil` only for regenerating the demo.
+- Maru runtime pinned in `maru.lock`.
+
+## License
+
+Maru is vendored under its own license; see `LICENSE.maru` and `maru.lock`.

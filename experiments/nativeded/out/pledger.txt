@@ -1,9 +1,0 @@
-PLEDGER labels=measured-median5 unit=ms tasks=40 chain exp_lifo=4496 exp_pol=2820 red=37.3% t_prep=0.001 t_lifo=0.104 t_pol=0.117 net_med=-0.015 net_min=-0.024 net_max=-0.009
-PLEDGER labels=measured-median5 unit=ms tasks=40 tree exp_lifo=3504 exp_pol=3802 red=-8.5% t_prep=0.001 t_lifo=0.105 t_pol=0.351 net_med=-0.247 net_min=-0.248 net_max=-0.242
-PLEDGER labels=measured-median5 unit=ms tasks=40 grid exp_lifo=6400 exp_pol=3705 red=42.1% t_prep=0.001 t_lifo=0.147 t_pol=0.253 net_med=-0.109 net_min=-0.141 net_max=-0.095
-PLEDGER labels=measured-median5 unit=ms tasks=40 randdag exp_lifo=4376 exp_pol=1885 red=56.9% t_prep=0.001 t_lifo=0.079 t_pol=0.046 net_med=0.029 net_min=0.013 net_max=0.032
-PLEDGER labels=measured-median5 unit=ms tasks=400 chain exp_lifo=50466 exp_pol=19283 red=61.8% t_prep=0.001 t_lifo=0.929 t_pol=0.761 net_med=0.170 net_min=0.130 net_max=0.174
-PLEDGER labels=measured-median5 unit=ms tasks=400 tree exp_lifo=33841 exp_pol=32013 red=5.4% t_prep=0.001 t_lifo=1.000 t_pol=3.284 net_med=-2.278 net_min=-2.475 net_max=-2.254
-PLEDGER labels=measured-median5 unit=ms tasks=400 grid exp_lifo=53817 exp_pol=40408 red=24.9% t_prep=0.001 t_lifo=1.206 t_pol=2.442 net_med=-1.238 net_min=-1.242 net_max=-1.221
-PLEDGER labels=measured-median5 unit=ms tasks=400 randdag exp_lifo=49809 exp_pol=23040 red=53.7% t_prep=0.001 t_lifo=0.934 t_pol=0.561 net_med=0.373 net_min=0.366 net_max=0.376
-PLEDGER-SUMMARY

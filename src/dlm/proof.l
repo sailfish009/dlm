@@ -49,7 +49,7 @@
               (p-proof-rule-indices (l-nth (car f) 3) table))))))
       out)))
 (define-function p-distinct (xs)
-  (if (not xs) () (cons (car xs) (p-distinct (l-filter (lambda (x) (not (equal x (car xs)))) (cdr xs))))))
+  (if (not xs) () (cons (car xs) (p-distinct (l-filter [(not (equal _ (car xs)))] (cdr xs))))))
 (define-function p-essential-rules (facts rules goal budget)
   (let ((out ()) (i 0))
     (while (< i (l-len rules))
@@ -97,7 +97,7 @@
   (let ((hit (l-assoc key xs)))
     (if hit
       (cons (list key (l-append (l-nth hit 1) (list entry)))
-            (l-filter (lambda (e) (not (equal key (car e)))) xs))
+            (l-filter [(not (equal key (car _)))] xs))
       (cons (list key (list entry)) xs))))
 (define-function p-build-rule-index (rules)
   (let ((out ()) (i 0))
@@ -105,9 +105,48 @@
       (set out (p-index-put (p-rule-head-key r) (list i r) out))
       (set i (+ i 1)))
     out))
+
+;;; ---- 0511: 절 후보 순서 랭커 (정수 선형). 기본 꺼짐. ----
+;;; 특징: (1, 몸체 리터럴 수, 사실 지지 리터럴 수, 재귀 여부)
+(define *rl-on* false)
+(define *rl-w* ())
+(define *rl-facts* ())
+(define-function rl-dot (w f)
+  (let ((s 0) (c w) (d f))
+    (while (and (pair? c) (pair? d))
+      (set s (+ s (* (car c) (car d)))) (set c (cdr c)) (set d (cdr d)))
+    s))
+(define-function rl-pred-fact? (p fs)
+  (if (not (pair? fs)) false
+      (if (equal p (l-pred (l-fact-atom (car fs)))) true (rl-pred-fact? p (cdr fs)))))
+(define-function rl-count-support (b fs)
+  (if (not (pair? b)) 0
+      (+ (if (rl-pred-fact? (l-pred (car b)) fs) 1 0) (rl-count-support (cdr b) fs))))
+(define-function rl-rec? (b hp)
+  (if (not (pair? b)) false (if (equal (l-pred (car b)) hp) true (rl-rec? (cdr b) hp))))
+(define-function rl-feats (r goal facts)
+  (let ((b (l-body r)))
+    (list 1 (l-len b) (rl-count-support b facts) (if (rl-rec? b (l-pred (l-head r))) 1 0))))
+(define-function rl-score-entry (e goal)
+  (rl-dot *rl-w* (rl-feats (l-nth e 1) goal *rl-facts*)))
+(define-function rl-best (cs goal best bestsc)
+  (if (not (pair? cs)) best
+      (let ((sc (rl-score-entry (car cs) goal)))
+        (if (or (not (pair? best)) (> sc bestsc))
+            (rl-best (cdr cs) goal (car cs) sc)
+            (rl-best (cdr cs) goal best bestsc)))))
+(define-function rl-rm (cs x)
+  (if (not (pair? cs)) ()
+      (if (equal (car cs) x) (rl-rm (cdr cs) x) (cons (car cs) (rl-rm (cdr cs) x)))))
+(define-function rl-sort (cs goal acc)
+  (if (not (pair? cs)) acc
+      (let ((b (rl-best cs goal () -999999)))
+        (rl-sort (rl-rm cs b) goal (l-append acc (list b))))))
 (define-function p-rule-candidates (index goal)
   (let ((hit (l-assoc (p-rule-head-key (l-rule goal ())) index)))
-    (if hit (l-nth hit 1) ())))
+    (if hit
+        (if *rl-on* (rl-sort (l-nth hit 1) goal ()) (l-nth hit 1))
+        ())))
 (define-function p-zip-goals (body sub kids)
   (if (not body) ()
     (if (not kids) ()
@@ -181,6 +220,42 @@
                                             (set out (list 'ok
                                                            (cons (list 'given (l-fact-id f)) (l-nth rest 1))
                                                            (l-nth rest 2)))))))))))
+                    ;;; 0491: 사실에 없는 목표(파생 술어)는 규칙으로도 시도한다.
+                    ;;; 캐시를 쓰지 않는다 — 변수 있는 목표를 캐시하면 다른 바인딩에서
+                    ;;; 그 증명이 재사용되어 불건전해진다. active-goal 프루닝은 유지한다.
+                    (if (not out)
+                        (if (l-member? (p-goal-key g) *p-goal-active*) ()
+                            (begin
+                              (set *p-goal-active*
+                                   (l-append *p-goal-active* (list (p-goal-key g))))
+                              (let ((cands (p-rule-candidates index g)))
+                                (list-do cr cands
+                                  (if (not out)
+                                      (begin
+                                        (set *p-prove-probes* (+ *p-prove-probes* 1))
+                                        (if (l-spend)
+                                            ;;; 통일은 **빈 치환**에서 시작한다. 바깥 치환을 넘기면 이 규칙의
+                                            ;;; 변수(u,v)가 이미 묶여 있어, 같은 규칙을 몸체에서 두 번 쓰는
+                                            ;;; 두 번째 호출이 재바인딩에 실패한다(0491 D2 의 대가).
+                                            ;;; 대신 결과를 바깥 치환과 병합해 노드 sub 을 완성한다 —
+                                            ;;; p-proof-check 는 노드 sub 으로 자기 head 를 목표와 비교한다.
+                                            (let* ((i (l-nth cr 0)) (r (l-nth cr 1))
+                                                   (s0 (l-unify-atom (l-head r) g (l-subst ()))))
+                                              (if s0
+                                                  (let* ((br (p-sld 'body (l-body r) facts rules index s0 budget))
+                                                         (sm (if br (l-subst (l-append (l-pairs (l-nth br 2))
+                                                                                       (l-pairs sub))) s0)))
+                                                    ;;; 규칙은 몸체 목표가 여럿이므로 나머지 몸체를 계속 증명한다.
+                                                    ;;; (사실 분기는 목표 하나로 끝나지만 규칙 분기는 아니다.)
+                                                    (if br
+                                                        (let ((rest (p-sld 'body (cdr body) facts rules index sm budget)))
+                                                          (if rest
+                                                              (set out (list 'ok
+                                                                             (cons (list 'pr i (l-pairs sm)
+                                                                                         (l-nth br 1))
+                                                                                   (l-nth rest 1))
+                                                                             (l-nth rest 2))))))))))))))
+                              (set *p-goal-active* (p-remove-val (p-goal-key g) *p-goal-active*)))))
                     out)))))))
 
 (define *p-proof-cache* ())
@@ -198,7 +273,7 @@
         (if f (set out (l-append out (list f))))))
     out))
 (define-function p-cache-live? (entry facts)
-  (not (l-any? (lambda (f) (not (l-member? f facts))) (l-nth entry 2))))
+  (not (l-any? [(not (l-member? _ facts))] (l-nth entry 2))))
 (define-function p-cache-get (goal rules facts)
   (let ((out ()))
     (list-do e *p-proof-cache*
@@ -214,6 +289,7 @@
 (define-function p-clear-proof-cache () (set *p-proof-cache* ()))
 
 (define-function p-prove (facts rules goal budget)
+  (set *rl-facts* facts)
   (let ((cached (p-cache-get goal rules facts)))
     (if cached
       (begin

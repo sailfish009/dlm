@@ -1,0 +1,5 @@
+carol can read budget
+bob can read archive
+alice can read summary
+if someone can read archive then someone can read report
+bob is blocked

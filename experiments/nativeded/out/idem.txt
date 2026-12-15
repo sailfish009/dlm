@@ -1,6 +1,0 @@
-IDEM m= 1 | bool conf=5/5 false=0 q=15.8 brier=0.001 | sum conf=0/5 false=0 q=60.0 brier=0.898
-IDEM m= 2 | bool conf=5/5 false=0 q=15.8 brier=0.001 | sum conf=5/5 false=5 q=42.6 brier=1.000
-IDEM m= 4 | bool conf=5/5 false=0 q=15.8 brier=0.001 | sum conf=5/5 false=5 q=18.0 brier=1.000
-IDEM m= 8 | bool conf=5/5 false=0 q=15.8 brier=0.001 | sum conf=5/5 false=5 q=19.0 brier=1.000
-IDEM m=16 | bool conf=5/5 false=0 q=15.8 brier=0.001 | sum conf=5/5 false=5 q=18.6 brier=1.000
-IDEM-SUMMARY

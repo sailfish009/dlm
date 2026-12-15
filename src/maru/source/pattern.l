@@ -24,6 +24,7 @@
 ;;;     Total failure returns (no-match name (args ...)).
 
 (define *pat-steps* 0)
+(define *pat-total* 0)
 (define *pat-budget* 100000)
 
 (define-function pat-upper? (s)
@@ -68,7 +69,9 @@
 (define-function pat-match (p v)
   (set *pat-steps* 0)
   (set *pat-budget* 100000)
-  (pat-match1 p v ()))
+  (let ((r (pat-match1 p v ())))
+    (set *pat-total* (+ *pat-total* *pat-steps*))
+    r))
 
 (define-function pat-get (v binds)
   (let ((h (assq v binds)))

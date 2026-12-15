@@ -1,2 +1,0 @@
-AR2-MARU ok=6042 bad=1 msg=D1b lemma-missing
-AR2-CHECK-FAIL
