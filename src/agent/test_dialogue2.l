@@ -1,0 +1,10 @@
+;;; 0515: :no 경로 — 거짓 답이 후보를 좁힌다
+(meta-line (ds-tokens ":observe a b"))
+(meta-line (ds-tokens ":observe b c"))
+(meta-line (ds-tokens ":observe c d"))
+(emit "DL2-Q1" (meta-line (ds-tokens ":query")))
+(emit "DL2-N1" (meta-line (ds-tokens ":no")))
+(emit "DL2-Q2" (meta-line (ds-tokens ":query")))
+(emit "DL2-N2" (meta-line (ds-tokens ":no")))
+(emit "DL2-CAND" (meta-line (ds-tokens ":cand")))
+(emit "DL2-Q3" (meta-line (ds-tokens ":query")))

@@ -2,13 +2,10 @@
 """0500: 3축 조합 행렬 측정 — 토큰/문자 절감의 가산성 검사."""
 import re, subprocess, sys, time
 from pathlib import Path
+from maru_runtime import ROOT, MARU_BIN, channel_files, require_runtime
 R = Path(__file__).resolve().parents[1]
 TOK = re.compile(r'"(?:\\.|[^"\\])*"|[()\[\]]|[^\s()\[\]"]+')
-CH = ["src/maru/boot.l","src/dlm/logic.l","src/maru/source/adt.l","src/dlm/boundary.l","src/dlm/infer.l","src/dlm/neg.l",
-      "data/lang/lexfeat_data.l","src/dlm/lang/conversion.l","src/dlm/lang/lexfeat.l","src/dlm/lang/pname.l",
-      "src/dlm/lang/langdata.l","src/dlm/lang/deep_sem.l","src/dlm/proof.l","src/dlm/deduce.l","src/dlm/meta.l",
-      "src/dlm/uneval.l","src/dlm/audit.l","src/maru/source/pattern.l","src/maru/source/patc.l",
-      "src/maru/source/arc.l","src/agent/agent.l"]
+CH = channel_files(R)
 ARMS = ["base","A","P","C","AP","AC","ALL"]
 
 def ntokens(s): return len(TOK.findall(s))
@@ -20,7 +17,7 @@ for tag in ARMS:
     best = None
     for _ in range(3):
         t0 = time.perf_counter()
-        out = subprocess.run([str(R/"runtime/maru-socket")] + CH + [f"out/synergy/arms/{tag}.l"],
+        out = subprocess.run([require_runtime()] + CH + [f"out/synergy/arms/{tag}.l"],
                              capture_output=True, text=True, cwd=R).stdout
         dt = time.perf_counter() - t0
         if best is None or dt < best: best = dt

@@ -1,0 +1,3 @@
+<html><head><style>alice can write report;</style>
+<script>alice can read report;</script></head>
+<body><p>carol can read budget; bob can read archive; bob is blocked; alice is blocked</p></body></html>

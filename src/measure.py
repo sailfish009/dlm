@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """measure.py — 0443 [A] 추출 연산자 개선 + 망-무시 통제. 미사용 확증 시드 140-159.
 주지표 fd(basis,CLEAN) 1024입력 정수. 이중모드 대비 평균·중앙값·fd==0·fd>=200 비율 병기. 순수 Python 독립 재계산."""
-import subprocess, os, re, statistics as st
+import subprocess, os, re, statistics as st, sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]; os.chdir(R)
+sys.path.insert(0, str(R/"tools"))
+from maru_runtime import MARU_ROOT, require_runtime
 E=["E0","E1","E2","E3","E4","E5"]
 SEEDS=list(range(140,160)); N=len(SEEDS); BIN="out/core"
 ANT=[[0,1,2],[3,4],[5,6,7],[8,9],[10,11,12,13]]
@@ -101,7 +103,7 @@ print(f"G0 {g0}/{N} · G-COMPILE {gc}/{N}")
 # 변이 3종 (Maru oracle)
 OT=Path("src/oracle_theory.l").read_text(); OCH=Path("src/oracle_chain.l").read_text()
 def sym_only(x): return "\n".join(l for l in x.splitlines() if not l.startswith("(define TH-W"))+"\n"
-def maru(u): return subprocess.run(["./runtime/maru-socket","src/maru/boot.l","src/dlm/logic.l",u],capture_output=True,text=True).stdout
+def maru(u): return subprocess.run([require_runtime(), str(MARU_ROOT/"src/maru/boot.l"), "src/dlm/logic.l", u], capture_output=True, text=True, cwd=R).stdout
 subprocess.run([BIN,"out/e.l"],env=dict(os.environ,SEED="141"),capture_output=True,text=True)
 e0=Path("out/e.l").read_text(); mut_ok=1
 for nm,txt in [("M1",re.sub(r'\(define TH-FD-B0 (\d+)\)',lambda m:f"(define TH-FD-B0 {int(m.group(1))+1})",e0)),

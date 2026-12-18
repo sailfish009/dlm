@@ -2,11 +2,12 @@
 """0480: 3-arm(기준선/pattern.l/patc-fast) 대조 — 문자 수, wall clock, 체크섬, 해석 스텝."""
 import subprocess, time, re, sys, os
 from pathlib import Path
+from maru_runtime import ROOT as MU_ROOT, maru_channel_files, require_runtime
 R = Path(__file__).resolve().parents[1]
 ARMS = [("A", "src/experiments/arm_a_logic.l"), ("B", "src/experiments/arm_b_logic.l"), ("C", "src/dlm/logic.l")]
 FUNCS = ["l-var?", "l-atom?", "l-rule?", "l-fact?"]
-CH = ["src/maru/boot.l", "src/maru/source/pattern.l", "src/maru/source/patc.l",
-      "src/maru/source/arc.l", None, "src/agent/bench_parse.l"]
+MARU_CH = maru_channel_files()
+BENCH = str(R/"src/agent/bench_parse.l")
 
 def form_text(s, name):
     i = s.find(f"(define-function {name} ")
@@ -26,9 +27,9 @@ for tag, path in ARMS:
     chars[tag] = sum(len(form_text(s, f)) for f in FUNCS)
 
 def run(tag, path):
-    files = CH[:4] + [path] + CH[5:]
+    files = MARU_CH + [str(R/path), BENCH]
     t0 = time.perf_counter()
-    out = subprocess.run([str(R/"runtime/maru-socket")] + files, capture_output=True, text=True, cwd=R).stdout
+    out = subprocess.run([require_runtime()] + files, capture_output=True, text=True, cwd=R).stdout
     dt = time.perf_counter() - t0
     cs = re.search(r"@@CHECKSUM (\d+)@@", out)
     pt = re.search(r"@@PAT-TOTAL (\d+)@@", out)

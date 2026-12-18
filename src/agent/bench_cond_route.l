@@ -1,0 +1,11 @@
+;;; timing helper: route-only loop over the trained DLM-VCELL checkpoint
+(define RB (vcell-load "/tmp/dlm_v0560_vcell.ckpt"))
+(define RB-F (list 1 2 1 1 3))
+(define RB-N 20)
+(define RB-I 0)
+(define RB-ACC 0)
+(while (< RB-I RB-N)
+  (let ((top (vcell-route RB RB-F 'vector 64 8 8)))
+    (set RB-ACC (+ RB-ACC (cdr (car top)))))
+  (set RB-I (+ RB-I 1)))
+(emit "RB-DONE" RB-ACC)

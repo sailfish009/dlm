@@ -9,29 +9,35 @@ alice can read report
 @@ASK-REPLY bob can read summary@@
 @@READ m3 (ingested m3 facts 1 rules 0 atoms 2)@@
 @@CMD (read 1 ok 1 other 0 atoms 2)@@
-:round
-@@ROUND-PARSE (ok 11 6 6)@@
-@@ROUND-VERDICT (reject vacuous)@@
-@@CMD (round asked)@@
 :observe a b
 @@CMD (ok facts 1)@@
 :observe b c
 @@CMD (ok facts 2)@@
 :observe c d
 @@CMD (ok facts 3)@@
+:query
+@@CMD (query ask (atom grandparent (a c)) cands 12)@@
+:yes
+@@CMD (answer yes (atom grandparent (a c)) cands 1)@@
+:query
+@@CMD (query converged cands 1)@@
 :round
 @@ROUND-PARSE (ok 11 6 6)@@
-@@ROUND-VERDICT (accept 2)@@
+@@ROUND-VERDICT (accept 1)@@
 @@CMD (round asked)@@
 :warrant
-@@CMD (warrant 1 (((rule (atom grandparent ((var x) (var z))) ((atom parent ((var x) (var y))) (atom parent ((var y) (var z))))) base () ((atom parent (a b)) (atom parent (b c))))))@@
+@@CMD (warrant 1 (((rule (atom grandparent ((var x) (var z))) ((atom parent ((var x) (var y))) (atom parent ((var y) (var z))))) base () ((atom parent (b c)) (atom parent (c d))))))@@
 no one can write report
 @@READ r4 (ingested r4 prohibitions 3)@@
 alice can write report
 @@READ r5 (reject conflict (atom can (alice write report)))@@
+:retract b c
+@@CMD (ok facts 2)@@
+:stale
+@@CMD (stale (((rule (atom grandparent ((var x) (var z))) ((atom parent ((var x) (var y))) (atom parent ((var y) (var z))))) fact)))@@
 :status
-@@CMD (status facts 3 derived 13 rules 3 negs 3 guards 0 sentences 3 fromModel 1)@@
-@@REPL (repl sentences 3 ok 2 other 1 commands 9 atoms 13)@@
-@@STATE (facts 3 derived 13 rules 3)@@
+@@CMD (status facts 2 derived 7 rules 3 negs 3 guards 0 sentences 3 fromModel 1)@@
+@@REPL (repl sentences 3 ok 2 other 1 commands 13 atoms 7)@@
+@@STATE (facts 2 derived 7 rules 3)@@
 @@PROHIBITIONS 3@@
 @@GUARDS 0@@

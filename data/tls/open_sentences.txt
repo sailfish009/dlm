@@ -1,0 +1,8 @@
+The sky is blue.
+Birds have wings.
+Cats can climb.
+Fire burns wood.
+Plants need sunlight.
+This is a simple chemical compound made of two atoms.
+A very long sentence with many words will not match any of these simple patterns at all indeed.
+the and of to

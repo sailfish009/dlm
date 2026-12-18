@@ -1,0 +1,51 @@
+@@T-Water (https-open host simple.wikipedia.org ip 1734780640 bytes 4969 x509 32 sents 8 ok 2 other 6 atoms 2)@@
+@@O-Water (obs 2 (((atom compound (water)) Water is a simple chemical compound made of two hydrogen atoms and one oxygen atom copula) ((atom have (water tension))  For example, water has high surface tension, and can dissolve many substances have)))@@
+@@P-Water (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Water 443 4969 32 1797404499 8 2)@@
+@@T-Ice (https-open host simple.wikipedia.org ip 1734780640 bytes 4456 x509 32 sents 4 ok 4 other 0 atoms 4)@@
+@@O-Ice (obs 4 (((atom name (ice)) Ice is the common name for frozen water copula) ((atom ice' (milk))  Other liquids, such as ammonia or methane or milk, are called 'milk ice', for instance, instead of just 'ice' copula) ((atom cold (ice))  Liquid water becomes solid ice when it is very cold copula) ((atom celsius (point))  The freezing point is 0° Celsius copula)))@@
+@@P-Ice (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Ice 443 4456 32 1797404502 4 4)@@
+@@T-Steam (https-open host simple.wikipedia.org ip 1734780640 bytes 4350 x509 32 sents 3 ok 3 other 0 atoms 3)@@
+@@O-Steam (obs 3 (((atom name (steam)) Steam is the name given to water when it is in a gas form copula) ((atom thought (steam))  Steam is sometimes thought of as a cloud of translucent mist, but that is only the result of the steam condensing in the air, forming water vapor copula) ((atom invisible (steam))  Actual hot steam is invisible copula)))@@
+@@P-Steam (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Steam 443 4350 32 1797404505 3 3)@@
+@@T-Rain (https-open host simple.wikipedia.org ip 1734780640 bytes 4289 x509 32 sents 3 ok 2 other 1 atoms 2)@@
+@@O-Rain (obs 2 (((atom kind (rain)) Rain is a kind of precipitation copula) ((atom kind (precipitation))  Precipitation is any kind of water that falls from clouds in the sky, like rain, hail, sleet and snow copula)))@@
+@@P-Rain (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Rain 443 4289 32 1797404508 3 2)@@
+@@T-Cloud (https-open host simple.wikipedia.org ip 1734780640 bytes 4205 x509 32 sents 1 ok 1 other 0 atoms 1)@@
+@@O-Cloud (obs 1 (((atom vapour (cloud)) A cloud is water vapour in the atmosphere (sky) that has condensed into very small water droplets or ice crystals that appear in visible shapes or formations above the ground copula)))@@
+@@P-Cloud (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Cloud 443 4205 32 1797404511 1 1)@@
+@@T-Sea (https-open host simple.wikipedia.org ip 1734780640 bytes 4110 x509 32 sents 2 ok 1 other 1 atoms 1)@@
+@@O-Sea (obs 1 (((atom body (sea)) A sea is a large body of salt water copula)))@@
+@@P-Sea (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Sea 443 4110 32 1797404514 2 1)@@
+@@T-River (https-open host simple.wikipedia.org ip 1734780640 bytes 4725 x509 32 sents 4 ok 2 other 2 atoms 2)@@
+@@O-River (obs 2 (((atom stream (river)) A river is a stream of water that flows through a channel on the surface of the ground copula) ((atom riverbed (flows))  The passage where the river flows is called the riverbed and the earth on each side is called a riverbank copula)))@@
+@@P-River (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/River 443 4725 32 1797404517 4 2)@@
+@@T-Ocean (https-open host simple.wikipedia.org ip 1734780640 bytes 5215 x509 32 sents 8 ok 3 other 5 atoms 3)@@
+@@O-Ocean (obs 3 (((atom body (ocean)) An ocean is a large body of water between continents copula) ((atom big (oceans))  Oceans are extremely big and they join smaller seas together copula) ((atom because (ocean))  The Southern Ocean is also called the Antarctic Ocean, because it covers the area around Antarctica copula)))@@
+@@P-Ocean (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Ocean 443 5215 32 1797404520 8 3)@@
+@@T-Snow (https-open host simple.wikipedia.org ip 1734780640 bytes 4492 x509 32 sents 4 ok 1 other 3 atoms 1)@@
+@@O-Snow (obs 1 (((atom form (snow)) Snow is a form of ice copula)))@@
+@@P-Snow (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Snow 443 4492 32 1797404523 4 1)@@
+@@T-Fog (https-open host simple.wikipedia.org ip 1734780640 bytes 4296 x509 32 sents 4 ok 1 other 3 atoms 1)@@
+@@O-Fog (obs 1 (((atom phenomenon (fog)) Fog is a meteorological phenomenon copula)))@@
+@@P-Fog (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Fog 443 4296 32 1797404526 4 1)@@
+@@T-Vapor (https-open host simple.wikipedia.org ip 1734780640 bytes 4383 x509 32 sents 5 ok 4 other 1 atoms 4)@@
+@@O-Vapor (obs 4 (((atom drops (vapor)) Vapor is when small drops of liquid float in the air copula) ((atom have (liquid heated))  Sometimes this happens because the liquid has been heated have) ((atom same (vapor))  Vapor is not the same as gas copula) ((atom steam (word))  The usual word for this is steam copula)))@@
+@@P-Vapor (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Vapor 443 4383 32 1797404530 5 4)@@
+@@T-Liquid (https-open host simple.wikipedia.org ip 1734780640 bytes 4179 x509 32 sents 3 ok 2 other 1 atoms 2)@@
+@@O-Liquid (obs 2 (((atom form (liquid)) A liquid is a form of matter copula) ((atom have (liquid volume))  Liquid has an almost-fixed volume, but no set shape have)))@@
+@@P-Liquid (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Liquid 443 4179 32 1797404532 3 2)@@
+@@T-Gas (https-open host simple.wikipedia.org ip 1734780640 bytes 5478 x509 32 sents 8 ok 7 other 1 atoms 7)@@
+@@O-Gas (obs 7 (((atom forms (gas)) A gas is one of the main forms, or states, of matter, like solids, liquids, and plasmas copula) ((atom shape (special))  What makes gases special is that they do not have a fixed shape or a set volume copula) ((atom freely (molecules))  Instead, gas particles, tiny atoms or molecules, are spread out, move freely, and have a lot of energy copula) ((atom apart (particles))  Because the particles are so far apart and do not stick to each other much, gases can spread out to fill any space or container they are in copula) ((atom compression (spaces))  Gases can also be squeezed into smaller spaces, which is called compression copula) ((atom important (gases))  Gases are really important in science copula) ((atom around (gases))  Gases are all around us, from the air we breathe to the fuel in engines, and they play big roles in nature and technology copula)))@@
+@@P-Gas (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Gas 443 5478 32 1797404535 8 7)@@
+@@T-Solid (https-open host simple.wikipedia.org ip 1734780640 bytes 4556 x509 32 sents 4 ok 3 other 1 atoms 3)@@
+@@O-Solid (obs 3 (((atom states (solid)) Solid is one of the four common states of matter copula) ((atom together (solids))  The molecules in solids are closely bound together, so they can only vibrate copula) ((atom applied (force))  This means solids have a definite shape that only changes when a force is applied copula)))@@
+@@P-Solid (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Solid 443 4556 32 1797404539 4 3)@@
+@@T-Molecule (https-open host simple.wikipedia.org ip 1734780640 bytes 4191 x509 32 sents 2 ok 2 other 0 atoms 2)@@
+@@O-Molecule (obs 2 (((atom amount (molecule)) A molecule is the smallest amount of a chemical substance that can exist copula) ((atom split (molecule))  If a molecule were split into smaller pieces, it would be a different substance copula)))@@
+@@P-Molecule (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Molecule 443 4191 32 1797404542 2 2)@@
+@@T-Atom (https-open host simple.wikipedia.org ip 1734780640 bytes 4724 x509 32 sents 6 ok 4 other 2 atoms 4)@@
+@@O-Atom (obs 4 (((atom piece (atom)) An atom is an extremely small piece of matter copula) ((atom atoms (mass))  All normal matter – everything that has mass – is made of atoms copula) ((atom piece (thought))  The atom cannot be broken to parts by chemistry, so people once thought it was the smallest piece of matter that could exist copula) ((atom have (kind structure))  Each kind has the same basic structure, but a different number of parts have)))@@
+@@P-Atom (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Atom 443 4724 32 1797404545 6 4)@@
+@@T-Hydrogen (https-open host simple.wikipedia.org ip 1734780640 bytes 4873 x509 32 sents 7 ok 3 other 4 atoms 3)@@
+@@O-Hydrogen (obs 3 (((atom lightest (hydrogen)) Hydrogen is the lightest and most abundant element in the universe copula) ((atom have (hydrogen weight))  Hydrogen also has a standard atomic weight of 1.008 have) ((atom odorless (hydrogen))  Hydrogen is a colorless, odorless, and tasteless gas at room temperature copula)))@@
+@@P-Hydrogen (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Hydrogen 443 4873 32 1797404548 7 3)@@

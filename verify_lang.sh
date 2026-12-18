@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=out; mkdir -p $OUT
-MARU=runtime/maru-socket
+source tools/maru_env.sh
 
 # ---- A. grounded gate ----
 clang -O2 -Wall -Wextra -o $OUT/lg src/lang/lg.c
@@ -36,9 +36,7 @@ PY
 # 실제로 필요한 최소 체인 (측정으로 확정): deep_sem 템플릿 + rt 정준화/표면.
 # pname/langdata 는 pn-app(리스트 append) 하나 때문에만 필요하다.
 # 나머지 lang 파일(fgrammar/sem/agree/certify/an/nm/proof 등)은 트리에 있으나 이 게이트가 쓰지 않는다.
-CHAIN="src/maru/boot.l src/dlm/logic.l src/maru/source/adt.l src/dlm/spatial.l src/dlm/infer.l src/dlm/neg.l \
- data/lang/lexfeat_data.l src/dlm/lang/conversion.l src/dlm/lang/lexfeat.l \
- src/dlm/lang/pname.l src/dlm/lang/langdata.l src/dlm/lang/deep_sem.l data/lang/decomp_rules.l src/dlm/lang/decomp.l src/dlm/lang/fgw.l src/dlm/lang/fgrammar.l"
+CHAIN="$FILES"
 run_rt() { $MARU $CHAIN src/lang/fixture_deep.l src/lang/rt.l; }
 run_rt > $OUT/rt_a.txt 2>&1 || true
 run_rt > $OUT/rt_b.txt 2>&1 || true
@@ -61,4 +59,4 @@ full=re.search(r'^RT-FULL vec=(\d{4})',t,re.M)
 assert full and full.group(1)=='1100',full and full.group(0)
 print("L-ROUNDTRIP PASS 9/9 (fact3 state2 rule2 guard1 neg1), pairs 2/2, FULL=1100")
 PY
-echo "V0513-LANG-ALL-PASS"
+echo "V0560-LANG-ALL-PASS"

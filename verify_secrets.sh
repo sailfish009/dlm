@@ -50,5 +50,5 @@ else
   echo "S5 SKIP not a git worktree"
 fi
 
-[[ $fail -eq 0 ]] || { echo "V0513-SECRETS-FAIL"; exit 1; }
-echo "V0513-SECRETS-ALL-PASS"
+[[ $fail -eq 0 ]] || { echo "V0560-SECRETS-FAIL"; exit 1; }
+echo "V0560-SECRETS-ALL-PASS"

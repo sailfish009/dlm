@@ -15,14 +15,18 @@ SCRIPT = [
     ("alice can read report", 2.5),
     (":ask In one short English sentence, state that alice may read the report.", 15.0),
     (":ask Reply with exactly one line, all lowercase, no final period, using only these tokens: bob can read summary", 15.0),
-    (":round", 25.0),
     (":observe a b", 2.0),
     (":observe b c", 2.0),
     (":observe c d", 2.0),
+    (":query", 2.5),
+    (":yes", 2.0),
+    (":query", 2.0),
     (":round", 25.0),
     (":warrant", 2.0),
     ("no one can write report", 2.5),
     ("alice can write report", 2.5),
+    (":retract b c", 2.0),
+    (":stale", 2.0),
     (":status", 2.5),
 ]
 
@@ -57,6 +61,11 @@ def run_session():
     except Exception: pass
     return b"".join(c for _,c in events)
 
+def pat(a):
+    m=re.match(r"\(atom (\S+) \((.*)\)\)$", a)
+    if m: return m.group(1)+"("+m.group(2)+")"
+    return a
+
 def prettify(raw):
     out=[]
     for line in raw.split("\n"):
@@ -90,7 +99,20 @@ def prettify(raw):
         m=re.match(r"@@CMD \((.*)\)@@", line.strip())
         if m:
             body=m.group(1)
-            if body.startswith("warrant"):
+            if body.startswith("query"):
+                mq=re.match(r"query ask (\(.*\)|\(atom .*\)|\S+) cands (\d+)", body)
+                if mq: out.append("  ? is "+pat(mq.group(1))+" true?   ("+mq.group(2)+" candidates)")
+                else: out.append("  " + body)
+            elif body.startswith("answer"):
+                ma=re.match(r"answer (yes|no) (\(.*\)|\(atom .*\)|\S+) cands (\d+)", body)
+                if ma:
+                    inner=ma.group(2)
+                    mi=re.match(r"\(atom (\S+) \((.*)\)\)$", inner)
+                    out.append("  human: "+ma.group(1).upper()+"  "+("(rejected)" if ma.group(1)=="no" else "")+"  candidates left: "+ma.group(3))
+                else: out.append("  " + body)
+            elif body.startswith("stale"):
+                out.append("  stale: " + ("none" if "stale ()" in body else "1 rule lost evidence (fact)"))
+            elif body.startswith("warrant"):
                 mm=re.search(r"warrant (\d+)", body)
                 n=mm.group(1) if mm else "?"
                 tier="base" if " base " in body else ("chained" if " chained " in body else "")
