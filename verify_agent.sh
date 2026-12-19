@@ -436,7 +436,7 @@ echo "G-REPLSH PASS (repl.sh 가 최신 채널로 로드되고 :status 응답)"
 run src/agent/test_repl2.l > $OUT/repl2.txt 2>&1 || true
 for want in 'R2-OBS (ok facts 1)' 'R2-OBS2 (ok facts 2)' 'R2-STALE (stale ())' \
             'R2-WARRANT (warrant 0 ())' \
-            'R2-HELP (help (ask round query yes no cand observe retract warrant stale sources revise gate save load status help quit))' \
+            'R2-HELP (help (ask round query yes no cand observe retract warrant stale sources revise gate save load status axiom help quit))' \
             'R2-H (ingested r1 facts 1 rules 0 atoms 6)' 'R2-M (ingested m2 facts 1 rules 0 atoms 7)' \
             'R2-FROMMODEL 1' 'R2-TURNS (r1 m2)'; do
   grep -qF "@@$want@@" $OUT/repl2.txt || { echo "G-REPL2 FAIL: $want"; cat $OUT/repl2.txt; exit 1; }
@@ -672,4 +672,112 @@ for want in \
 done
 echo "G-BASIS-CELL PASS (content-key cell birth/merge, packed arena+checkpoint, :retract stale weight 196608->131072 & route empty, geo LOOCV TP3/FP0/FN0 1 cell merged 3x, shuffled control 0 cells/TP0/FN3)"
 
-echo "V0561-AGENT-ALL-PASS"
+# G-AXIOM-DIALOG: web/LLM/human/DLM dialogue learns axiom status/warrant/retraction
+timeout 180 $MARU $FILES src/agent/test_axiom_dialog.l > $OUT/axiom_dialog.txt 2>&1 || { echo "G-AXIOM-DIALOG FAIL (run)"; cat $OUT/axiom_dialog.txt; exit 1; }
+for want in \
+  'LLM-PROP (llm-propose ax1 1312701400 hypothesis open)' \
+  'WEB-SUP (web-support ax2 3277428280 empirical supported (ok 1))' \
+  'QUERY (query ax3 witness (atom grandparent (a c)) r1 3277428280 r2 1312701400)' \
+  'HUMAN-DENY (human-deny ax4 1312701400 rejected)' \
+  'HUMAN-CONFIRM (human-confirm ax5 3277428280 axiom admit (accept 1))' \
+  'SUMM-GOOD (entry 3277428280 axiom axiom web 1 llm 0 human 1 reject 0 admitted true)' \
+  'SUMM-WRONG (entry 1312701400 rejected human-deny web 0 llm 1 human 0 reject 1 admitted ())' \
+  'HOLDS1 true' 'ROUTE1 ((3277428280 131072))' 'RET (ok facts 1)' \
+  'REFRESH (refresh 3277428280 rejected stale-or-reject (reject vacuous))' \
+  'SUMM-AFTER (entry 3277428280 rejected stale-or-reject web 1 llm 0 human 1 reject 0 admitted ())' \
+  'HOLDS2 ()' 'LOGCOUNT 5'; do
+  grep -qF "@@$want@@" $OUT/axiom_dialog.txt || { echo "G-AXIOM-DIALOG FAIL: $want"; cat $OUT/axiom_dialog.txt; exit 1; }
+done
+echo "G-AXIOM-DIALOG PASS (LLM wrong hypothesis denied, web support empirical, human confirm -> axiom, witness query, retraction -> stale/rejected)"
+
+# G-AXIOM-REPL: actual dlm REPL stdin stream (:observe/:axiom), Lisp closure/eval/un
+printf ':observe a b\n:observe b c\n:axiom llm A2\n:axiom web G https://example.test/kin\n:axiom query G A2\n:axiom deny A2 wrong definition\n:axiom confirm G definition parent of parent\n:axiom prove G a c\n:axiom summary G\n:axiom log\n' | timeout 120 $MARU $FILES src/agent/axiom_repl_run.l > $OUT/axiom_repl.txt 2>&1 || { echo "G-AXIOM-REPL FAIL (run)"; cat $OUT/axiom_repl.txt; exit 1; }
+for want in \
+  'AX-REPL-READY (facts 0 derived 0 rules 2)' \
+  'CMD (llm-propose ax1 895198197 hypothesis open)' \
+  'CMD (web-support ax2 3277428280 empirical supported (ok 1))' \
+  'CMD (query ax3 witness (atom grandparent (a c)) r1 3277428280 r2 895198197)' \
+  'CMD (human-deny ax4 895198197 rejected)' \
+  'CMD (human-confirm ax5 3277428280 axiom admit (accept 1))' \
+  'AX-REPL-OUT (repl sentences 0 ok 0 other 0 commands 10 atoms 6)' \
+  'AX-REPL-STATE (facts 2 derived 6 rules 3)' \
+  'AX-REPL-SUMM-G (entry 3277428280 axiom axiom web 1 llm 0 human 1 reject 0 admitted true)' \
+  'AX-REPL-SUMM-A2 (entry 895198197 rejected human-deny web 0 llm 1 human 0 reject 1 admitted ())' \
+  'AX-REPL-HOLDS true' 'AX-REPL-LOG 5' \
+  'AX-REPL-CLOSURE (ok (atom grandparent (a c)) (pr 2 (((var y) b) ((var z) c) ((var x) a)) ((given f0) (given f1))) true)' \
+  'AX-REPL-FORM-RT true'; do
+  grep -qF "@@$want@@" $OUT/axiom_repl.txt || { echo "G-AXIOM-REPL FAIL: $want"; cat $OUT/axiom_repl.txt; exit 1; }
+done
+echo "G-AXIOM-REPL PASS (stdin REPL :observe/:axiom 10 commands, Lisp rule closure proof true, eval/un roundtrip true)"
+# G-DLM-BREVITY: Maru v0.0006 brevity pack works inside the DLM channel and axiom layer
+source tools/maru_env.sh
+run src/agent/test_brevity_dlm.l > $OUT/brevity_dlm.txt 2>&1 || { echo "G-DLM-BREVITY FAIL (run)"; cat $OUT/brevity_dlm.txt; exit 1; }
+for want in 'DLM-BREV-DO 3' 'DLM-BREV-LET1 15' 'DLM-BREV-ASSIGN (3 7)' \
+            'DLM-BREV-EACH (4 3 2)' 'DLM-BREV-THREAD 11' \
+            'DLM-BREV-THREADLAST (4 6)' 'DLM-BREV-IFSTAR b' \
+            'DLM-BREV-SUMM (entry 3277428280 axiom axiom web 0 llm 0 human 1 reject 0 admitted true)' \
+            'DLM-BREV-LOG 1'; do
+  grep -qF "@@$want@@" $OUT/brevity_dlm.txt || { echo "G-DLM-BREVITY FAIL: $want"; cat $OUT/brevity_dlm.txt; exit 1; }
+done
+echo "G-DLM-BREVITY PASS (do/let1/each/:=/->/->>/if* + axiom confirm/summary/log on Maru v0.0006)"
+# G-AXIOM-PERSIST: actual two-process REPL save/load of axiom state + admitted axiom restoration
+printf ':observe a b\n:observe b c\n:axiom llm A2\n:axiom web G https://example.test/kin\n:axiom query G A2\n:axiom deny A2 wrong definition\n:axiom confirm G definition parent of parent\n:save out/axiom_persist_state.l\n' | timeout 120 $MARU $FILES src/agent/axiom_persist_a.l > out/axiom_persist_a.txt 2>&1 || { echo "G-AXIOM-PERSIST FAIL (A run)"; cat out/axiom_persist_a.txt; exit 1; }
+for want in 'PX-A-SUMM (entry 3277428280 axiom axiom web 1 llm 0 human 1 reject 0 admitted true)' 'PX-A-LOG 5' 'PX-A-TURN 5' 'PX-A-SOURCES (https://example.test/kin)' 'PX-A-BCSAVE (saved 1 1)'; do
+  grep -qF "@@$want@@" out/axiom_persist_a.txt || { echo "G-AXIOM-PERSIST FAIL A: $want"; cat out/axiom_persist_a.txt; exit 1; }
+done
+printf ':load out/axiom_persist_state.l\n' | timeout 120 $MARU $FILES src/agent/axiom_persist_b.l > out/axiom_persist_b.txt 2>&1 || { echo "G-AXIOM-PERSIST FAIL (B run)"; cat out/axiom_persist_b.txt; exit 1; }
+for want in 'PX-B-SUMM-G (entry 3277428280 axiom axiom web 1 llm 0 human 1 reject 0 admitted true)' 'PX-B-SUMM-A2 (entry 895198197 rejected human-deny web 0 llm 1 human 0 reject 1 admitted ())' 'PX-B-LOG 5' 'PX-B-TURN 5' 'PX-B-SOURCES (https://example.test/kin)' 'PX-B-HOLDS true' 'PX-B-ADMITTED true'; do
+  grep -qF "@@$want@@" out/axiom_persist_b.txt || { echo "G-AXIOM-PERSIST FAIL B: $want"; cat out/axiom_persist_b.txt; exit 1; }
+done
+python3 - <<'PY2'
+from pathlib import Path
+Path("out/axiom_persist_legacy.l").write_text(
+    '(set pv-pairs (list (list "a" "b") ))\n'
+    '(set pv-admitted (list ))\n'
+    '(set pv-sentences (list ))\n'
+    '(set pv-prov (list ))\n')
+PY2
+printf ':load out/axiom_persist_legacy.l\n' | timeout 120 $MARU $FILES src/agent/axiom_legacy_check.l > out/axiom_persist_legacy.txt 2>&1 || { echo "G-AXIOM-PERSIST FAIL (legacy run)"; cat out/axiom_persist_legacy.txt; exit 1; }
+grep -qF '@@PX-L-AX (0 0 0 ())@@' out/axiom_persist_legacy.txt || { echo "G-AXIOM-PERSIST FAIL legacy"; cat out/axiom_persist_legacy.txt; exit 1; }
+echo "G-AXIOM-PERSIST PASS (2-process REPL save/load axioms/log/turn/sources, admitted rule restored, legacy empty)"
+# G-AXIOM-TRANSFER: canonical schema key survives alpha-renaming; persisted axiom + basis cell
+timeout 120 $MARU $FILES src/agent/axiom_transfer.l > out/axiom_transfer.txt 2>&1 || { echo "G-AXIOM-TRANSFER FAIL (run)"; cat out/axiom_transfer.txt; exit 1; }
+for want in 'TR-KEY 3277428280' 'TR-SUMM (entry 3277428280 axiom axiom web 1 llm 0 human 1 reject 0 admitted ())' 'TR-CELL (1 2 2 1)' 'TR-LOG 5'; do
+  grep -qF "@@$want@@" out/axiom_transfer.txt || { echo "G-AXIOM-TRANSFER FAIL: $want"; cat out/axiom_transfer.txt; exit 1; }
+done
+echo "G-AXIOM-TRANSFER PASS (alpha-renamed rule same bc-schema-key; persisted axiom summary class; active cell)"
+# G-AXIOM-BENCH: noisy multi-party held-out dialogue through actual REPL stdin + shuffled control
+python3 tools/run_axiom_repl_bench.py > out/axiom_bench_gate.txt 2>&1 || { echo "G-AXIOM-BENCH FAIL"; cat out/axiom_bench_gate.txt; exit 1; }
+grep -qF 'AXIOM-BENCH aligned 3 1 1 3 P=0.750 R=0.750 F1=0.750' out/axiom_bench_gate.txt || { echo "G-AXIOM-BENCH FAIL aligned"; cat out/axiom_bench_gate.txt; exit 1; }
+grep -qF 'AXIOM-BENCH shuffled 1 3 3 1 P=0.250 R=0.250 F1=0.250' out/axiom_bench_gate.txt || { echo "G-AXIOM-BENCH FAIL shuffled"; cat out/axiom_bench_gate.txt; exit 1; }
+grep -qF 'AXIOM-BENCH PASS' out/axiom_bench_gate.txt || { echo "G-AXIOM-BENCH FAIL gate"; cat out/axiom_bench_gate.txt; exit 1; }
+echo "G-AXIOM-BENCH PASS (4 REPL episodes noisy parties: aligned TP3/FP1/FN1/TN3 P/R/F1=.750; shuffled P/R/F1=.250)"
+# G-WEB-LOOP: cached web search -> nondet extraction -> kernel gate -> surface answer/roundtrip
+printf ':websearch water\n:webask water\n' | timeout 120 $MARU $FILES src/agent/web_loop_run.l > out/web_repl_dialog.txt 2>&1 || { echo "G-WEB-LOOP FAIL (repl run)"; cat out/web_repl_dialog.txt; exit 1; }
+grep -qF '@@WEB-OUT (repl sentences 0 ok 0 other 0 commands 2 atoms 3)@@' out/web_repl_dialog.txt || { echo "G-WEB-LOOP FAIL repl out"; cat out/web_repl_dialog.txt; exit 1; }
+grep -qF '@@CMD water has tension.; water can dissolve salt.; water is liquid.@@' out/web_repl_dialog.txt || { echo "G-WEB-LOOP FAIL answer"; cat out/web_repl_dialog.txt; exit 1; }
+for want in 'WEB-ATOM have:water:tension' 'WEB-ATOM can:water:dissolve:salt' 'WEB-ATOM liquid:water' 'WEB-OBS 3' 'WEB-PROV 3' 'WEB-RT true'; do
+  grep -qF "@@$want@@" out/web_repl_dialog.txt || { echo "G-WEB-LOOP FAIL: $want"; cat out/web_repl_dialog.txt; exit 1; }
+done
+python3 tools/run_web_loop_bench.py > out/web_loop_bench_gate.txt 2>&1 || { echo "G-WEB-LOOP FAIL bench"; cat out/web_loop_bench_gate.txt; exit 1; }
+grep -qF 'WEB-BENCH det    TP4 FP3 FN4 P=0.571 R=0.500' out/web_loop_bench_gate.txt || { echo "G-WEB-LOOP FAIL det"; cat out/web_loop_bench_gate.txt; exit 1; }
+grep -qF 'WEB-BENCH nondet TP8 FP0 FN0 P=1.000 R=1.000' out/web_loop_bench_gate.txt || { echo "G-WEB-LOOP FAIL nondet"; cat out/web_loop_bench_gate.txt; exit 1; }
+grep -qF 'WEB-BENCH PASS' out/web_loop_bench_gate.txt || { echo "G-WEB-LOOP FAIL gate"; cat out/web_loop_bench_gate.txt; exit 1; }
+echo "G-WEB-LOOP PASS (cached search + choice-stream nondet extraction TP8 FP0 P/R=1.0 vs det TP4 FP3 P=.571 R=.5; 3 REPL answers roundtrip)"
+# G-LANG-LOOP: REPL probe/learn/self-test language acquisition + held-out + shuffled + persistence
+python3 tools/run_lang_loop_bench.py > out/lang_loop_bench_gate.txt 2>&1 || { echo "G-LANG-LOOP FAIL"; cat out/lang_loop_bench_gate.txt; exit 1; }
+grep -qF 'LANG-BENCH baseline  parse=0 gen=0 total=0/8' out/lang_loop_bench_gate.txt || { echo "G-LANG-LOOP FAIL baseline"; cat out/lang_loop_bench_gate.txt; exit 1; }
+grep -qF 'LANG-BENCH acquire   parse=4 gen=4 total=8/8 probes=4 learn=4 done=True selftest=[(1, 1), (2, 2), (3, 3), (4, 4), (4, 4)]' out/lang_loop_bench_gate.txt || { echo "G-LANG-LOOP FAIL acquire"; cat out/lang_loop_bench_gate.txt; exit 1; }
+grep -qF 'LANG-BENCH shuffled  parse=0 gen=0 total=0/8' out/lang_loop_bench_gate.txt || { echo "G-LANG-LOOP FAIL shuffled"; cat out/lang_loop_bench_gate.txt; exit 1; }
+grep -qF 'LANG-BENCH persisted parse=4 gen=4 total=8/8' out/lang_loop_bench_gate.txt || { echo "G-LANG-LOOP FAIL persisted"; cat out/lang_loop_bench_gate.txt; exit 1; }
+grep -qF 'LANG-BENCH PASS' out/lang_loop_bench_gate.txt || { echo "G-LANG-LOOP FAIL gate"; cat out/lang_loop_bench_gate.txt; exit 1; }
+echo "G-LANG-LOOP PASS (REPL probe/learn 4 templates; baseline 0/8, acquire 8/8, shuffled 0/8, persisted 8/8; selftest 1..4)"
+# G-DED-LANG: deductive multi-example LGG + negative retraction in Maru/DLM REPL
+python3 tools/run_ded_lang_bench.py > out/ded_lang_bench_gate.txt 2>&1 || { echo "G-DED-LANG FAIL"; cat out/ded_lang_bench_gate.txt; exit 1; }
+grep -qF 'DEDLANG baseline  2/8' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL baseline"; cat out/ded_lang_bench_gate.txt; exit 1; }
+grep -qF 'DEDLANG oneshot   5/8' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL oneshot"; cat out/ded_lang_bench_gate.txt; exit 1; }
+grep -qF 'DEDLANG deductive 8/8 status=(2, 4, 3, 1, 1)' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL deductive"; cat out/ded_lang_bench_gate.txt; exit 1; }
+grep -qF 'DEDLANG persisted 8/8' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL persisted"; cat out/ded_lang_bench_gate.txt; exit 1; }
+grep -qF 'DEDLANG PASS' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL gate"; cat out/ded_lang_bench_gate.txt; exit 1; }
+echo "G-DED-LANG PASS (mechanical 2/8, one-shot 5/8, deductive 8/8; neg retraction rev=1; persisted 8/8)"
+echo "V0568-AGENT-ALL-PASS"

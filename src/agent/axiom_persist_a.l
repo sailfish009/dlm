@@ -1,0 +1,10 @@
+;;; G-AXIOM-PERSIST session A: actual REPL stdin, save state + basis cells.
+(set *bc-auto* 1)
+(bc-reset! 128)
+(emit "PX-A-READY" (dlm 'status))
+(emit "PX-A-OUT" (dlm 'repl))
+(emit "PX-A-SUMM" (ax-summary (rule-of-tag "G")))
+(emit "PX-A-LOG" (ax-log-count))
+(emit "PX-A-TURN" pv-ax-turn)
+(emit "PX-A-SOURCES" pv-ax-sources)
+(emit "PX-A-BCSAVE" (bc-save "out/axiom_persist_bc"))

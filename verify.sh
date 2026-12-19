@@ -32,7 +32,7 @@ grep -E '^C1-H[123]' out/measure_ext.txt
 echo "V0560-C1-EXT PASS (시드 160-199 40개, 독립 Python 6팔 재계산 40/40 일치)"
 echo "V0560-VERDICT H-EXTRACT/H-NETFREE/H-BIMODAL은 out/measure.txt에서, C1 판정은 out/measure_ext.txt에서 재현 (verify green ≠ 가설 지지)"
 bash verify_agent.sh > out/verify_agent.txt 2>&1
-grep -q 'V0561-AGENT-ALL-PASS' out/verify_agent.txt
+grep -q 'V0568-AGENT-ALL-PASS' out/verify_agent.txt
 echo "V0560-AGENT PASS (소켓/파서/채택/철회/영속화/모의LLM 오프라인)"
 bash verify_lang.sh > out/verify_lang.txt 2>&1
 grep -q 'V0560-LANG-ALL-PASS' out/verify_lang.txt

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # External Maru runtime dependency for dlm.
-# Override MARU_ROOT (default /research/maru_v0.0002) or MARU_RUNTIME.
-MARU_ROOT="${MARU_ROOT:-/research/maru_v0.0002}"
+# Override MARU_ROOT (default /research/maru_v0.0006) or MARU_RUNTIME.
+MARU_ROOT="${MARU_ROOT:-/research/maru_v0.0006}"
 if [[ ! -d "$MARU_ROOT" ]]; then
   echo "missing external Maru tree: MARU_ROOT=$MARU_ROOT" >&2
   return 1 2>/dev/null || exit 1

@@ -1,0 +1,20 @@
+;;; G-AXIOM-BENCH episode driver: actual dlm REPL stdin loop, then emit rows.
+(set *bc-auto* 1)
+(bc-reset! 128)
+(emit "BENCH-READY" (dlm 'status))
+(emit "BENCH-OUT" (dlm 'repl))
+(define-function bench-emit-tags (ts)
+  (if (pair? ts)
+      (do
+        (emit "BENCH-TAG" (list (car ts) (bc-schema-key (rule-of-tag (car ts)))))
+        (bench-emit-tags (cdr ts)))
+      0))
+(define-function bench-emit-rows (rows)
+  (if (pair? rows)
+      (do
+        (emit "BENCH-ROW" (car rows))
+        (bench-emit-rows (cdr rows)))
+      0))
+(bench-emit-tags (list "G" "A1" "A2" "B1" "B2" "B3" "B4"))
+(bench-emit-rows (ax-bench-rows pv-axioms ()))
+(emit "BENCH-LOG" (ax-log-count))

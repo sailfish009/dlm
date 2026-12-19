@@ -1,0 +1,10 @@
+;;; G-AXIOM-PERSIST session B: fresh process loads saved REPL state.
+(emit "PX-B-READY" (dlm 'status))
+(emit "PX-B-OUT" (dlm 'repl))
+(emit "PX-B-SUMM-G" (ax-summary (rule-of-tag "G")))
+(emit "PX-B-SUMM-A2" (ax-summary (rule-of-tag "A2")))
+(emit "PX-B-LOG" (ax-log-count))
+(emit "PX-B-TURN" pv-ax-turn)
+(emit "PX-B-SOURCES" pv-ax-sources)
+(emit "PX-B-HOLDS" (has "grandparent" "a" "c"))
+(emit "PX-B-ADMITTED" (ax-admitted? (rule-of-tag "G")))

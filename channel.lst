@@ -23,3 +23,9 @@ src/dlm/basis_cell.l
 src/agent/agent.l
 src/dlm/packed_search.l
 src/dlm/cond_routing.l
+src/agent/axiom_dialog.l
+src/dlm/web_corpus.l
+src/dlm/web_loop.l
+data/lang/langloop_seed.l
+src/dlm/lang_loop.l
+src/dlm/lang_deduce.l

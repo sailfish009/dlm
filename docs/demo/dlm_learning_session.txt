@@ -1,0 +1,38 @@
+:websearch water
+  -> web search [nondet] q=water: 3 pages, 7 branches -> 3 candidates, 3 admitted (0 rejected)
+     answer: water has tension.; water can dissolve salt.; water is liquid.  (roundtrip true)
+:webask water
+  -> answer: water has tension.; water can dissolve salt.; water is liquid.
+:dlmode 1
+  -> language mode 1 (deductive generalization + negative constraints)
+:dlpos depend alice bob alice depends in bob
+  -> learned surface rule: [0] depends in [1]
+:dlneg alice depends in bob
+  -> RETRACT: counterexample matched learned rule 2585471342
+  -> negative constraint applied: retracted 1 pos-removed 1
+:dlpos depend alice bob alice really depends on bob
+  -> learned surface rule: [0] really depends on [1]
+:dlpos depend carol dave carol depends on dave
+  -> learned surface rule: [0] OPT(really) depends on [1]
+:dlpos madeof book paper book is made of paper
+  -> learned surface rule: [0] is made of [1]
+:dlpos madeof table wood table is made from wood
+  -> learned surface rule: [0] is made ALT(of|from) [1]
+:dlneg erin depends in frank
+  -> negative constraint applied: retracted 0 pos-removed 0
+:dlneg chair is made with metal
+  -> negative constraint applied: retracted 0 pos-removed 0
+:dlparse erin depends on frank
+  -> understood (learned): depend:erin:frank
+:dlparse erin really depends on frank
+  -> understood (learned): depend:erin:frank
+:dlsay depend erin frank
+  -> generated: erin depends on frank.
+:dlparse chair is made of metal
+  -> understood (learned): madeof:chair:metal
+:dlparse chair is made from metal
+  -> understood (learned): madeof:chair:metal
+:dlsay madeof chair metal
+  -> generated: chair is made of metal.
+:dlstatus
+  -> status: rules 2, positives 4, negatives 3, revisions 1, mode 1

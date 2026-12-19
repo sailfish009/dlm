@@ -1,0 +1,45 @@
+@@DLM-READY (facts 0 derived 0 rules 2)@@
+:websearch water
+@@CMD (websearch mode nondet query water pages 3 expansions 7 candidates 3 admitted 3 rejected 0 answer water has tension.; water can dissolve salt.; water is liquid. roundtrip true)@@
+:webask water
+@@CMD water has tension.; water can dissolve salt.; water is liquid.@@
+:dlmode 1
+@@CMD (dlmode 1)@@
+:dlpos depend alice bob alice depends in bob
+@@CMD (dlpos learned 2585471342 pattern a0;sdepends;sin;a1;)@@
+:dlneg alice depends in bob
+@@LANGDL-RETRACT 2585471342@@
+@@LANGDL-NEG (retracted 1 pos-removed 1)@@
+@@CMD (dlneg retracted 1 pos-removed 1 revisions 1)@@
+:dlpos depend alice bob alice really depends on bob
+@@CMD (dlpos learned 2180647591 pattern a0;sreally;sdepends;son;a1;)@@
+:dlpos depend carol dave carol depends on dave
+@@CMD (dlpos learned 3231074389 pattern a0;pyopt;sreally;;sdepends;son;a1;)@@
+:dlpos madeof book paper book is made of paper
+@@CMD (dlpos learned 3678504702 pattern a0;sis;smade;sof;a1;)@@
+:dlpos madeof table wood table is made from wood
+@@CMD (dlpos learned 1343582662 pattern a0;sis;smade;pyalt;sof;sfrom;;a1;)@@
+:dlneg erin depends in frank
+@@LANGDL-NEG (retracted 0 pos-removed 0)@@
+@@CMD (dlneg retracted 0 pos-removed 0 revisions 1)@@
+:dlneg chair is made with metal
+@@LANGDL-NEG (retracted 0 pos-removed 0)@@
+@@CMD (dlneg retracted 0 pos-removed 0 revisions 1)@@
+:dlparse erin depends on frank
+@@CMD (dlparse learned depend:erin:frank)@@
+:dlparse erin really depends on frank
+@@CMD (dlparse learned depend:erin:frank)@@
+:dlsay depend erin frank
+@@CMD (dlsay erin depends on frank.)@@
+:dlparse chair is made of metal
+@@CMD (dlparse learned madeof:chair:metal)@@
+:dlparse chair is made from metal
+@@CMD (dlparse learned madeof:chair:metal)@@
+:dlsay madeof chair metal
+@@CMD (dlsay chair is made of metal.)@@
+:dlstatus
+@@CMD (dlstatus rules 2 pos 4 neg 3 rev 1 mode 1)@@
+@@REPL (repl sentences 0 ok 0 other 0 commands 18 atoms 3)@@
+@@STATE (facts 0 derived 3 rules 2)@@
+@@PROHIBITIONS 0@@
+@@GUARDS 0@@

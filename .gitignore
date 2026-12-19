@@ -7,13 +7,6 @@ output.json
 
 out/
 
-# Publish only the promoted runtime, including its manifest-referenced LLVM files.
-/runtime/releases/*
-!/runtime/releases/20261114T001318Z-27176/
-
-# Rebuildable diagnostics and machine-local rollback state.
-/runtime/safety2/
-/runtime/previous
 
 # Research datasets / checkpoints / generated weights are not release artifacts.
 experiments/**/data/*.npz
