@@ -1,0 +1,8 @@
+(load "out/adv_cases.l")
+(define-function adv-run (cases)
+  (while (pair? cases)
+    (let* ((c (car cases)) (name (l-nth c 0)) (fx (l-nth c 1)))
+      (set MARU-IR-SUBSET (list fx))
+      (emit (concat-strings "ADV " name) (ir-build-cmd)))
+    (set cases (cdr cases))))
+(adv-run MARU-ADV-CASES)

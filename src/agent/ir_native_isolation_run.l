@@ -1,0 +1,12 @@
+;;; dlm 0.0585 — staged native splice/write driver
+(load "out/native_isolation_cases.l")
+(define IRN-TYPES ())
+(load "src/dlm/ir_native.l")
+(define-function irn-iso-run (cases n)
+  (if (not (pair? cases))
+      (list 'iriso 'ok 'cases n)
+      (let* ((c (car cases)) (name (l-nth c 0))
+             (prefix (l-nth c 1)) (body (l-nth c 2)) (path (l-nth c 3)))
+        (irn-splice-write path prefix body)
+        (irn-iso-run (cdr cases) (+ n 1)))))
+(emit "NATIVE-ISO" (irn-iso-run IRN-ISO-CASES 0))

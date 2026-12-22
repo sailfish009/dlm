@@ -1,0 +1,22 @@
+@@LIVE-LLM-READY (facts 0 derived 0 rules 2)@@
+@@CMD (ok facts 1)@@
+@@CMD (ok facts 2)@@
+@@ROUND-PARSE (ok 11 6 6)@@
+@@ROUND-VERDICT (accept 1)@@
+@@CMD (round asked)@@
+@@CMD (warrant 1 (((rule (atom grandparent ((var x) (var z))) ((atom parent ((var x) (var y))) (atom parent ((var y) (var z))))) base () ((atom parent (a b)) (atom parent (b c))))))@@
+@@CMD (query ask (atom grandparent (a b)) cands 3)@@
+@@CMD (answer yes (atom grandparent (a b)) cands 1)@@
+@@ASK-REPLY Alice may read the report.@@
+@@READ m1 (abstain none)@@
+@@CMD (read 1 ok 0 other 1 atoms 7)@@
+@@ASK-REPLY bob can read summary@@
+@@READ m2 (ingested m2 facts 1 rules 0 atoms 8)@@
+@@CMD (read 1 ok 1 other 0 atoms 8)@@
+@@CMD (ok facts 1)@@
+@@CMD (stale (((rule (atom grandparent ((var x) (var z))) ((atom parent ((var x) (var y))) (atom parent ((var y) (var z))))) fact)))@@
+@@CMD (status facts 1 derived 4 rules 3 negs 0 guards 0 sentences 1 fromModel 1)@@
+@@LIVE-LLM-OUT (repl sentences 0 ok 0 other 0 commands 11 atoms 4)@@
+@@LIVE-LLM-PROV 0@@
+@@LIVE-LLM-WARRANT 1@@
+@@LIVE-LLM-STATUS (facts 1 derived 4 rules 3)@@

@@ -1,0 +1,56 @@
+;;; dlm 0.0602 — fast vs slow rewrite equivalence on 18 harness functions.
+(define IRN-TYPES ())
+(load "src/dlm/ir_native.l")
+(load "src/dlm/ir_native_lex.l")
+(load "src/dlm/ir_native_ll.l")
+(load "src/dlm/ir_undef_theory.l")
+(load "src/dlm/ir_undef_oracle.l")
+(load "src/dlm/ir_improve_roundtrip.l")
+(load "data/harnesses/manifest.l")
+(define-function imp-lines-equal (a b)
+  (if (not (= (irn-len a) (irn-len b)))
+      false
+      (let ((ca a) (cb b) (ok true))
+        (while (and (pair? ca) (pair? cb) ok)
+          (if (not (equal (car ca) (car cb))) (set ok false))
+          (set ca (cdr ca)) (set cb (cdr cb)))
+        ok)))
+(let* ((prep (uro-prepare-source "/research/maru_v0.0015/runtime/maru-socket.ll"))
+       (funcs (l-nth prep 1))
+       (hcur URO-HARNESSES)
+       (lmis 0) (pmis 0) (deadM 0) (dead0 0)
+       (s_pairs 0) (m_pairs 0) (z_pairs 0))
+  (while (pair? hcur)
+    (let* ((fn (l-nth (car hcur) 0)) (f (uro-find-fn funcs fn)))
+      (if (pair? f)
+          (let ((body (l-nth f 2)))
+            (set dead0 (+ dead0 (imp-rt-dead-inttop body)))
+            ;; S
+            (let* ((sl (imp-rt-rewrite-mode body "S"))
+                   (fa (imp-rt-rewrite-fast-fix body "S")))
+              (if (not (imp-lines-equal (l-nth sl 0) (l-nth fa 0))) (set lmis (+ lmis 1)))
+              (if (not (= (l-nth sl 1) (l-nth fa 1))) (set pmis (+ pmis 1)))
+              (set s_pairs (+ s_pairs (l-nth fa 1))))
+            ;; M
+            (let* ((sl (imp-rt-rewrite-mode body "M"))
+                   (fa (imp-rt-rewrite-fast-fix body "M")))
+              (if (not (imp-lines-equal (l-nth sl 0) (l-nth fa 0))) (set lmis (+ lmis 1)))
+              (if (not (= (l-nth sl 1) (l-nth fa 1))) (set pmis (+ pmis 1)))
+              (set m_pairs (+ m_pairs (l-nth fa 1)))
+              (set deadM (+ deadM (imp-rt-dead-inttop (l-nth fa 0)))))
+            ;; Z
+            (let* ((sl (imp-rt-rewrite-mode body "Z"))
+                   (fa (imp-rt-rewrite-fast-fix body "Z")))
+              (if (not (imp-lines-equal (l-nth sl 0) (l-nth fa 0))) (set lmis (+ lmis 1)))
+              (if (not (= (l-nth sl 1) (l-nth fa 1))) (set pmis (+ pmis 1)))
+              (set z_pairs (+ z_pairs (l-nth fa 1)))))))
+    (set hcur (cdr hcur)))
+  (emit "RTEQ"
+        (list 'rteq 'functions 18 'modes 3 'lines_mismatch lmis
+              'pairs_mismatch pmis 'deadM deadM 'dead0 dead0
+              'deadM_resid (- deadM dead0)
+              's_pairs s_pairs 'm_pairs m_pairs 'z_pairs z_pairs))
+  (if (> deadM 0)
+      (emit "PREREG-MISS"
+            (list 'p1_deadm_0 'expected 0 'observed deadM
+                  'preexisting dead0 'residual (- deadM dead0)))))

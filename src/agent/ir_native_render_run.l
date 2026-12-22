@@ -1,0 +1,13 @@
+;;; dlm 0.0587 — all-54 native render + native common prefix splice/write
+(load "out/native_render_cases.l")
+(load "src/dlm/ir_native.l")
+(define-function irn-render-run (cases n)
+  (if (not (pair? cases))
+      (list 'irrender 'ok 'cases n)
+      (let* ((c (car cases)) (cls (l-nth c 0)) (name (l-nth c 1))
+             (broken (l-nth c 2)) (path (l-nth c 3)))
+        (let* ((fixed (irn-repair-case cls broken))
+               (rendered (irn-render-lines fixed)))
+          (irn-splice-common path IRN-RENDER-MODULE IRN-RENDER-DECLS name rendered)
+          (irn-render-run (cdr cases) (+ n 1))))))
+(emit "NATIVE-RENDER" (irn-render-run IRN-RENDER-CASES 0))

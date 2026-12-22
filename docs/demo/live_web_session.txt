@@ -1,0 +1,11 @@
+@@LIVE-WEB-READY (facts 0 derived 0 rules 2)@@
+@@CMD (webfetch Water (https-open host simple.wikipedia.org ip 1734780640 bytes 4966 x509 32 sents 8 ok 2 other 6 atoms 3))@@
+@@CMD water is in atoms.; water is compound.@@
+@@CMD (webfetch Ice (https-open host simple.wikipedia.org ip 1734780640 bytes 4455 x509 32 sents 4 ok 3 other 1 atoms 6))@@
+@@CMD ice is name.; ice is cold.@@
+@@CMD (provenance 2 (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Water 443 4966 32 1797650470 8 2 open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Ice 443 4455 32 1797650471 4 3))@@
+@@CMD (status facts 0 derived 6 rules 2 negs 0 guards 0 sentences 0 fromModel 0)@@
+@@LIVE-WEB-OUT (repl sentences 0 ok 0 other 0 commands 6 atoms 6)@@
+@@LIVE-WEB-PROV 2@@
+@@LIVE-WEB-OBS 6@@
+@@LIVE-WEB-PROV-LINES (open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Water 443 4966 32 1797650470 8 2 open simple.wikipedia.org 1734780640 /api/rest_v1/page/summary/Ice 443 4455 32 1797650471 4 3)@@

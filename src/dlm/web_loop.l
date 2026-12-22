@@ -196,6 +196,12 @@
       ((equal c ":webask")
        (if (not (pair? (cdr toks))) (list 'error 'usage ":webask TOPIC")
            (web-ask-answer q)))
+      ((equal c ":webfetch")
+       (if (not (pair? (cdr toks))) (list 'error 'usage ":webfetch TITLE")
+           (let ((url (concat-strings "/api/rest_v1/page/summary/" q)))
+             (list 'webfetch q (dlm 'https-open "simple.wikipedia.org" 443 url)))))
+      ((equal c ":provenance")
+       (list 'provenance (l-len pv-prov) pv-prov))
       (else (list 'unknown c)))))
 
 (set *extra-repl-hook* (list (lambda (toks) (web-meta-line toks))))

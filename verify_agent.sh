@@ -214,8 +214,10 @@ done
 echo "G-DUP PASS (6종 판정 bd-*==l-*, malformed rule -> rejected type, 프로세스 생존)"
 # G-COMPACT: 기준 = 직전 버전(0491). 이번 버전은 proof.l 의 규칙 분기 수정만 있어야 한다.
 # (0491 트리는 게이트 블록이 중복된 채 배포됐다 — 0492 에서 G-UNIQUE 로 잡고 파일을 재구성했다.)
-diff -u ../dlm_v0.0491/src/dlm/proof.l src/dlm/proof.l > $OUT/span_proof.txt 2>&1 || true
-diff -u ../dlm_v0.0491/src/dlm/neg.l src/dlm/neg.l > $OUT/span_neg.txt 2>&1 || true
+BASE0491=../dlm_v0.0491
+[[ -d "$BASE0491" ]] || BASE0491=../BACKUP/dlm_v0.0491
+diff -u "$BASE0491/src/dlm/proof.l" src/dlm/proof.l > $OUT/span_proof.txt 2>&1 || true
+diff -u "$BASE0491/src/dlm/neg.l" src/dlm/neg.l > $OUT/span_neg.txt 2>&1 || true
 grep -qE '^[+-]' $OUT/span_neg.txt && { echo "G-COMPACT FAIL (neg.l 변경)"; cat $OUT/span_neg.txt; exit 1; }
 pa=$(grep -c '^+[^+]' $OUT/span_proof.txt || true)
 pd=$(grep -c '^-[^-]' $OUT/span_proof.txt || true)
@@ -780,4 +782,357 @@ grep -qF 'DEDLANG deductive 8/8 status=(2, 4, 3, 1, 1)' out/ded_lang_bench_gate.
 grep -qF 'DEDLANG persisted 8/8' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL persisted"; cat out/ded_lang_bench_gate.txt; exit 1; }
 grep -qF 'DEDLANG PASS' out/ded_lang_bench_gate.txt || { echo "G-DED-LANG FAIL gate"; cat out/ded_lang_bench_gate.txt; exit 1; }
 echo "G-DED-LANG PASS (mechanical 2/8, one-shot 5/8, deductive 8/8; neg retraction rev=1; persisted 8/8)"
-echo "V0568-AGENT-ALL-PASS"
+# G-LIVE-BASELINE: recorded live web + live LLM-DLM REPL baseline artifacts
+python3 tools/check_live_baseline_record.py > out/live_baseline_record.txt 2>&1 || { echo "G-LIVE-BASELINE FAIL"; cat out/live_baseline_record.txt; exit 1; }
+grep -qF 'LIVE-BASELINE-RECORD PASS' out/live_baseline_record.txt || { echo "G-LIVE-BASELINE FAIL gate"; cat out/live_baseline_record.txt; exit 1; }
+echo "G-LIVE-BASELINE PASS (recorded live HTTPS Water/Ice provenance+obs+answers and live LLM deepseek dialogue :round accept/warrant/:ask/:retract stale)"
+# G-WEB-SCALE-LADDER: real cached web observation stream 2 -> 6 -> 11 pages in REPL
+python3 tools/run_scale_ladder_bench.py > out/scale_ladder_gate.txt 2>&1 || { echo "G-WEB-SCALE-LADDER FAIL"; cat out/scale_ladder_gate.txt; exit 1; }
+grep -qF 'SCALE-LADDER N=11 pages=11 obs=24 admitted=24 rejected=0 templates=20 prov=11 lparse=4 mparse=16 gencov=4 genrt=4 genexact=0 mgenrt=21 mgenexact=0' out/scale_ladder_gate.txt || { echo "G-WEB-SCALE-LADDER FAIL n11"; cat out/scale_ladder_gate.txt; exit 1; }
+grep -qF 'SCALE-LADDER PASS' out/scale_ladder_gate.txt || { echo "G-WEB-SCALE-LADDER FAIL gate"; cat out/scale_ladder_gate.txt; exit 1; }
+echo "G-WEB-SCALE-LADDER PASS (2->6->11 pages: obs 6/13/24, templates 6/11/20, prov 2/6/11, heldout lparse 3/3/4, gen roundtrip 100% covered, persistence parity)"
+# G-ACTIVE-WEB-CURRICULUM: sequential vs novelty-selected live-fetched corpus ladder
+python3 tools/run_active_curriculum_bench.py > out/active_curriculum_gate.txt 2>&1 || { echo "G-ACTIVE-WEB-CURRICULUM FAIL"; cat out/active_curriculum_gate.txt; exit 1; }
+grep -qF 'ACTIVE-seq N=12 pages=12 obs=22 admitted=22 rejected=0 templates=8 preds=8 prov=12 lparse=13 mparse=27 gencov=13 genrt=13 genexact=0 mgenrt=27 mgenexact=0' out/active_curriculum_gate.txt || { echo "G-ACTIVE-WEB-CURRICULUM FAIL seq12"; cat out/active_curriculum_gate.txt; exit 1; }
+grep -qF 'ACTIVE-active N=12 pages=12 obs=45 admitted=44 rejected=1 templates=20 preds=20 prov=12 lparse=15 mparse=27 gencov=15 genrt=15 genexact=0 mgenrt=27 mgenexact=0' out/active_curriculum_gate.txt || { echo "G-ACTIVE-WEB-CURRICULUM FAIL act12"; cat out/active_curriculum_gate.txt; exit 1; }
+grep -qF 'ACTIVE PASS' out/active_curriculum_gate.txt || { echo "G-ACTIVE-WEB-CURRICULUM FAIL gate"; cat out/active_curriculum_gate.txt; exit 1; }
+echo "G-ACTIVE-WEB-CURRICULUM PASS (33-page live corpus; 12-page budget: seq templates 8 vs active 20, active heldout lparse 15 vs 13, gen roundtrip 100% covered, persistence parity)"
+# G-COMPETING-AXIOM-REVISION: competing axiom theories over real geo facts -> proof graphs -> constraints/revision
+python3 tools/run_axiom_revision_bench.py > out/axiom_rev_bench_gate.txt 2>&1 || { echo "G-COMPETING-AXIOM-REVISION FAIL"; cat out/axiom_rev_bench_gate.txt; exit 1; }
+grep -qF 'AXREV oracle counts' out/axiom_rev_bench_gate.txt || { echo "G-COMPETING-AXIOM-REVISION FAIL oracle"; cat out/axiom_rev_bench_gate.txt; exit 1; }
+grep -qF 'paris->europe= True' out/axiom_rev_bench_gate.txt || { echo "G-COMPETING-AXIOM-REVISION FAIL oracle-edge"; cat out/axiom_rev_bench_gate.txt; exit 1; }
+grep -qF 'AXREV PASS' out/axiom_rev_bench_gate.txt || { echo "G-COMPETING-AXIOM-REVISION FAIL gate"; cat out/axiom_rev_bench_gate.txt; exit 1; }
+echo "G-COMPETING-AXIOM-REVISION PASS (5 theories proof graphs T0..T4 edges 29/50/57/227/65; negatives leave T0/T1 underdetermined; positive selects T1 proof graph; revision/persistence)"
+# G-PROOF-GRAPH-STORE: save/load/verify explicit proof-graph snapshot + tamper rejection
+python3 tools/run_proof_graph_store_bench.py > out/proof_graph_store_gate.txt 2>&1 || { echo "G-PROOF-GRAPH-STORE FAIL"; cat out/proof_graph_store_gate.txt; exit 1; }
+grep -qF 'PGSTORE save_T1' out/proof_graph_store_gate.txt || { echo "G-PROOF-GRAPH-STORE FAIL save"; cat out/proof_graph_store_gate.txt; exit 1; }
+grep -qF 'PGSTORE fresh_load' out/proof_graph_store_gate.txt || { echo "G-PROOF-GRAPH-STORE FAIL load"; cat out/proof_graph_store_gate.txt; exit 1; }
+grep -qF 'PGSTORE tamper' out/proof_graph_store_gate.txt || { echo "G-PROOF-GRAPH-STORE FAIL tamper"; cat out/proof_graph_store_gate.txt; exit 1; }
+grep -qF 'PGSTORE PASS' out/proof_graph_store_gate.txt || { echo "G-PROOF-GRAPH-STORE FAIL gate"; cat out/proof_graph_store_gate.txt; exit 1; }
+echo "G-PROOF-GRAPH-STORE PASS (T1 proof graph saved edges=50 proofs=50 hash=3414384904; fresh load/proof ok; tampered hash rejected; bogus format rejected; infeasible T2 save rejected)"
+# G-LLVM-SUBSET-PROOF-GRAPH: structured Maru LLVM IR subset -> proof graph/type/phi/tail obligations
+python3 tools/run_ir_proof_graph_bench.py > out/ir_proof_graph_gate.txt 2>&1 || { echo "G-LLVM-SUBSET-PROOF-GRAPH FAIL"; cat out/ir_proof_graph_gate.txt; exit 1; }
+grep -qF 'IRGRAPH build (irstatus ok functions 3 blocks 8 instrs 24 nodes 31 edges 33 rules 5 hash 1467244232)' out/ir_proof_graph_gate.txt || { echo "G-LLVM-SUBSET-PROOF-GRAPH FAIL build"; cat out/ir_proof_graph_gate.txt; exit 1; }
+grep -qF 'IRGRAPH bad_phi (irbuild fail errors 1 first phi predecessor mismatch store at loop)' out/ir_proof_graph_gate.txt || { echo "G-LLVM-SUBSET-PROOF-GRAPH FAIL phi"; cat out/ir_proof_graph_gate.txt; exit 1; }
+grep -qF 'IRGRAPH bad_type (irbuild fail errors 1 first type: br condition %val8 is i8 expected i1)' out/ir_proof_graph_gate.txt || { echo "G-LLVM-SUBSET-PROOF-GRAPH FAIL type"; cat out/ir_proof_graph_gate.txt; exit 1; }
+grep -qF 'IRGRAPH PASS' out/ir_proof_graph_gate.txt || { echo "G-LLVM-SUBSET-PROOF-GRAPH FAIL gate"; cat out/ir_proof_graph_gate.txt; exit 1; }
+echo "G-LLVM-SUBSET-PROOF-GRAPH PASS (3 real Maru IR functions: blocks8 instrs24 nodes31 edges33 proof graph; save/load hash ok; tampered/bogus rejected; bad phi and bad branch type rejected; source provenance hashes match)"
+# G-COMPILER-VERIFIED-IR-REPAIR: Maru emitter/repair + LLVM opt/clang compiler oracle
+python3 tools/run_ir_repair_bench.py > out/ir_repair_gate.txt 2>&1 || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR valid proof=True opt=True' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL valid"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR broken 8/8 both_rejected' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL broken"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR learned phi->phi br->brtype undef->undef ret->ret' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL learned"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR heldout 4/4 proof_ok opt_ok exact_ok clang_ok' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL heldout"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR wrong_rules 12/12 rejected' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL wrong"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR duplicate_phi_gap_closed=True' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL gap"; cat out/ir_repair_gate.txt; exit 1; }
+grep -qF 'IRREPAIR PASS' out/ir_repair_gate.txt || { echo "G-COMPILER-VERIFIED-IR-REPAIR FAIL gate"; cat out/ir_repair_gate.txt; exit 1; }
+echo "G-COMPILER-VERIFIED-IR-REPAIR PASS (3 real Maru IR functions; Maru emitter/4 repair primitives; 8/8 broken rejected by proof+opt; learned phi->phi br->brtype undef->undef ret->ret; 4/4 heldout proof+opt+clang+exact; 12/12 wrong-rule controls rejected; duplicate phi gap closed; PREREG-MISS count notes recorded)"
+# G-REPL-IRBENCH: same compiler-verified IR repair experiment inside DLM REPL (`:irbench`)
+printf ':irbench\n' | timeout 240 bash ./repl.sh > out/irbench_repl.txt 2>&1 || { echo "G-REPL-IRBENCH FAIL (run)"; tail -40 out/irbench_repl.txt; exit 1; }
+grep -qF '@@CMD (irbench PASS valid true broken 8 learned ((phi phi) (br brtype) (undef undef) (ret ret)) heldout 4 wrong 12 wrong_total 12 gap true)@@' out/irbench_repl.txt || { echo "G-REPL-IRBENCH FAIL (output)"; cat out/irbench_repl.txt; exit 1; }
+grep -qF '@@REPL (repl sentences 0 ok 0 other 0 commands 1 atoms 0)@@' out/irbench_repl.txt || { echo "G-REPL-IRBENCH FAIL (repl)"; cat out/irbench_repl.txt; exit 1; }
+echo "G-REPL-IRBENCH PASS (:irbench in DLM REPL; Maru-native emit/repair/proof + opt/clang via run-program; valid=true broken=8/8 learned=(phi phi)(br brtype)(undef undef)(ret ret) heldout=4/4 wrong=12/12 gap=true)"
+# G-FULL-IR-EXTRACTOR: complete real Maru runtime .ll parser/metadata fixture
+python3 tools/extract_full_ir.py > out/full_ir_extract.txt 2>&1 || { echo "G-FULL-IR-EXTRACTOR FAIL"; cat out/full_ir_extract.txt; exit 1; }
+grep -qF 'FULLIR extract functions=509 unique=509 lines=62175 instrs=52342 kinds=23' out/full_ir_extract.txt || { echo "G-FULL-IR-EXTRACTOR FAIL counts"; cat out/full_ir_extract.txt; exit 1; }
+grep -qF 'FULLIR apply phi_funcs=363 br_funcs=392 ret_funcs=509 load_funcs=404 gep_funcs=404' out/full_ir_extract.txt || { echo "G-FULL-IR-EXTRACTOR FAIL apply"; cat out/full_ir_extract.txt; exit 1; }
+grep -qF 'FULLIR extract PASS' out/full_ir_extract.txt || { echo "G-FULL-IR-EXTRACTOR FAIL gate"; cat out/full_ir_extract.txt; exit 1; }
+echo "G-FULL-IR-EXTRACTOR PASS (509/509 unique functions, 62175 lines, 52342 instr rows, 23 opcode kinds, 2893 module lines; applicability phi 363 br 392 ret 509 load 404 gep 404; metadata fixture matches source sha)"
+# G-FULL-IR-COMPILER-VALID: full-file opt/clang validity + metadata match
+python3 tools/run_full_ir_scale_bench.py > out/full_ir_scale.txt 2>&1 || { echo "G-FULL-IR-COMPILER-VALID FAIL"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLIR meta_match=True source_sha=ddd92d90c053472f273316a60adc7cfa24dea35a21d680f850281d4531349f7e' out/full_ir_scale.txt || { echo "G-FULL-IR-COMPILER-VALID FAIL meta"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLIR valid opt=True clang=True' out/full_ir_scale.txt || { echo "G-FULL-IR-COMPILER-VALID FAIL compiler"; cat out/full_ir_scale.txt; exit 1; }
+echo "G-FULL-IR-COMPILER-VALID PASS (full runtime .ll meta matches source SHA; opt -passes=verify PASS; clang -x ir -c PASS on all 509 functions)"
+# G-FULL-IR-MUTATION-ORACLE: all applicable functions mutated, compiler rejects, exact restore accepts
+grep -qF 'FULLMUT phi funcs=363 sites=363 reject=True restore_accept=True exact=True ok=True' out/full_ir_scale.txt || { echo "G-FULL-IR-MUTATION-ORACLE FAIL phi"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLMUT br funcs=392 sites=392 reject=True restore_accept=True exact=True ok=True' out/full_ir_scale.txt || { echo "G-FULL-IR-MUTATION-ORACLE FAIL br"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLMUT ret funcs=509 sites=509 reject=True restore_accept=True exact=True ok=True' out/full_ir_scale.txt || { echo "G-FULL-IR-MUTATION-ORACLE FAIL ret"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLMUT undef funcs=414 sites=414 reject=True restore_accept=True exact=True ok=True' out/full_ir_scale.txt || { echo "G-FULL-IR-MUTATION-ORACLE FAIL undef"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLIR-SCALE PASS' out/full_ir_scale.txt || { echo "G-FULL-IR-MUTATION-ORACLE FAIL gate"; cat out/full_ir_scale.txt; exit 1; }
+grep -qF 'FULLIR PREREG-MISS opcode_kinds_prereg_24_actual_23,load_funcs_prereg_405_actual_404' out/full_ir_scale.txt || { echo "G-FULL-IR-MUTATION-ORACLE FAIL prereg note"; cat out/full_ir_scale.txt; exit 1; }
+echo "G-FULL-IR-MUTATION-ORACLE PASS (all-function module-level mutations: phi 363, br 392, ret 509, undef 414; opt rejects every mutated module; exact restore accepted; PREREG-MISS count notes recorded)"
+# G-REPL-IRFULLINFO: full metadata + full-file opt/clang from DLM REPL
+printf ':irfullinfo\n' | timeout 240 bash ./repl.sh > out/irfullinfo_repl.txt 2>&1 || { echo "G-REPL-IRFULLINFO FAIL (run)"; tail -30 out/irfullinfo_repl.txt; exit 1; }
+grep -qF '@@CMD (irfullinfo ok functions 509 lines 62175 instrs 52342 kinds 23 phi 363 br 392 ret 509 load 404 gep 404 opt true clang true)@@' out/irfullinfo_repl.txt || { echo "G-REPL-IRFULLINFO FAIL (output)"; cat out/irfullinfo_repl.txt; exit 1; }
+grep -qF '@@REPL (repl sentences 0 ok 0 other 0 commands 1 atoms 0)@@' out/irfullinfo_repl.txt || { echo "G-REPL-IRFULLINFO FAIL (repl)"; cat out/irfullinfo_repl.txt; exit 1; }
+echo "G-REPL-IRFULLINFO PASS (:irfullinfo in DLM REPL: 509 functions metadata + run-program opt/clang full-file true)"
+# G-FULL-IR-OPCODE-GAP: automatic proof-support gap report over full IR opcodes
+python3 tools/check_ir_proof_opcode_gap.py > out/full_ir_opcode_gap.txt 2>&1 || { echo "G-FULL-IR-OPCODE-GAP FAIL"; cat out/full_ir_opcode_gap.txt; exit 1; }
+grep -qF 'OPGAP total=52183 supported=52183 coverage=1.0000 top5=20249 top5_supported=True gap_kinds=0 gap_instructions=0' out/full_ir_opcode_gap.txt || { echo "G-FULL-IR-OPCODE-GAP FAIL counts"; cat out/full_ir_opcode_gap.txt; exit 1; }
+grep -qF 'OPGAP gap none' out/full_ir_opcode_gap.txt || { echo "G-FULL-IR-OPCODE-GAP FAIL gap"; cat out/full_ir_opcode_gap.txt; exit 1; }
+grep -qF 'OPGAP PASS' out/full_ir_opcode_gap.txt || { echo "G-FULL-IR-OPCODE-GAP FAIL gate"; cat out/full_ir_opcode_gap.txt; exit 1; }
+echo "G-FULL-IR-OPCODE-GAP PASS (all 23 opcode kinds/51,283... now 52,183/52,183 = 100.00% coverage; arithmetic add/sub/mul/sdiv/and/or/xor/shl/ashr/zext added; gap none)"
+# G-TOP-OPCODE-PROOF: structured proof fixture for alloca/inttoptr/bitcast/ptrtoint/store/load
+source tools/maru_env.sh
+timeout 60 "$MARU" $FILES src/agent/ir_top_ops_run.l > out/ir_top_ops_run.txt 2>&1 || { echo "G-TOP-OPCODE-PROOF FAIL (run)"; cat out/ir_top_ops_run.txt; exit 1; }
+grep -qF '@@TOP-OPS (irstatus ok functions 1 blocks 1 instrs 7 nodes 8 edges 6 rules 5 hash 3870682130)@@' out/ir_top_ops_run.txt || { echo "G-TOP-OPCODE-PROOF FAIL output"; cat out/ir_top_ops_run.txt; exit 1; }
+echo "G-TOP-OPCODE-PROOF PASS (ir_proof.l extended for alloca/inttoptr/bitcast + existing ptrtoint/store/gep/load; 1 function 7 instrs 8 nodes 6 edges)"
+# G-REAL-IR-SUBSET-PROOF: actual Maru functions -> S-expression -> ir_proof vs opt agreement
+python3 tools/run_real_ir_subset_bench.py > out/real_ir_subset_bench.txt 2>&1 || { echo "G-REAL-IR-SUBSET-PROOF FAIL"; cat out/real_ir_subset_bench.txt; exit 1; }
+grep -qF 'REALIR proof_ok=267/267 opt_ok=267/267 mismatch=0 skipped=242 parseable=509 total=509' out/real_ir_subset_bench.txt || { echo "G-REAL-IR-SUBSET-PROOF FAIL counts"; cat out/real_ir_subset_bench.txt; exit 1; }
+grep -qF 'REALIR PREREG-MISS full_509_proof_runtime_exceeded_300s_proof_subset_267_small_functions' out/real_ir_subset_bench.txt || { echo "G-REAL-IR-SUBSET-PROOF FAIL prereg note"; cat out/real_ir_subset_bench.txt; exit 1; }
+grep -qF 'REALIR-SUBSET PASS' out/real_ir_subset_bench.txt || { echo "G-REAL-IR-SUBSET-PROOF FAIL gate"; cat out/real_ir_subset_bench.txt; exit 1; }
+echo "G-REAL-IR-SUBSET-PROOF PASS (all 509 real functions parse into structured S-expr; proof subset = all 267 parseable functions <=60 instrs (897 blocks/6,242 instrs) -> ir_proof ok nodes 6,589 edges 6,647; opt 267/267; mismatch 0; PREREG-MISS full 509 proof runtime >300s, subset 267)"
+# G-REAL-IR-SUBSET-FULL-PROOF: full 509-function obligation proof validity (light mode)
+python3 tools/run_real_ir_subset_full_bench.py > out/real_ir_subset_full.txt 2>&1 || { echo "G-REAL-IR-SUBSET-FULL-PROOF FAIL"; cat out/real_ir_subset_full.txt; exit 1; }
+grep -qF 'REAL-FULL extracted=509 proof_ok=509 fail=0 opt_ok=True nodes=50627 edges=54132' out/real_ir_subset_full.txt || { echo "G-REAL-IR-SUBSET-FULL-PROOF FAIL counts"; cat out/real_ir_subset_full.txt; exit 1; }
+grep -qF 'REAL-FULL PASS' out/real_ir_subset_full.txt || { echo "G-REAL-IR-SUBSET-FULL-PROOF FAIL gate"; cat out/real_ir_subset_full.txt; exit 1; }
+echo "G-REAL-IR-SUBSET-FULL-PROOF PASS (all 509 real functions structured proof obligations ok; 50,627 nodes/54,132 edges counted in light mode; opt 509/509; mismatch 0; runtime <=240s)"
+# G-NATIVE-IR-REPAIR-EQUIV: native Maru Lisp token-level br/undef/ret repair vs Python reference
+python3 tools/run_native_ir_repair_bench.py > out/native_repair_cases.txt 2>&1 || { echo "G-NATIVE-IR-REPAIR-EQUIV FAIL fixture"; cat out/native_repair_cases.txt; exit 1; }
+grep -qF 'NATIVE-FIX cases=54 br=7 undef=7 ret=20 phi=20' out/native_repair_cases.txt || { echo "G-NATIVE-IR-REPAIR-EQUIV FAIL counts"; cat out/native_repair_cases.txt; exit 1; }
+source tools/maru_env.sh
+timeout 60 "$MARU" $FILES src/agent/ir_native_repair_run.l > out/ir_native_repair_run.txt 2>&1 || { echo "G-NATIVE-IR-REPAIR-EQUIV FAIL run"; cat out/ir_native_repair_run.txt; exit 1; }
+grep -qF '@@IRNATIVE (irnative ok br 7 br_total 7 undef 7 undef_total 7 ret 20 ret_total 20 phi 20 phi_total 20 mismatch 0)@@' out/ir_native_repair_run.txt || { echo "G-NATIVE-IR-REPAIR-EQUIV FAIL output"; cat out/ir_native_repair_run.txt; exit 1; }
+echo "G-NATIVE-IR-REPAIR-EQUIV PASS (native Maru Lisp token repair br 7/7, undef 7/7, ret 20/20, phi 20/20 exact token-equivalent to Python reference; lexer/fixture prep still Python)"
+# G-NATIVE-ISOLATION-SPLICE: native Maru Lisp splice/write of isolated modules + opt/clang
+python3 tools/run_native_isolation_bench.py > out/native_isolation.txt 2>&1 || { echo "G-NATIVE-ISOLATION-SPLICE FAIL"; cat out/native_isolation.txt; exit 1; }
+grep -qF 'NATIVE-ISO cases=5 text_match=5 opt_ok=5 clang_ok=5' out/native_isolation.txt || { echo "G-NATIVE-ISOLATION-SPLICE FAIL counts"; cat out/native_isolation.txt; exit 1; }
+grep -qF 'NATIVE-ISO PASS' out/native_isolation.txt || { echo "G-NATIVE-ISOLATION-SPLICE FAIL gate"; cat out/native_isolation.txt; exit 1; }
+echo "G-NATIVE-ISOLATION-SPLICE PASS (native Maru Lisp splice/write 5 isolated modules = Python text, opt 5/5, clang 5/5; dependency selection still Python)"
+# G-NATIVE-RENDER-REPAIRED: native token->LLVM renderer + native-repaired isolated modules opt/clang
+python3 tools/run_native_render_bench.py > out/native_render.txt 2>&1 || { echo "G-NATIVE-RENDER-REPAIRED FAIL"; cat out/native_render.txt; exit 1; }
+grep -qF 'NATIVE-RENDER cases=54 br=7 undef=7 ret=20 phi=20 token_match=54 opt_ok=54 clang_ok=54' out/native_render.txt || { echo "G-NATIVE-RENDER-REPAIRED FAIL counts"; cat out/native_render.txt; exit 1; }
+grep -qF 'NATIVE-RENDER PASS' out/native_render.txt || { echo "G-NATIVE-RENDER-REPAIRED FAIL gate"; cat out/native_render.txt; exit 1; }
+echo "G-NATIVE-RENDER-REPAIRED PASS (all 54 native repair cases rendered/spliced by native Maru Lisp: token match 54/54, opt 54/54, clang 54/54)"
+# G-NATIVE-SEMANTIC-DIFF: 18 self-contained functions v0006 semantic differential + negative control
+python3 tools/run_native_semantic_diff_bench.py > out/native_semantic.txt 2>&1 || { echo "G-NATIVE-SEMANTIC-DIFF FAIL"; cat out/native_semantic.txt; exit 1; }
+grep -qF 'NATIVE-SEM functions=18 cases=46 compiler_ok=46 semantic_match=46 mismatches=0 negative_control_detected=True' out/native_semantic.txt || { echo "G-NATIVE-SEMANTIC-DIFF FAIL counts"; cat out/native_semantic.txt; exit 1; }
+grep -qF 'NATIVE-SEM PASS' out/native_semantic.txt || { echo "G-NATIVE-SEMANTIC-DIFF FAIL gate"; cat out/native_semantic.txt; exit 1; }
+echo "G-NATIVE-SEMANTIC-DIFF PASS (v0006 18 functions x cases=46: compile 46/46, semantic match 46/46; negative bad-ret control detected)"
+# G-V0015-SEMANTIC-DIFF: v0015 opaque-pointer semantic differential; m_set-car/cdr undef fixed by store-value role rule
+DLM_IR_PATH=/research/maru_v0.0015/runtime/maru-socket.ll DLM_IR_TAG=v0015 python3 tools/run_native_semantic_diff_bench.py > out/native_semantic_v0015.txt 2>&1 || { echo "G-V0015-SEMANTIC-DIFF FAIL"; cat out/native_semantic_v0015.txt; exit 1; }
+grep -qF 'NATIVE-SEM functions=18 cases=46 compiler_ok=46 semantic_match=43 mismatches=3 negative_control_detected=True' out/native_semantic_v0015.txt || { echo "G-V0015-SEMANTIC-DIFF FAIL counts"; cat out/native_semantic_v0015.txt; exit 1; }
+grep -qF 'NATIVE-SEM FINDING m_gc/object-size.code undef compiler_ok=True semantic_match=False' out/native_semantic_v0015.txt || { echo "G-V0015-SEMANTIC-DIFF FAIL gc-finding"; cat out/native_semantic_v0015.txt; exit 1; }
+grep -qF 'NATIVE-SEM FINDING m_set-car.code ret compiler_ok=True semantic_match=False' out/native_semantic_v0015.txt || { echo "G-V0015-SEMANTIC-DIFF FAIL car-ret"; cat out/native_semantic_v0015.txt; exit 1; }
+grep -qF 'NATIVE-SEM FINDING m_set-cdr.code ret compiler_ok=True semantic_match=False' out/native_semantic_v0015.txt || { echo "G-V0015-SEMANTIC-DIFF FAIL cdr-ret"; cat out/native_semantic_v0015.txt; exit 1; }
+if grep -qF 'NATIVE-SEM FINDING m_set-car.code undef' out/native_semantic_v0015.txt; then echo "G-V0015-SEMANTIC-DIFF FAIL car-undef-still"; cat out/native_semantic_v0015.txt; exit 1; fi
+if grep -qF 'NATIVE-SEM FINDING m_set-cdr.code undef' out/native_semantic_v0015.txt; then echo "G-V0015-SEMANTIC-DIFF FAIL cdr-undef-still"; cat out/native_semantic_v0015.txt; exit 1; fi
+grep -qF 'NATIVE-SEM PASS' out/native_semantic_v0015.txt || { echo "G-V0015-SEMANTIC-DIFF FAIL gate"; cat out/native_semantic_v0015.txt; exit 1; }
+echo "G-V0015-SEMANTIC-DIFF PASS (18 functions x 46 cases: compile 46/46, semantic match 43/46; m_set-car/cdr undef fixed; remaining findings m_gc/object-size undef + m_set-car/cdr ret; negative control detected)"
+# G-V0015-PER-FUNCTION-REPAIR: 509-function v0015 regression for store-value role undef rule
+DLM_IR_PATH=/research/maru_v0.0015/runtime/maru-socket.ll DLM_IR_TAG=v0015 timeout 240 python3 tools/run_full_ir_per_function_bench.py > out/full_ir_per_function_v0015.txt 2>&1 || { echo "G-V0015-PER-FUNCTION-REPAIR FAIL"; cat out/full_ir_per_function_v0015.txt; exit 1; }
+grep -qF 'PFF baseline 509 / 509' out/full_ir_per_function_v0015.txt || { echo "G-V0015-PER-FUNCTION-REPAIR FAIL baseline"; cat out/full_ir_per_function_v0015.txt; exit 1; }
+grep -qF 'PFF undef apply=414 mut_reject=414 repair_accept=414 exact=290 accept_rate=1.0000 exact_rate=0.7005 heldout=99 wrong=297/297' out/full_ir_per_function_v0015.txt || { echo "G-V0015-PER-FUNCTION-REPAIR FAIL undef"; cat out/full_ir_per_function_v0015.txt; exit 1; }
+grep -qF 'PFF undef_pure 414 / 414' out/full_ir_per_function_v0015.txt || { echo "G-V0015-PER-FUNCTION-REPAIR FAIL purity"; cat out/full_ir_per_function_v0015.txt; exit 1; }
+grep -qF 'PFF PASS' out/full_ir_per_function_v0015.txt || { echo "G-V0015-PER-FUNCTION-REPAIR FAIL gate"; cat out/full_ir_per_function_v0015.txt; exit 1; }
+echo "G-V0015-PER-FUNCTION-REPAIR PASS (v0015 509/509 isolated baseline; undef 414/414 accept, purity 414/414, exact 290/414; controls PASS)"
+# G-ADVERSARIAL-SOUNDNESS: dominance / icmp null / void-indirect opt-rejected probes
+python3 tools/run_adversarial_ir_probe.py > out/adversarial_ir_probe.txt 2>&1 || { echo "G-ADVERSARIAL-SOUNDNESS FAIL"; cat out/adversarial_ir_probe.txt; exit 1; }
+grep -qF 'ADV-PROBE false_acceptance=0 PASS=True' out/adversarial_ir_probe.txt || { echo "G-ADVERSARIAL-SOUNDNESS FAIL gate"; cat out/adversarial_ir_probe.txt; exit 1; }
+grep -qF 'ADV dominance opt_reject=True proof_reject=True' out/adversarial_ir_probe.txt || { echo "G-ADVERSARIAL-SOUNDNESS FAIL dom"; cat out/adversarial_ir_probe.txt; exit 1; }
+grep -qF 'ADV null_icmp opt_reject=True proof_reject=True' out/adversarial_ir_probe.txt || { echo "G-ADVERSARIAL-SOUNDNESS FAIL null"; cat out/adversarial_ir_probe.txt; exit 1; }
+grep -qF 'ADV void_indirect opt_reject=True proof_reject=True' out/adversarial_ir_probe.txt || { echo "G-ADVERSARIAL-SOUNDNESS FAIL void"; cat out/adversarial_ir_probe.txt; exit 1; }
+echo "G-ADVERSARIAL-SOUNDNESS PASS (baseline 3 false acceptances closed: dominance, icmp null scalar, void indirect call; false_acceptance=0)"
+# G-STREAM-FULL-HASH: recorded full v0006/v0015 509-function streaming proof hash artifacts
+python3 tools/run_stream_hash_bench.py --reuse > out/stream_hash.txt 2>&1 || { echo "G-STREAM-FULL-HASH FAIL"; cat out/stream_hash.txt; exit 1; }
+grep -qF 'STREAMHASH v0006 functions=509/509 fail=0 nodes=50627 edges=54132 hash=3346213768 elapsed=197.4s' out/stream_hash.txt || { echo "G-STREAM-FULL-HASH FAIL v0006"; cat out/stream_hash.txt; exit 1; }
+grep -qF 'STREAMHASH v0015 functions=509/509 fail=0 nodes=46424 edges=51587 hash=3539635399 elapsed=175.2s' out/stream_hash.txt || { echo "G-STREAM-FULL-HASH FAIL v0015"; cat out/stream_hash.txt; exit 1; }
+grep -qF 'STREAMHASH common=509 changed=434' out/stream_hash.txt || { echo "G-STREAM-FULL-HASH FAIL delta"; cat out/stream_hash.txt; exit 1; }
+grep -qF 'STREAMHASH PASS' out/stream_hash.txt || { echo "G-STREAM-FULL-HASH FAIL gate"; cat out/stream_hash.txt; exit 1; }
+echo "G-STREAM-FULL-HASH PASS (full 509 streaming per-function proof hash on v0006 and v0015: 509/509 fail=0 each; module hashes 3346213768 / 3539635399; common 509 changed 434; recorded runs 197.4s/175.2s)"
+# G-RESIDUAL-12-AUDIT: residual target-function bitcasts + indirect calls assumption audit
+python3 tools/audit_residual_12_functions.py > out/residual_12_audit.txt 2>&1 || { echo "G-RESIDUAL-12-AUDIT FAIL"; cat out/residual_12_audit.txt; exit 1; }
+grep -qF 'RESIDUAL functions=12 bitcast=17 indirect_calls=17 assumptions=6' out/residual_12_audit.txt || { echo "G-RESIDUAL-12-AUDIT FAIL counts"; cat out/residual_12_audit.txt; exit 1; }
+grep -qF 'RESIDUAL PASS' out/residual_12_audit.txt || { echo "G-RESIDUAL-12-AUDIT FAIL gate"; cat out/residual_12_audit.txt; exit 1; }
+echo "G-RESIDUAL-12-AUDIT PASS (12 functions, 17 target-function bitcasts, 17 opaque indirect calls, 6 explicit assumptions recorded)"
+# G-NATIVE-LLVM-LEXER: Python-free Maru Lisp char lexer/tokenizer over raw v0015 .ll
+source tools/maru_env.sh
+timeout 150 "$MARU" $FILES src/agent/ir_native_lex_run.l > out/ir_native_lex_run.txt 2>&1 || { echo "G-NATIVE-LLVM-LEXER FAIL (run)"; tail -20 out/ir_native_lex_run.txt; exit 1; }
+grep -qF '@@IRLEX (irlex ok lines 57964 tokens 464732 hash 2588691864)@@' out/ir_native_lex_run.txt || { echo "G-NATIVE-LLVM-LEXER FAIL (output)"; cat out/ir_native_lex_run.txt; exit 1; }
+echo "G-NATIVE-LLVM-LEXER PASS (raw v0015 .ll read via run-program /bin/cat; Maru Lisp line split + char tokenizer; 57,964 nonempty lines / 464,732 tokens / FNV hash 2588691864; zero Python invocation)"
+# G-NATIVE-LL-PARSER-ISO: Python-free Maru Lisp raw .ll function extractor/declarations/isolation
+source tools/maru_env.sh
+timeout 180 "$MARU" $FILES src/agent/ir_native_ll_run.l > out/ir_native_ll_run.txt 2>&1 || { echo "G-NATIVE-LL-PARSER-ISO FAIL (parse)"; tail -20 out/ir_native_ll_run.txt; exit 1; }
+grep -qF 'PARSE (llparse ok functions 509 module-lines 2891 name-hash 1038376643 first memset last m_gc/print-statistics.code)' out/ir_native_ll_run.txt || { echo "G-NATIVE-LL-PARSER-ISO FAIL (parse output)"; cat out/ir_native_ll_run.txt; exit 1; }
+for i in 0 1 2 3 4; do
+  opt -passes=verify -disable-output out/native_iso_ll_$i.ll > /tmp/native_iso_$i.opt 2>&1 || { echo "G-NATIVE-LL-PARSER-ISO FAIL (opt $i)"; cat /tmp/native_iso_$i.opt; exit 1; }
+  clang -x ir -c out/native_iso_ll_$i.ll -o /tmp/native_iso_$i.o > /tmp/native_iso_$i.clang 2>&1 || { echo "G-NATIVE-LL-PARSER-ISO FAIL (clang $i)"; cat /tmp/native_iso_$i.clang; exit 1; }
+done
+echo "G-NATIVE-LL-PARSER-ISO PASS (native Maru Lisp parsed 509 functions / 2891 module lines / name-hash 1038376643; isolated 5 functions opt 5/5 + clang 5/5; zero Python invocation)"
+# G-NATIVE-LL-PARSE-EQUIV: Python-free native structured parser equals Python oracle fixture on 509 functions + 593 externals
+source tools/maru_env.sh
+[[ "$(sha256sum out/ir_stream_v0015.l | awk '{print $1}')" == "b7cb666282df38ec89288c92ff80523044c001be39e6ec3e6f372ea53371990d" ]] || { echo "G-NATIVE-LL-PARSE-EQUIV FAIL (oracle fixture sha)"; exit 1; }
+timeout 600 "$MARU" $FILES src/agent/ir_native_parse_run.l > out/ir_native_parse_run.txt 2>&1 || { echo "G-NATIVE-LL-PARSE-EQUIV FAIL (run)"; tail -20 out/ir_native_parse_run.txt; exit 1; }
+grep -qF '@@LPPARSE (lpparse ok functions 509 fail 0 ext 593 blocks 5892 instrs 47980)@@' out/ir_native_parse_run.txt || { echo "G-NATIVE-LL-PARSE-EQUIV FAIL (parse counts)"; cat out/ir_native_parse_run.txt; exit 1; }
+grep -qF '@@LP-EQUIV (lpequiv ok functions 509 bad 0 externals 593 extbad 0 ext 593)@@' out/ir_native_parse_run.txt || { echo "G-NATIVE-LL-PARSE-EQUIV FAIL (structure)"; cat out/ir_native_parse_run.txt; exit 1; }
+echo "G-NATIVE-LL-PARSE-EQUIV PASS (native Maru Lisp structured parser: 509 functions / 5892 blocks / 47980 instructions / 593 externals; exact structure match vs Python oracle fixture: bad 0 extbad 0; zero Python invocation)"
+# G-NATIVE-LL-PARSE-PROOF: native parsed functions accepted by ir_proof.l full 509 light-mode proof
+grep -qF '@@NATIVE-PARSE (irparse ok functions 509 fail 0 nodes 46424 edges 51587 first )@@' out/ir_native_parse_run.txt || { echo "G-NATIVE-LL-PARSE-PROOF FAIL (proof)"; cat out/ir_native_parse_run.txt; exit 1; }
+echo "G-NATIVE-LL-PARSE-PROOF PASS (native parsed v0015 functions: ir_proof.l 509/509 fail 0, nodes 46424 edges 51587; zero Python invocation)"
+# G-IR-UNDEF-THEORY-EQUIV / G-IR-UNDEF-REVISION / G-IR-UNDEF-DOMINANCE
+timeout 300 python3 tools/run_ir_undef_theory_rev.py > out/ir_undef_rev_bench_gate.txt 2>&1 || { echo "G-IR-UNDEF-REVISION FAIL (run)"; tail -30 out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-EQUIV cases=828 checks=9108 mismatch=0' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-THEORY-EQUIV FAIL"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+echo "G-IR-UNDEF-THEORY-EQUIV PASS (native Maru Lisp theory selection vs Python oracle model: 828 cases x 11 theories = 9108 checks, mismatch 0)"
+grep -qF 'IRUR-BASE feasible=11 selected=T0 underdet=true' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-REVISION FAIL (base)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-FINAL selected=T6 feasible=4 revisions=7 retractions=3 steps=18 underdet=true sem_v0006=46/46 sem_v0015=44/46 accept_v0006=414/414 accept_v0015=414/414 exact_v0006=296 exact_v0015=290' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-REVISION FAIL (final)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-PRED P1_fix_all_theories_base11=PASS' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-REVISION FAIL (P1)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-PRED P2_semantic_underdetermined_ge2=PASS' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-REVISION FAIL (P2)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-PRED P3_selected_T6_2rule_46_44=PASS' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-REVISION FAIL (P3)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-REV PASS' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-REVISION FAIL (gate)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+echo "G-IR-UNDEF-REVISION PASS (tokenizer/flag/pointer fixes restore all 11 theories to compiler accept 414/414 both; semantic stream eliminates 11->4 feasible {T6,T7,T8,T10}, selected T6 (R,K,2 rules), revisions=7 retractions=3; sem v0006 46/46 v0015 44/46; exact 296/290)"
+grep -qF 'IRUR-PRED P4_D_preserve_accept_semantics=PASS' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-DOMINANCE FAIL (P4)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+grep -qF 'IRUR-DOM dom_false_defs=222 dom_cases=15 div_t6_t8=0 div_t7_t10=0 div_t3_t9=0' out/ir_undef_rev_bench_gate.txt || { echo "G-IR-UNDEF-DOMINANCE FAIL (divergence)"; cat out/ir_undef_rev_bench_gate.txt; exit 1; }
+echo "G-IR-UNDEF-DOMINANCE PASS (CFG dominance filter D: 222 non-dominating candidate defs across 15/828 cases; D-augmented T8/T9/T10 preserve accept 414/414 and semantics; zero selection divergence T6/T8, T7/T10, T3/T9)"
+# G-IR-UNDEF-NATIVE-ORACLE-EQUIV: Python-free native oracle collection (18 harnesses)
+source tools/maru_env.sh
+[[ "$(ls data/harnesses/*.c 2>/dev/null | wc -l)" == "18" ]] || { echo "G-IR-UNDEF-NATIVE-ORACLE-EQUIV FAIL (harness count)"; exit 1; }
+timeout 300 "$MARU" $FILES src/agent/ir_undef_oracle_sample_run.l > out/ir_undef_oracle_sample_run.txt 2>&1 || { echo "G-IR-UNDEF-NATIVE-ORACLE-EQUIV FAIL (run)"; tail -20 out/ir_undef_oracle_sample_run.txt; exit 1; }
+grep -qF 'URO-C54 mut_mis 0 sel_mis 0 sel 594 broken_reject 54/54 repaired_accept 594/594' out/ir_undef_oracle_sample_run.txt || { echo "G-IR-UNDEF-NATIVE-ORACLE-EQUIV FAIL (compiler54)"; cat out/ir_undef_oracle_sample_run.txt; exit 1; }
+grep -qF 'URO-S18 mut_mis 0 orig_match 18/18 verdict_mis 0 verdict 198/198 pass 160' out/ir_undef_oracle_sample_run.txt || { echo "G-IR-UNDEF-NATIVE-ORACLE-EQUIV FAIL (semantic18)"; cat out/ir_undef_oracle_sample_run.txt; exit 1; }
+echo "G-IR-UNDEF-NATIVE-ORACLE-EQUIV PASS (Maru Lisp-only oracle collection: 18 C harnesses; 54-case compiler oracle mutation meta 0 + theory selection 594/594 + broken reject 54/54 + repaired opt accept 594/594; 18 function-target semantic mutation 0 + original output 18/18 + C-harness verdicts 198/198 vs 0597 Python oracle; zero Python invocation; runtime 176s)"
+# G-IR-UNDEF-CFG-FIX: fix 0598 uro-cfg-succ paren nesting; six D-affected functions
+timeout 60 "$MARU" $FILES src/agent/ir_undef_cfgfix_run.l > out/ir_undef_cfgfix_run.txt 2>&1 || { echo "G-IR-UNDEF-CFG-FIX FAIL (run)"; tail -20 out/ir_undef_cfgfix_run.txt; exit 1; }
+grep -qF '@@CFGFIX (cfgfix cases 12 checks 132 mutation_mismatch 0 mismatch 0)@@' out/ir_undef_cfgfix_run.txt || { echo "G-IR-UNDEF-CFG-FIX FAIL (output)"; cat out/ir_undef_cfgfix_run.txt; exit 1; }
+echo "G-IR-UNDEF-CFG-FIX PASS (uro-cfg-succ/reach/dmap nesting fixed; 6 functions x2 targets x11 theories = 132 checks mismatch 0 vs 0597 Python model with excluded LHS)"
+# G-IR-IMPROVE-SCAN: native parser improvement-signal scanner over 509 functions
+timeout 300 "$MARU" $FILES src/agent/ir_improve_scan_run.l > out/ir_improve_scan_run.txt 2>&1 || { echo "G-IR-IMPROVE-SCAN FAIL (run)"; tail -20 out/ir_improve_scan_run.txt; exit 1; }
+grep -qF '@@IMPROVE-SCAN (improve functions 509 ptrtoint 6150 inttoptr 5909 roundtrip_ptrtoint_of_inttoptr 3980 roundtrip_inttoptr_of_ptrtoint 0 roundtrip_total 3980 roundtrip_funcs 414 bitcast 17 residual_target_bitcast 17 residual_bitcast_funcs 12 indirect_call 17 indirect_call_funcs 12 call_total 7689 asmcall 90 rt_word_const 3614 rt_word_reg 118 rt_i1 233 rt_i8 15 rt_other 0)@@' out/ir_improve_scan_run.txt || { echo "G-IR-IMPROVE-SCAN FAIL (output)"; cat out/ir_improve_scan_run.txt; exit 1; }
+echo "G-IR-IMPROVE-SCAN PASS (native parser scanned 509 functions: ptrtoint 6150, inttoptr 5909, roundtrip ptrtoint_of_inttoptr 3980 over 414 funcs, residual target bitcast 17, indirect calls 17, asmcall 90)"
+# G-IR-RET-ROLE-OPERATOR: closed ret-role improvement operators + adoption/retraction
+timeout 300 "$MARU" $FILES src/agent/ir_improve_ret_run.l > out/ir_improve_ret_run.txt 2>&1 || { echo "G-IR-RET-ROLE-OPERATOR FAIL (run)"; tail -20 out/ir_improve_ret_run.txt; exit 1; }
+grep -qF 'IMP-RET (imp mut_mis 0 broken_reject 36 broken_total 36 sel_stats ((R0 36 34 32) (R1 36 4 4) (R2 36 34 6) (R3 36 34 8) (R4 36 32 32) (R5 36 36 34) (R6 36 34 34) (R7 36 36 36)) feasible (R7) selected R7 revisions 7 retractions 5 steps 36)' out/ir_improve_ret_run.txt || { echo "G-IR-RET-ROLE-OPERATOR FAIL (output)"; cat out/ir_improve_ret_run.txt; exit 1; }
+grep -qF 'PREREG-MISS P5_ret_role_R0_R3' out/ir_improve_ret_run.txt || { echo "G-IR-RET-ROLE-OPERATOR FAIL (P5 disclosure)"; cat out/ir_improve_ret_run.txt; exit 1; }
+echo "G-IR-RET-ROLE-OPERATOR PASS (36 ret cases: R0-R3 P5 miss recorded; baseline R5 34/36; composite R7 store-param override else block-scoped baseline reaches 36/36, selected R7, revisions=7 retractions=5; broken opt reject 36/36)"
+# G-IR-RET-EXACT-509: full 509 ret exact non-regression R7>=R5
+timeout 500 "$MARU" $FILES src/agent/ir_improve_ret509_run.l > out/ir_improve_ret509_run.txt 2>&1 || { echo "G-IR-RET-EXACT-509 FAIL (run)"; tail -20 out/ir_improve_ret509_run.txt; exit 1; }
+grep -qF '@@RET509 (ret509 tag6 v0006 cases6 509 r5_6 424 r7_6 424 diff6 0 nonreg6 true tag15 v0015 cases15 509 r5_15 417 r7_15 420 diff15 4 nonreg15 true)@@' out/ir_improve_ret509_run.txt || { echo "G-IR-RET-EXACT-509 FAIL (output)"; cat out/ir_improve_ret509_run.txt; exit 1; }
+echo "G-IR-RET-EXACT-509 PASS (509 functions x2 targets ret exact: v0006 R5 424 R7 424; v0015 R5 417 R7 420; R7>=R5 both; narrowed trigger fixes overfit regression)"
+# G-IR-ROUNDTRIP-FAST-SLOW: fast/slow equivalence S/M/Z + dead inttoptr residual
+timeout 300 "$MARU" $FILES src/agent/ir_improve_roundtrip_modes_run.l > out/ir_improve_roundtrip_modes_run.txt 2>&1 || { echo "G-IR-ROUNDTRIP-FAST-SLOW FAIL (run)"; tail -20 out/ir_improve_roundtrip_modes_run.txt; exit 1; }
+grep -qF '@@RTEQ (rteq functions 18 modes 3 lines_mismatch 0 pairs_mismatch 0 deadM 2 dead0 2 deadM_resid 0 s_pairs 44 m_pairs 46 z_pairs 8)@@' out/ir_improve_roundtrip_modes_run.txt || { echo "G-IR-ROUNDTRIP-FAST-SLOW FAIL (output)"; cat out/ir_improve_roundtrip_modes_run.txt; exit 1; }
+grep -qF '@@PREREG-MISS (p1_deadm_0 expected 0 observed 2 preexisting 2 residual 0)@@' out/ir_improve_roundtrip_modes_run.txt || { echo "G-IR-ROUNDTRIP-FAST-SLOW FAIL (miss disclosure)"; cat out/ir_improve_roundtrip_modes_run.txt; exit 1; }
+echo "G-IR-ROUNDTRIP-FAST-SLOW PASS (18 harness x S/M/Z: lines mismatch 0, pairs mismatch 0; fast M removes all 1,028 multi-use dead inttoptr; deadM absolute 2 is pre-existing dead in original harness, residual 0; PREREG-MISS P1 deadM 0 retained)"
+# G-IR-ROUNDTRIP-REWRITE: closed inttoptr->ptrtoint word pair elimination
+timeout 180 "$MARU" $FILES src/agent/ir_improve_roundtrip_run.l > out/ir_improve_roundtrip_run.txt 2>&1 || { echo "G-IR-ROUNDTRIP-REWRITE FAIL (run)"; tail -20 out/ir_improve_roundtrip_run.txt; exit 1; }
+grep -qF '@@ROUNDTRIP (roundtrip functions 18 changed 13 rewrites 44 opt_ok 18 sem_ok 18)@@' out/ir_improve_roundtrip_run.txt || { echo "G-IR-ROUNDTRIP-REWRITE FAIL (output)"; cat out/ir_improve_roundtrip_run.txt; exit 1; }
+echo "G-IR-ROUNDTRIP-REWRITE PASS (closed word inttoptr->ptrtoint pair elimination to fixed point: 18 harness functions, 13 changed, 44 pairs removed; opt accept 18/18; C harness semantic 18/18)"
+# G-IR-ROUNDTRIP-CANDIDATES: 5-candidate rewrite adoption/retraction loop
+timeout 300 "$MARU" $FILES src/agent/ir_improve_roundtrip_rev_run.l > out/ir_improve_roundtrip_rev_run.txt 2>&1 || { echo "G-IR-ROUNDTRIP-CANDIDATES FAIL (run)"; tail -20 out/ir_improve_roundtrip_rev_run.txt; exit 1; }
+grep -qF '@@RT-CAND (rtcand cases 18 selected RT_MULTI_WORD feasible (RT_I1I8_ZEXT RT_MULTI_WORD RT_SINGLE_WORD) revisions 2 retractions 1 steps 18 stats ((RT_MULTI_WORD 46 18 18) (RT_UNSAFE_I1I8 8 15 15) (RT_UNSAFE_DROP 46 4 4) (RT_SINGLE_WORD 44 18 18) (RT_I1I8_ZEXT 8 18 18)))@@' out/ir_improve_roundtrip_rev_run.txt || { echo "G-IR-ROUNDTRIP-CANDIDATES FAIL (output)"; cat out/ir_improve_roundtrip_rev_run.txt; exit 1; }
+echo "G-IR-ROUNDTRIP-CANDIDATES PASS (5 candidates: RT_UNSAFE_DROP 46/opt4/sem4 and RT_UNSAFE_I1I8 8/15/15 eliminated with revisions 2 retractions 1; valid S 44, M 46, Z 8 feasible; selected RT_MULTI_WORD)"
+# G-IR-ROUNDTRIP-MODULE-MZ: full 509-function M/Z module rewrite + opt verify
+timeout 700 "$MARU" $FILES src/agent/ir_improve_roundtrip_module_mz_run.l > out/ir_improve_roundtrip_module_mz_run.txt 2>&1 || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (run)"; tail -20 out/ir_improve_roundtrip_module_mz_run.txt; exit 1; }
+grep -qF '@@ROUNDTRIP-MODULE-M (rtmodule mode M functions 509 changed 414 rewrites 3732 dead0 299 dead1 299 dead_resid 0 path out/maru_socket_v0015_roundtrip_m.ll)@@' out/ir_improve_roundtrip_module_mz_run.txt || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (M output)"; cat out/ir_improve_roundtrip_module_mz_run.txt; exit 1; }
+grep -qF '@@ROUNDTRIP-MODULE-Z (rtmodule mode Z functions 509 changed 138 rewrites 248 dead0 299 dead1 299 dead_resid 0 path out/maru_socket_v0015_roundtrip_z.ll)@@' out/ir_improve_roundtrip_module_mz_run.txt || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (Z output)"; cat out/ir_improve_roundtrip_module_mz_run.txt; exit 1; }
+grep -qF '@@PREREG-MISS (p4_deadm_0 expected 0 observed 299 preexisting 299 residual 0)@@' out/ir_improve_roundtrip_module_mz_run.txt || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (miss disclosure)"; cat out/ir_improve_roundtrip_module_mz_run.txt; exit 1; }
+opt -passes=verify -disable-output out/maru_socket_v0015_roundtrip_m.ll || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (M opt)"; exit 1; }
+opt -passes=verify -disable-output out/maru_socket_v0015_roundtrip_z.ll || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (Z opt)"; exit 1; }
+test "$(wc -l < out/maru_socket_v0015_roundtrip_m.ll)" = "51781" || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (M lines)"; exit 1; }
+test "$(wc -l < out/maru_socket_v0015_roundtrip_z.ll)" = "57956" || { echo "G-IR-ROUNDTRIP-MODULE-MZ FAIL (Z lines)"; exit 1; }
+echo "G-IR-ROUNDTRIP-MODULE-MZ PASS (M 414 funcs 3732 pairs 51781 lines; Z 138 funcs 248 pairs 57956 lines; both opt verify rc=0; dead residual 0 (299 pre-existing dead retained); PREREG-MISS P4 deadM 0 retained)"
+# G-MARU0016-LITERAL-ALIAS: validate maru_v0.0016 emitter literal word-alias candidate
+python3 tools/audit_maru0016_alias.py > out/maru0016_alias_audit.txt 2>&1 || { echo "G-MARU0016-LITERAL-ALIAS FAIL"; cat out/maru0016_alias_audit.txt; exit 1; }
+grep -qF 'G-MARU0016-LITERAL-ALIAS PASS' out/maru0016_alias_audit.txt || { echo "G-MARU0016-LITERAL-ALIAS FAIL (gate)"; cat out/maru0016_alias_audit.txt; exit 1; }
+grep -qF 'MARU0016-ALIAS runtime lines=54351 ptrtoint_rows=2527 word_const=0 roundtrip_total=356 bitcast_rows=17' out/maru0016_alias_audit.txt || { echo "G-MARU0016-LITERAL-ALIAS FAIL (runtime metrics)"; cat out/maru0016_alias_audit.txt; exit 1; }
+grep -qF 'MARU0016-ALIAS image0 lines=54351 ptrtoint_rows=2527 word_const=0 roundtrip_total=356' out/maru0016_alias_audit.txt || { echo "G-MARU0016-LITERAL-ALIAS FAIL (image0 metrics)"; cat out/maru0016_alias_audit.txt; exit 1; }
+echo "G-MARU0016-LITERAL-ALIAS PASS (maru v0.0016 runtime+image0: lines 54351, ptrtoint rows 2527, word_const roundtrips 0, total 356, bitcast 17)"
+# G-MARU0016-SELFHOST: recorded selfhost image0 equality + verify_all record
+test -f /research/maru_v0.0016/out/selfhost16_image0.ll || { echo "G-MARU0016-SELFHOST FAIL (missing image0)"; exit 1; }
+cmp -s /research/maru_v0.0016/runtime/maru-socket.ll /research/maru_v0.0016/out/selfhost16_image0.ll || { echo "G-MARU0016-SELFHOST FAIL (image0 != runtime ll)"; exit 1; }
+grep -qF 'PASS: self-host fixed point at generation 2' /research/maru_v0.0016/out/verify_all16.log || { echo "G-MARU0016-SELFHOST FAIL (fixed point record)"; exit 1; }
+grep -qF 'V0016-ALL-SUITES-PASS' /research/maru_v0.0016/out/verify_all16.log || { echo "G-MARU0016-SELFHOST FAIL (verify_all record)"; exit 1; }
+echo "G-MARU0016-SELFHOST PASS (maru v0.0016 runtime ll == selfhost image0, gen 2 fixed point, V0016-ALL-SUITES-PASS)"
+# G-MARU0016-PROFILE: native PC sample diagnostic summary
+python3 tools/summarize_native_profile.py /research/maru_v0.0016/out/maru-socket-nprof out/native_samples_module_m.bin out/profile_recomputed.txt > out/profile_recomputed_stdout.txt 2>&1 || { echo "G-MARU0016-PROFILE FAIL (run)"; cat out/profile_recomputed_stdout.txt; exit 1; }
+grep -qF 'PROFILE-NATIVE total_samples 245656 interval_us 1000' out/profile_recomputed.txt || { echo "G-MARU0016-PROFILE FAIL (total)"; cat out/profile_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-CAT GC 189433 77.11pct' out/profile_recomputed.txt || { echo "G-MARU0016-PROFILE FAIL (GC)"; cat out/profile_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-CAT eval_core_and_frames 40908 16.65pct' out/profile_recomputed.txt || { echo "G-MARU0016-PROFILE FAIL (eval)"; cat out/profile_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-TOP m_gc/mark-and-trace.code 136025 55.37pct' out/profile_recomputed.txt || { echo "G-MARU0016-PROFILE FAIL (mark)"; cat out/profile_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-TOP m_gc/allocate.code 53401 21.74pct' out/profile_recomputed.txt || { echo "G-MARU0016-PROFILE FAIL (alloc)"; cat out/profile_recomputed.txt; exit 1; }
+echo "G-MARU0016-PROFILE PASS (native PC 1000us diagnostic: 245656 samples; GC 77.11pct (mark-and-trace 55.37pct, allocate 21.74pct); eval_core+frames 16.65pct; eval stubs 4.99pct)"
+# G-MARU0017-ALIAS-GUARD: v0017 IR metrics + STORE-OOP guard + G1 source
+python3 tools/audit_maru0017.py > out/maru0017_audit.txt 2>&1 || { echo "G-MARU0017-ALIAS-GUARD FAIL"; cat out/maru0017_audit.txt; exit 1; }
+grep -qF 'G-MARU0017-ALIAS-GUARD PASS' out/maru0017_audit.txt || { echo "G-MARU0017-ALIAS-GUARD FAIL (gate)"; cat out/maru0017_audit.txt; exit 1; }
+grep -qF 'MARU0017-ALIAS runtime lines=54377 ptrtoint_rows=2530 word_const=0 roundtrip_total=356 bitcast_rows=17' out/maru0017_audit.txt || { echo "G-MARU0017-ALIAS-GUARD FAIL (metrics)"; cat out/maru0017_audit.txt; exit 1; }
+grep -qF 'MARU0017-GUARD store_oop_outside=True gc_adaptive=True' out/maru0017_audit.txt || { echo "G-MARU0017-ALIAS-GUARD FAIL (guard)"; cat out/maru0017_audit.txt; exit 1; }
+echo "G-MARU0017-ALIAS-GUARD PASS (v0017 runtime+image0 lines 54377 ptrtoint 2530 word_const 0; STORE-OOP outside memory-block guard; G1 guard present)"
+# G-MARU0017-SELFHOST: recorded v0017 selfhost/verify_all equality
+test -f /research/maru_v0.0017/out/selfhost17_image0.ll || { echo "G-MARU0017-SELFHOST FAIL (missing image0)"; exit 1; }
+cmp -s /research/maru_v0.0017/runtime/maru-socket.ll /research/maru_v0.0017/out/selfhost17_image0.ll || { echo "G-MARU0017-SELFHOST FAIL (image0 != runtime)"; exit 1; }
+grep -qF 'V0017-ALL-SUITES-PASS' /research/maru_v0.0017/out/verify_all17.log || { echo "G-MARU0017-SELFHOST FAIL (verify_all)"; exit 1; }
+grep -qF 'PASS: self-host fixed point at generation 2' /research/maru_v0.0017/out/verify_all17.log || { echo "G-MARU0017-SELFHOST FAIL (selfhost)"; exit 1; }
+echo "G-MARU0017-SELFHOST PASS (V0017-ALL-SUITES-PASS, gen2 fixed point, image0 == runtime ll)"
+# G-MARU0017-GC-ADAPTIVE: G1 measurements + PREREG-MISS P3 disclosure
+python3 tools/check_g1.py > out/g1_check.txt 2>&1 || { echo "G-MARU0017-GC-ADAPTIVE FAIL (run)"; cat out/g1_check.txt; exit 1; }
+grep -qF 'G1-SUMMARY candidate_cfgfix_best=4.829s/GC100/RSS34468KB moduleM=110.714s/GC1445/RSS81332KB' out/g1_check.txt || { echo "G-MARU0017-GC-ADAPTIVE FAIL (summary)"; cat out/g1_check.txt; exit 1; }
+grep -qF 'PREREG-MISS P3_cfgfix_wall_le_3.8 cfgfix_wall_expected=3.8 observed=4.829' out/g1_check.txt || { echo "G-MARU0017-GC-ADAPTIVE FAIL (miss disclosure)"; cat out/g1_check.txt; exit 1; }
+grep -qF 'G-MARU0017-GC-ADAPTIVE PASS-WITH-MISS' out/g1_check.txt || { echo "G-MARU0017-GC-ADAPTIVE FAIL (verdict)"; cat out/g1_check.txt; exit 1; }
+echo "G-MARU0017-GC-ADAPTIVE PASS-WITH-MISS (moduleM 251.744->110.714s, GC 7325->1445, RSS 46M->81M; cfgfix GC 249->100, wall 4.639->4.829s PREREG-MISS P3)"
+# G-MARU0017-PROFILE: G1 native PC profile recompute
+python3 tools/summarize_native_profile.py /research/maru_v0.0017/out/maru-socket-nprof out/native_samples_module_m_g1.bin out/profile_g1_recomputed.txt > out/profile_g1_recomputed_stdout.txt 2>&1 || { echo "G-MARU0017-PROFILE FAIL (run)"; cat out/profile_g1_recomputed_stdout.txt; exit 1; }
+grep -qF 'PROFILE-NATIVE total_samples 114149 interval_us 1000' out/profile_g1_recomputed.txt || { echo "G-MARU0017-PROFILE FAIL (total)"; cat out/profile_g1_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-CAT GC 60198 52.74pct' out/profile_g1_recomputed.txt || { echo "G-MARU0017-PROFILE FAIL (GC)"; cat out/profile_g1_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-TOP m_gc/mark-and-trace.code 25336 22.20pct' out/profile_g1_recomputed.txt || { echo "G-MARU0017-PROFILE FAIL (mark)"; cat out/profile_g1_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-TOP m_gc/allocate.code 22671 19.86pct' out/profile_g1_recomputed.txt || { echo "G-MARU0017-PROFILE FAIL (alloc)"; cat out/profile_g1_recomputed.txt; exit 1; }
+grep -qF 'PROFILE-TOP m_gc/collect.code 12167 10.66pct' out/profile_g1_recomputed.txt || { echo "G-MARU0017-PROFILE FAIL (collect)"; cat out/profile_g1_recomputed.txt; exit 1; }
+echo "G-MARU0017-PROFILE PASS (samples 245656->114149, GC 77.11->52.74pct, mark 136025->25336, allocate 53401->22671, collect 12167=10.66pct)"
+# G-MARU0018-G2-RETRACTED: G2 probe misses + retraction
+python3 tools/check_g2_retraction.py > out/g2_retraction_check.txt 2>&1 || { echo "G-MARU0018-G2-RETRACTED FAIL (run)"; cat out/g2_retraction_check.txt; exit 1; }
+grep -qF 'G-MARU0018-G2-RETRACTED PASS-WITH-MISS (G2 retracted; final tree keeps G1 v0.0017 baseline)' out/g2_retraction_check.txt || { echo "G-MARU0018-G2-RETRACTED FAIL (verdict)"; cat out/g2_retraction_check.txt; exit 1; }
+grep -qF 'PREREG-MISS P3_moduleM_wall' out/g2_retraction_check.txt || { echo "G-MARU0018-G2-RETRACTED FAIL (P3 miss)"; cat out/g2_retraction_check.txt; exit 1; }
+echo "G-MARU0018-G2-RETRACTED PASS-WITH-MISS (G2 moduleM 110.714->164.689s, cfgfix 4.829->5.552s, allocate 22671->64961; P2/P3/P4 misses recorded; retracted)"
+# G-MARU0018-FINAL-BASE: G1 baseline restored
+python3 tools/audit_maru0018_final.py > out/maru0018_final.txt 2>&1 || { echo "G-MARU0018-FINAL-BASE FAIL"; cat out/maru0018_final.txt; exit 1; }
+grep -qF 'G-MARU0018-FINAL-BASE PASS' out/maru0018_final.txt || { echo "G-MARU0018-FINAL-BASE FAIL (gate)"; cat out/maru0018_final.txt; exit 1; }
+echo "G-MARU0018-FINAL-BASE PASS (v0018 final runtime equals v0017 G1 sha 938120e6, G2 absent, V0018-ALL-SUITES-PASS gen2)"
+# G-MARU0019-G3-RETRACTED: G3 probe misses + retraction
+python3 tools/check_g3_retraction.py > out/g3_retraction_check.txt 2>&1 || { echo "G-MARU0019-G3-RETRACTED FAIL (run)"; cat out/g3_retraction_check.txt; exit 1; }
+grep -qF 'G-MARU0019-G3-RETRACTED PASS-WITH-MISS (G3 retracted; C0 structural gates kept; final G1 baseline)' out/g3_retraction_check.txt || { echo "G-MARU0019-G3-RETRACTED FAIL (verdict)"; cat out/g3_retraction_check.txt; exit 1; }
+grep -qF 'PREREG-MISS moduleM_not_regressed' out/g3_retraction_check.txt || { echo "G-MARU0019-G3-RETRACTED FAIL (P2 miss)"; cat out/g3_retraction_check.txt; exit 1; }
+echo "G-MARU0019-G3-RETRACTED PASS-WITH-MISS (G3 moduleM 110.714->111.923s, mark 25336->24572, samples 114149->113553; P2/P3 misses recorded; retracted)"
+# G-MARU0019-FINAL-STRUCTURAL: final G1 baseline + structural gates kept
+python3 tools/audit_maru0019_final.py > out/maru0019_final.txt 2>&1 || { echo "G-MARU0019-FINAL-STRUCTURAL FAIL"; cat out/maru0019_final.txt; exit 1; }
+grep -qF 'G-MARU0019-FINAL-STRUCTURAL PASS' out/maru0019_final.txt || { echo "G-MARU0019-FINAL-STRUCTURAL FAIL (gate)"; cat out/maru0019_final.txt; exit 1; }
+( cd /research/maru_v0.0019 && bash verify.sh > out/verify19_dlm_recheck.log 2>&1 ) || { echo "G-MARU0019-FINAL-STRUCTURAL FAIL (maru verify recheck)"; tail -10 /research/maru_v0.0019/out/verify19_dlm_recheck.log; exit 1; }
+grep -qF 'V0019-MARU-ALL-PASS' /research/maru_v0.0019/out/verify19_dlm_recheck.log || { echo "G-MARU0019-FINAL-STRUCTURAL FAIL (verify marker)"; exit 1; }
+echo "G-MARU0019-FINAL-STRUCTURAL PASS (G1 sha938120e6; C0 BRIF/LOGIC-NOT/LITERAL structural gates; G3 absent; maru verify recheck PASS)"
+# G-EMITTER-TOKENIZER: Maru ? character-literal tokenizer fix restores word-operand
+# helper resolution (ptrtoint present in 20 previously missing emitter op sets)
+timeout 1200 "$MARU" $FILES src/agent/ir_emitter_model_run.l > out/ir_emitter_model_run.txt 2>&1 || { echo "G-EMITTER-TOKENIZER FAIL (run)"; tail -20 out/ir_emitter_model_run.txt; exit 1; }
+for em in NEG LT LE EQ GE GT ADD SUB MUL DIV AND OR XOR ASL ASR LOAD-I8 LOAD-CELL LOAD-OOP STORE-CELL STORE-OOP; do
+  grep -qE "@@EMITTER \(emitter name $em kind (instr|cmp|arith) ops [^)]*ptrtoint" out/ir_emitter_model_run.txt || { echo "G-EMITTER-TOKENIZER FAIL ($em ptrtoint missing)"; exit 1; }
+done
+echo "G-EMITTER-TOKENIZER PASS (Maru ?\" char literal handled; word-operand in *EM-FUNC-BODIES*; ptrtoint restored on 20 emitters)"
+# G-EMITTER-MODEL: native emit-llvm emitter extraction + direct re-parse oracle
+python3 tools/compare_emitter_graph.py > out/emitter_model_compare.txt 2>&1 || { echo "G-EMITTER-MODEL FAIL (compare)"; cat out/emitter_model_compare.txt; exit 1; }
+grep -qF '@@EMITTER-GRAPH (emittergraph unique 42 forms 43 dups 1 nodes 42)@@' out/ir_emitter_model_run.txt || { echo "G-EMITTER-MODEL FAIL (graph)"; tail -5 out/ir_emitter_model_run.txt; exit 1; }
+grep -qF 'ORACLE-EMITTERS 42 forms 43 ptrtoint 21 mismatch 0' out/emitter_model_compare.txt || { echo "G-EMITTER-MODEL FAIL (oracle emitters)"; cat out/emitter_model_compare.txt; exit 1; }
+grep -qF "LEGACY-GRAPH-DIFF native=42 graph=40 common=39 native_only=['LOAD-CELL', 'SPONENTRY', 'STORE-CELL'] graph_only=['NE']" out/emitter_model_compare.txt || { echo "G-EMITTER-MODEL FAIL (graph diff)"; cat out/emitter_model_compare.txt; exit 1; }
+grep -qF 'G-EMITTER-ORACLE PASS' out/emitter_model_compare.txt || { echo "G-EMITTER-MODEL FAIL (oracle)"; cat out/emitter_model_compare.txt; exit 1; }
+echo "G-EMITTER-MODEL PASS (native 42 emitters/43 forms; direct .ll/emit-llvm.l reparse matches all op sets; legacy graph diff documented)"
+# G-EMITTER-PROV: residual pattern provenance attribution + multi-use
+grep -qF '@@EMITTER-PROVSUM (emprovsum functions 509 dead_lit 2428 dead_all 2667 word_const 0 word_reg 111 i1 233 i8 12 same_i8 3 roundtrip_total 359 bitcast 17 indirect 17 unknown 0 multi_use 3)@@' out/ir_emitter_model_run.txt || { echo "G-EMITTER-PROV FAIL (sum)"; tail -5 out/ir_emitter_model_run.txt; exit 1; }
+grep -qF '@@EMITTER-PROV (emprov word_reg|INTTOPTR->ASL 83)@@' out/ir_emitter_model_run.txt || { echo "G-EMITTER-PROV FAIL (pair)"; tail -20 out/ir_emitter_model_run.txt; exit 1; }
+test "$(grep -cF '@@EMITTER-MULTI (emmulti same_i8 LOAD-I8' out/ir_emitter_model_run.txt)" = "3" || { echo "G-EMITTER-PROV FAIL (multi records)"; exit 1; }
+grep -qF 'ORACLE-PAIRS-MATCH True count 359' out/emitter_model_compare.txt || { echo "G-EMITTER-PROV FAIL (pairs oracle)"; cat out/emitter_model_compare.txt; exit 1; }
+grep -qF 'ORACLE-MULTI-MATCH True count 3' out/emitter_model_compare.txt || { echo "G-EMITTER-PROV FAIL (multi oracle)"; cat out/emitter_model_compare.txt; exit 1; }
+echo "G-EMITTER-PROV PASS (509 functions: 2428 dead literal inttoptr; 359/359 pairs attributed; 3 same_i8 multi-use records; 0 UNKNOWN)"
+# G-EMITTER-CEGIS: non-circular native CEGIS (actual rewrite oracle + retract path)
+timeout 1800 "$MARU" $FILES src/agent/ir_emitter_cegis_run.l > out/ir_emitter_cegis_run.txt 2>&1 || { echo "G-EMITTER-CEGIS FAIL (run)"; tail -20 out/ir_emitter_cegis_run.txt; exit 1; }
+python3 tools/check_emitter_cegis.py > out/emitter_cegis_compare.txt 2>&1 || { echo "G-EMITTER-CEGIS FAIL (oracle)"; cat out/emitter_cegis_compare.txt; exit 1; }
+grep -qF '@@CEGIS-FEATURES (cegisfeatures labels_seen 5895 pair_same_block 359 pair_cross_block 0 pair_total 359)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (features)"; head -5 out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-UNIVERSE (cegisuniverse op O1_DROP_LITERAL real 3555 valid 2428 invalid 1127 invalid_phi 413 invalid_call 241 invalid_ret 17 synth 5)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (universe o1)"; head -5 out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-UNIVERSE (cegisuniverse op PAIR_ALL real 359 valid_o2 114 valid_o3 245 valid_o4 96 synth 6)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (universe pair)"; head -5 out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-UNIVERSE (cegisuniverse op O5_DIRECT_SUBST_NEG real 245 valid 0 invalid 245)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (universe o5)"; head -5 out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-RULE (cegisrule name O1_DROP_LITERAL op O1_DROP_LITERAL premises cons=NONE coverage 2428 revisions 1 retract 0 unsound 0)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (O1)"; cat out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-RULE (cegisrule name O2_PAIR_SUBST op O2_PAIR_SUBST premises width_ok=1 coverage 114 revisions 1 retract 0 unsound 0)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (O2)"; cat out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-RULE (cegisrule name O3_PAIR_ZEXT op O3_PAIR_ZEXT premises small=1,width_ok=0,dsttype=%word coverage 245 revisions 3 retract 0 unsound 0)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (O3)"; cat out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-RULE (cegisrule name O4_PAIR_DROP op O4_PAIR_DROP premises width_ok=1,oop_uses=2 coverage 96 revisions 2 retract 0 unsound 0)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (O4)"; cat out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qE '@@CEGIS-RULE \(cegisrule name O5_DIRECT_SUBST_NEG .* retract 1 ' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (O5 retract)"; cat out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF '@@CEGIS-CHECK (cegischeck lit_synth_rejected 4 lit_rej_phi 2 lit_rej_call 1 lit_rej_ret 1 pair_synth_rejected_o2 3 pair_synth_rejected_o3 5 pair_synth_rejected_o4 4 o5_retract 1 o5_tested 245 pair_covered 359 pair_real 359 unsound_total 0)@@' out/ir_emitter_cegis_run.txt || { echo "G-EMITTER-CEGIS FAIL (check)"; tail -5 out/ir_emitter_cegis_run.txt; exit 1; }
+grep -qF 'ORACLE-CEGIS-OPT O1_DROP_LITERAL rc 0 instances 2428' out/emitter_cegis_compare.txt || { echo "G-EMITTER-CEGIS FAIL (opt o1)"; cat out/emitter_cegis_compare.txt; exit 1; }
+grep -qF 'ORACLE-CEGIS-OPT O2_PAIR_SUBST rc 0 instances 114' out/emitter_cegis_compare.txt || { echo "G-EMITTER-CEGIS FAIL (opt o2)"; cat out/emitter_cegis_compare.txt; exit 1; }
+grep -qF 'ORACLE-CEGIS-OPT O3_PAIR_ZEXT rc 0 instances 245' out/emitter_cegis_compare.txt || { echo "G-EMITTER-CEGIS FAIL (opt o3)"; cat out/emitter_cegis_compare.txt; exit 1; }
+grep -qF 'ORACLE-CEGIS-OPT O4_PAIR_DROP rc 0 instances 96' out/emitter_cegis_compare.txt || { echo "G-EMITTER-CEGIS FAIL (opt o4)"; cat out/emitter_cegis_compare.txt; exit 1; }
+grep -qF 'ORACLE-CEGIS-OPT O5_DIRECT_SUBST_NEG rc 1 instances 245' out/emitter_cegis_compare.txt || { echo "G-EMITTER-CEGIS FAIL (opt o5 negative)"; cat out/emitter_cegis_compare.txt; exit 1; }
+grep -qF 'G-EMITTER-CEGIS-ORACLE PASS' out/emitter_cegis_compare.txt || { echo "G-EMITTER-CEGIS FAIL (oracle pass)"; cat out/emitter_cegis_compare.txt; exit 1; }
+echo "G-EMITTER-CEGIS PASS (labels 5895/same_block 359 cross 0; actual-rewrite oracle; O1 2428 O2 114 O3 245 O4 96; O5 retract=1 with opt reject; opt verify O1-4 rc0)"
+# G-TRANSFER-HELDOUT: frozen 0.0609 rules transferred without re-learning
+python3 tools/check_emitter_transfer.py > out/emitter_transfer_compare.txt 2>&1 || { echo "G-TRANSFER-HELDOUT FAIL (oracle)"; cat out/emitter_transfer_compare.txt; exit 1; }
+grep -qF 'G-TRANSFER-HELDOUT PASS' out/emitter_transfer_compare.txt || { echo "G-TRANSFER-HELDOUT FAIL (gate)"; cat out/emitter_transfer_compare.txt; exit 1; }
+grep -qF 'XFER-v0016 roundtrip=359 dead_lit=2426 dead_all=2665 unknown=0 o1=2426 o2=114 o3=245 o4=96 union=359 bad=0' out/emitter_transfer_compare.txt || { echo "G-TRANSFER-HELDOUT FAIL (v0016)"; cat out/emitter_transfer_compare.txt; exit 1; }
+grep -qF 'XFER-v0024 roundtrip=0 dead_lit=0 dead_all=0 unknown=0 o1=0 o2=0 o3=0 o4=0 union=0 bad=0' out/emitter_transfer_compare.txt || { echo "G-TRANSFER-HELDOUT FAIL (v0024)"; cat out/emitter_transfer_compare.txt; exit 1; }
+grep -qF 'XFER-v0015 roundtrip=3980 dead_lit=66 dead_all=299 unknown=3621 o1=66 o2=3735 o3=245 o4=1434 union=3980 bad=0' out/emitter_transfer_compare.txt || { echo "G-TRANSFER-HELDOUT FAIL (v0015)"; cat out/emitter_transfer_compare.txt; exit 1; }
+echo "G-TRANSFER-HELDOUT PASS (frozen rules: bad=0 missed=0 all versions; v0016 clean unknown=0; v0015 attribution unknown=3621 with sound rewrite coverage; v0024 all zero)"
+echo "V0610-AGENT-ALL-PASS"

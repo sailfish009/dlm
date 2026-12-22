@@ -29,3 +29,14 @@ src/dlm/web_loop.l
 data/lang/langloop_seed.l
 src/dlm/lang_loop.l
 src/dlm/lang_deduce.l
+data/web/web_scale_corpus.l
+src/dlm/web_scale.l
+data/web/web_live_corpus.l
+src/dlm/web_active.l
+data/web/geo_0528_facts.l
+src/dlm/axiom_rev.l
+data/ir/maru_ir_subset.l
+src/dlm/ir_proof.l
+src/dlm/ir_repair.l
+data/ir/maru_full_meta.l
+src/dlm/ir_full.l
