@@ -1,0 +1,6 @@
+F	f_ab	parent a b	2
+F	f_ac	parent a c	3
+F	f_bd	parent b d	5
+F	f_cd	parent c d	7
+R	r_base	ancestor ?x ?z	11	parent ?x ?z;
+R	r_rec	ancestor ?x ?z	13	parent ?x ?y; ancestor ?y ?z;

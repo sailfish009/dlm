@@ -1,171 +1,212 @@
-# dlm v0.0610
+# dlm v0.0680
 
-A deductive-learning workbench for a logical kernel, dialogue layer, language
-acquisition, cached/active web learning, native LLVM-IR analysis, and a
-counterexample-guided emitter–IR causal model. Knowledge lives as facts, rules
-and prohibitions; changes are certified or rejected by a small logical kernel
-and can be retracted again.
+`dlm` is a deductive-learning workbench built on the external Maru Lisp
+runtime/compiler. Knowledge lives as facts, rules, prohibitions, proofs,
+weighted axioms, and proof certificates; updates are checked by a logical
+kernel or an external verifier and can be retracted, invalidated, and
+revalidated.
 
-The Maru Lisp runtime/compiler is an external dependency. `tools/maru_env.sh`
-resolves it through `MARU_ROOT` (default `/research/maru_v0.0006`); the newer
-IR/emitter gates pin their inputs to `/research/maru_v0.0016`–`/research/maru_v0.0019`.
+## Latest state (v0.0680)
 
-## Latest state (v0.0610)
+### Runtime and language bridge
 
-- **Frozen emitter-model transfer** (`dlm_v0.0610`): the four `0.0609` CEGIS
-  premises (`O1 cons=NONE`, `O2 width_ok=1`,
-  `O3 small=1,width_ok=0,dsttype=%word`, `O4 width_ok=1,oop_uses=2`) were
-  applied without re-learning to held-out and counterfactual Maru runtime
-  `.ll` files. Every match is validated by the actual rewrite oracle and by
-  an independent Python oracle.
-  - `maru_v0.0016` held-out: `roundtrip=359, dead_lit=2426, unknown=0`,
-    `bad=0`, missed=0.
-  - `maru_v0.0015` held-out: rules transfer soundly (`bad=0`, union 3980) but
-    frozen producer/consumer attribution reports `unknown=3621/3980`; older
-    IR patterns require per-version emitter extraction.
-  - `maru_v0.0024` counterfactual: all residual classes and frozen matches are
-    zero.
-  - Gate: `G-TRANSFER-HELDOUT`; suite marker `V0610-AGENT-ALL-PASS`.
-- **Non-circular CEGIS** (`dlm_v0.0609`): removed the feature-formula oracle;
-  `cg-oracle-o1` / `cg-oracle-pair` apply the candidate rewrite to actual IR
-  fragments and verify def-use, CFG dominance, type width and residual
-  references. Greedy information-gain premise synthesis produced:
-  `O1` coverage 2428, `O2` 114, `O3` 245, `O4` 96 (pair union 359/359,
-  unsound 0). Negative control `O5_DIRECT_SUBST_NEG` retracts (`retract=1`);
-  independent rewrites pass `opt -passes=verify` for O1–O4 and fail for O5.
-  - Gates: `G-EMITTER-TOKENIZER`, `G-EMITTER-MODEL`, `G-EMITTER-PROV`,
-    `G-EMITTER-CEGIS`.
-- **Emitter–IR causal model** (`dlm_v0.0607`–`0608`): native Maru Lisp parser
-  extracts 42 unique emitters / 43 forms from `emit-llvm.l`, resolves helper
-  templates (`word-operand`, memory emitters), handles Maru character literals
-  (`?\"` etc.), attributes residual `maru-socket.ll` pairs and dead literal
-  `inttoptr` definitions, and compares against a direct `.ll`/`emit-llvm.l`
-  re-parse oracle.
-- **Native LLVM-IR pipeline** (`0.0593`–`0.0602`): Python-free Maru Lisp LLVM
-  lexer, structured parser, native repair/improve operators, undef-repair
-  counterexample/retraction loop, CFG dominance, proof graphs, and 509-function
-  module rewrites verified by `opt`/`clang`/C harnesses.
-- **Maru compiler validation records** (`0.0603`–`0.0606`): checks for
-  `maru_v0.0016` literal alias, `maru_v0.0017` adaptive GC, retracted
-  `v0.0018`/`v0.0019` probes, and the retained `v0.0019` structural gates.
-- **Earlier DLM capabilities retained**: basis cells, axiom dialogue/revision,
-  proof-graph store, cached/web-scale/active web learning, live baseline, and
-  deductive language-rule filling (`G-DED-LANG` from `0.0568`).
-- Gate count in `verify_agent.sh`: 132 unique gates (all 75 `0.0568` gates
-  retained plus 57 new gates). Latest targeted gates passed; the full
-  `verify_agent.sh` run (~1 hour+) is not rerun for `0.0607`–`0.0610`.
+- Default external Maru runtime is now `/research/maru_v0.0028`
+  (`tools/maru_runtime.py`, `tools/maru_env.sh`). The Maru core source
+  `src/maru/source/veir-ir.l` is loaded from the Maru channel; DLM's
+  `src/dlm/veir_core.l` is a thin REPL adapter over its API.
+- **Dual NL + Maru REPL bridge** (`src/dlm/dual_repl.l`,
+  `src/agent/dual_repl_run.l`): text commands
+  `:dualreset`, `:dualcodelearn`, `:code`, `:codeload`, `:dualobserve`,
+  `:explain`, `:talk`, `:dualapply`, `:dualstatus`.
+  The bridge includes learned code templates, multi-slot numeric patterns,
+  learned number words, conversational code-task generation/editing,
+  an in-REPL bounded Maru evaluator (`let`, `let*`, recursion, `cond`,
+  `and`, `or`, arithmetic, lists, fuel/ub errors), session memory summary,
+  and web-cycle/grounded `:talk` routes.
+- **Prompt-conditioned response selection** (`meow_deduce.l`): top-5
+  learned category sentences selected deterministically by prompt hash;
+  on the 38 MeowLLM evaluation prompts, observed 33/38 unique responses,
+  weak/strict 34/38 (89.5%), category 28/30. The strict metric is a
+  derived non-vacuous gate; the MeowLLM weak rule alone accepts a constant
+  `"hello."` (100%).
+- **MeowLLM checkpoint comparison** (v0.0644): DLM REPL learner reached
+  weak/strict 36/38 (94.7%) vs MeowLLM `best.pt` sampling mean weak
+  84.5% / strict 74.7%; DLM had lower free-form diversity (15–33 unique
+  outputs vs 38/38).
 
-## What it does
+### Deductive proof-support integral
 
-- Reads short English sentences into kernel facts, rules, exceptions and
-  prohibitions, with mechanical and deductive language layers.
-- Closes Horn theories with stratified negation, answers queries, and admits
-  only kernel-certified rules/prohibitions with checkable proofs.
-- Tracks warrants/provenance, retracts/stales evidence, persists and replays
-  sessions, and runs multi-party axiom dialogue with basis-cell transfer.
-- Runs a closed web loop in REPL state: cached search, nondeterministic
-  choice-stream extraction, consistency gating, provenance and surface answers;
-  includes web-scale and active-novelty curricula and a live baseline probe.
-- Runs language acquisition (probe/learn/self-test plus deductive multi-example
-  LGG with optional literals, alternatives, negative constraints and
-  counterexample retraction).
-- Reads and verifies real Maru LLVM IR natively in Maru Lisp: lexer/parser,
-  CFG dominance, undef/type repair theories, proof graphs, emitter causal
-  model/Cegis, and held-out rule transfer.
+- `src/dlm/proof_integral.l` implements bounded all-proof enumeration and
+  provenance-semiring support sums:
+  `P(q) = Σ_{π⊢q} Π weights`, with single-proof comparison, rule-order
+  invariance checks, retraction deltas, scaled Shapley values, full
+  Möbius transforms, and subset retraction.
+- Extensions cover ground propositional Horn, range-restricted
+  first-order Horn with variables, and existential body variables via
+  finite grounding (`data/proof_integral_*_theory.tsv`).
+- Commands: `:pintload`, `:pintquery`, `:pintcredit`, `:pintretract`,
+  `:pintstatus`, `:pintreset`, plus Meow bridges:
+  - `:pintmeow`, `:pintmeowsent`, `:pintmeowrank`, `:pintmeowrepair`,
+    `:pintmeowblock`, `:pintmeowresetblocks`.
+  - On Meow cue theories, normalized proof integral matched the inductive
+    classifier score on all 38 prompts (28/30 vs raw 20/30); local
+    retraction repair produced certified minimal cuts for the two failed
+    prompts (1 and 4 retractions).
+
+### Externally verified web axioms
+
+- `src/dlm/web_axioms.l` maintains a verified axiom store:
+  `:waxloadcand`, `:waxwritelean`, `:waxaccumulate`, `:waxbuild`,
+  `:waxcredit`, `:waxsave`, `:waxload`, `:waxstatus`, `:waxreset`,
+  `:waxdrop`.
+- Web sources are cached with URL, fetch time and SHA-256 under
+  `data/web_axioms_cache/`:
+  - simple.wikipedia `Multiplication_table` (441 equations),
+  - `Addition_table` template (110 equations),
+  - `Multiplication`, `Addition`, `Associative_property`,
+    `Commutative_property`, `Distributive_property` extracts (6 laws:
+    `ax_mul_comm`, `ax_add_comm`, `ax_add_assoc`, `ax_mul_assoc`,
+    `ax_mul_distrib_left`, `ax_mul_distrib_right`).
+- DLM writes Lean theorem files (`out/law_proofs.lean`,
+  `out/add_table_proofs.lean`, `out/axiom_proofs.lean`) and only admits
+  rows whose external **Lean 4.37.1** certificate has exit 0,
+  `verifier=lean`, matching statement and nonempty proof-file hash.
+  The current accumulated store is `out/verified_axioms_v3.tsv` with
+  **557 verified rows** (551 table facts + 6 laws).
+- Tampered `6*7=41` is rejected by Lean and never admitted; accumulation
+  rounds increase proof counts (`has_product 12`: 6→12), and retracting
+  `ax_mul_comm`/`ax_add_assoc` reduces support and invalidates dependent
+  certificates.
+- Multi-source provenance `data/axiom_provenance.tsv` records 9 rows
+  across cached pages. `:rwprov` + `:rwbuildcorrob` creates alternative
+  proof paths per source; a `compose_add` certificate has 4 proofs from
+  2×2 source combinations, with asymmetric Shapley/Möbius credits.
+
+### VeIR-compatible IR and learned rewrite lemmas
+
+- Maru v0.0028 owns the IR engine: `src/maru/source/veir-ir.l` provides
+  function/block/operation/SSA records, block arguments, branch operands,
+  MLIR-like parser/printer, verifier (terminators, dominance, types,
+  branch arity/type), fuel/ub interpreter, and fold pass.
+- DLM `src/dlm/veir_rewrite.l` adds:
+  - `:rwlearn` — lifts verified web properties into 6 IR rewrite lemmas
+    (`lem_add_comm`, `lem_add_assoc`, `lem_mul_comm`, `lem_mul_assoc`,
+    `lem_mul_distrib_left`, `lem_mul_distrib_right`) with claim/hash/
+    verifier provenance;
+  - `:rwcheck`, `:rwapply`, `:rwtrace`, `:rwsave`, `:rwload`, `:rwreset`;
+  - `:rwderive` — term extraction from VeIR IR functions and bounded
+    oriented rewrite search to polynomial canonical form
+    (`add`/`mul` AC + distributivity); every derivation path records its
+    lemma sequence;
+  - `:rwbuildsupport`, `:rwbuildcompose`, `:rwbuildderiv` — ground
+    proof theories for lemma support, composition, and all derivation
+    paths; `:pintquery`/`:pintcredit` give path counts and exact
+    Shapley/Möbius credits;
+  - `:veirfoldc`/`:veircertcheck`/`:veircertlist` — certified fold backed
+    by verified web table axioms;
+  - `:rwfirstproof` — reports first `p-prove` fact dependencies;
+  - `:rvcert ID single|multi`, `:rvrevalidate`, `:rvcerts`, `:rvsave`,
+    `:rvload` — cached rewrite certificate lifecycle:
+    - `multi` certificates hold all proof paths and revalidate to an
+      alternate source path after one source retraction;
+    - `single` certificates hold one proof dependency and become invalid
+      when that fact is removed.
+- Representative observed results:
+  - `rewrite_proof.mlir` `((a+b)+(d+c))`: 2 paths, 2 proofs/integral 2;
+  - `rewrite_mixed.mlir` `((a+b)+(d*c))`: 2 paths, 2 proofs/integral 2;
+  - `rewrite_distrib.mlir` `a*(b*c+d)`: 2 paths, 2 proofs/integral 2;
+  - `compose_add` corroboration: 4 proofs, n=8 asymmetric Shapley
+    `[26208,16128,16128,18144,16128,18144,16128,34272]`, sum 161280;
+  - after retracting `fact_source_add_page`, the multi certificate is
+    `revalidated` with 1 proof while the single certificate is `invalid`;
+  - after retracting additional `fact_source_comm_page`, both are
+    `invalid` with 0 proofs; fresh persistence reload restores valid
+    4/1 certificates.
+- **Maru self-host maintained**: Maru v0.0028 gate
+  `G-MARU-VEIR-IR-CORE PASS` and self-host fixed point generation 2 pass
+  with `veir-ir.l` included in the compiler image.
+
+### Retained earlier capabilities
+
+Kernel facts/rules/prohibitions, basis cells, axiom dialogue/revision,
+proof graphs, native LLVM-IR lexer/parser/repair/undef/CFG/emitter causal
+model and CEGIS transfer, cached/active web learning, language-rule
+completion, and Maru token/structure/evaluation-outcome learning remain in
+the tree.
 
 ## Quick start
 
-Requirements: standalone Maru tree at `MARU_ROOT` (or override
-`MARU_RUNTIME`/`MARU_ROOT`). For the native IR/emitter gates the expected
-external trees are `/research/maru_v0.0016` … `/research/maru_v0.0019` as
-referenced by `verify_agent.sh` and `tools/audit_maru*.py`.
+Requirements: bash, Python 3, and the external Maru runtime tree at
+`/research/maru_v0.0028` (override with `MARU_ROOT`/`MARU_RUNTIME`).
 
 ```bash
-cd /research/dlm_v0.0610
+cd /research/dlm_v0.0679
+export MARU_ROOT=/research/maru_v0.0028
+source tools/maru_env.sh
 
-./repl.sh                 # English/:command REPL on external Maru runtime
-bash verify_agent.sh      # full DLM agent/offline gate suite (long, ~1h+)
-bash verify_all.sh        # agent + offline + TLS + language + secrets suites
+./repl.sh                      # English / :command REPL on Maru runtime
+python3 tools/run_rewrite_cert_bench.py   # v0.0680 targeted gate
+python3 tools/run_web_provenance_bench.py # v0.0679 gate
+python3 tools/run_veir_law_bench.py       # v0.0678 gate
 ```
 
-For the new emitter/transfer gates specifically:
-
-```bash
-cd /research/dlm_v0.0610
-export MARU_ROOT=/research/maru_v0.0019; source tools/maru_env.sh
-"$MARU" $FILES src/agent/ir_emitter_model_run.l > out/ir_emitter_model_run.txt
-python3 tools/compare_emitter_graph.py
-"$MARU" $FILES src/agent/ir_emitter_cegis_run.l > out/ir_emitter_cegis_run.txt
-python3 tools/check_emitter_cegis.py
-python3 tools/check_emitter_transfer.py
-```
-
-## REPL commands
-
-Agent commands include `:observe`, `:retract`, `:query`, `:yes`, `:no`,
-`:cand`, `:warrant`, `:stale`, `:sources`, `:revise`, `:gate`, `:save`,
-`:load`, `:status`, `:ask`, `:round`, `:help`, `:quit`.
-
-Additional command groups:
-
-- Axiom/proof: `:axiom ...` (dialogue, verdict, proof, forms, refresh),
-  `:axsavegraph`, `:axloadgraph`, `:irbuild`, `:irsavegraph`, `:irloadgraph`.
-- Web/curriculum: `:websearch`, `:websearch-det`, `:webask`, `:webfetch`,
-  `:scaleload`, `:round`.
-- Language: `:langloop`, `:langstatus`, `:langparse`, `:langsay`,
-  `:langselftest`, `:dlmode`, `:dlpos`, `:dlneg`, `:dlparse`, `:dlsay`,
-  `:dlstatus`.
-- IR/bench: `:irbench`, `:irfullinfo`, `:irfullbench`, `:irinfo`.
+The full historical `verify_agent.sh` suite (~1 hour+) has not been rerun
+since v0.0610; each later release used its targeted gate and independent
+oracles. The latest targeted gates are recorded in
+`out/final_verify_0680.txt`, `out/final_verify_0679.txt`, and earlier
+`out/final_verify_*.txt` files.
 
 ## Repository layout
 
-- `src/dlm/` — kernel and reasoning modules: `logic.l`, `proof.l`, `deduce.l`,
-  `neg.l`, `meta.l`, `basis_cell.l`, `axiom_rev.l`, `spatial.l`, `packed_search.l`,
-  `cond_routing.l`, web modules (`web_loop.l`, `web_active.l`, `web_scale.l`),
-  and language modules under `src/dlm/lang/`.
-- `src/dlm/ir_*.l` — native LLVM-IR stack: lexer/parser/renderer, proof,
-  repair, undef theory/oracle/revision, roundtrip rewrites, emitter model,
-  CEGIS (`ir_emitter_cegis.l`), and transfer (`ir_emitter_transfer.l`).
-- `src/agent/` — dialogue/REPL drivers and benchmark runners, including
-  `ir_emitter_model_run.l`, `ir_emitter_cegis_run.l`,
-  `ir_emitter_transfer_run.l`, and IR/undef/result drivers.
-- `tools/` — DLM utilities, independent oracles (`compare_emitter_graph.py`,
-  `check_emitter_cegis.py`, `check_emitter_transfer.py`), Maru audit scripts,
-  IR benchmark runners and comparison/extraction tools.
-- `docs/release-0xxx.md` — release notes; `00-prereg-0xxx.sh` and
-  `*.sha256` — pre-registrations; `docs/demo/` — recorded sessions.
-- `channel.lst` — DLM source/channel files loaded on the external Maru runtime.
+- `src/dlm/` — kernel and reasoning (`logic.l`, `proof.l`, `deduce.l`,
+  `neg.l`, `meta.l`, `axiom_rev.l`, ...), web modules, language modules,
+  dual REPL (`dual_repl.l`), Meow learner (`meow_deduce.l`), proof
+  integral (`proof_integral.l`), verified web axiom store
+  (`web_axioms.l`), web cycle (`web_cycle.l`), IR adapter
+  (`veir_core.l`), and rewrite/certificate layer (`veir_rewrite.l`).
+- `src/agent/` — REPL drivers and benchmark runners, including
+  `dual_repl_run.l`, `meow_repl_run.l`, and `web_cycle_run.l`.
+- `data/` — synthetic/lightweight fixtures plus real cached web data:
+  `meow_train_3000.tsv`, `web_axioms_cache/`, `web_axiom_candidates.tsv`,
+  `web_axiom_add_candidates.tsv`, `web_axiom_law_candidates.tsv`,
+  `axiom_provenance.tsv`, `veir_ir/*.mlir`, `proof_integral_*_theory.tsv`.
+- `tools/` — targeted gate/oracle runners (`run_*.py`), Maru runtime
+  resolution (`maru_runtime.py`, `maru_env.sh`), web fetch/build helpers,
+  and historical audits.
+- `out/` — final verify outputs, audit JSON, persisted verified stores
+  (`verified_axioms_v2.tsv`, `verified_axioms_v3.tsv`), learned lemmas,
+  certificates, and self-host logs.
+- `docs/release-0xxx.md`, `00-prereg-0xxx.sh(.sha256)` —
+  release records and pre-registrations.
+- `channel.lst` — DLM modules loaded on the external Maru runtime.
 
-## Recorded milestones (selected)
+## Selected milestones
 
 | version | experiment | observed result |
 |---|---|---|
-| 0.0568 | deductive language-rule filling | mechanical 2/8, one-shot 5/8, deductive 8/8; negative retraction; gate `G-DED-LANG` |
-| 0.0593–0.0594 | native Maru Lisp LLVM lexer + isolation splicer | zero Python in gate; 509 functions; gates `G-NATIVE-LLVM-LEXER`, `G-NATIVE-LL-PARSER-ISO` |
-| 0.0595–0.0602 | native parser/undef/CFG/repair + roundtrip rewrite loop | 414/414 undef controls, 509/509 module rewrites, negative-control rejection |
-| 0.0607–0.0608 | emitter extraction + audit repair | 42 emitters/43 forms; 21 emitters with `ptrtoint`; 0 UNKNOWN residual attribution |
-| 0.0609 | non-circular CEGIS | O1 2428 / O2 114 / O3 245 / O4 96; 359/359 union; O5 retract; opt verify passes |
-| 0.0610 | held-out rule transfer | `v0016` clean (`unknown=0`, `bad=0`); `v0015` `unknown=3621`, rules sound; `v0024` all zero |
+| 0.0610 | emitter-transfer held-out | Maru v0016 clean, `unknown=0`, `bad=0`; rules sound on v0015 |
+| 0.0617–0.0620 | live web → templates; Maru token learning | 2875 tokens/217 vocab; heldout top1 145/321, top5 211/321; 5 novel forms |
+| 0.0643–0.0644 | REPL MeowLLM deductive learner | weak 36/38 (94.7%), strict 36/38; beats checkpoint mean weak 84.5% / strict 74.7% |
+| 0.0645–0.0661 | dual NL/Maru REPL | templates, number words, evaluator, web cycle/coref, memory; 33/38 unique responses, strict 34/38 |
+| 0.0662–0.0666 | proof-support integral | ground/FO/existential exact vs oracle; order invariance, Shapley/Möbius, retraction |
+| 0.0669–0.0671 | external Lean web axioms | Lean 4.37.1 verifies 444→554 rows; bad `6*7=41` rejected; accumulation/retraction/persistence |
+| 0.0675–0.0678 | VeIR rewrite lemmas/derivations | 6 learned lemmas; 2-path mixed/distrib derivations; weighted Shapley/Möbius credits; 557 verified axioms |
+| 0.0679–0.0680 | multi-source provenance/certificates | compose_add 4 proofs; asymmetric credit; multi cert revalidates 1 proof after source retraction, single cert invalidates |
 
 ## Limits
 
-- General open-domain language understanding is not solved; language-rule
-  benchmarks are deterministic fixtures with small grammars.
-- `opt -passes=verify` checks IR well-formedness/SSA/types; it does not by
-  itself prove behavioral equivalence of rewrites.
-- The causal attribution model is tied to the emitter map of its source
-  version: held-out `maru_v0.0015` has high `unknown` attribution even where
-  synthesized rule premises transfer soundly.
-- Full `verify_agent.sh` regression for the latest emitter/transfer versions
-  has not been rerun; targeted gates and independent oracles passed.
-- Web gates use cached local fixtures; live HTTPS/DNS paths require network
-  and external model configuration.
-
-## Latest release notes
-
-- `docs/release-0610.md` — frozen emitter-model / CEGIS rule held-out transfer.
-- `docs/release-0609.md` — non-circular CEGIS, label/same_block repair, retract.
-- `docs/release-0608.md` — tokenizer/oracle repair + initial native CEGIS.
-- `docs/release-0607.md` — native emitter-IR causal model.
-- `docs/release-0595.md` … `docs/release-0606.md` — native LLVM parser,
-  undef/CFG/repair/roundtrip experiments and Maru validation records.
+- Web quote → formal theorem mapping is schema-driven; Lean verifies
+  formal statements, while natural-language faithfulness remains a trust
+  boundary.
+- The current VeIR IR subset is straight-line scalar `i1/i32/i64`
+  add/mul/compare/branch/block-argument IR; full CFG/region semantics,
+  memory, aggregates and full MLIR interop remain future work.
+- Rewrite derivation search is bounded-depth and oriented; the proof
+  integral sums enumerated rewrite paths rather than proving confluence or
+  completeness.
+- Proof-integral experiments use small synthetic fixtures and recent
+  proofs mostly have unit weights; performance superiority on large,
+  real arithmetic/LLVM expression corpora is not yet established.
+- Full `verify_agent.sh` regression is not rerun for the latest versions;
+  targeted gates and independent Python/Lean oracles are the current
+  evidence.

@@ -1,0 +1,6 @@
+F	f_a	a	2
+F	f_b	b	3
+F	f_c	c	5
+R	r1	d	2	a b
+R	r2	d	3	b c
+R	r3	e	7	d

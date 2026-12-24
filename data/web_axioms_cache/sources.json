@@ -1,0 +1,51 @@
+{
+  "mul_table": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=parse&page=Multiplication_table&prop=wikitext&format=json&formatversion=2",
+    "path": "data/web_axioms_cache/mul_table.json",
+    "sha256": "29417ed582f6a62a6fb53b2ea3cc3f3976b919fc3d634ebce85e66cf5c7d315e",
+    "bytes": 14647,
+    "fetched_at": "2026-12-24T11:10:29Z"
+  },
+  "mul_page": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=query&titles=Multiplication&prop=extracts&explaintext=1&format=json&redirects=1",
+    "path": "data/web_axioms_cache/mul_page.json",
+    "sha256": "ca6de64842b7e13cb5408f5934259e3aae2e5c268f7d7f1d05e08e369f4b64d1",
+    "bytes": 2815,
+    "fetched_at": "2026-12-24T11:10:29Z"
+  },
+  "add_page": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=query&titles=Addition&prop=extracts&explaintext=1&format=json&redirects=1",
+    "path": "data/web_axioms_cache/add_page.json",
+    "sha256": "7af0fd0c91d2101b878adfd806e6b2788bcc468656204027af4f5c03a96f36d0",
+    "bytes": 4009,
+    "fetched_at": "2026-12-24T11:10:30Z"
+  },
+  "add_table": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=parse&page=Template:Addition_table&prop=wikitext&format=json&formatversion=2",
+    "sha256": "c9f99a862dd55d457953721d76f0c1125e6e7dcf2593fd5fd9b85904fd8f2b79",
+    "bytes": 6543,
+    "fetched_at": "2026-12-24T11:24:48Z",
+    "path": "data/web_axioms_cache/add_table.json"
+  },
+  "assoc_page": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=query&titles=Associative_property&prop=extracts&explaintext=1&format=json&redirects=1",
+    "sha256": "7378774729abef8c1cfcd8dcfc3e4ddf4cbb90a664303ec2aecce8ff90cde60f",
+    "bytes": 1140,
+    "fetched_at": "2026-12-24T13:24:43Z",
+    "path": "data/web_axioms_cache/assoc_page.json"
+  },
+  "distrib_page": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=query&titles=Distributive_property&prop=extracts&explaintext=1&format=json&redirects=1",
+    "sha256": "d1e0f554640bea11ecf25733d25d8fc35967ddc0371c785916ec51c3db9d396a",
+    "bytes": 1838,
+    "fetched_at": "2026-12-24T13:24:44Z",
+    "path": "data/web_axioms_cache/distrib_page.json"
+  },
+  "comm_page": {
+    "url": "https://simple.wikipedia.org/w/api.php?action=query&titles=Commutative_property&prop=extracts&explaintext=1&format=json&redirects=1",
+    "sha256": "dfdededa098a7c45cd9c2d909217608b58e3704fae2d132dec5f7a149b3930a2",
+    "bytes": 1216,
+    "fetched_at": "2026-12-24T13:34:00Z",
+    "path": "data/web_axioms_cache/comm_page.json"
+  }
+}

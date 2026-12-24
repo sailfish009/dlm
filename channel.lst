@@ -40,3 +40,16 @@ src/dlm/ir_proof.l
 src/dlm/ir_repair.l
 data/ir/maru_full_meta.l
 src/dlm/ir_full.l
+src/dlm/web_dialog.l
+src/dlm/selfcode_gate.l
+src/dlm/web_py2maru.l
+src/dlm/maru_lang_learn.l
+src/dlm/maru_struct_learn.l
+src/dlm/maru_eval_learn.l
+src/dlm/meow_deduce.l
+src/dlm/dual_repl.l
+src/dlm/web_cycle.l
+src/dlm/proof_integral.l
+src/dlm/web_axioms.l
+src/dlm/veir_core.l
+src/dlm/veir_rewrite.l

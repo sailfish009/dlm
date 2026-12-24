@@ -1,0 +1,4 @@
+multiply a number by 2 and add 1	(define-function lin (x) (+ (* x 2) 1))
+multiply a number by 3 and add 1	(define-function lin (x) (+ (* x 3) 1))
+multiply a number by 2 and add 4	(define-function lin (x) (+ (* x 2) 4))
+multiply a number by 3 and add 5	(define-function lin (x) (+ (* x 3) 5))

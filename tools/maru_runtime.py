@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARU_ROOT = Path(os.environ.get("MARU_ROOT", "/research/maru_v0.0006")).resolve()
+MARU_ROOT = Path(os.environ.get("MARU_ROOT", "/research/maru_v0.0028")).resolve()
 MARU_BIN = Path(os.environ.get("MARU_RUNTIME", str(MARU_ROOT / "runtime/maru-socket")))
 
 

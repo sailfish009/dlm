@@ -1,0 +1,5 @@
+data/maru_corpus/train/test_arc.l
+data/maru_corpus/train/test_arith_chain.l
+data/maru_corpus/train/test_bel.l
+data/maru_corpus/train/test_brevity.l
+data/maru_corpus/train/test_fold.l

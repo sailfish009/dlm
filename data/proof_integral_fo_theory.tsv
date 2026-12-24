@@ -1,0 +1,6 @@
+F	f_smoke	smoke alice	2
+F	f_haz	hazard alice	3
+F	f_exp	exposure alice	5
+R	r_smoke	risk ?x	7	smoke ?x;
+R	r_haz	risk ?x	11	hazard ?x;
+R	r_exp	hazard ?x	13	exposure ?x;

@@ -1,0 +1,5 @@
+data/maru_corpus/train/src_arc.l
+data/maru_corpus/train/src_conversion.l
+data/maru_corpus/train/src_math-min.l
+data/maru_corpus/train/src_streams-min-late.l
+data/maru_corpus/train/src_streams-min.l

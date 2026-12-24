@@ -1,0 +1,14 @@
+data/maru_corpus/train/src_arc.l
+data/maru_corpus/train/src_conversion.l
+data/maru_corpus/train/src_math-min.l
+data/maru_corpus/train/src_streams-min.l
+data/maru_corpus/train/src_streams-min-late.l
+data/maru_corpus/train/test_arc.l
+data/maru_corpus/train/test_arith_chain.l
+data/maru_corpus/train/test_bel.l
+data/maru_corpus/train/test_brevity.l
+data/maru_corpus/train/test_fold.l
+data/maru_corpus/train/test_formeval.l
+data/maru_corpus/train/test_letrec.l
+data/maru_corpus/train/test_patc.l
+data/maru_corpus/train/test_quote.l

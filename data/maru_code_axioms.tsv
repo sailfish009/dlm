@@ -1,0 +1,3 @@
+return the smaller of two numbers	(define-function mti-min (a b) (if (< a b) a b))
+push a value onto the front of a list	(define-function mll-tok-push (acc c) (cons c acc))
+check whether a value is a pair	(define-function mti-list-node? (x) (pair? x))

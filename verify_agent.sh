@@ -1135,4 +1135,74 @@ grep -qF 'XFER-v0016 roundtrip=359 dead_lit=2426 dead_all=2665 unknown=0 o1=2426
 grep -qF 'XFER-v0024 roundtrip=0 dead_lit=0 dead_all=0 unknown=0 o1=0 o2=0 o3=0 o4=0 union=0 bad=0' out/emitter_transfer_compare.txt || { echo "G-TRANSFER-HELDOUT FAIL (v0024)"; cat out/emitter_transfer_compare.txt; exit 1; }
 grep -qF 'XFER-v0015 roundtrip=3980 dead_lit=66 dead_all=299 unknown=3621 o1=66 o2=3735 o3=245 o4=1434 union=3980 bad=0' out/emitter_transfer_compare.txt || { echo "G-TRANSFER-HELDOUT FAIL (v0015)"; cat out/emitter_transfer_compare.txt; exit 1; }
 echo "G-TRANSFER-HELDOUT PASS (frozen rules: bad=0 missed=0 all versions; v0016 clean unknown=0; v0015 attribution unknown=3621 with sound rewrite coverage; v0024 all zero)"
-echo "V0610-AGENT-ALL-PASS"
+# G-DED-LANG-ARITY3: variable-arity :dlposn/:dlsayn + arity-2 regression
+python3 tools/run_ded_lang_bench.py > out/ded_lang_bench_0611.txt 2>&1 || { echo "G-DED-LANG-ARITY3 FAIL (arity2 bench)"; cat out/ded_lang_bench_0611.txt; exit 1; }
+grep -qF 'DEDLANG deductive 8/8' out/ded_lang_bench_0611.txt || { echo "G-DED-LANG-ARITY3 FAIL (arity2 score)"; cat out/ded_lang_bench_0611.txt; exit 1; }
+python3 tools/run_ded_lang_arity3.py > out/ded_lang_arity3_0611.txt 2>&1 || { echo "G-DED-LANG-ARITY3 FAIL (arity3)"; cat out/ded_lang_arity3_0611.txt; exit 1; }
+grep -qF 'G-DED-LANG-ARITY3 PASS' out/ded_lang_arity3_0611.txt || { echo "G-DED-LANG-ARITY3 FAIL (gate)"; cat out/ded_lang_arity3_0611.txt; exit 1; }
+echo "G-DED-LANG-ARITY3 PASS (arity-2 8/8 preserved; :dlposn/:dlsayn arity-3 give/send learn2 rules pos5 neg2 rev0, parse3/3 gen2/2 persistence OK)"
+# G-DED-LANG-NEG: negated surface arity-3 (:dlnotn/:dlnsayn) + regression
+timeout 120 python3 tools/run_ded_lang_bench.py > out/ded_lang_bench_0612.txt 2>&1 || { echo "G-DED-LANG-NEG FAIL (arity2 bench)"; cat out/ded_lang_bench_0612.txt; exit 1; }
+grep -qF 'DEDLANG deductive 8/8' out/ded_lang_bench_0612.txt || { echo "G-DED-LANG-NEG FAIL (arity2 score)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_arity3.py > out/ded_lang_arity3_0612.txt 2>&1 || { echo "G-DED-LANG-NEG FAIL (arity3 bench)"; cat out/ded_lang_arity3_0612.txt; exit 1; }
+grep -qF 'G-DED-LANG-ARITY3 PASS' out/ded_lang_arity3_0612.txt || { echo "G-DED-LANG-NEG FAIL (arity3 gate)"; exit 1; }
+python3 tools/run_ded_lang_negation.py > out/ded_lang_neg_0612.txt 2>&1 || { echo "G-DED-LANG-NEG FAIL (negation)"; cat out/ded_lang_neg_0612.txt; exit 1; }
+grep -qF 'G-DED-LANG-NEG PASS' out/ded_lang_neg_0612.txt || { echo "G-DED-LANG-NEG FAIL (gate)"; cat out/ded_lang_neg_0612.txt; exit 1; }
+echo "G-DED-LANG-NEG PASS (arity2 8/8 + arity3 preserved; negative arity-3 :dlnotn/:dlnsayn parse 3/3 gen 2/2 neg/positive controls abstain; persistence OK)"
+# G-DED-LANG-BRIDGE: learned language atoms/prohibitions into kernel state
+timeout 120 python3 tools/run_ded_lang_bench.py > out/ded_lang_bench_0613.txt 2>&1 || { echo "G-DED-LANG-BRIDGE FAIL (arity2)"; cat out/ded_lang_bench_0613.txt; exit 1; }
+grep -qF 'DEDLANG deductive 8/8' out/ded_lang_bench_0613.txt || { echo "G-DED-LANG-BRIDGE FAIL (arity2 score)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_arity3.py > out/ded_lang_arity3_0613.txt 2>&1 || { echo "G-DED-LANG-BRIDGE FAIL (arity3)"; cat out/ded_lang_arity3_0613.txt; exit 1; }
+grep -qF 'G-DED-LANG-ARITY3 PASS' out/ded_lang_arity3_0613.txt || { echo "G-DED-LANG-BRIDGE FAIL (arity3 gate)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_negation.py > out/ded_lang_neg_0613.txt 2>&1 || { echo "G-DED-LANG-BRIDGE FAIL (negation)"; cat out/ded_lang_neg_0613.txt; exit 1; }
+grep -qF 'G-DED-LANG-NEG PASS' out/ded_lang_neg_0613.txt || { echo "G-DED-LANG-BRIDGE FAIL (neg gate)"; exit 1; }
+python3 tools/run_ded_lang_kernel_bridge.py > out/ded_lang_bridge_0613.txt 2>&1 || { echo "G-DED-LANG-BRIDGE FAIL (bridge)"; cat out/ded_lang_bridge_0613.txt; exit 1; }
+grep -qF 'G-DED-LANG-BRIDGE PASS' out/ded_lang_bridge_0613.txt || { echo "G-DED-LANG-BRIDGE FAIL (gate)"; cat out/ded_lang_bridge_0613.txt; exit 1; }
+echo "G-DED-LANG-BRIDGE PASS (learned positive/negative surfaces -> kernel facts/prohibitions; conflicts rejected; holds true/false; save/load persists facts+prohibitions)"
+# G-EMITTER-NEWRESID-B8: new residual IR class audit outside old 359-pair schema
+python3 tools/check_emitter_newresid.py > out/emitter_newresid_0614.txt 2>&1 || { echo "G-EMITTER-NEWRESID-B8 FAIL"; cat out/emitter_newresid_0614.txt; exit 1; }
+grep -qF 'G-EMITTER-NEWRESID-B8 PASS' out/emitter_newresid_0614.txt || { echo "G-EMITTER-NEWRESID-B8 FAIL (gate)"; cat out/emitter_newresid_0614.txt; exit 1; }
+echo "G-EMITTER-NEWRESID-B8 PASS (old schema active v0019 then zero v0024+; residual class tracked; maru v0027 B8 reduces logicnot chains 57->32, lines 48640->48537, inttoptr_i1 332->323, icmp_ne_oop 1586->1570)"
+# G-DED-REPL-ITER: iterative DLM REPL input path (long input / 4 facts + 4 prohibitions)
+python3 tools/run_ded_lang_long_input.py > out/ded_lang_long_input_0615.txt 2>&1 || { echo "G-DED-REPL-ITER FAIL"; cat out/ded_lang_long_input_0615.txt; exit 1; }
+grep -qF 'G-DED-REPL-ITER PASS' out/ded_lang_long_input_0615.txt || { echo "G-DED-REPL-ITER FAIL (gate)"; cat out/ded_lang_long_input_0615.txt; exit 1; }
+timeout 120 python3 tools/run_ded_lang_bench.py > out/ded_lang_bench_0615.txt 2>&1 || { echo "G-DED-REPL-ITER FAIL (arity2)"; cat out/ded_lang_bench_0615.txt; exit 1; }
+grep -qF 'DEDLANG deductive 8/8' out/ded_lang_bench_0615.txt || { echo "G-DED-REPL-ITER FAIL (arity2 score)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_arity3.py > out/ded_lang_arity3_0615.txt 2>&1 || { echo "G-DED-REPL-ITER FAIL (arity3)"; cat out/ded_lang_arity3_0615.txt; exit 1; }
+grep -qF 'G-DED-LANG-ARITY3 PASS' out/ded_lang_arity3_0615.txt || { echo "G-DED-REPL-ITER FAIL (arity3 gate)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_negation.py > out/ded_lang_neg_0615.txt 2>&1 || { echo "G-DED-REPL-ITER FAIL (negation)"; cat out/ded_lang_neg_0615.txt; exit 1; }
+grep -qF 'G-DED-LANG-NEG PASS' out/ded_lang_neg_0615.txt || { echo "G-DED-REPL-ITER FAIL (neg gate)"; exit 1; }
+python3 tools/run_ded_lang_kernel_bridge.py > out/ded_lang_bridge_0615.txt 2>&1 || { echo "G-DED-REPL-ITER FAIL (bridge)"; cat out/ded_lang_bridge_0615.txt; exit 1; }
+grep -qF 'G-DED-LANG-BRIDGE PASS' out/ded_lang_bridge_0615.txt || { echo "G-DED-REPL-ITER FAIL (bridge gate)"; exit 1; }
+echo "G-DED-REPL-ITER PASS (iterative REPL byte loop + tokenizer: long 9000-space line and 1500 empty lines rc0; 4 facts + 4 prohibitions + 2 negative parses + conflict + holds + reload all pass; arity2/arity3/negation/bridge preserved)"
+# G-DED-LANG-RETRACT: bridge fact/prohibition retraction + negative controls
+python3 tools/run_ded_lang_retract.py > out/ded_lang_retract_0616.txt 2>&1 || { echo "G-DED-LANG-RETRACT FAIL"; cat out/ded_lang_retract_0616.txt; exit 1; }
+grep -qF 'G-DED-LANG-RETRACT PASS' out/ded_lang_retract_0616.txt || { echo "G-DED-LANG-RETRACT FAIL (gate)"; cat out/ded_lang_retract_0616.txt; exit 1; }
+timeout 120 python3 tools/run_ded_lang_bench.py > out/ded_lang_bench_0616.txt 2>&1 || { echo "G-DED-LANG-RETRACT FAIL (arity2)"; cat out/ded_lang_bench_0616.txt; exit 1; }
+grep -qF 'DEDLANG deductive 8/8' out/ded_lang_bench_0616.txt || { echo "G-DED-LANG-RETRACT FAIL (arity2 score)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_arity3.py > out/ded_lang_arity3_0616.txt 2>&1 || { echo "G-DED-LANG-RETRACT FAIL (arity3)"; cat out/ded_lang_arity3_0616.txt; exit 1; }
+grep -qF 'G-DED-LANG-ARITY3 PASS' out/ded_lang_arity3_0616.txt || { echo "G-DED-LANG-RETRACT FAIL (arity3 gate)"; exit 1; }
+timeout 120 python3 tools/run_ded_lang_negation.py > out/ded_lang_neg_0616.txt 2>&1 || { echo "G-DED-LANG-RETRACT FAIL (negation)"; cat out/ded_lang_neg_0616.txt; exit 1; }
+grep -qF 'G-DED-LANG-NEG PASS' out/ded_lang_neg_0616.txt || { echo "G-DED-LANG-RETRACT FAIL (neg gate)"; exit 1; }
+python3 tools/run_ded_lang_kernel_bridge.py > out/ded_lang_bridge_0616.txt 2>&1 || { echo "G-DED-LANG-RETRACT FAIL (bridge)"; cat out/ded_lang_bridge_0616.txt; exit 1; }
+grep -qF 'G-DED-LANG-BRIDGE PASS' out/ded_lang_bridge_0616.txt || { echo "G-DED-LANG-RETRACT FAIL (bridge gate)"; exit 1; }
+python3 tools/run_ded_lang_long_input.py > out/ded_lang_long_input_0616.txt 2>&1 || { echo "G-DED-LANG-RETRACT FAIL (long input)"; cat out/ded_lang_long_input_0616.txt; exit 1; }
+grep -qF 'G-DED-REPL-ITER PASS' out/ded_lang_long_input_0616.txt || { echo "G-DED-LANG-RETRACT FAIL (long input gate)"; exit 1; }
+echo "G-DED-LANG-RETRACT PASS (:dlretract fact/prohibition -> holds false, conflict cleared; reassert/reprohibit/absent/abstain; save/load persists retracted state; existing arity2/arity3/negation/bridge/long-input preserved)"
+# G-WEB-DIALOG-CONV: autonomous nondet live web learning -> multi-turn dialogue
+timeout 300 python3 tools/run_web_dialog_bench.py > out/web_dialog_0617.txt 2>&1 || { echo "G-WEB-DIALOG-CONV FAIL"; cat out/web_dialog_0617.txt; exit 1; }
+grep -qF 'G-WEB-DIALOG-CONV PASS' out/web_dialog_0617.txt || { echo "G-WEB-DIALOG-CONV FAIL (gate)"; cat out/web_dialog_0617.txt; exit 1; }
+echo "G-WEB-DIALOG-CONV PASS (DLM REPL nondet choice stream fetches 4 live simple.wikipedia pages (branches 6, live 4), learns 12 templates/observations, answers 8 multi-turn questions incl. 2 pronoun follow-ups + unknown abstain, cites sources, retracts water, save/load preserves answers/context/retraction)"
+# G-SELFCODED-MARU-GATE: DLM synthesizes a Maru Lisp transcript helper and a fresh Maru oracle verifies it
+timeout 240 python3 tools/run_selfcode_gate_bench.py > out/selfcode_gate_0618.txt 2>&1 || { echo "G-SELFCODED-MARU-GATE FAIL"; cat out/selfcode_gate_0618.txt; exit 1; }
+grep -qF 'G-SELFCODED-MARU-GATE PASS' out/selfcode_gate_0618.txt || { echo "G-SELFCODED-MARU-GATE FAIL (gate)"; cat out/selfcode_gate_0618.txt; exit 1; }
+echo "G-SELFCODED-MARU-GATE PASS (DLM synthesized sc-marker-val in Maru Lisp after 10 candidates; fresh Maru oracle held-out parity 10/10 incl. malformed/absent negative controls; generated out/selfcode_sc_marker_val.l)"
+# G-WEB-PY2MARU: web-referenced Python->Maru-Lisp translation learning in DLM REPL
+timeout 240 python3 tools/run_web_py2maru_bench.py > out/web_py2maru_0619.txt 2>&1 || { echo "G-WEB-PY2MARU FAIL"; cat out/web_py2maru_0619.txt; exit 1; }
+grep -qF 'G-WEB-PY2MARU PASS' out/web_py2maru_0619.txt || { echo "G-WEB-PY2MARU FAIL (gate)"; cat out/web_py2maru_0619.txt; exit 1; }
+echo "G-WEB-PY2MARU PASS (DLM live web search+refs FizzBuzz/Factorial 4py/4lisp files, 7 learned rules def/if/for_range/print/mod/eq/return; baseline abstains; held-out Python translated to Maru Lisp and fresh-Maru execution parity is_even/triple/fizzbuzz_small; unknown construct abstains)"
+# G-MARU-LANG-LEARN: DLM REPL learns Maru token/ngram knowledge and generates novel Maru forms
+timeout 600 python3 tools/run_maru_lang_learn_bench.py > out/maru_lang_learn_0620.txt 2>&1 || { echo "G-MARU-LANG-LEARN FAIL"; cat out/maru_lang_learn_0620.txt; exit 1; }
+grep -qF 'G-MARU-LANG-LEARN PASS' out/maru_lang_learn_0620.txt || { echo "G-MARU-LANG-LEARN FAIL (gate)"; cat out/maru_lang_learn_0620.txt; exit 1; }
+echo "G-MARU-LANG-LEARN PASS (DLM learned 14-file Maru corpus 2875 tokens/217 vocab; heldout top1 145/321 vs uni 77 and reversed 53, top5 211 vs 180/118; accumulation 83->128->145; save/load exact; 5 novel balanced generated forms fresh-Maru parsed; web raw ingest 62 tokens)"
+echo "V0620-AGENT-ALL-PASS"
