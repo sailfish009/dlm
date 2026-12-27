@@ -1,0 +1,12 @@
+Superintelligence-1 (LLM): Hello! How can I help you today?
+DLM: Hey there! What is on your mind?
+Superintelligence-1 (LLM): Hey there! I'm glad I could help you today.
+DLM: Hello! How is your day going?
+Superintelligence-1 (LLM): Hello! How are you today?
+DLM: Pretty good, thanks; just getting through a busy afternoon. How is your day going?
+Superintelligence-1 (LLM): Dear [Name],
+
+I'm sorry to hear that you're having a busy day. I'm sorry, but I'm sorry to hear that you're having
+DLM: Got it—sounds like a busy stretch. What is taking up most of your day?
+
+[gpu_used_for_this_run=false; model=plasmova/Superintelligence-1 local CPU; turns=4; elapsed_s=26.2]

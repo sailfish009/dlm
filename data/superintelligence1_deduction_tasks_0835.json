@@ -1,0 +1,858 @@
+{
+  "gpu_used": false,
+  "model_dir": "/research/models/Superintelligence-1",
+  "tasks": [
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "name": "ancestor_family",
+      "neg": [
+        [
+          "ancestor",
+          [
+            "c",
+            "a"
+          ]
+        ],
+        [
+          "ancestor",
+          [
+            "d",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "ancestor(?x,?z) :- parent(?x,?z)\nancestor(?x,?z) :- parent(?x,?y) & ancestor(?y,?z)",
+        "ancestor(?x,?z) :- parent(?x,?z)",
+        "ancestor(?x,?z) :- parent(?x,?y) & parent(?y,?z)",
+        "ancestor(?x,?z) :- parent(?z,?x)"
+      ],
+      "pos": [
+        [
+          "ancestor",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "ancestor",
+          [
+            "a",
+            "d"
+          ]
+        ],
+        [
+          "ancestor",
+          [
+            "b",
+            "d"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "name": "grandparent",
+      "neg": [
+        [
+          "grandparent",
+          [
+            "a",
+            "d"
+          ]
+        ],
+        [
+          "grandparent",
+          [
+            "c",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "grandparent(?x,?z) :- parent(?x,?y) & parent(?y,?z)",
+        "grandparent(?x,?z) :- parent(?x,?z)",
+        "grandparent(?x,?z) :- parent(?x,?y)",
+        "grandparent(?x,?z) :- parent(?z,?y) & parent(?y,?x)"
+      ],
+      "pos": [
+        [
+          "grandparent",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "grandparent",
+          [
+            "b",
+            "d"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "p",
+            "a"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "p",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "q",
+            "c"
+          ]
+        ]
+      ],
+      "name": "sibling_shared_parent",
+      "neg": [
+        [
+          "sibling",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "p",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "sibling(?x,?y) :- parent(?z,?x) & parent(?z,?y)",
+        "sibling(?x,?y) :- parent(?x,?y)",
+        "sibling(?x,?y) :- parent(?x,?z) & parent(?z,?y)",
+        "sibling(?x,?y) :- parent(?y,?z)"
+      ],
+      "pos": [
+        [
+          "sibling",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "b",
+            "a"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "name": "grandchild_reverse",
+      "neg": [
+        [
+          "grandchild",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "grandchild",
+          [
+            "a",
+            "d"
+          ]
+        ]
+      ],
+      "options": [
+        "grandchild(?x,?z) :- parent(?z,?y) & parent(?y,?x)",
+        "grandchild(?x,?z) :- parent(?x,?y) & parent(?y,?z)",
+        "grandchild(?x,?z) :- parent(?x,?z)",
+        "grandchild(?x,?z) :- parent(?z,?x)"
+      ],
+      "pos": [
+        [
+          "grandchild",
+          [
+            "c",
+            "a"
+          ]
+        ],
+        [
+          "grandchild",
+          [
+            "d",
+            "b"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "r",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "r",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "r",
+          [
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "name": "transitive_relation",
+      "neg": [
+        [
+          "t",
+          [
+            "c",
+            "a"
+          ]
+        ],
+        [
+          "t",
+          [
+            "d",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "t(?x,?z) :- r(?x,?z)\nt(?x,?z) :- r(?x,?y) & t(?y,?z)",
+        "t(?x,?z) :- r(?x,?z)",
+        "t(?x,?z) :- r(?x,?y) & r(?y,?z)",
+        "t(?x,?z) :- r(?z,?x)"
+      ],
+      "pos": [
+        [
+          "t",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "t",
+          [
+            "a",
+            "d"
+          ]
+        ],
+        [
+          "t",
+          [
+            "b",
+            "d"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "name": "descendant_family",
+      "neg": [
+        [
+          "descendant",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "descendant",
+          [
+            "a",
+            "d"
+          ]
+        ]
+      ],
+      "options": [
+        "descendant(?x,?z) :- parent(?z,?x)\ndescendant(?x,?z) :- parent(?y,?x) & descendant(?y,?z)",
+        "descendant(?x,?z) :- parent(?z,?x)",
+        "descendant(?x,?z) :- parent(?x,?y) & parent(?y,?z)",
+        "descendant(?x,?z) :- parent(?x,?z)"
+      ],
+      "pos": [
+        [
+          "descendant",
+          [
+            "c",
+            "a"
+          ]
+        ],
+        [
+          "descendant",
+          [
+            "d",
+            "a"
+          ]
+        ],
+        [
+          "descendant",
+          [
+            "d",
+            "b"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "edge",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "edge",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "edge",
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "edge",
+          [
+            "d",
+            "e"
+          ]
+        ]
+      ],
+      "name": "reachability",
+      "neg": [
+        [
+          "reach",
+          [
+            "c",
+            "a"
+          ]
+        ],
+        [
+          "reach",
+          [
+            "e",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "reach(?x,?z) :- edge(?x,?z)\nreach(?x,?z) :- edge(?x,?y) & reach(?y,?z)",
+        "reach(?x,?z) :- edge(?x,?z)",
+        "reach(?x,?z) :- edge(?x,?y) & edge(?y,?z)",
+        "reach(?x,?z) :- edge(?z,?x)"
+      ],
+      "pos": [
+        [
+          "reach",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "reach",
+          [
+            "b",
+            "e"
+          ]
+        ],
+        [
+          "reach",
+          [
+            "a",
+            "e"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "link",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "link",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "link",
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "link",
+          [
+            "d",
+            "e"
+          ]
+        ]
+      ],
+      "name": "path_right_recursive",
+      "neg": [
+        [
+          "path",
+          [
+            "e",
+            "a"
+          ]
+        ],
+        [
+          "path",
+          [
+            "d",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "path(?x,?z) :- link(?x,?z)\npath(?x,?z) :- path(?x,?y) & link(?y,?z)",
+        "path(?x,?z) :- link(?x,?z)",
+        "path(?x,?z) :- link(?x,?y) & path(?y,?z)",
+        "path(?x,?z) :- link(?z,?x)"
+      ],
+      "pos": [
+        [
+          "path",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "path",
+          [
+            "a",
+            "e"
+          ]
+        ],
+        [
+          "path",
+          [
+            "c",
+            "e"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "d",
+            "e"
+          ]
+        ]
+      ],
+      "name": "greatgrandparent3",
+      "neg": [
+        [
+          "great",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "great",
+          [
+            "e",
+            "a"
+          ]
+        ]
+      ],
+      "options": [
+        "great(?x,?z) :- parent(?x,?a) & parent(?a,?b) & parent(?b,?z)",
+        "great(?x,?z) :- parent(?x,?a) & parent(?a,?z)",
+        "great(?x,?z) :- parent(?x,?z)",
+        "great(?x,?z) :- parent(?z,?a) & parent(?a,?x)"
+      ],
+      "pos": [
+        [
+          "great",
+          [
+            "a",
+            "d"
+          ]
+        ],
+        [
+          "great",
+          [
+            "b",
+            "e"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "d",
+            "e"
+          ]
+        ]
+      ],
+      "name": "child_relation",
+      "neg": [
+        [
+          "child",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "child",
+          [
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "options": [
+        "child(?x,?y) :- parent(?y,?x)",
+        "child(?x,?y) :- parent(?x,?y)",
+        "child(?x,?y) :- parent(?x,?z) & parent(?z,?y)",
+        "child(?x,?y) :- parent(?y,?z)"
+      ],
+      "pos": [
+        [
+          "child",
+          [
+            "b",
+            "a"
+          ]
+        ],
+        [
+          "child",
+          [
+            "d",
+            "c"
+          ]
+        ],
+        [
+          "child",
+          [
+            "e",
+            "d"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "p",
+            "a"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "p",
+            "b"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "q",
+            "c"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "q",
+            "d"
+          ]
+        ]
+      ],
+      "name": "sibling_relation",
+      "neg": [
+        [
+          "sibling",
+          [
+            "a",
+            "c"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "p",
+            "a"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      "options": [
+        "sibling(?x,?y) :- parent(?z,?x) & parent(?z,?y)",
+        "sibling(?x,?y) :- parent(?x,?y)",
+        "sibling(?x,?y) :- parent(?x,?z) & parent(?z,?y)",
+        "sibling(?x,?y) :- parent(?y,?z)"
+      ],
+      "pos": [
+        [
+          "sibling",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "b",
+            "a"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "d",
+            "c"
+          ]
+        ]
+      ]
+    },
+    {
+      "facts": [
+        [
+          "parent",
+          [
+            "gp",
+            "p"
+          ]
+        ],
+        [
+          "sibling",
+          [
+            "p",
+            "u"
+          ]
+        ],
+        [
+          "parent",
+          [
+            "gp",
+            "m"
+          ]
+        ]
+      ],
+      "name": "uncle_base_sibling",
+      "neg": [
+        [
+          "uncle",
+          [
+            "p",
+            "u"
+          ]
+        ],
+        [
+          "uncle",
+          [
+            "u",
+            "gp"
+          ]
+        ]
+      ],
+      "options": [
+        "uncle(?x,?y) :- parent(?x,?z) & sibling(?z,?y)",
+        "uncle(?x,?y) :- parent(?x,?y)",
+        "uncle(?x,?y) :- sibling(?x,?y)",
+        "uncle(?x,?y) :- parent(?y,?x)"
+      ],
+      "pos": [
+        [
+          "uncle",
+          [
+            "gp",
+            "u"
+          ]
+        ]
+      ]
+    }
+  ]
+}
