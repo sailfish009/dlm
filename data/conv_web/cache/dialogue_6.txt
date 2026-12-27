@@ -1,0 +1,187 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 6
+ | Next = Dialogue 7
+ | Prev = Dialogue 5}}
+<hr/>
+<hr/>
+== Dialogue 6 Do you like your job? ==
+
+
+{| class=wikitable
+|+ I have a job for you[[File:Dialogue6.ogg|thumb|Dialogue 6]]
+|-
+|1|| '''MAX'''|| {{background color|#BBFF99|Good morning, Anna!}} 
+|-
+|2|| '''ANNA''' ||{{background color|#E6CCFF|Good morning, Max. How are you?}}
+|-
+|3||'''MAX''' || {{background color|#BBFF99|Well, a bit tired. Yesterday I was busy all day. I left the bank at 6 in the evening and went out for dinner. I met some friends and...<br>So...today I’ve got a headache.}}
+|-
+|4|| '''ANNA''' || {{background color|#E6CCFF|I see! Did you drink too much?}}
+|-
+|5|| '''MAX''' ||{{background color|#BBFF99|Yes, I really did. We drank too much.}}  
+|-
+|6|| '''ANNA''' ||{{background color|#E6CCFF|Oh. It’s really cold today, isn’t it? However, it seems it will be a nice day. They sky is clear.  The Sun will soon appear.<br>Look! There, we can still see the Moon and that bright light is planet Venus. And that thing over there is Mars, the red planet. Mars and Venus seem to be near,  but in fact, they are very far away from each other.}}
+|-
+|7||'''MAX''' ||{{background color|#BBFF99|I see you know a lot about astronomy!}}
+|-
+|8||'''ANNA''' ||{{background color|#E6CCFF|I studied it in my country. I love it. When I’m sad, I close my eyes and I imagine myself  somewhere in the universe, travelling on a  spaceship and visiting the planets.}}
+|-
+|9||'''ANNA''' || {{background color|#BBFF99|Astronomy is very interesting and although you may not notice it, it’s everywhere.<br>For example: Today is March the 6th. Do you know where the name March comes from? From Planet Mars! For the Romans, Mars was the god of war!}}
+|-
+|10||'''MAX''' || {{background color|#E6CCFF|That’s really interesting. You are lucky to know all that! I studied economics at City University London. No wonder, economics is a lot more boring.}}
+|-
+|11||'''MAX''' ||{{background color|#BBFF99|By the way, if you studied astronomy, what do you do in a bank?}}
+|-
+|12||'''ANNA''' || {{background color|#E6CCFF|I clean. Unfortunately, I couldn’t finish my studies. I found this job by chance. I don’t like it, but it allows me to make a living.}}
+|-
+|13||'''MAX''' ||{{background color|#BBFF99|And why don’t you switch jobs? Or study again?}}
+|-
+|14||'''ANNA''' || {{background color|#E6CCFF|I have no time. I have a son and I’m very busy.}}
+|-
+|15||'''MAX''' || {{background color|#BBFF99|Then, I’ ll hire you!}}
+|-
+|16||'''ANNA''' ||{{background color|#E6CCFF| Excuse me?}}
+|-
+|17||'''MAX''' || {{background color|#BBFF99|I mean If you want a new job, I can offer you one. I need a new secretary at the office.}}
+|-
+|18||'''ANNA''' ||{{background color|#E6CCFF| You’re joking.}}
+|-
+|19||'''MAX''' || {{background color|#BBFF99|Not at all. You are hired. Tonight we’ll go out for dinner. I’ll tell you about the job and we’ll sign the contract.]}}
+|-
+|20||'''ANNA''' ||{{background color|#E6CCFF|I am sorry Max, but I’m fine where I am. I don’t need to change my job right now.}}
+|-
+|21||'''MAX''' || {{background color|#BBFF99|It’s a good  opportunity. You can’t miss it. Are you sure?}}
+|-
+|22||'''ANNA''' ||{{background color|#E6CCFF|Thanks, a lot, really, Max, but I’m not sure, I don’t think it’s a good idea.}}
+|-
+|23||'''MAX''' || {{background color|#BBFF99|Well, You’ll see. I think you’re wrong. You should let people help you, if you don't, you will remain in the same situation, cleaning toilets. Think about it. I must go. Taxi!}}
+|}
+
+== Text ==
+
+</br>
+[[File:Max6.ogg|thumb|Max's text 6]]
+</br>
+{{KeyParagraph
+|content= Max thinks Anna is a very interesting woman. She knows a lot of things, she is very beautiful and has a very sweet voice. Max is in love with Anna, that’s why he offers her a job. Max thinks he can buy everything with money, but he is wrong. Money can’t buy everything. Now, he is angry.
+|background color = #BBFF99
+}}
+
+</br>
+[[File:Anna6.ogv|thumb|Anna's text 6]]
+</br>
+{{KeyParagraph
+|content= Anna thinks Max is a nice and gentle workmate, but she isn’t interested in him. Anna doesn’t like her work at the bank, but she is not sure about Max’s proposal. She’s scared. What does Max want?. Why has he offered her this job? Max hardly  knows her, he doesn’t even know how she works.
+|background color = #E6CCFF
+}}
+
+</br>
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=Last night I met some friends and we had a great time. But, we drank too much. My friends are really very funny.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=}}
+
+|{{Dynamic navigation|title=My friends and I are all economists but I’m the only one who works in a bank.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw economy.png|Draw economy| 50px]]}}
+
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=Today we are celebrating my birthday with my family. Well, not everybody, because my parents are in Romania. We’ll phone them tonight.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=}}
+
+|{{Dynamic navigation|title=Anna works cleaning the bank.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw housekeeper.png|Draw housekeeper|100px]] }}
+
+|{{Dynamic navigation|title=When she gets home, Anna likes playing the cello.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw female cello player.png|Draw female cello player|100px]] }}
+|}
+= Song =
+'''''Artist:''''' ''Madonna''
+</br>
+'''''Title:''''' ''Like A Prayer''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=79fzeNUqQbQ Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''Like A Prayer'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+'''Life is a mystery,''' </br>
+Everyone must '''stand alone'''</br>
+I hear you '''call my name'''</br>
+And it '''feels like''' home</br>
+
+When you '''call my name''' it's like a little '''prayer'''</br>
+'''I'm down on my knees,''' I wanna take you there</br>
+In the '''midnight hour''' I can feel your '''power'''</br>
+Just like a '''prayer''' you know I'll take you there</br>
+
+'''I hear your voice,''' it's like an '''angel sighing'''</br>
+'''I have no choice,''' '''I hear your voice'''</br>
+'''Feels like flying'''</br>
+I close my eyes, Oh God I think '''I'm falling'''</br>
+Out of the '''sky,''' I close my eyes</br>
+'''Heaven help me'''</br>
+
+
+Life is a '''mystery,''' everyone must stand alone</br>
+I hear you call my name</br>
+And it feels like...</br>
+
+(Just like a prayer, I'll take you there</br>
+It's like a dream to me)</br>
+
+}}
+
+</br>
+== Exercises ==
+
+<quiz display="simple">
+
+{''What time did Max leave the bank yesterday ''
+|type="()"}
++ At five in the afternoon
+- At eight in the evening
+- At one in the afternoon
+- At 10 in the morning
+- At six in the evening
+
+{''Anna is rich''
+|type="()"}
+- True 
++ Flase
+
+{''Max has got a _____ ache''
+|type="()"}
+- Leg
+- Back
+- Foot
++ Head
+- Hand
+
+{''The Earth is in''
+|type="()"}
+- The Milky Way
++ The Universe
+- The Solar System
+- The Sun
+- The Moon
+
+{''Mars and venus _____ from each other''
+|type="()"}
+- are near
++ are far
+
+{''Max is ...''
+|type="()"}
+- happy
++ angry
+- tired
+
+{''Anna likes playing the cello''
+|type="()"}
++ true
+- false
+
+</quiz>

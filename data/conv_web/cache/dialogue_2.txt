@@ -1,0 +1,156 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 2
+ | Next = Dialogue 3
+ | Prev = Dialogue 1}}
+
+<hr/>
+<hr/>
+
+== Dialogue 2: Anna doesn't want to get in the taxi. ==
+
+
+{| class=wikitable
+|+Are you coming with me?[[File:Dialogue2.ogg|thumb|Dialogue 2]]
+|-
+|1|| '''MAX'''|| {{background color|#BBFF99|Are you coming? Are you getting in?}} 
+|-
+|2|| '''ANNA''' ||{{background color|#E6CCFF|No, I’m not, thank you.}}
+|-
+|3||'''MAX''' || {{background color|#BBFF99|Are you sure you don’t want to come?}}
+|-
+|4|| '''ANNA''' || {{background color|#E6CCFF|No, no thanks. I am afraid, I have no money.}}
+|-
+|5|| '''MAX''' ||{{background color|#BBFF99|Don't you have any money?}}  
+|-
+|6|| '''ANNA''' ||{{background color|#E6CCFF|No, I don’t. I’m poor . I don’t have money. }}
+|-
+|7||'''MAX''' ||{{background color|#BBFF99|I’ll pay for the taxi . Get in, please. I’ll pay for it.}}
+|-
+|8||'''ANNA''' ||{{background color|#E6CCFF|Thanks, but I prefer to walk. I like walking.}}
+|-
+|9||'''ANNA''' ||{{background color|#E6CCFF|And anyway, I usually read on the bus. I’m reading a very interesting book.}}
+|-
+|10||'''MAX''' ||{{background color|#BBFF99|OK, it is up to you. One more thing, you are very beautiful.}}
+|}
+
+== Text ==
+
+</br>
+[[File:Max2.ogg|thumb|Max's text 2]]
+</br>
+
+{{KeyParagraph
+|content= Max wants Anna to get in the taxi. Max has a lot of money and wants to pay for the taxi. Max is rich. He can take a taxi. 
+|background color = #BBFF99
+}}
+
+
+
+</br>
+[[File:Anna2.ogv|thumb|Anna's text 2]]
+</br>
+{{KeyParagraph
+|content= Anna takes the bus. She doesn’t want to get in the taxi. She says she has no money and she prefers to walk. She can read on the bus. She’s reading a book which she’s enjoying very much.
+|background color = #E6CCFF
+}}
+
+
+</br>
+
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=Max has a good car|titlestyle=background-color:#BBFF99;{{Text default color}}; |body=[[Image:Draw car.png|100px]]}}
+|{{Dynamic navigation|title=Max has a lot of money|titlestyle=background-color:#BBFF99;{{Text default color}}; |body=[[Image:Draw money.png|100px]]}}
+|{{Dynamic navigation|title=Max wants to take a taxi|titlestyle=background-color:#BBFF99;{{Text default color}}; |body= }}
+|{{Dynamic navigation|title=Max is a very elegant man|titlestyle=background-color:#BBFF99;{{Text default color}}; |body=[[Image:Draw handsome man.png|100px]]}}
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=A book|titlestyle=background-color:#E6CCFF;{{Text default color}}; |body=[[Image:Draw book.png|100px]] }}
+|{{Dynamic navigation|title=Anna has a child|titlestyle=background-color:#E6CCFF;{{Text default color}}; |body=[[Image:Mother-And-Son-Silhouette-2.svg|100px]] }}
+|{{Dynamic navigation|title=Anna has a small house |titlestyle=background-color:#E6CCFF;{{Text default color}}; |body= }}
+|{{Dynamic navigation|title=Anna wants to read a book |titlestyle=background-color:#E6CCFF;{{Text default color}}; |body=[[Image:Draw book.png|100px]] }}
+|{{Dynamic navigation|title=Anna is a very beautiful woman |titlestyle=background-color:#E6CCFF;{{Text default color}}; body=[[Image:Draw Pretty Face.png|Draw Pretty Face|100px]] }}
+|}
+
+
+= Song =
+'''''Artist:''''' ''Elvis Presley''
+</br>
+'''''Title:''''' ''Love Me Tender''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=-Y-bd3aDMGA Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''Love Me Tender'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+Love me '''tender'''
+Love me '''sweet'''</br>
+'''Never let me go'''</br>
+'''You have made my life complete'''</br>
+And '''I love you so'''</br>
+
+Love me '''tender'''</br>
+Love me '''true'''</br>
+'''All my dreams fulfilled'''</br>
+For '''my darling''' I love you</br>
+And I '''always''' will</br>
+
+Love me '''tender'''</br>
+Love me '''long'''</br>
+'''Take me to your heart'''</br>
+For '''it's there that I belong'''</br>
+And we'll never '''part'''</br>
+
+Love me '''tender'''</br>
+Love me '''true'''</br>
+'''All my dreams fulfilled'''</br>
+For my '''darling''' I love you</br>
+And I '''always''' will</br>
+
+Love me tender</br>
+Love me dear</br>
+Tell me you are mine</br>
+I'll be yours through all the years</br>
+Till the end of time</br>
+
+Love me tender</br>
+Love me true</br>
+'''All my dreams fulfilled'''</br>
+For my darling I love you</br>
+And I always will</br>
+
+}}
+
+</br>
+== Exercises ==
+
+<quiz display="simple">
+
+{''Who is poor?''
+|type="()"}
++ Anna
+- Max
+
+{''Who has a lot of money?''
+|type="()"}
+- Anna 
++ Max
+
+{''Max wants to take a taxi''
+|type="()"}
++ true
+- false
+
+{''Max prefers walking''
+|type="()"}
+- true
++ false
+
+</quiz>

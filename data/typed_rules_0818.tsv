@@ -1,0 +1,5 @@
+# id	qtype	triggers	verbs	actor	time	forbidden
+breakfast_recall	wh	breakfast	any	user	morning	none
+episodic_eat_morning	wh	what	eat drink	user	morning	none
+episodic_eat	wh	what	eat drink	user	any	none
+episodic_topic	wh	what	say tell	user	any	none

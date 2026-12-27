@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""G-DLM-TURING-GRAMMAR-0812: grammar profile wired into Turing harness/manifest."""
+import hashlib, json, os, re, subprocess, sys, time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; MARU=Path('/research/maru_v0.0034'); OUT=ROOT/'out'; OUT.mkdir(exist_ok=True)
+sys.path.insert(0, str(ROOT/'tools'))
+import turing_state_manifest as tsm
+def run(lines,timeout=90):
+    maru_files=[str(MARU/l.strip()) for l in (MARU/'channel.lst').read_text().splitlines() if l.strip()]
+    gram=[str(ROOT/l.strip()) for l in (ROOT/'channel_grammar.lst').read_text().splitlines() if l.strip()]
+    cmd=[str(MARU/'runtime/maru-socket')]+maru_files+gram+[str(ROOT/'src/agent/run_grammar.l')]
+    env=dict(os.environ); env['MARU_ROOT']=str(MARU)
+    t=time.time(); p=subprocess.run(cmd,input='\n'.join(lines)+'\n',capture_output=True,text=True,timeout=timeout,cwd=str(ROOT),env=env,errors='replace')
+    return p.returncode,(p.stdout or '')+(p.stderr or ''),round(time.time()-t,2)
+def parse_cmds(out): return [(m.group(1),m.group(2)) for m in re.finditer(r'@@CMD \(([A-Za-z0-9_-]+) (.*)\)@@',out)]
+def fields(payload):
+    d={}
+    for item in payload.split('|'):
+        if '=' in item:
+            k,v=item.split('=',1); d[k]=v
+    return d
+# Independent Python oracle for lexicon/tagging.
+lex_lines=[ln for ln in (ROOT/'data/nl_lexicon.tsv').read_text().splitlines() if ln.strip() and not ln.lstrip().startswith('#')]
+lex_n=len(lex_lines)
+lex={}
+for ln in lex_lines:
+    p=ln.split('\t')
+    w=re.sub(r'[^a-z0-9]','',p[0].lower())
+    if w and w not in lex: lex[w]=(re.sub(r'[^a-z0-9]','',p[1].lower()), re.sub(r'[^a-z0-9]','',p[2].lower()) if len(p)>2 else 'any')
+def tag_ref(s):
+    toks=re.findall(r'[a-z0-9]+',s.lower()); tags=[]; prev=''
+    for w in toks:
+        if w in lex: pos=lex[w][0]
+        elif w.endswith('ly'): pos='adv'
+        elif w.endswith('ing') or w.endswith('ed'): pos='verb'
+        elif prev in ('det','adj'): pos='noun'
+        elif prev in ('noun','proper','pron') and w.endswith('s'): pos='verb'
+        else: pos='noun'
+        tags.append(f'{w}:{pos}'); prev=pos
+    return ' '.join(tags)
+gold=[
+ ("the cat chased the mouse", {'type':'declarative','subject':'the cat','verb':'chased','object':'the mouse','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("I like coffee", {'type':'declarative','subject':'i','verb':'like','object':'coffee','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("the cat sat on the mat", {'type':'declarative','subject':'the cat','verb':'sat','object':'none','aux':'none','neg':'none','prep':'on the mat','comp':'none','object2':'none'}),
+ ("the cat is happy", {'type':'declarative','subject':'the cat','verb':'is','object':'none','aux':'none','neg':'none','prep':'none','comp':'happy','object2':'none'}),
+ ("the big cat chased the small dog", {'type':'declarative','subject':'the big cat','verb':'chased','object':'the small dog','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("the cat did not chase the mouse", {'type':'declarative','subject':'the cat','verb':'chase','object':'the mouse','aux':'did','neg':'not','prep':'none','comp':'none','object2':'none'}),
+ ("open the door", {'type':'imperative','subject':'implicit-you','verb':'open','object':'the door','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("do you like coffee", {'type':'question','subject':'you','verb':'like','object':'coffee','aux':'do','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("what did the cat chase", {'type':'question','subject':'the cat','verb':'chase','object':'what','aux':'did','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("who chased the cat", {'type':'question','subject':'who','verb':'chased','object':'the cat','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("who did you see", {'type':'question','subject':'you','verb':'see','object':'who','aux':'did','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("Alice reads a book", {'type':'declarative','subject':'alice','verb':'reads','object':'a book','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("Zorg eats a mango", {'type':'declarative','subject':'zorg','verb':'eats','object':'a mango','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("the cat saw the dog in the park", {'type':'declarative','subject':'the cat','verb':'saw','object':'the dog','aux':'none','neg':'none','prep':'in the park','comp':'none','object2':'none'}),
+ ("I gave the dog a bone", {'type':'declarative','subject':'i','verb':'gave','object':'the dog','aux':'none','neg':'none','prep':'none','comp':'none','object2':'a bone'}),
+ ("where is the cat", {'type':'question','subject':'the cat','verb':'is','object':'none','aux':'none','neg':'none','prep':'none','comp':'where','object2':'none'}),
+ ("the cat quickly chased the mouse", {'type':'declarative','subject':'the cat','verb':'chased','object':'the mouse','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+ ("the cat", {'type':'phrase','subject':'the cat','verb':'none','object':'none','aux':'none','neg':'none','prep':'none','comp':'none','object2':'none'}),
+]
+def main():
+    checks={}; obs={}
+    lines=[':lexstatus']
+    for s,_ in gold: lines.append(':svo '+s)
+    lines += [':pos the cat chased the mouse',':pos I like coffee',':lexload data/nl_lexicon.tsv',':lexstatus',':svo']
+    rc,out,el=run(lines); cmds=parse_cmds(out); obs['session']=cmds; obs['elapsed']=el
+    by={}
+    for t,p in cmds: by.setdefault(t,[]).append(p)
+    checks['rc0']=rc==0 and 'FATAL' not in out and 'ERROR' not in out
+    checks['lexload_count']=bool(by.get('lexstatus')) and by['lexstatus'][0]==f'{lex_n}|{lex_n}' and by['lexstatus'][-1]==f'{lex_n}|{lex_n}'
+    checks['lexload_reload']=bool(any(t=='lexload' and p==f'{lex_n}|{lex_n}' for t,p in cmds))
+    svo=[p for t,p in cmds if t=='svo']
+    pos=[p for t,p in cmds if t=='pos']
+    ok_fields=True; fails=[]
+    for i,(s,g) in enumerate(gold):
+        if i>=len(svo): ok_fields=False; fails.append(('missing',s)); continue
+        f=fields(svo[i])
+        for k,v in g.items():
+            if f.get(k)!=v: ok_fields=False; fails.append((s,k,v,f.get(k)))
+        if f.get('tokens')!=tag_ref(s): ok_fields=False; fails.append((s,'tokens',tag_ref(s),f.get('tokens')))
+    checks['svo_gold_all']=ok_fields
+    checks['svo_empty']=bool(svo and len(svo)==len(gold)+1 and fields(svo[-1]).get('type')=='empty' and fields(svo[-1]).get('subject')=='none')
+    pos_ok=(len(pos)>=2 and pos[0]==tag_ref('the cat chased the mouse') and pos[1]==tag_ref('I like coffee'))
+    checks['pos_tags']=pos_ok
+    # grammar is optional profile; core channel unchanged, budget preserved
+    core_files=[l.strip() for l in (ROOT/'channel.lst').read_text().splitlines() if l.strip()]
+    prof_files=[l.strip() for l in (ROOT/'channel_grammar.lst').read_text().splitlines() if l.strip()]
+    text='\n'.join((ROOT/f).read_text() for f in core_files)
+    checks['core_channel_unchanged']=(len(core_files)==10 and text.count('\n')+1<=2500 and 'grammar.l' not in text and 'grammar_dialogue.l' not in text and 'src/dlm/grammar.l' in prof_files and prof_files[-1]=='src/dlm/grammar_dialogue.l' and len(prof_files)==12)
+    checks['grammar_loaded_in_profile']=bool((ROOT/'src/dlm/grammar.l').exists() and (ROOT/'src/agent/run_grammar.l').exists())
+    # determinism: rerun same two probes in fresh session
+    rc2,out2,_=run([':svo the cat chased the mouse',':svo do you like coffee',':svo what did the cat chase'])
+    c2=[p for t,p in parse_cmds(out2) if t=='svo']
+    checks['deterministic_replay']=rc2==0 and len(c2)==3 and c2==[svo[0],svo[7],svo[8]]
+
+    # ---- v0811: grammar role memory + role-based QA ----
+    gd_lines=[':greset',
+      ':gremember the cat chased the mouse',
+      ':gremember the dog chased the cat',
+      ':gremember the cat waited on the mat',
+      ':gremember Alice likes coffee',
+      ':glist',
+      ':gquery what did the cat chase',
+      ':gquery who chased the mouse',
+      ':gquery who chased the cat',
+      ':gquery what does Alice like',
+      ':gquery where did the cat wait',
+      ':gquery did the cat chase the mouse',
+      ':gquery did the cat chase the dog',
+      ':gquery what did the cat eat',
+      ':gremember what did the cat chase',
+      ':glist',
+      ':greset',
+      ':glist',
+      ':gtalk the cat chased the mouse',
+      ':gtalk what did the cat chase',
+      ':greset']
+    gd_rc,gd_out,gd_el=run(gd_lines); gd_cmds=parse_cmds(gd_out); obs['dialogue_session']=gd_cmds
+    gd_by={}
+    for t,p in gd_cmds: gd_by.setdefault(t,[]).append(p)
+    checks['gd_rc0']=gd_rc==0 and 'FATAL' not in gd_out and 'ERROR' not in gd_out
+    rem=gd_by.get('gremember',[])
+    checks['gd_remember_four']=bool(len(rem)>=4 and all(p.startswith('ok|') for p in rem[:4]) and 'subject=the cat|verb=chased|object=the mouse' in rem[0] and 'subject=the dog|verb=chased|object=the cat' in rem[1] and 'subject=the cat|verb=waited|object=none|prep=on the mat' in rem[2] and 'subject=alice|verb=likes|object=coffee' in rem[3])
+    gl=gd_by.get('glist',[])
+    checks['gd_list_counts']=bool(len(gl)>=3 and gl[0]=='count=4' and gl[1]=='count=4' and gl[2]=='count=0')
+    checks['gd_remember_skip']=bool(len(rem)>=5 and rem[4].startswith('skip|'))
+    qs=gd_by.get('gquery',[])
+    exp=[('what did the cat chase','the mouse',1),
+         ('who chased the mouse','the cat',1),
+         ('who chased the cat','the dog',1),
+         ('what does Alice like','coffee',1),
+         ('where did the cat wait','on the mat',1),
+         ('did the cat chase the mouse','yes',1),
+         ('did the cat chase the dog','no',0),
+         ('what did the cat eat','none',0)]
+    qok=len(qs)>=len(exp); qfails=[]
+    for i,(sent,ans,mt) in enumerate(exp):
+        if i>=len(qs): qok=False; break
+        f=fields(qs[i])
+        if f.get('answer')!=ans or f.get('matched')!=str(mt): qok=False; qfails.append((sent,ans,mt,f.get('answer'),f.get('matched')))
+    checks['gd_query_answers']=qok
+    gt=gd_by.get('gtalk',[])
+    checks['gd_gtalk_roles']=bool(len(gt)>=2 and gt[0].startswith('kind=remember|ok|subject=the cat|verb=chased|object=the mouse') and gt[1].startswith('kind=answer|answer=the mouse|matched=1|source=the cat chased the mouse'))
+    # fallback/answer on reset: gquery after reset -> none
+    gr_lines=[':greset',':gquery what did the cat chase',':gremember the cat chased the mouse',':gquery what did the cat chase']
+    gr_rc,gr_out,_=run(gr_lines); gr_c=[p for t,p in parse_cmds(gr_out) if t=='gquery']
+    checks['gd_reset_forgets']=bool(gr_rc==0 and len(gr_c)==2 and fields(gr_c[0]).get('answer')=='none' and fields(gr_c[1]).get('answer')=='the mouse')
+    # old grammar behavior must remain intact: lexicon + pos + svo gold already checked above
+
+    # ---- v0812: grammar profile manifest + harness transport probe ----
+    def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    def run_harness(args,timeout=120):
+        r=subprocess.run([sys.executable,str(ROOT/'tools/run_turing_llm_judge.py')]+args,cwd=str(ROOT),capture_output=True,text=True,timeout=timeout)
+        return r.returncode,(r.stdout or '')+(r.stderr or '')
+    gm=OUT/'grammar_manifest_3812.json'; gp=OUT/'grammar_preflight_3812.json'
+    cm=OUT/'core_manifest_3812.json'; cp=OUT/'core_preflight_3812.json'
+    rc_gm,out_gm=run_harness(['--manifest-only','--profile','grammar','--web-pages','10','--manifest-out',str(gm),'--preflight-out',str(gp)])
+    rc_cm,out_cm=run_harness(['--manifest-only','--profile','core','--web-pages','10','--manifest-out',str(cm),'--preflight-out',str(cp)])
+    man_g=json.loads(gm.read_text()) if gm.exists() else {}
+    man_c=json.loads(cm.read_text()) if cm.exists() else {}
+    prof_g=man_g.get('profile',{}); prof_c=man_c.get('profile',{})
+    checks['turing_grammar_preflight']=(rc_gm==0 and 'TURING-STATE-PREFLIGHT PASS' in out_gm and prof_g.get('name')=='grammar' and prof_g.get('channel_list')=='channel_grammar.lst' and prof_g.get('dialogue_transport')==':gtalk' and prof_g.get('file_count')==len((ROOT/'channel_grammar.lst').read_text().splitlines()) and tsm.verify_manifest(man_g,ROOT,MARU)==[] and man_g.get('manifest_sha256')==tsm.manifest_digest(man_g))
+    checks['turing_core_preflight']=(rc_cm==0 and 'TURING-STATE-PREFLIGHT PASS' in out_cm and prof_c.get('name')=='core' and prof_c.get('channel_list')=='channel.lst' and prof_c.get('dialogue_transport')==':talk' and prof_c.get('file_count')==len((ROOT/'channel.lst').read_text().splitlines()) and tsm.verify_manifest(man_c,ROOT,MARU)==[] and man_c.get('manifest_sha256')==tsm.manifest_digest(man_c))
+    checks['turing_profile_manifests_differ']=bool(man_g.get('manifest_sha256') and man_c.get('manifest_sha256') and man_g['manifest_sha256']!=man_c['manifest_sha256'])
+    chg={e['path']:e['sha256'] for e in man_g.get('channel',{}).get('files',[])}
+    checks['turing_grammar_modules_hashed']=bool('src/dlm/grammar.l' in chg and 'src/dlm/grammar_dialogue.l' in chg and chg['src/dlm/grammar.l']==sha(ROOT/'src/dlm/grammar.l') and chg['src/dlm/grammar_dialogue.l']==sha(ROOT/'src/dlm/grammar_dialogue.l') and 'src/dlm/grammar.l' not in {e['path'] for e in man_c.get('channel',{}).get('files',[])})
+    df={e['path']:e['sha256'] for e in man_g.get('data',{}).get('files',[])}
+    checks['turing_data_has_lexicon']=bool('data/nl_lexicon.tsv' in df and df['data/nl_lexicon.tsv']==sha(ROOT/'data/nl_lexicon.tsv'))
+    # probes through real harness transport
+    pg=OUT/'profile_probe.json'; pgm=OUT/'probe_manifest.json'; pgp=OUT/'probe_preflight.json'
+    rc_pg,out_pg=run_harness(['--profile','grammar','--web-pages','10','--remember','the cat chased the mouse','--probe','what did the cat chase','--manifest-out',str(pgm),'--preflight-out',str(pgp),'--probe-out',str(pg)])
+    pj=json.loads(pg.read_text()) if pg.exists() else {}
+    checks['turing_grammar_probe']=(rc_pg==0 and 'TURING-PROBE PASS grammar :gtalk the mouse' in out_pg and pj.get('profile')=='grammar' and pj.get('dialogue_transport')==':gtalk' and pj.get('probe_answer')=='the mouse' and pj.get('state_manifest_sha256')==man_g.get('manifest_sha256'))
+    pc=OUT/'profile_probe_core.json'; pcm=OUT/'probe_core_manifest.json'; pcp=OUT/'probe_core_preflight.json'
+    rc_pc,out_pc=run_harness(['--profile','core','--web-pages','10','--probe','2 plus 2','--manifest-out',str(pcm),'--preflight-out',str(pcp),'--probe-out',str(pc)])
+    pcj=json.loads(pc.read_text()) if pc.exists() else {}
+    checks['turing_core_probe']=(rc_pc==0 and pcj.get('profile')=='core' and pcj.get('dialogue_transport')==':talk' and '2 plus 2 is 4' in pcj.get('probe_answer',''))
+    obs['turing_profiles']={'grammar_manifest_sha256':man_g.get('manifest_sha256'),'core_manifest_sha256':man_c.get('manifest_sha256'),
+      'grammar_probe':pj,'core_probe':pcj}
+    rp=subprocess.run([sys.executable,str(ROOT/'tools/run_core3_bench.py')],cwd=str(ROOT),capture_output=True,text=True,timeout=180)
+    (OUT/'regress_v0800_verify.txt').write_text((rp.stdout or '')+(rp.stderr or ''))
+    checks['core_regression']=rp.returncode==0 and 'G-DLM-CLEAN-CORE-0800 PASS' in (rp.stdout or '')+(rp.stderr or '')
+    ok=all(v is True for v in checks.values())
+    audit={'version':'dlm_v0.0812','runtime':'maru_v0.0029','checks':checks,
+      'lexicon':{'entries':lex_n,'unique_words':len(lex),'bytes':(ROOT/'data/nl_lexicon.tsv').stat().st_size},
+      'gold_count':len(gold),'observed':obs,'fails':fails,'pass':ok}
+    (OUT/'turing_grammar_profile_0812_audit.json').write_text(json.dumps(audit,indent=2,ensure_ascii=False))
+    print('TGRAM checks',sum(1 for v in checks.values() if v is True),'/',len(checks))
+    if not ok:
+        print('FAILS',[k for k,v in checks.items() if v is not True]); print('fieldfails',fails[:10])
+        print('svo',svo[:5]); print('pos',pos)
+    print('G-DLM-TURING-GRAMMAR-0812','PASS' if ok else 'FAIL')
+    if not ok: sys.exit(1)
+if __name__=='__main__': main()

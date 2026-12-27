@@ -1,0 +1,177 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 1
+ | Next = Dialogue 2
+ | Prev = Intro}}
+
+<hr/>
+<hr/>
+
+== Dialogue 1: A rainy day ==
+
+
+{| class=wikitable
+|+I need a taxi![[File:Dialogue1.ogg|thumb|Dialogue 1]]
+|-
+|1|| '''MAX'''|| {{background color|#BBFF99|Oh no! It’s raining! Taxi! Taxi!}} 
+|-
+|2|| '''MAX''' ||{{background color|#BBFF99|I need a Taxi.Taxi! Taxi!!}}
+|-
+|3||'''MAX''' || {{background color|#BBFF99| Oh no, I’m in a hurry! I’m going to be late! Taxi! Taxi!}}
+|-
+|4|| '''MAX''' || {{background color|#BBFF99|It's 8 o'clock already. Taxi! Taxi!}}
+|-
+|5|| '''ANNA''' ||{{background color|#E6CCFF|I see you’re in a hurry. Do you need a taxi?}}  
+|-
+|6|| '''MAX''' ||{{background color|#BBFF99| Yes, I’m really late. I need a taxi.}}
+|-
+|7||'''ANNA''' ||{{background color|#E6CCFF|Taxiiii!}}
+|-
+|8||'''MAX''' ||{{background color|#BBFF99| Phew! Thanks a lot.}}
+|-
+|9||'''ANNA''' || {{background color|#E6CCFF|You’re welcome.}}
+|}
+
+== Text ==
+
+</br>
+[[File:Max1.ogg|thumb|Max's text one]]
+</br>
+</br>
+{{KeyParagraph
+|content= It’s already 8 in the morning. Max is late. He starts at 8:30. He won’t be on time. He is in a hurry. He needs a taxi right now. Max gets up too late. That's why he has to hurry.
+|background color = #BBFF99
+}}
+
+
+
+</br>
+[[File:Anna1.ogv|thumb|Anna's text one]]
+</br>
+</br>
+{{KeyParagraph
+|content= Anna starts at 9. She doesn’t like being late for work; that’s why she gets up early. Anna helps Max to get a taxi. 
+|background color = #E6CCFF
+}}
+
+
+</br>
+
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=Car|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw car.png|100px]]}}
+|{{Dynamic navigation|title=Money|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw money.png|100px]]}}
+|{{Dynamic navigation|title=Time is money|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw time-is.money.png|100px]]}}
+|{{Dynamic navigation|title=Big house|titlestyle=background-color: #BBFF99;{{Text default color}}; |body= }}
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=Alarm clock|titlestyle=background-color: #E6CCFF;{{Text default color}};|body=[[Image:Draw alarm-clock.png|100px]] }}
+|{{Dynamic navigation|title=Subway|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw subway.png|100px]] }}
+|{{Dynamic navigation|title=Bus|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw bus.png|100px]] }}
+|{{Dynamic navigation|title=Small house|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body= }}
+|}
+
+= Song =
+'''''Artist:''''' ''The Blues Brothers''
+</br>
+'''''Title:''''' ''Everybody Needs Somebody To Love''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=C6Uiaw346iE Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''Everybody Needs Somebody To Love'''|titlestyle=background-color: #BBFF99 ;{{Text default color}}; |body=
+'''Everybody needs somebody'''</br>
+'''Everybody needs somebody to love '''(someone to love)</br>
+'''Sweetheart to miss''' (sweetheart to miss)</br>
+'''Sugar to kiss''' (sugar to kiss)</br>
+'''I need you''' you you</br>
+'''I need you''' you you</br>
+'''I need you''' you you '''In the morning'''</br>
+'''I need you''' you you When '''my soul's on fire'''</br>
+
+'''Sometimes I feel'''</br>
+I feel '''a little sad inside'''</br>
+When '''my baby mistreats me'''</br>
+I never never '''never have a place to hide'''</br>
+I need you</br>
+
+Sometimes I feel</br>
+I feel a little sad inside</br>
+When my baby mistreats me</br>
+I never never never have a place to hide</br>
+I need you you you</br>
+I need you you you</br>
+I need you you you</br>
+I need you you you</br>
+I need you</br>
+
+'''You know people''' when you do find '''that somebody'''</br>
+'''Hold that woman, hold that man'''</br>
+'''Love him, please him''', squeeze '''her''', please '''her''',</br>
+Hold, squeeze and please that person, '''give 'em all your love'''</br>
+'''Signify your feelings with every gentle caress'''</br>
+Because it's so '''important''' to have that '''special somebody'''</br>
+to hold, kiss, miss, squeeze and please</br>
+
+Everybody needs somebody</br>
+Everybody needs somebody to love</br>
+Someone to love</br>
+Sweetheart to miss</br>
+Sugar to kiss</br>
+I need you you you</br>
+I need you you you</br>
+I need you you you...</br>
+}}
+
+</br>
+== Exercises ==
+
+<quiz display="simple">
+
+|type="()"}
+{''Max needs...'' ( taxi|TAXI|Taxi ) [[Imatge:Draw taxi.png|100px]]
+
+
+
+
+|type="()"}
+{''Max needs...''
+|type="()"}
+- a good car.
+- a lot of money
++ a noisy alarm clock.
+
+{''What time is it?''
+|type="()"}
++ it's eight
+- it's half past eight
+- it's seven.
+
+{''Max's ...''
+|type="()"}
++ in a hurry
+- a big house
+- a bus
+
+{''Anna's ...''
+|type="()"}
+- in a hurry
++ a small house
+- a taxi
+
+{''What time does Max start work''
+|type="()"}
++ At 8
+- At 8:30
+- At 9
+</quiz>
+
+= Additional Exercises =
+[https://en.wikibooks.org/wiki/Taxi_Language/Dialogue_1/Excercise_1 Exercise 1]

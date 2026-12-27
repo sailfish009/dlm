@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-27",
+  "sources": [
+    {
+      "allowed_for_default_local_mix": true,
+      "config": "main",
+      "dataset": "openai/gsm8k",
+      "gated": false,
+      "license": "mit",
+      "name": "gsm8k",
+      "private": false,
+      "reason": "permissive license + open access",
+      "revision": "740312add88f781978c0658806c59bc2815b9866"
+    },
+    {
+      "allowed_for_default_local_mix": true,
+      "config": "algebra",
+      "dataset": "EleutherAI/hendrycks_math",
+      "gated": false,
+      "license": "mit",
+      "name": "math_algebra",
+      "private": false,
+      "reason": "permissive license + open access",
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3"
+    },
+    {
+      "allowed_for_default_local_mix": true,
+      "config": "ARC-Challenge",
+      "dataset": "allenai/ai2_arc",
+      "gated": false,
+      "license": "cc-by-sa-4.0",
+      "name": "arc_challenge",
+      "private": false,
+      "reason": "permissive license + open access",
+      "revision": "210d026faf9955653af8916fad021475a3f00453"
+    },
+    {
+      "allowed_for_default_local_mix": false,
+      "config": "default",
+      "dataset": "allenai/sciq",
+      "gated": false,
+      "license": "cc-by-nc-3.0",
+      "name": "sciq",
+      "private": false,
+      "reason": "CC-BY-NC-3.0 noncommercial; excluded from default local mix",
+      "revision": "2c94ad3e1aafab77146f384e23536f97a4849815"
+    },
+    {
+      "allowed_for_default_local_mix": false,
+      "config": "SFT",
+      "dataset": "HuggingFaceTB/smoltalk2",
+      "gated": false,
+      "license": null,
+      "name": "smoltalk2",
+      "private": false,
+      "reason": "no license tag on HF card; review required before use",
+      "revision": "fc6cc2103c066455aade5d7fbb346039ae36ca5e"
+    }
+  ],
+  "version": "dlm_v0.0830"
+}

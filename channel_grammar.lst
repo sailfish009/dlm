@@ -1,0 +1,15 @@
+src/dlm/util.l
+src/dlm/proof.l
+src/dlm/chunks.l
+src/dlm/arith.l
+src/dlm/webdlg.l
+src/dlm/deliberation.l
+src/dlm/atoms.l
+src/dlm/weights.l
+src/dlm/dialogue.l
+src/dlm/repl.l
+src/dlm/grammar.l
+src/dlm/grammar_dialogue.l
+src/dlm/pattern_index.l
+src/dlm/proof_patterns.l
+src/dlm/neurosym_chat.l

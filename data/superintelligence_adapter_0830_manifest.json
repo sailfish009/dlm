@@ -1,0 +1,38 @@
+{
+  "adapter_file": "data/superintelligence_adapter_0830.jsonl",
+  "adapter_sha256": "74a1e70c56cd3ec99ec92fb68f9eb41129d8bfb92368113be3203bab8ec9525a",
+  "counts": {
+    "arc_challenge": 12,
+    "gsm8k": 15,
+    "math_algebra": 10
+  },
+  "license_manifest_sha256": "cb6d579ae944ebcfce0a348988d8965d023a096efaee3797ab868614e098db16",
+  "provenance": "Hugging Face datasets-server rows; exact HF API metadata licenses/revisions; offline check available",
+  "records": 37,
+  "source_manifest": "data/superintelligence_license_manifest_0830.json",
+  "sources_meta": [
+    {
+      "included_rows": 15,
+      "license": "mit",
+      "name": "gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866"
+    },
+    {
+      "included_rows": 10,
+      "license": "mit",
+      "name": "math_algebra",
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3"
+    },
+    {
+      "included_rows": 12,
+      "license": "cc-by-sa-4.0",
+      "name": "arc_challenge",
+      "revision": "210d026faf9955653af8916fad021475a3f00453"
+    }
+  ],
+  "splits": {
+    "test": 13,
+    "train": 24
+  },
+  "version": "dlm_v0.0830"
+}

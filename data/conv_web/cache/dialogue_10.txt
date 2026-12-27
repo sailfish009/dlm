@@ -1,0 +1,226 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 10
+ | Next = 
+ | Prev = Dialogue 9}}
+
+<hr/>
+<hr/>
+
+
+== Dialogue 10: The hospital ==
+
+
+{| class=wikitable
+|+ A disease[[File:Dialogue10.ogg|thumb|Dialogue 10]]
+|-
+|1|| '''DOCTOR'''|| {{background color|#D8D8D8|Patient’s name and surname?}} 
+|-
+|2|| '''MAX''' ||{{background color|#BBFF99|Anna Constantinescu.}}
+|-
+|3|| '''DOCTOR''' ||{{background color|#D8D8D8|Can you spell the surname, please?}}
+|-
+|4||'''MAX''' || {{background color|#BBFF99|C O N S T A N T I N E S C U.}}
+|-
+|5|| '''DOCTOR''' || {{background color|#D8D8D8|Are you her husband?}}
+|-
+|6|| '''MAX''' ||{{background color|#BBFF99|Well... I... How can I tell you...yes...yes... I’m her husband.}}  
+|-
+|7|| '''DOCTOR''' ||{{background color|#D8D8D8|Then, I inform you that your wife has had a heart attack. Now she’s in a stable condition. Fortunately, the ambulance arrived just in time. You’d better take care of her. Is there any family history involving heart diseases? The mother? The father?}}
+|-
+|8||'''MAX''' ||{{background color|#BBFF99|Well...In the family well...I...mmm...Yes yes...Her mother had a similar disease.}}
+|-
+|9||'''DOCTOR''' ||{{background color|#D8D8D8|I suspected as much. Do you eat a lot of fried food at home?}}
+|-
+|11||'''MAX''' || {{background color|#BBFF99|Yes...too many, I always tell her: Anna, don’t cook so much fried food, but she loves it! You know. She doesn’t listen to me.}}
+|-
+|12||'''DOCTOR''' || {{background color|#D8D8D8|Then, fried food is over. From now on, only salads.}}
+|-
+|13||'''MAX''' ||{{background color|#BBFF99|Don’t worry, doctor. We’ll do as you say. We’ll be strict.}}
+|-
+|14||'''DOCTOR''' || {{background color|#D8D8D8|Very good, I like that.}}
+|-
+|15||'''DOCTOR''' ||{{background color|#D8D8D8|How old is Anna?}}
+|-
+|16||'''MAX''' || {{background color|#BBFF99|She is...is...31, doctor.}}
+|-
+|17||'''DOCTOR''' || {{background color|#D8D8D8|This girl is too young to suffer this illness.}}
+|-
+|18||'''DOCTOR''' ||{{background color|#D8D8D8|Date of birth?}}
+|-
+|19||'''MAX''' || {{background color|#BBFF99|April, the seventh...1984.}}
+|-
+|20||'''DOCTOR''' ||{{background color|#D8D8D8|April, the seventh, nineteen eighty-four...But, listen, that would mean she is 32.}}
+|-
+|21||''MAX'' ||{{background color|#BBFF99|Oh yes, yes, thirty-two, I’m so absent-minded.}}
+|-
+|22||'''ANNA''' || {{background color|#E6CCFF|mmm uhhh... mmmm.}}
+|-
+|23||'''DOCTOR''' ||{{background color|#D8D8D8|She seems to have recovered her consciousness. Kiss her, man! Love always helps ill people! It’s scientifically proven!}}
+|-
+|24||'''MAX''' || {{background color|#BBFF99|Don’t you think it’s too early, doctor?}}
+|-
+|25||'''DOCTOR''' ||{{background color|#D8D8D8|She’s had a heart attack, not a respiratory insufficiency!}}
+|-
+|26||'''NURSE''' || {{background color|#E6E6E6|Doctor...}}
+|-
+|27||'''DOCTOR''' || {{background color|#D8D8D8|I’ve told you many times not to interrupt me while I’m visiting my patients.}}
+|-
+|28||'''NURSE''' || {{background color|#E6E6E6|It’s a phone call from the police. Is this patient Anna Constantinescu?}}
+|-
+|29||'''DOCTOR''' || {{background color|#D8D8D8|Yes, she is. What’s the matter?}}
+|-
+|30||'''NURSE''' || {{background color|#E6E6E6| Anna’s son, who’s only 9, has reported to the police that his mother is missing.}}
+|-
+|31||'''DOCTOR''' || {{background color|#D8D8D8|If you’ve forgotten your son, you’re not only absent-minded. You really have a serious memory problem.}}
+|}
+
+== Text ==
+
+</br>
+[[File:Max10.ogg|thumb|Max's text 10]]
+</br>
+{{KeyParagraph
+|content= When the doctor asks Max if he is Anna’s husband, he doesn’t know what to say. To make things easier, he says he is. But the conversation is getting more and more difficult. Max has got himself in a mess. 
+|background color = #BBFF99
+}}
+
+</br>
+[[File:Anna10.ogv|thumb|Anna's text 10]]
+</br>
+{{KeyParagraph
+|content= Anna has had a heart attack. Thanks to the quick intervention of the ambulance, she hasn’t died. Heart attacks are very dangerous and they kill many people each year. The best way to avoid a heart attack is eating a lot of fruit and vegetables, doing a moderate amount of exercise , sleeping well, avoiding stress and not abusing alcohol.
+|background color = #E6CCFF
+}}
+
+</br>
+
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=Doctors wear white coats.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[File:Doctor white coat.png|Doctor white coat|100px]]}}
+
+|{{Dynamic navigation|title=The doctor asks many questions. Too many questions. Max doesn’t know what to answer.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[File:Draw Boy questioning.png|Draw Boy questioning|100px]]}}
+
+|{{Dynamic navigation|title=The doctor is an old man. He’s bold, he's only got some white hair behind his ears. He must be about sixty. Surely, he will retire soon. |titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[File:Draw elder.png|Draw elder| 100px]]}}
+
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=Anna is lying on the bed.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[File:Draw girl ill.png|Draw girl ill|100px]] }}
+
+|{{Dynamic navigation|title=Max fears the moment when Anna wakes up.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[File:Draw Wake up.png|wake up|100px]] }}
+
+|{{Dynamic navigation|title=Humans kiss to show we love each other.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[File:Draw kiss.png|Draw kiss|100px]] }}
+
+|{{Dynamic navigation|title=When humans make love, we must protect ourselves to avoid diseases and unwanted pregnancy.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[File:Draw Condom.png|Draw Condom|100px]] }}
+
+|{{Dynamic navigation|title=The police has phoned the hospital. They’re looking for Anna.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[File:Draw Police.png|Draw Police|100px]] }}
+
+|
+|}
+= Song =
+'''''Artist:''''' ''Bruce Springsteen''
+</br>
+'''''Title:''''' ''The River''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=nAB4vOkL6cE Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''The River'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+I come from down in the '''valley''' </br>
+where mister when you're young </br>
+They '''bring you up''' to '''do like your daddy done''' </br>
+Me and Mary we met in high school </br>
+when she was just seventeen </br>
+We'd ride out of this '''valley''' down to where the '''fields''' were green </br>
+
+'''We'd go down to the river''' </br>
+And into the river we'd '''dive''' </br>
+Oh '''down to the river we'd ride''' </br>
+
+Then '''I got Mary pregnant '''</br>
+and man '''that was all she wrote''' </br>
+And for my nineteenth birthday I got a '''union card and a wedding coat''' </br>
+We went down to the '''courthouse''' </br>
+and the '''judge put it all to rest''' </br>
+No '''wedding day smiles no walk down the aisle '''</br>
+No '''flowers no wedding dress''' </br>
+
+That night '''we went down to the river '''</br>
+And into the river we'd '''dive''' </br>
+Oh '''down to the river we did ride''' </br>
+
+I got a job working '''construction''' for the Johnstown '''Company''' </br>
+But '''lately''' there ain't been much work '''on account of the economy''' </br>
+Now '''all them things that seemed so important''' </br>
+Well mister '''they vanished right into the air''' </br>
+Now I just '''act like''' I don't remember </br>
+Mary '''acts like''' she don't care </br>
+
+But I remember us '''riding in my brother's car''' </br>
+Her body '''tan''' and wet down at the '''reservoir''' </br>
+At night on them banks I'd '''lie awake''' </br>
+And '''pull her close''' just to '''feel each breath she'd take''' </br>
+'''Now those memories come back to haunt me''' </br>
+they '''haunt me like a curse''' </br>
+Is a '''dream''' a '''lie''' if it don't come true </br>
+Or is it something worse </br>
+that '''sends me down''' to the river </br>
+though I know '''the river is dry''' </br>
+That '''sends me down''' to the river tonight </br>
+Down to the river </br>
+my baby and I </br>
+Oh '''down to the river we ride'''</br>
+
+}}
+
+</br>
+==Execrcises==
+
+<quiz display="simple">
+
+
+Max ____ to the doctor about being Anna's husband.
+|type="()"}
++lies
+-lie
+-lying
+
+{Max says that Anna's mother had a similar...
+|type="()"}
+-hairstyle
++disease
+-house
+
+{Anna survived the ________ thanks to the rapid response of the ambulance.
+|type="()"}
+-stroke
+-car accident
++heart attack
+
+{If it ____ for the stressful situation that Max ____ caused, Anna wouldn't ____ had a heart attack.
+|type="()"}
+-was,has,had
++weren't, had, have
+-hadn't been,was, has
+
+{Anna is 31 years old.
+|type="()"}
+-true
++false
+
+{Euclidi, who is only _ years old, reported her mother to be missing.
+|type="()"}
+-11
+-7
++9
+
+
+
+</quiz>

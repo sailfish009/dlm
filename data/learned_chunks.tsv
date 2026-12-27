@@ -1,0 +1,6 @@
+id	head	body	status
+c_XZ_ZY	path(X,Y)	edge(X,Z);edge(Z,Y)	verified
+c_XZ_ZW_WY	path(X,Y)	edge(X,Z);edge(Z,W);edge(W,Y)	verified
+c_XZ_ZW_WV_VU_UY	path(X,Y)	edge(X,Z);edge(Z,W);edge(W,V);edge(V,U);edge(U,Y)	verified
+c_XZ_ZW_WV_VU_UT_TY	path(X,Y)	edge(X,Z);edge(Z,W);edge(W,V);edge(V,U);edge(U,T);edge(T,Y)	verified
+c_XZ_ZW_WV_VU_UT_TS_SY	path(X,Y)	edge(X,Z);edge(Z,W);edge(W,V);edge(V,U);edge(U,T);edge(T,S);edge(S,Y)	verified

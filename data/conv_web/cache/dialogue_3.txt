@@ -1,0 +1,207 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 3
+ | Next = Dialogue 4
+ | Prev = Dialogue 2}}
+
+<hr/>
+<hr/>
+
+== Dialogue 3. Anna and Max go in the taxi ==
+
+
+{| class=wikitable
+|+I work in the bank[[File:Dialogue3.ogg|thumb|Dialogue 3]]
+|-
+|1|| '''MAX'''|| {{background color|#BBFF99|Taxi! Taxi!}} 
+|-
+|2|| '''MAX''' ||{{background color|#BBFF99|Again! Damn it! It's the same every day! We need more taxis in this city!}}
+|-
+|3||'''MAX''' || {{background color|#BBFF99|Taxi! Taxi!}}
+|-
+|4|| '''MAX''' || {{background color|#BBFF99|I need a taxi. I’m going to be late again!}}
+|-
+|5|| '''MAX''' ||{{background color|#BBFF99|Hello Anna!}}  
+|-
+|6|| '''ANNA''' ||{{background color|#E6CCFF| Hi Max! Are you late again today?}}
+|-
+|7||'''MAX''' ||{{background color|#BBFF99|Yes.!}}
+|-
+|8||'''ANNA''' ||{{background color|#E6CCFF|Taxi!}}
+|-
+|9||'''MAX''' || {{background color|#BBFF99|Thank you! You're good at calling taxis. I'm useless.}}
+|-
+|10||'''ANNA''' ||{{background color|#E6CCFF|Do you take a taxi every day?}}
+|-
+|11||'''MAX''' ||{{background color|#BBFF99|Yes. Every day. Monday, Tuesday, Wednesday, Thursday and Friday. }}
+|-
+|12||'''ANNA''' ||{{background color|#E6CCFF|Uf...It’s very expensive to go to work by taxi every day! The bus is cheaper.}}
+|-
+|13||'''MAX''' ||{{background color|#BBFF99|Yes, that’s  true. But the taxi is more comfortable and faster. I like going by taxi. I prefer the taxi. }}
+|-
+|14||'''MAX''' ||{{background color|#BBFF99|Are you getting in? Are you coming with me?}}
+|-
+|15||'''ANNA''' ||{{background color|#E6CCFF|Yes, I’ll come with you today.}}
+
+|}
+
+== Text ==
+
+</br>
+[[File:Max3.ogg|thumb|Max's text 3]]
+
+{{KeyParagraph
+|content= Max is rich and he prefers going by taxi. Every day he takes a taxi. He goes to work by taxi. Today is Friday and Max works. However, tomorrow is Saturday and Max won’t work. Max rests at the weekend.
+|background color = #BBFF99
+}}
+
+
+
+</br>
+[[File:Anna3.ogv|thumb|Anna's text 3]]
+</br>
+{{KeyParagraph
+|content= Anna works on Monday, Tuesday, Wednesday, Thursday and Friday. She doesn’t work on Saturday or Sunday. So, she only works on working days. Max and Anna only work from Monday to Friday. They don’t work at the weekend, they rest.
+|background color = #E6CCFF
+}}
+
+
+= Song =
+'''''Artist:''''' ''Pink Floyd''
+</br>
+'''''Title:''''' ''Another Brick In The Wall Part II''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=YR5ApYxkU-U Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''Another Brick In The Wall'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+We don't need no '''education'''</br>
+We don't need no '''thought control'''</br> 
+No '''dark sarcasm''' in the classroom</br> 
+Teachers leave them kids alone</br> 
+Hey teacher leave them kids alone </br>
+All in all '''it's just another brick in the wall''' </br>
+All in all '''you're just another brick in the wall''' </br>
+
+
+We don't need no '''education''' </br>
+We don't need no '''thought control''' </br>
+No '''dark sarcasm''' in the classroom </br>
+Teachers leave them kids alone </br>
+Hey teacher leave us kids alone </br>
+All in all '''you're just another brick in the wall''' </br>
+All in all '''you're just another brick in the wall'''</br>
+
+}}
+
+</br>
+
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=The Second World War started in 1939 and lasted for 6 years.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw Soviet Soldier.png|100px]]}}
+
+|{{Dynamic navigation|title=The Sun is the centre of the solar system. Every year, the Earth circles once around the Sun. A year has 365 days.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw Solar System.png|Draw Solar System| 50px]]}}
+
+|{{Dynamic navigation|title=This year, Max will earn more money than last year. He’ll be even richer but he won’t be able to go on holidays.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=}}
+
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=It often rains in London|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw raining.png|Draw raining|100px]] }}
+
+|{{Dynamic navigation|title=It is sunny in Barcelona today|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw sunny.png|Draw sunny|100px]] }}
+
+|{{Dynamic navigation|title=The year has 4 seasons: spring, summer, autumn and winter.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw seasons.png|Draw seasons|100px]] }}
+
+|{{Dynamic navigation|title=In Manila it’s always very hot. It’s hot during the day and also at night. It’s hot in the winter and in the summer.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw high temperature.png|Draw high temperature|100px]] }}
+
+|{{Dynamic navigation|title=This year, Anna wants to go on holidays during the summer.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw Girl Summer.png|Draw Girl Summer|100px]] }}
+
+|}
+
+== Exercises ==
+
+<quiz display="simple">
+
+{'' Max says that in the city they need more: ''
+|type="[]"}
+- Buses
+- Books
++ Taxis
+- Houses
+
+{'' What is very expensive? ''
+|type="()"}
+- The bus  
++ The Taxi 
+
+{'' Working days are: ''
+|type="[]"}
++ Monday
++ Tuesday
++ Wednesday
++ Thursday
++ Friday
+- Saturday
+- Sunday
+{
+
+|type="{}"}
+'' After Monday, it comes { Tuesday|TUESDAY }and then{ Wednesday|WEDNESDAY } ''
+
+{''The weekend consists of these 2 days:''
+|type="[]"}
+- Monday
+- Tuesday
+- Wednesday
+- Thursday
+- Friday
++ Saturday
++ Sunday
+
+{''Max goes to work by car''
+|type="()"}
+- True
++ Flase
+
+{''The bus is cheaper than the taxi''
+|type="()"}
++ True
+- Flase
+
+{''Where is it almost always sunny?''
+|type="[]"}
++ Barcelona
++ Rome
+- London
+- Glasgow
++ Athens
+
+{''Where does it often rain?''
+|type="[]"}
+- Barcelona
+- Rome
++ London
+- Cairo
+- Athens
++ Dublin
++ Vancouver
+
+{''When did the Second World War start?''
+|type="()"}
+- 1936
++ 1939
+-1945
+
+{''How many years did the Second World War last?''
+|type="()"}
+- 3
++ 6
+- 10
+</quiz>

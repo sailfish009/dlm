@@ -1,0 +1,10 @@
+F	f_bird	bird
+F	f_rain	rain
+F	f_meeting	meeting
+F	f_outdoors	outdoors
+R	r_wet	wet	rain
+D	d_flies	flies	bird	penguin
+D	d_late	late	rain	early
+D	d_miss	miss	late	online
+D	d_attend	attend	meeting	sick
+D	d_cancel	cancel	outdoors;meeting	online

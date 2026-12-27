@@ -1,0 +1,197 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 7
+ | Next = Dialogue 8
+ | Prev = Dialogue 6}}
+
+<hr/>
+<hr/>
+
+== Dialogue 7: A present ==
+
+
+{| class=wikitable
+|+ A surprise[[File:Dialogue7.ogg|thumb|Dialogue 7]]
+|-
+|1|| '''MAX'''|| {{background color|#BBFF99|Good morning, Anna.}} 
+|-
+|2|| '''ANNA''' ||{{background color|#E6CCFF|Good morning, Max.}}
+|-
+|3||'''MAX''' || {{background color|#BBFF99|Anna... I’d like to apologise. Yesterday, I acted wrong.}}
+|-
+|4|| '''ANNA''' || {{background color|#E6CCFF|It’s OK. I forgot it.}}
+|-
+|5|| '''ANNA''' ||{{background color|#E6CCFF|(Riiiiiing). Oh, the phone. Excuse me, just a second. Yes, tell me. That’s it. The dog’s food is in the kitchen cupboard. No, in the cupboard on the right. You know where we keep the bread? well, not that, on the other side. Did you find it? OK. Bye.}}  
+|-
+|6|| '''MAX''' ||{{background color|#BBFF99|I see you have a dog}}
+|-
+|7||'''ANNA''' ||{{background color|#E6CCFF|Yes, I do. A small dog. Do you have a dog too?}}
+|-
+|8||'''MAX''' ||{{background color|#BBFF99|No, I don't. I don't have any pets. I just take care of myself, which is quite a lot.}}
+|-
+|9||'''ANNA''' || {{background color|#E6CCFF|So, it seems you do it quite well!}}
+|-
+|10||'''MAX''' || {{background color|#BBFF99|You too. You are so beautiful. This green skirt really suits you.}}
+|-
+|11||'''ANNA''' ||{{background color|#E6CCFF|Thanks, Max. You look very smart today, too. You must have an important meeting.}}
+|-
+|12||'''MAX''' || {{background color|#BBFF99|Well...Yes....Not exactly. Today is a special day. Today... is April the seventh.}}
+|-
+|13||'''ANNA''' ||{{background color|#E6CCFF|What are you hiding there?}}
+|-
+|14||'''MAX''' || {{background color|#BBFF99|Here you are. This is for you. I know today is your birthday.}}
+|-
+|15||'''ANNA''' || {{background color|#E6CCFF|My God. What beautiful flowers!. They are so colourful and they have such a nice smell. How did you know it’s my birthday?}}
+|-
+|16||'''MAX''' ||{{background color|#BBFF99|I saw it on your facebook.}}
+|-
+|17||'''ANNA''' || {{background color|#E6CCFF|Wow, you surprised me. I don’t know what to say. I really didn’t expect this.}}
+|-
+|18||'''MAX''' ||{{background color|#BBFF99|You don’t have to say anything. Take this. Open the present!}}
+|-
+|19||'''NARRATOR''' || {{background color|#D8D8D8|Anna opens the present slowly.}}
+|-
+|20||'''ANNA''' ||{{background color|#E6CCFF|Wow, what a beautiful ring. But, Max, this is too much. This ring must have been very expensive. Max, I can’t accept it. We have to talk.}}
+|-
+|21||'''MAX''' || {{background color|#BBFF99|Accept it, please. It’s just a present. It’s nothing.}}
+|-
+|22||'''ANNA''' ||{{background color|#E6CCFF|We must talk.}}
+|-
+|23||'''MAX''' || {{background color|#BBFF99|Ok, actually I would like to invite you to have lunch today. We can meet at a quarter to three in the restaurant next to the bank. What do you say?}}
+|-
+|24||'''ANNA''' || {{background color|#E6CCFF|Fine. See you later.}}
+|-
+|25||'''ANNA''' || {{background color|#BBFF99|Please, keep the ring until we have talked. I beg you.}}
+|}
+
+== Text ==
+
+</br>
+[[File:Max7.ogg|thumb|Max's text 7]]
+</br>
+{{KeyParagraph
+|content= Max feels embarrassed because yesterday he acted wrong. He apologises and Anna accepts his apologies. He wants to surprise Anna and he gives her a buquet of flowers. Besides, he has also bought her a ring. He wants to impress her.
+|background color = #BBFF99
+}}
+
+</br>
+[[File:Anna7.ogv|thumb|Anna's text 7]]
+</br>
+{{KeyParagraph
+|content= Anna receives a phone call while she is talking to Max. It's her son, he can't find the dog's food. Today is Anna's birthday. Anna gets a present she didn't expect. She is surprised and worried at the same time. What does Max want from her?
+|background color = #E6CCFF
+}}
+
+</br>
+
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=The Olympic rings stand for the different continents. The black one for Africa, the red for America, the blue for Europe, the yellow for Asia and the green ring stands for Oceania.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Olympic_rings_with_white_rims.svg | Draw Olympic games rings|100px]]}}
+
+|{{Dynamic navigation|title=What things do you like? Sport? Do you like music? Theatre? What hobbies do you have?|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw Thumbs.png|Draw Thumbs| 50px]]}}
+
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=We women like presents very much and if they are a surprise, much better.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw present.png|Draw present |100px]] }}
+
+|{{Dynamic navigation|title=Women like neat, handsome, intelligent, sensitive, funny and tall men, oh yes, and they must open us the door.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw Men.png|Draw Men|100px]] }}
+
+|{{Dynamic navigation|title=What about men? How do they like women?|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw Man thinking.png|Draw Man thinking|100px]] }}
+|}
+= Song =
+'''''Artist:''''' ''John Lennon''
+</br>
+'''''Title:''''' ''Imagine''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=YkgkThdzX-8 Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''Imagine'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+'''Imagine''' there's no '''heaven'''</br>
+'''It's easy if you try'''</br>
+No '''hell''' below us</br>
+Above us only sky</br>
+Imagine all the people</br>
+Living for today... Aha-ah...</br>
+
+Imagine there's no '''countries'''</br>
+It isn't hard to do</br>
+'''Nothing to kill or die for'''</br>
+And no '''religion,''' too</br>
+Imagine all the people</br>
+Living life in '''peace'''... You...</br>
+
+You may say I'm a''' dreamer'''</br>
+But I'm not the only one</br>
+I hope '''someday''' you'll '''join''' us</br>
+And the world will be as one</br>
+
+Imagine no '''possessions'''</br>
+I wonder if you can</br>
+No need for '''greed''' or '''hunger'''</br>
+A '''brotherhood''' of man</br>
+Imagine all the people</br>
+Sharing all the world... You...</br>
+
+You may say I'm a dreamer</br>
+But I'm not the only one</br>
+I hope someday you'll join us</br>
+And the world will live as one</br>
+}}
+
+</br>
+== Exercises ==
+
+<quiz display="simple">
+
+{''Anna's dog is... ''
+|type="()"}
++ small
+- big
+
+{''What is Max hiding?''
+|type="[]"}
++ A ring 
++ A bouquet
+- A watch
+
+{''From the following animals, which ones can be pets?''
+|type="[]"}
+- Elephant
++ Cat
+- Whale
+- Shark
+- Lion
++ Dog
+- Wolf
+- Goat
+- Cow
+
+{''Selecet the mammals''
+|type="[]"}
++ Elephant
++ Cat
++ While
+- Shark
++ Lion
++ Dog
++ Wolf
++ Goat
++ Cow
+
+{''Selecet the sports in which a ball is used''
+|type="[]"}
++ Tennis
++ Football
+- Swimming
++ Basketball
+- Athletism
+
+</quiz>

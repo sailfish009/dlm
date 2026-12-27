@@ -1,0 +1,210 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 9
+ | Next = Dialogue 10
+ | Prev = Dialogue 8}}
+
+<hr/>
+<hr/>
+
+== Dialogue 9: The airport==
+
+
+{| class=wikitable
+|+ A flight, a trip, a life[[File:Dialogue9.ogg|thumb|Dialogue 9]]
+|-
+|1|| '''ANNOUNCEMENT'''|| {{background color|#D8D8D8|Flight KLM1347 destination Amsterdam. Please go through boarding gate B49.}} 
+|-
+|2|| '''MAX''' ||{{background color|#BBFF99|It’s already a quarter to eight and Anna isn’t here... Maybe she’s not coming... Perhaps I was wrong...Perhaps she doesn’t love me...}}
+|-
+|3||'''ANNA''' || {{background color|#E6CCFF|Good morning Max.}}
+|-
+|4|| '''MAX''' || {{background color|#BBFF99|Anna! You came!}}
+|-
+|5|| '''ANNA''' ||{{background color|#E6CCFF|No, no, Max, stop. this is not what you think. Let me explain.}}  
+|-
+|6|| '''MAX''' ||{{background color|#BBFF99|Tell me.}}
+|-
+|7||'''ANNA''' ||{{background color|#E6CCFF|I’ve just come to talk to you. I don’t like this situation, It makes me feel uncomfortable. And so I’ve come to speak to you.}}
+|-
+|8||'''MAX''' ||{{background color|#BBFF99|All right.}}
+|-
+|9||'''ANNA''' || {{background color|#E6CCFF|Max, I already told you I have a family. I have a son, a husband... I think you’ve made a mistake with me. I’m not the person you want nor the one you deserve. Our lives are completely different. You’re a banker, you were born in this country... I wasn’t, Max. I came to this country because I couldn’t eat in my own country. And let me remind you that I’m the one who cleans the toilets that you, the bankers, leave dirty.}}
+|-
+|10||'''MAX''' || {{background color|#BBFF99|But I offered you a job!}}
+|-
+|11||'''ANNA''' ||{{background color|#E6CCFF|Max, I already have a job. It’s not the one I like most but it allows me to go ahead. I have other worries.}}
+|-
+|12||'''ANNOUNCEMENT''' || {{background color|#D8D8D8|Flight KLM1347 destination Amsterdam . Please, go through boarding gate B49}}
+|-
+|13||'''ANNA''' ||{{background color|#E6CCFF|Max, you don’t know me at all, you don’t know who I am, you even don’t know my son’s name.}}
+|-
+|14||'''MAX''' || {{background color|#BBFF99|Your son’s name is Euclidi.}}
+|-
+|15||'''ANNA''' || {{background color|#E6CCFF|How do you know? Where did you get that from?}}
+|-
+|16||'''MAX''' ||{{background color|#BBFF99|It doesn’t matter, I know it.}}
+|-
+|17||'''ANNA''' || {{background color|#E6CCFF|No, it does matter, I want to know where did you get it from? What else do you know about me?}}
+|-
+|18||'''MAX''' ||{{background color|#BBFF99|Don’t take it so bad. Don’t get angry. I know it because I saw it on your facebook.}}
+|-
+|19||'''ANNA''' || {{background color|#E6CCFF|That’s not true, Max. I never talk or put up pictures of my son on the internet. Tell me how you got to know it. Tell me how you found it out.}}
+|-
+|20||'''MAX''' ||{{background color|#BBFF99|Anna don’t get mad, please. I beg you.}}
+|-
+|21||'''ANNA''' || {{background color|#E6CCFF|People who, like you, have everything, believe they can get anything. You take advantage of people who, like me , are going through a rough patch. Have a nice journey to Rome. No wonder, you will seduce the girl who cleans the hotel rooms. But not me...God...I don’t feel well...my head hurts....my chest hurts...and I’m feeling sick...}}
+|-
+|22||'''NARRADOR''' ||{{background color|#D8D8D8|Anna falls down and loses consciousness.}}
+|-
+|23||'''MAX''' || {{background color|#BBFF99|Anna, what’s wrong?}}
+|-
+|24||'''MAX''' || {{background color|#BBFF99|Quickly! Someone call an ambulance, please!}}
+
+|}
+
+== Text ==
+
+</br>
+[[File:Max9.ogg|thumb|Max's text 9]]
+</br>
+{{KeyParagraph
+|content= Max is waiting anxiously. He doesn't see Anna. He thinks she may have decided not to come. When Max sees Anna, he thinks she had decided to go to Rome. But the trhuth is that Anna doesn't want to go on a trip with Max. She wants Max to understand that this situation is uncomfortable for her.
+|background color = #BBFF99
+}}
+
+</br>
+[[File:Anna9.ogv|thumb|Anna's text 9]]
+</br>
+{{KeyParagraph
+|content= Anna has a heart disease. Her father and her son also have it. Several members of the family suffer from this disease. They all must take medication. Euclidi is going to be operated soon. It's a very dangerous and expensive surgery. His family had to save a lot of money.
+|background color = #E6CCFF
+}}
+
+</br>
+
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=Max looks at his flight on the information panels. It’s the flight AZA079 which leaves at eight forty-five.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw airport.png|Draw airport|100px]]}}
+
+|{{Dynamic navigation|title=While Max is waiting, he looks at the people, they’re carrying suitcases of all kinds and sizes.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw suitcase.png|Draw suitcase|100px]][[Image:Draw bag.png|Draw bag|100px]][[Image:Draw small bag.png|Draw bag|100px]]}}
+
+|{{Dynamic navigation|title=A family with 4 kids caught his attention. They hardly could move forward with the kids, the suitcases...|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw family of 6.png|Draw family of 6| 100px]]}}
+
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=My son Euclidi, my husband and I are a family. We’re a happy family. We love each other.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw family.png|Draw family|100px]] }}
+
+|{{Dynamic navigation|title=Anna never publishes pictures of her son on social networks.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:No Facebook.svg|No Facebook|100px]] }}
+
+|{{Dynamic navigation|title=When she wants to send photos to her country, she sends them by email.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw email.png|Draw email|100px]] }}
+
+|{{Dynamic navigation|title=Anna’s parents like receiving pictures of Euclidi. They miss him.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw Entrainement photos.png|Draw Entrainement photos|100px]] }}
+|}
+= Song =
+'''''Artist:''''' ''USA For Africa''
+</br>
+'''''Title:''''' ''We Are The World''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=Zi0RpNSELas Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''We Are The World'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+'''There comes a time when we heed a certain call'''</br>
+When the world must '''come together as one'''</br>
+There are people dying</br>
+And it's time to '''lend a hand''' to life</br>
+The greatest gift of all</br>
+
+We can't go on '''pretending''' day by day</br>
+That someone somewhere will soon '''make a change'''</br>
+We're all a part of God's great big family</br>
+And the truth, you know,</br>
+Love is all we need</br>
+
+We are the world,</br>
+We are the children</br>
+We are the ones who '''make a brighter day'''</br>
+So, let's start giving</br>
+There's a '''choice we're making'''</br>
+We're '''saving our own lives'''</br>
+It's true '''we'll make a better day'''</br>
+Just you and me</br>
+
+Send them your heart so they'll know that someone '''cares'''</br>
+And their lives will be '''stronger and free'''</br>
+As God has shown us by '''turning stone to bread'''</br>
+And so we all must lend a helping hand</br>
+
+We are the world,</br>
+We are the children</br>
+We are the ones who make a brighter day</br>
+So, let's start giving</br>
+There's a '''choice we're making'''</br>
+We're '''saving our own lives'''</br>
+It's true '''we'll make a better day'''</br>
+Just you and me</br>
+
+When you're down and out</br>
+There '''seems no hope at all'''</br>
+But if you just '''believe'''</br>
+There's '''no way we can fall'''</br>
+Well, well, well</br>
+Let's '''realize''' that a change can only come</br>
+When we '''stand together as one'''</br>
+
+We are the world,</br>
+We are the children</br>
+We are the ones who '''make a brighter day'''</br>
+So, let's start giving</br>
+There's a '''choice we're making'''</br>
+We're '''saving our own lives'''</br>
+It's true we'll '''make a better day'''</br>
+Just you and me</br>
+
+}}
+
+</br>
+== Exercises ==
+
+<quiz display="simple">
+
+{''Where does the flight announced go? ''
+|type="()"}
+- Berlin
+- London
++ Amsterdam
+
+{''What's the boarding gate por passengers flying to Amsterdam?''
+|type="()"}
+- B thirty-eight 
+- C fifty-four
++ B forty- nine
+- None of the above
+
+{''What time does the flight to Rome leave?''
+|type="()"}
+- At 8 o'clock
+- At half past 8
++ At quarter to 9
+
+{''Why does Anna lose consciousness?''
+|type="()"}
+- Because of love
+- Because of heat
++ Because of heart attack
+- Because of a low blood sugar
+
+{''In Europe when there’s an emergency you must call the telephone number''
+|type="()"}
+- 115
++ 112
+- 123
+</quiz>

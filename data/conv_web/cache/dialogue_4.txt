@@ -1,0 +1,173 @@
+{{Navigate
+ | Book = Taxi Language
+ | Curr = Dialogue 4
+ | Next = Dialogue 5
+ | Prev = Dialogue 3}}
+
+<hr/>
+<hr/>
+
+== Dialogue 4 What’s your name? ==
+
+
+{| class=wikitable
+|+ I work at the bank[[File:Dialogue4.ogg|thumb|Dialogue 4]]
+|- 
+|1|| '''MAX'''|| {{background color|#BBFF99|I don’t know your name yet. What’s your name?}} 
+|-
+|2|| '''ANNA''' ||{{background color|#BBFF99|My name is Anna.}}
+|-
+|3||'''MAX''' || {{background color|#BBFF99|Anna, what a beautiful name!}}
+|-
+|4|| '''ANNA''' || {{background color|#E6CCFF|And what about you? What’s your name?}}
+|-
+|5|| '''MAX''' ||{{background color|#BBFF99|Max.}}  
+|-
+|6|| '''MAX''' ||{{background color|#BBFF99| Thanks for helping me Anna. I was feeling hopeless, thanks a lot.}}
+|-
+|7||'''ANNA''' ||{{background color|#E6CCFF|You’re welcome.}}
+|-
+|8||'''MAX''' ||{{background color|#BBFF99| I’m  late for work. Are you going to the city centre too?}}
+|-
+|9||'''ANNA''' || {{background color|#E6CCFF|Yes, I am. I am also going to work.}}
+|-
+|10||'''ANNA''' || {{background color|#E6CCFF|Where do you work?}}
+|-
+|11||'''MAX''' ||{{background color|#BBFF99| I work at the Central Bank.}}
+|-
+|12||'''ANNA''' || {{background color|#E6CCFF| You work at the Central Bank? No way! Me too.}}
+|-
+|13||'''MAX''' ||{{background color|#BBFF99| Really? I’ve never seen you there. I can’t believe it.}}
+|-
+|14||'''ANNA''' || {{background color|#E6CCFF|Me neither.}}
+|-
+|15||'''MAX''' || {{background color|#BBFF99|(To the taxi driver) Stop, please. It’s here.}}
+|-
+|16||'''MAX''' ||{{background color|#BBFF99| How much is it, please?}}
+|-
+|17||'''TAXISTA''' || {{background color|#D8D8D8|6 pounds.}}
+|-
+|18||'''MAX''' ||{{background color|#BBFF99| Here you are. Keep the change  and have a nice day.}}
+|-
+|19||'''TAXISTA''' || {{background color|#D8D8D8|Thank you.}}
+|-
+|20||'''MAX''' ||{{background color|#BBFF99|Anna, I'm late. I’m afraid I have to go.}}
+|-
+|21||'''ANNA''' || {{background color|#E6CCFF|Yes, yes, of course. I’m also in a hurry. Thank you and have a nice day. }}
+|-
+|22||'''MAX''' ||{{background color|#BBFF99|You too. Bye.}}
+|}
+
+== Text ==
+
+</br>
+[[File:Max4.ogg|thumb|Max's text 4]]
+</br>
+{{KeyParagraph
+|content= Max doesn’t know Anna’s name and he asks her. Max works at the Central Bank. He is a banker. He has never seen Anna at work. He can’t believe it. Why have they never seen each other before? 
+|background color = #BBFF99
+}}
+
+</br>
+[[File:Anna4.ogv|thumb|Anna's text 4]]
+</br>
+{{KeyParagraph
+|content= Anna has never seen Max either. It’s strange. They work at the same company, but they haven’t seen each other before. Anna thinks Max is very nice. 
+|background color = #E6CCFF
+}}
+
+</br>
+= Song =
+'''''Artist:''''' ''Queen''
+</br>
+'''''Title:''''' ''Who Wants To Live Forever''
+</br>
+'''''Link:''''' [https://www.youtube.com/watch?v=_Jtpf8N5IDE Song]
+</br>
+'''''Lyrics:''''' Interesting words are highlighted with '''bold letters'''
+</br>
+
+{{Dynamic navigation|title='''Who Wants To Live Forever'''|titlestyle=background-color: #BBFF99;{{Text default color}};  |body=
+There's no time for us,</br>
+There's no place for us,</br>
+What is this thing that '''builds our dreams''', yet '''slips away''' from us.</br>
+
+Who wants to live forever,</br>
+Who wants to live forever.....?</br>
+There's no chance for us,</br>
+'''It's all decided''' for us,</br>
+This world has '''only one sweet moment set aside for us.'''</br>
+
+Who wants to live forever,</br>
+Who dares to love forever,</br>
+When love must die.</br>
+
+But '''touch my tears with your lips,'''</br>
+'''Touch my world with your fingertips,'''</br>
+And we can have forever,</br>
+And we can love forever,</br>
+Forever is our today,</br>
+Who wants to live forever,</br>
+Who wants to live forever,</br>
+Forever is our today,</br>
+Who waits forever anyway?</br>
+
+}}
+
+</br>
+== Vocabulary ==
+
+
+{| class=wikitable
+|+Max's vocabulary
+|{{Dynamic navigation|title=Max spends the day working at the bank.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Bank(1).svg|100px]]}}
+
+|{{Dynamic navigation|title=Max doesn’t have time to cook. He usually eats in a restaurant.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw restaurant.png|Draw restaurant| 50px]]}}
+
+|{{Dynamic navigation|title=When Max has no time, he buys something and eats it at the office.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=}}
+
+|{{Dynamic navigation|title=On Saturdays, Max goes to the cinema with his friends.|titlestyle=background-color: #BBFF99;{{Text default color}}; |body=[[Image:Draw Cinema.png|Draw Cinema|100px]]}}
+|}
+
+{| class=wikitable
+|+Anna's vocabulary
+|{{Dynamic navigation|title=Anna often goes to the pharmacy to buy medicines for her son.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw Pharmacy.png|Draw Pharmacy|100px]] }}
+
+|{{Dynamic navigation|title=Anna’s son goes to school. |titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Draw School.png|Draw School|100px]] }}
+
+|{{Dynamic navigation|title=Some days in the afternoon, Anna’s son goes to the library to study.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:SteveLambert-Library-Book-Cart.svg|100px]] }}
+
+|{{Dynamic navigation|title=On Sundays, Anna likes going to the beach.|titlestyle=background-color: #E6CCFF;{{Text default color}}; |body=[[Image:Plage-1.svg|100px]] }}
+
+|}
+
+== Exercises ==
+
+<quiz display="simple">
+
+{''Anna and Max work at the bank ''
+|type="()"}
++ True
+- False
+
+{''Anna is rich''
+|type="()"}
+- True 
++ False
+
+{''Max often goes ...''
+|type="()"}
+- to the beach
+- to the bank
+- to the library
++ to the cinema
+- to the pharmacy
+
+{''Anna works in  ...''
+|type="()"}
+- a pharmacy
++ a bank
+- a library
+- a school
+- a restaurant
+</quiz>
