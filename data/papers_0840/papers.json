@@ -1,0 +1,201 @@
+{
+  "version": "dlm_v0.0840",
+  "search": {
+    "query": "all:deductive AND all:learning",
+    "selected_ids": [
+      "2308.07336v3",
+      "1804.01186v2",
+      "2503.07096v1"
+    ],
+    "selection_note": "Discovered via arXiv API web search for deductive learning; selected papers on deductive reasoning corpora, neural-guided deductive program synthesis, and deductive-verification-guided correctness learning (deductive research, not inductive logic programming).",
+    "search_endpoint": "https://export.arxiv.org/api/query",
+    "fetched_utc": "2026-12-27T03:00:44Z"
+  },
+  "papers": [
+    {
+      "arxiv_id": "2308.07336v3",
+      "title": "Learning Deductive Reasoning from Synthetic Corpus based on Formal Logic",
+      "authors": [
+        "Terufumi Morishita",
+        "Gaku Morio",
+        "Atsuki Yamaguchi",
+        "Yasuhiro Sogawa"
+      ],
+      "abstract": "We study a synthetic corpus based approach for language models (LMs) to acquire logical deductive reasoning ability. The previous studies generated deduction examples using specific sets of deduction rules. However, these rules were limited or otherwise arbitrary, limiting the generalizability of acquired reasoning ability. We rethink this and adopt a well-grounded set of deduction rules based on formal logic theory, which can derive any other deduction rules when combined in a multistep way. Then, using the proposed corpora, which we name FLD (Formal Logic Deduction), we first evaluate and analyze the logical reasoning ability of the latest LLMs. Even GPT-4 can solve only half of the problems, suggesting that pure logical reasoning isolated from knowledge is still challenging for the LLMs, and additional training specialized in logical reasoning is indeed essential. We next empirically verify that LMs trained on FLD corpora acquire more generalizable reasoning ability. Furthermore, we identify the aspects of reasoning ability on which deduction corpora can enhance LMs and those on which they cannot, and discuss future directions on each aspect. The released corpora serve both as learning resources and as challenging benchmarks.",
+      "published": "2023-08-11T13:15:35Z",
+      "abs_url": "https://arxiv.org/abs/2308.07336v3",
+      "pdf_url": "https://arxiv.org/pdf/2308.07336v3",
+      "license_url": null,
+      "pdf_path": "data/papers_0840/2308.07336v3.pdf",
+      "text_path": "data/papers_0840/2308.07336v3.txt",
+      "pdf_sha256": "e97a349d87f94d75e7563b07fd6131b87a82b16b059ace701342049c6b507d03",
+      "text_sha256": "b86b23f4c9a064b78adf943d330cc6f0bd90c4625c47a4f2470247b5cc0d6a11",
+      "excerpt": "Introduction Building a machine that reasons with abundant knowledge has been the Holy Grail since the early era of artificial intelligence (McCarthy, 1959). Recent language models (LMs) have taken a step toward this goal, as they demonstrated extensive factual and commonsense knowledge obtained through large-scale pre-training. Even so, LMs still struggle with logical reasoning (Askell, 2020; Rae et al., 2021; Razeghi et al., 2022; Liu et al., 2023; Turpin et al., 2023; However, it is still an open question whether this research direction will genuinely lead to the improvement of deductive reasoning ability. First, the deduction rules used in the previous corpora were limited or otherwise arbitrary. This can limit the generalizability of the acquired deductive reasoning ability since complex real-world reasoning can require various deduction rules. Second, it has not yet been studied what aspect of deductive reasoning ability deduction corpora can enhance LMs. Such aspects include the ability to solve many-step reasoning, and an understanding of diverse linguistic expressions of logical statements. This investigation is essential to discuss the future directions. 1 Hitachi, Ltd. R",
+      "reading_passage": "Learning Deductive Reasoning from Synthetic Corpus based on Formal Logic\n\nAbstract: We study a synthetic corpus based approach for language models (LMs) to acquire logical deductive reasoning ability. The previous studies generated deduction examples using specific sets of deduction rules. However, these rules were limited or otherwise arbitrary, limiting the generalizability of acquired reasoning ability. We rethink this and adopt a well-grounded set of deduction rules based on formal logic theory, which can derive any other deduction rules when combined in a multistep way. Then, using the proposed corpora, which we name FLD (Formal Logic Deduction), we first evaluate and analyze the logical reasoning ability of the latest LLMs. Even GPT-4 can solve only half of the problems, suggesting that pure logical reasoning isolated from knowledge is still challenging for the LLMs, and additional training specialized in logical reasoning is indeed essential. We next empirically verify that LMs trained on FLD corpora acquire more generalizable reasoning ability. Furthermore, we identify the aspects of reasoning ability on which deduction corpora can enhance LMs and those on which they cannot, and discuss future directions on each aspect. The released corpora serve both as learning resources and as challenging benchmarks.\n\nExcerpt: Introduction Building a machine that reasons with abundant knowledge has been the Holy Grail since the early era of artificial intelligence (McCarthy, 1959). Recent language models (LMs) have taken a step toward this goal, as they demonstrated extensive factual and commonsense knowledge obtained through large-scale pre-training. Even so, LMs still struggle with logical reasoning (Askell, 2020; Rae et al., 2021; Razeghi et al., 2022; Liu et al., 2023; Turpin et al., 2023; However, it is still an open question whether this research direction will genuinely lead to the improvement of deductive reasoning ability. First, the deduction rules used in the previous corpora were limited or otherwise arbitrary. This can limit the generalizability of the acquired deductive reasoning ability since complex real-world reasoning can require various deduction rules. Second, it has not yet been studied what aspect of deductive reasoning ability deduction corpora can enhance LMs. Such aspects include the ability to solve many-step reasoning, and an understanding of diverse linguistic expressions of logical statements. This investigation is essential to discuss the future directions. 1 Hitachi, Ltd. R"
+    },
+    {
+      "arxiv_id": "1804.01186v2",
+      "title": "Neural-Guided Deductive Search for Real-Time Program Synthesis from Examples",
+      "authors": [
+        "Ashwin Kalyan",
+        "Abhishek Mohta",
+        "Oleksandr Polozov",
+        "Dhruv Batra",
+        "Prateek Jain",
+        "Sumit Gulwani"
+      ],
+      "abstract": "Synthesizing user-intended programs from a small number of input-output examples is a challenging problem with several important applications like spreadsheet manipulation, data wrangling and code refactoring. Existing synthesis systems either completely rely on deductive logic techniques that are extensively hand-engineered or on purely statistical models that need massive amounts of data, and in general fail to provide real-time synthesis on challenging benchmarks. In this work, we propose Neural Guided Deductive Search (NGDS), a hybrid synthesis technique that combines the best of both symbolic logic techniques and statistical models. Thus, it produces programs that satisfy the provided specifications by construction and generalize well on unseen examples, similar to data-driven systems. Our technique effectively utilizes the deductive search framework to reduce the learning problem of the neural component to a simple supervised learning setup. Further, this allows us to both train on sparingly available real-world data and still leverage powerful recurrent neural network encoders. We demonstrate the effectiveness of our method by evaluating on real-world customer scenarios by synthesizing accurate programs with up to 12x speed-up compared to state-of-the-art systems.",
+      "published": "2018-04-03T22:37:08Z",
+      "abs_url": "https://arxiv.org/abs/1804.01186v2",
+      "pdf_url": "https://arxiv.org/pdf/1804.01186v2",
+      "license_url": null,
+      "pdf_path": "data/papers_0840/1804.01186v2.pdf",
+      "text_path": "data/papers_0840/1804.01186v2.txt",
+      "pdf_sha256": "4d8fae3542703b8354b08e62b2ce7ba1b8b192a717cd01f91caf21fd8d7d3ca8",
+      "text_sha256": "878669b182b248e138d4112db78dc8f66dd6d3573afd61f3ff10a116b62027de",
+      "excerpt": ".edu Abhishek Mohta† & Prateek Jain Microsoft Research India Bengaluru, Karnataka 560001, India {t-abmoht,prajain}@microsoft.com Oleksandr Polozov & Sumit Gulwani Microsoft Research Redmond Redmond, WA 98052, USA {polozov,sumitg}@microsoft.com A BSTRACT Synthesizing user-intended programs from a small number of input-output examples is a challenging problem with several important applications like spreadsheet manipulation, data wrangling and code refactoring. Existing synthesis systems either completely rely on deductive logic techniques that are extensively handengineered or on purely statistical models that need massive amounts of data, and in general fail to provide real-time synthesis on challenging benchmarks. In this work, we propose Neural Guided Deductive Search (NGDS), a hybrid synthesis technique that combines the best of both symbolic logic techniques and statistical models. Thus, it produces programs that satisfy the provided specifications by construction and generalize well on unseen examples, similar to data-driven systems. Our technique effectively utilizes the deductive search framework to reduce the learning problem of the neural component to a simple supervised l",
+      "reading_passage": "Neural-Guided Deductive Search for Real-Time Program Synthesis from Examples\n\nAbstract: Synthesizing user-intended programs from a small number of input-output examples is a challenging problem with several important applications like spreadsheet manipulation, data wrangling and code refactoring. Existing synthesis systems either completely rely on deductive logic techniques that are extensively hand-engineered or on purely statistical models that need massive amounts of data, and in general fail to provide real-time synthesis on challenging benchmarks. In this work, we propose Neural Guided Deductive Search (NGDS), a hybrid synthesis technique that combines the best of both symbolic logic techniques and statistical models. Thus, it produces programs that satisfy the provided specifications by construction and generalize well on unseen examples, similar to data-driven systems. Our technique effectively utilizes the deductive search framework to reduce the learning problem of the neural component to a simple supervised learning setup. Further, this allows us to both train on sparingly available real-world data and still leverage powerful recurrent neural network encoders. We demonstrate the effectiveness of our method by evaluating on real-world customer scenarios by synthesizing accurate programs with up to 12x speed-up compared to state-of-the-art systems.\n\nExcerpt: .edu Abhishek Mohta† & Prateek Jain Microsoft Research India Bengaluru, Karnataka 560001, India {t-abmoht,prajain}@microsoft.com Oleksandr Polozov & Sumit Gulwani Microsoft Research Redmond Redmond, WA 98052, USA {polozov,sumitg}@microsoft.com A BSTRACT Synthesizing user-intended programs from a small number of input-output examples is a challenging problem with several important applications like spreadsheet manipulation, data wrangling and code refactoring. Existing synthesis systems either completely rely on deductive logic techniques that are extensively handengineered or on purely statistical models that need massive amounts of data, and in general fail to provide real-time synthesis on challenging benchmarks. In this work, we propose Neural Guided Deductive Search (NGDS), a hybrid synthesis technique that combines the best of both symbolic logic techniques and statistical models. Thus, it produces programs that satisfy the provided specifications by construction and generalize well on unseen examples, similar to data-driven systems. Our technique effectively utilizes the deductive search framework to reduce the learning problem of the neural component to a simple supervised l"
+    },
+    {
+      "arxiv_id": "2503.07096v1",
+      "title": "Correctness Learning: Deductive Verification Guided Learning for Human-AI Collaboration",
+      "authors": [
+        "Zhao Jin",
+        "Lu Jin",
+        "Yizhe Luo",
+        "Shuo Feng",
+        "Yucheng Shi",
+        "Kai Zheng",
+        "Xinde Yu",
+        "Mingliang Xu"
+      ],
+      "abstract": "Despite significant progress in AI and decision-making technologies in safety-critical fields, challenges remain in verifying the correctness of decision output schemes and verification-result driven design. We propose correctness learning (CL) to enhance human-AI collaboration integrating deductive verification methods and insights from historical high-quality schemes. The typical pattern hidden in historical high-quality schemes, such as change of task priorities in shared resources, provides critical guidance for intelligent agents in learning and decision-making. By utilizing deductive verification methods, we proposed patten-driven correctness learning (PDCL), formally modeling and reasoning the adaptive behaviors-or 'correctness pattern'-of system agents based on historical high-quality schemes, capturing the logical relationships embedded within these schemes. Using this logical information as guidance, we establish a correctness judgment and feedback mechanism to steer the intelligent decision model toward the 'correctness pattern' reflected in historical high-quality schemes. Extensive experiments across multiple working conditions and core parameters validate the framework's components and demonstrate its effectiveness in improving decision-making and resource optimization.",
+      "published": "2025-03-10T09:20:38Z",
+      "abs_url": "https://arxiv.org/abs/2503.07096v1",
+      "pdf_url": "https://arxiv.org/pdf/2503.07096v1",
+      "license_url": null,
+      "pdf_path": "data/papers_0840/2503.07096v1.pdf",
+      "text_path": "data/papers_0840/2503.07096v1.txt",
+      "pdf_sha256": "8f295f7a25a47e6a263d8766597ec4564d36bb3da388e211ab51aa35d1c9e606",
+      "text_sha256": "bcb7b7ac49f7a021b0593471a268858e215d82adf89cffe851de80fff191494f",
+      "excerpt": "Introduction With the growing adoption of intelligent decision-making support systems (IDSS) in safety-critical domains such as smart manufacturing ([Li et al., 2022]), transportation ([Visan et al., 2022]), and electricity management ([Mansouri et al., 2023]), the demand for enhanced system correctness, reliability and trustworthiness has increased. The correctness of IDSS generally refers to its ability to produce accurate outputs for valid inputs. “Correctness” is defined relative to human judgment ([Sokol and Vogt, 2024]), assuming that humans can make correct judgments. Thus, ∗ Corresponding authors an IDSS is considered correct if and only if, for any input, the judgments made by humans and the system are identical. Reinforcement learning from human feedback (RLHF) guides the agents to converge in the right direction by providing interactive feedback to the decision model[Kaufmann et al., 2023]. However, human evaluation on decision-making outcomes in complex logical tasks is often imprecise, limited by individual experience, preferences, and intuition. These limitations pose significant challenges for effectively training decision models. Formal verification constitutes a ri",
+      "reading_passage": "Correctness Learning: Deductive Verification Guided Learning for Human-AI Collaboration\n\nAbstract: Despite significant progress in AI and decision-making technologies in safety-critical fields, challenges remain in verifying the correctness of decision output schemes and verification-result driven design. We propose correctness learning (CL) to enhance human-AI collaboration integrating deductive verification methods and insights from historical high-quality schemes. The typical pattern hidden in historical high-quality schemes, such as change of task priorities in shared resources, provides critical guidance for intelligent agents in learning and decision-making. By utilizing deductive verification methods, we proposed patten-driven correctness learning (PDCL), formally modeling and reasoning the adaptive behaviors-or 'correctness pattern'-of system agents based on historical high-quality schemes, capturing the logical relationships embedded within these schemes. Using this logical information as guidance, we establish a correctness judgment and feedback mechanism to steer the intelligent decision model toward the 'correctness pattern' reflected in historical high-quality schemes. Extensive experiments across multiple working conditions and core parameters validate the framework's components and demonstrate its effectiveness in improving decision-making and resource optimization.\n\nExcerpt: Introduction With the growing adoption of intelligent decision-making support systems (IDSS) in safety-critical domains such as smart manufacturing ([Li et al., 2022]), transportation ([Visan et al., 2022]), and electricity management ([Mansouri et al., 2023]), the demand for enhanced system correctness, reliability and trustworthiness has increased. The correctness of IDSS generally refers to its ability to produce accurate outputs for valid inputs. “Correctness” is defined relative to human judgment ([Sokol and Vogt, 2024]), assuming that humans can make correct judgments. Thus, ∗ Corresponding authors an IDSS is considered correct if and only if, for any input, the judgments made by humans and the system are identical. Reinforcement learning from human feedback (RLHF) guides the agents to converge in the right direction by providing interactive feedback to the decision model[Kaufmann et al., 2023]. However, human evaluation on decision-making outcomes in complex logical tasks is often imprecise, limited by individual experience, preferences, and intuition. These limitations pose significant challenges for effectively training decision models. Formal verification constitutes a ri"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "fld_q1",
+      "paper_id": "2308.07336v3",
+      "question": "What name do the authors give to their proposed deduction corpora?",
+      "correct_answer": "FLD (Formal Logic Deduction)",
+      "distractors": [
+        "GSM8K-Synthetic",
+        "ProofNet-Lite",
+        "ILP-30K"
+      ],
+      "source_quote": "using the proposed corpora, which we name FLD (Formal Logic Deduction), we first evaluate and analyze the logical reasoning ability of the latest LLMs.",
+      "options": [
+        "FLD (Formal Logic Deduction)",
+        "ProofNet-Lite",
+        "GSM8K-Synthetic",
+        "ILP-30K"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question_id": "fld_q2",
+      "paper_id": "2308.07336v3",
+      "question": "What kind of deduction rules does the paper adopt?",
+      "correct_answer": "a well-grounded set of deduction rules based on formal logic theory",
+      "distractors": [
+        "heuristic rules extracted only from spreadsheet traces",
+        "a fixed set of 100 arithmetic templates",
+        "rules learned only from web tables"
+      ],
+      "source_quote": "We rethink this and adopt a well-grounded set of deduction rules based on formal logic theory, which can derive any other deduction rules when combined in a multistep way.",
+      "options": [
+        "a well-grounded set of deduction rules based on formal logic theory",
+        "a fixed set of 100 arithmetic templates",
+        "heuristic rules extracted only from spreadsheet traces",
+        "rules learned only from web tables"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question_id": "ngds_q1",
+      "paper_id": "1804.01186v2",
+      "question": "What does Neural Guided Deductive Search (NGDS) combine?",
+      "correct_answer": "symbolic logic techniques and statistical models",
+      "distractors": [
+        "decision trees and clustering",
+        "SAT solvers and genetic programming",
+        "linear regression and bag-of-words features"
+      ],
+      "source_quote": "we propose Neural Guided Deductive Search (NGDS), a hybrid synthesis technique that combines the best of both symbolic logic techniques and statistical models.",
+      "options": [
+        "SAT solvers and genetic programming",
+        "symbolic logic techniques and statistical models",
+        "linear regression and bag-of-words features",
+        "decision trees and clustering"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question_id": "ngds_q2",
+      "paper_id": "1804.01186v2",
+      "question": "What do the synthesized programs satisfy according to the abstract?",
+      "correct_answer": "the provided specifications by construction",
+      "distractors": [
+        "the largest training loss",
+        "only the first input-output example",
+        "a fixed grammar without search"
+      ],
+      "source_quote": "Thus, it produces programs that satisfy the provided specifications by construction and generalize well on unseen examples, similar to data-driven systems.",
+      "options": [
+        "the provided specifications by construction",
+        "only the first input-output example",
+        "the largest training loss",
+        "a fixed grammar without search"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question_id": "cl_q1",
+      "paper_id": "2503.07096v1",
+      "question": "What does correctness learning integrate?",
+      "correct_answer": "deductive verification methods and insights from historical high-quality schemes",
+      "distractors": [
+        "reinforcement learning and web search logs",
+        "symbolic regression and random forests",
+        "inductive logic programming and clustering"
+      ],
+      "source_quote": "We propose correctness learning (CL) to enhance human-AI collaboration integrating deductive verification methods and insights from historical high-quality schemes.",
+      "options": [
+        "deductive verification methods and insights from historical high-quality schemes",
+        "inductive logic programming and clustering",
+        "symbolic regression and random forests",
+        "reinforcement learning and web search logs"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question_id": "cl_q2",
+      "paper_id": "2503.07096v1",
+      "question": "What does PDCL formally model?",
+      "correct_answer": "the adaptive behaviors-or 'correctness pattern'-of system agents based on historical high-quality schemes",
+      "distractors": [
+        "a neural policy without any formal model",
+        "a fixed database schema for payment records",
+        "a random forest over hardware logs"
+      ],
+      "source_quote": "By utilizing deductive verification methods, we proposed patten-driven correctness learning (PDCL), formally modeling and reasoning the adaptive behaviors-or 'correctness pattern'-of system agents based on historical high-quality schemes, capturing the logical relationships embedded within these schemes.",
+      "options": [
+        "a fixed database schema for payment records",
+        "a random forest over hardware logs",
+        "the adaptive behaviors-or 'correctness pattern'-of system agents based on historical high-quality schemes",
+        "a neural policy without any formal model"
+      ],
+      "correct_index": 2
+    }
+  ]
+}

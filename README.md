@@ -1,98 +1,139 @@
-# dlm v0836
+# DLM v0.0861
 
 Local CPU-only DLM stack: deductive proof/arithmetic kernel, grammar-profile
 dialogue REPL, VeIR arithmetic/language bridge, CPU-only code-agent pilot,
-external Superintelligence-1 download/integration code, and a three-way
-human + DLM + Superintelligence-1 REPL. Core 10 files / 2500 lines and
-grammar profile 15 files remain unchanged from v0.0834; runtime:
-`maru_v0.0034`. No model weights are stored in the DLM source tree.
+external Superintelligence-1 integration, deductive-paper dialogue, a
+cumulative dialogue time-series ledger, typed/audited symbolic code, and
+symbolic answer routing for dialogue/Turing probes. Runtime:
+`maru_v0.0034`. Core 10 files / 2500 lines and grammar profile 15 files stay
+within the gate budget. External model weights live outside the tree at
+`/research/models/Superintelligence-1`; no `.safetensors` file is stored here.
 
-## Three-way REPL: human + Superintelligence-1 + DLM
+## Turing test (fresh qwen4-max) — OFF vs symbolic-routing ON
 
-```bash
-cd /research/dlm_v0.0836
-python3 tools/run_threeway_repl.py
-```
+![DLM v0.0861 Turing test transcript](assets/turing_test_0861.png)
 
-- Default `@all`: human message is sent to DLM REPL `:gtalk` and
-  Superintelligence-1; both replies are appended to the shared transcript.
-- `@dlm <msg>` routes only to DLM; `@llm <msg>` routes only to
-  Superintelligence-1; `@remember <fact>` injects a fact into DLM event
-  memory; `quit` persists and exits.
-- Shared transcript: `out/threeway_dialogue.txt` and
-  `out/threeway_dialogue.json`, updated after every turn.
-- Model weights are external (`/research/models/Superintelligence-1`);
-  downloader: `tools/download_superintelligence1.py`.
-- Gate `G-DLM-THREEWAY-0836`: **8/8 PASS**; full `./verify.sh` passes.
+Fresh 1-minute/8-turn qwen4-max Turing runs (`tools/run_turing_routing_0861.py`):
+- OFF (existing `:gtalk`): **machine**, confidence 96, human_likeness 2,
+  coherence 3, 7 turns.
+- ON (`:symcode` → `:sctypecheck` → Horn closure/ambiguity → realization,
+  with fallback): **machine**, confidence 94, human_likeness 2, coherence 2,
+  6 turns.
+- Both runs remain negative. The judge question paths differ between runs;
+  the controlled comparison is the deterministic probe battery below.
+- Transcript: `out/turing_routing_0861.txt`, `out/turing_routing_0861.json`;
+  image: `assets/turing_test_0861.png` (root copy
+  `/research/dlm_turing_test_0861.png`).
 
-## Superintelligence-1 dialogue demo
-
-![DLM REPL conversation with Superintelligence-1](assets/superintelligence1_dialogue_0835.png)
-
-Superintelligence-1 (local CPU float32, external weights) and DLM REPL
-`:gtalk` alternate natural-language messages. Transcript is produced by
-`tools/run_superintelligence1_dialogue.py` and rendered by
-`tools/render_superintelligence1_dialogue_png.py`.
-
-- PNG: `assets/superintelligence1_dialogue_0835.png` (1780x608)
-- Transcript: `assets/superintelligence1_dialogue_0835_transcript.txt`
-- Run: `python3 tools/run_superintelligence1_dialogue.py --turns 4`
-- Observed: 4 turns, CPU-only (`gpu_used=false`), ~26 s; the 72.9M model is
-  conversational but has limited instruction-following.
-
-## Interactive DLM REPL (run and talk directly)
+## Symbolic answer routing ON/OFF (v0.0861)
 
 ```bash
-cd /research/dlm_v0.0836
-./repl.sh
+cd /research/dlm_v0.0861
+./verify.sh
+# G-DLM-SYMBOLIC-ROUTING-0861 PASS
+# V0861-AGENT-ALL-PASS
 ```
 
-Loads `maru_v0.0034`, grammar profile, verified arithmetic axioms, number
-words, web cache, and starts the interactive command loop. Type
-`:gtalk <natural language message>` to chat with DLM; useful commands:
-`:pevent I ate leftover pizza this morning`,
-`:gtalk what did I say I ate this morning?`, `:gtalk what is 17 + 24?`,
-`:help`, `:quit`. Output lines are `@@CMD (...)@@` records. Runner:
-`src/agent/repl_grammar_0835.l`.
+- Deterministic arm uses no S1/model (`s1_used=false`, `model_loaded=false`):
+  - OFF: existing DLM `:gtalk` grammar replies.
+  - ON: `:symcode` → `:sctypecheck` → Horn closure/ambiguity → deterministic
+    NL realization; literal arithmetic+color utterance returns a concise
+    direct answer; `ABSTAIN|unsupported_pattern` falls back to `:gtalk`
+    identically in a fresh runtime.
+- Deterministic results:
+  - logic probes correct: OFF **0/6** → ON **6/6** (symbolic route used 6/6)
+  - literal arithmetic+color probe: concise `51. A ripe banana is yellow.`
+    with no kitchen pollution (OFF and ON)
+  - unsupported sentence: ON fallback identical to OFF
+- Gate `G-DLM-SYMBOLIC-ROUTING-0861`: **13/13 PASS**; suite
+  `V0861-AGENT-ALL-PASS`.
+- Ledger: `data/dialogue_timeseries_0861.jsonl` = v0860 142-record prefix +
+  3 routing records + summary = **146 records**; SHA-256
+  `c7e728f2b6f7807f53ccf7ef97bf8b1e5487fd3e4c63f5d2ceb5e2717ba761e2`;
+  deterministic manifest
+  `a90a885f778e0358fb4daa14032af93c570c8383cdce973039f47bb03744ef40`.
+- Interpretation: routing gives strong gains on covered logic/directness
+  probes and preserves fallback; open-domain human-likeness still relies on
+  fallback grammar and remains negative in the fresh judge run.
 
-## Setup / download (code only, weights external)
+## Core capabilities and recent milestones
+
+- **v0.0860**: Vastitas-inspired typed predicate/arity gate and proof-status
+  audit lane (`:sctypecheck`, `:sctypeadd`, `:scaudit`, `:scpromote`);
+  base6 exact/typecheck 6/6; unknown predicates rejected; pre-audit promotion
+  rejected; three self-expanded candidates promoted `verified`; gate 16/16.
+- **v0.0859**: symbolicization ablation; NL-only 1/6 vs symbolic 6/6;
+  unseen transfer 0/3 → 3/3 after self-expansion; retraction effects 2/2;
+  gate 14/14.
+- **v0.0858**: DLM self-expansion from its abstain log; proposed/accepted
+  `has_rule`, `lex_possesses`, `all_plural` 3/3; unsupported sentence stays
+  `ABSTAIN|unsupported_pattern`; gate 13/13.
+- **v0.0857**: DLM-only grammar/lexicon expansion plus abstention; base6
+  6/6, unseen generic concept exact, five abstains, three post-expansion
+  exact; gate 18/18.
+- **v0.0856**: DLM-primary NL → symbolic Horn code generation; DLM
+  generation exact 6/6; S1 stance assistance first 1/6 → final 6/6 through
+  DLM verification; gate 11/11.
+- **v0.0855**: S1 free line-oriented symbolic code translation; parse-valid
+  0/6, accepted 0/6 (negative result); gate 10/10 for measurement integrity.
+- **v0.0854**: NL → symbolic JSON; free JSON parse 1/6 accepted 0/6;
+  constrained field decoding first 0/6 → final 6/6 with DLM field feedback;
+  gate 12/12.
+- **v0.0853**: dialogue meaning verification with hidden Horn premises;
+  S1 first 2/6, DLM feedback final 6/6; gate 12/12.
+- **v0.0852**: correction prompt masking; control 0/4 vs masked 1/4 first
+  shot, final 4/4 both; gate 11/11.
+- **v0.0851**: S1 corrects/verifies DLM conversation; review 4/4 first,
+  correction 0/4 first → 4/4 after DLM verifier; 4 dialogue axioms retained;
+  gate 13/13.
+- **v0.0850**: Maru VeIR-gated arithmetic prompt axioms; `x - x = 1`
+  rejected (actual 0 vs expected 1), 3 identities accepted; gate 13/13.
+- **v0.0849**: Horn axiom gate; 2 accepted, 2 rejected
+  (`missing_anc_a_c`); gate 12/12.
+- **v0.0848**: S1 prompt-style selection; stuck on `fewshot`, adaptive
+  5/12 vs plain baseline 9/12; gate 10/10.
+- **v0.0847**: fixed-library replication; empty 8/12, old fixed 5/12,
+  dummy 2/12; generic prompt/context interference identified; gate 11/11.
+- **v0.0844–0.0845**: dialogue-progress audit and cumulative time-series
+  journal across open-ended Turing, structured S1↔DLM feedback, and fixed
+  natural-dialogue checkpoints.
+- **v0.0836–0.0841**: three-way human+DLM+Superintelligence-1 REPL,
+  S1-guided experiment loop, Horn structure feedback, deductive paper
+  dialogue, and S1 post-hoc Turing review/repair.
+- **v0.0834–0.0835**: CPU-only code-agent pilot over Maru VeIR (public/hidden
+  12/12, LLM judge 8.79) and external Superintelligence-1 downloader/deduction
+  assist.
+
+## Setup / external model weights
 
 ```bash
 python3 tools/download_superintelligence1.py --dest /research/models/Superintelligence-1
 python3 tools/download_superintelligence1.py --check
 ```
 
-- Default external path: `/research/models/Superintelligence-1` (not in this tree).
-- Downloader manifest: `out/download_superintelligence1_manifest.json`.
-- Required files: config, tokenizer, custom modeling code, `model.safetensors`.
+Required external files: config, tokenizer, custom modeling code, and
+`model.safetensors`. Model weights never enter the DLM tree.
 
-## Deductive structure discovery assist (v0.0835)
+## Interactive DLM REPL
 
-`tools/run_superintelligence1_deduction_assist.py`:
-- 12 Horn rule-structure discovery tasks; 4 candidate rule sets per task;
-  exactly one satisfies public facts under an independent Datalog kernel.
-- Superintelligence-1 computes candidate token log-likelihoods on CPU; DLM
-  kernel checks candidates in LM-prior order and accepts the first sound rule.
+```bash
+cd /research/dlm_v0.0861
+./repl.sh
+```
 
-Results:
-- Accepted sound structures: **12/12** (unsound accepted 0).
-- Mean kernel checks: **LM prior 1.333** vs random **2.500** vs fixed **2.417**.
-- Top-1 candidate accuracy: **0.75** vs random **0.25**.
-- CPU-only (`gpu_used=false`); no weights in DLM tree.
-- Gate `G-DLM-SUPERINTELLIGENCE1-DEDUCE-0835`: **9/9 PASS**.
-
-## Code-agent pilot (v0.0834, retained)
-
-- `tools/run_code_agent_0834.py`: 12 VeIR op/const/simplify repair tasks with
-  public/hidden tests and VeIR certificates; public 12/12, hidden 12/12.
-- LLM judge `qwen4-max` average **8.79**, 12 valid items; CPU-only.
-- Gate `G-DLM-CODE-AGENT-0834` **7/7 PASS** + `G-DLM-REPL-DEMO-0834` PASS.
+Loads `maru_v0.0034`, grammar profile, verified arithmetic axioms, number
+words, web cache, and starts the interactive command loop. Use
+`:gtalk <message>` to chat; `:help`, `:quit`.
 
 ## Gates / artifacts
 
-- Latest gate `G-DLM-THREEWAY-0836`: **8/8 PASS**; `./verify.sh` runs
-  downloader check, no-weights-in-tree check, three-way smoke test
-  (`G-DLM-THREEWAY-0836`), and produces `V0836-AGENT-ALL-PASS`.
-- Manifest: `out/threeway_0836_manifest.json`.
-- Details: `docs/release-0836.md`; earlier: `docs/release-0835.md`,
-  `docs/release-0834.md`.
+- `./verify.sh`: downloader check, no-weights check, symbolic-routing gate
+  (`G-DLM-SYMBOLIC-ROUTING-0861`), suite `V0861-AGENT-ALL-PASS`.
+- Deterministic audit: `out/symbolic_routing_0861_audit.json`; manifest:
+  `out/symbolic_routing_0861_manifest.json`; ledger:
+  `data/dialogue_timeseries_0861.jsonl`.
+- Fresh Turing: `out/turing_routing_0861.txt`,
+  `out/turing_routing_0861.json`,
+  `out/turing_routing_0861_manifest.json`.
+- Release details: `docs/release-0861.md`; earlier releases `docs/release-0860.md`
+  through `docs/release-0834.md`.

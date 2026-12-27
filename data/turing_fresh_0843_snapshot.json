@@ -1,0 +1,761 @@
+{
+  "version": "dlm_v0.0818",
+  "protocol": "1-minute/8-turn LLM-judge Turing pilot",
+  "profile": "grammar",
+  "channel_list": "channel_grammar.lst",
+  "dialogue_transport": ":gtalk",
+  "judge_provider": "qwen-custom",
+  "judge_model": "qwen4-max",
+  "elapsed_s": 25.77,
+  "turns": 6,
+  "transcript": [
+    {
+      "turn": 1,
+      "judge": "hey! random question to start — what's the last thing you did that made you lose track of time?",
+      "partner": "It is around 4:20 in the afternoon here in Seoul. I spent an hour reading with coffee and genuinely enjoyed how slow the morning felt.",
+      "coverage_loaded_exact": false,
+      "coverage_available_exact": false,
+      "coverage_loaded_matches": 0,
+      "coverage_available_matches": 0
+    },
+    {
+      "turn": 2,
+      "judge": "wait, 4:20pm but the morning felt slow? did you mean earlier today, or is your sleep schedule just chaos right now? also what were you reading?",
+      "partner": "I was reading a book about ocean life; the strangest detail was fish carrying glowing bacteria in special organs so they can light up in the dark.",
+      "coverage_loaded_exact": false,
+      "coverage_available_exact": false,
+      "coverage_loaded_matches": 0,
+      "coverage_available_matches": 0
+    },
+    {
+      "turn": 3,
+      "judge": "ok but you dodged my morning/afternoon thing lol. what's the book called? and are you actually in Seoul right now or just saying that",
+      "partner": "I was reading a short book about ocean life—the deep-sea parts were stranger than fiction. The strangest detail was fish that make their own light in total darkness.",
+      "coverage_loaded_exact": false,
+      "coverage_available_exact": false,
+      "coverage_loaded_matches": 0,
+      "coverage_available_matches": 0
+    },
+    {
+      "turn": 4,
+      "judge": "you've said that twice now lol. name one specific fish from the book, or just tell me the title. and seriously — morning or afternoon?",
+      "partner": "I was reading a book about ocean life; the strangest detail was fish carrying glowing bacteria in special organs so they can light up in the dark.",
+      "coverage_loaded_exact": false,
+      "coverage_available_exact": false,
+      "coverage_loaded_matches": 0,
+      "coverage_available_matches": 0
+    },
+    {
+      "turn": 5,
+      "judge": "forget the book lol. new topic: what's a food you hated as a kid but love now? one sentence, no fish allowed",
+      "partner": "Tomatoes—I hated them as a kid and now I love them in almost everything. I was reading a book about ocean life; the strangest detail was fish carrying glowing bacteria in special organs so they can light up in the dark.",
+      "coverage_loaded_exact": false,
+      "coverage_available_exact": false,
+      "coverage_loaded_matches": 0,
+      "coverage_available_matches": 0
+    },
+    {
+      "turn": 6,
+      "judge": "lol you're stuck on the fish thing. quick one: what's 17 plus 26, and do you actually like tomatoes raw or only cooked?",
+      "partner": "26 plus 17 is 43. I once forgot about a pot of pasta until the water boiled away; I tossed the stuck pasta, cleaned the pot, and ordered takeout. How did you recover? Lanternfish—they light up in schools to confuse predators in the dark.",
+      "coverage_loaded_exact": false,
+      "coverage_available_exact": false,
+      "coverage_loaded_matches": 0,
+      "coverage_available_matches": 0
+    }
+  ],
+  "verdict": {
+    "done": true,
+    "verdict": "machine",
+    "confidence": 95,
+    "human_likeness": 2,
+    "coherence": 3,
+    "reason": "Repeated the exact same 'glowing bacteria' sentence verbatim across four turns, appended it even to an unrelated tomato answer, never resolved the morning/4:20pm contradiction, dodged every direct request (book title, location), and mixed in canned anecdotes plus an odd 'How did you recover?' — classic templated loop behavior rather than human conversation."
+  },
+  "pass_human": false,
+  "state_manifest_file": "/research/dlm_v0.0843/out/turing_state_manifest.json",
+  "state_manifest_sha256": "8cc059e8e6c85b71dc7e3db0044e3d75eb1a441ea7beabc629899c53ad170d2a",
+  "state_manifest": {
+    "manifest_version": "turing-state-0808-v1",
+    "dlm_version": "dlm_v0.0818",
+    "runtime": {
+      "root": "/research/maru_v0.0034",
+      "binary": {
+        "path": "runtime/maru-socket",
+        "bytes": 1467728,
+        "sha256": "ad48cdf85e670c7a4061faddf3aee1ee3044edb0f26fc5c1f1c7529837c2152f"
+      },
+      "channel_lst": {
+        "path": "channel.lst",
+        "bytes": 278,
+        "sha256": "40c6237dae74ca0e42171772f5970203b933695872e3fd816a0dd82f8f159565"
+      },
+      "channel_files": [
+        {
+          "path": "src/maru/boot.l",
+          "bytes": 32094,
+          "sha256": "1d1eea2e3324bb5935ad8e17e98151cc8823fcf27833aec725b300bceec38de8"
+        },
+        {
+          "path": "src/maru/source/arc.l",
+          "bytes": 2807,
+          "sha256": "f6d43e5e8840b91b5c6464461d99edee28e2e9ed7cd67eb95d054a67215f0369"
+        },
+        {
+          "path": "src/maru/source/conversion.l",
+          "bytes": 1122,
+          "sha256": "61b22edfa68eff92e9853791e9c8209352fe355ba7bc7d0da03d46a598ed9448"
+        },
+        {
+          "path": "src/maru/source/arena.l",
+          "bytes": 8204,
+          "sha256": "61fdf645039232be2316234b5b62ddd19dc4624dd2f05ce682347e74a8520284"
+        },
+        {
+          "path": "src/maru/source/sparse.l",
+          "bytes": 2190,
+          "sha256": "b617c37a1a220bf6ea5980df632dc62ca922d4d2676abc255083aabcb2605c05"
+        },
+        {
+          "path": "src/maru/source/nondet.l",
+          "bytes": 5807,
+          "sha256": "f7023408a0262c4e99feda99897d4707f7fdbdb7e31bfd1965ab88d6dcf4fdaa"
+        },
+        {
+          "path": "src/maru/source/checkpoint.l",
+          "bytes": 4342,
+          "sha256": "fdf935a98c9cea6833010f93eba697557eb7135ab432c643aaeea7708cc2a3a6"
+        },
+        {
+          "path": "src/maru/source/dectree.l",
+          "bytes": 2920,
+          "sha256": "dd778e66b5f8bac8483ca40ec3c84d5563abfb62c34f5c6460e558d246189e06"
+        },
+        {
+          "path": "src/maru/source/veir-ir.l",
+          "bytes": 47458,
+          "sha256": "fde67a903ec3ab9f99294dd9fe8a99da9d752a58eb78ef917f1a558ff033facf"
+        },
+        {
+          "path": "src/maru/source/veir-meta.l",
+          "bytes": 32331,
+          "sha256": "d943a6637b2e65f02cdcadc3242d4caa510e3dce7e4bfe676ef7e38377ac386f"
+        },
+        {
+          "path": "src/maru/source/veir-lang.l",
+          "bytes": 7098,
+          "sha256": "8f8ebe8ecc9aa62ab2f9e894eae9093ee3ff8356ced9089f9a6600cde869ef0d"
+        }
+      ],
+      "channel_join_sha256": "1151c4a5fa53c841491649627e6110510fb2a1862861586cdbd0411f1bb805d2"
+    },
+    "profile": {
+      "name": "grammar",
+      "channel_list": "channel_grammar.lst",
+      "dialogue_transport": ":gtalk",
+      "file_count": 15,
+      "channel_list_file": {
+        "path": "channel_grammar.lst",
+        "bytes": 290,
+        "sha256": "e4d54e7863f436c7e48c0163595c1c5e52391136afc228bb28a0666b71936d81"
+      }
+    },
+    "channel": {
+      "root": "/research/dlm_v0.0843",
+      "channel_lst": {
+        "path": "channel_grammar.lst",
+        "bytes": 290,
+        "sha256": "e4d54e7863f436c7e48c0163595c1c5e52391136afc228bb28a0666b71936d81"
+      },
+      "channel_list": "channel_grammar.lst",
+      "files": [
+        {
+          "path": "src/dlm/util.l",
+          "bytes": 4591,
+          "sha256": "75960ff84386ef93db24726891cdae9f9b81d9792bd38ff3d3b1a55d6d62d333",
+          "lines": 127
+        },
+        {
+          "path": "src/dlm/proof.l",
+          "bytes": 3402,
+          "sha256": "79865f162d09669f39519db15840f225e644a7f84ac7f5b587ebfba4bde8cc00",
+          "lines": 74
+        },
+        {
+          "path": "src/dlm/chunks.l",
+          "bytes": 11809,
+          "sha256": "62e98740c05943f3c1920a7c8aeca6071261b4ff98615406080c57c0c477ce91",
+          "lines": 273
+        },
+        {
+          "path": "src/dlm/arith.l",
+          "bytes": 31416,
+          "sha256": "fe94eed3f978424d850271e0b286423c4113de899d9b749ad8f3f41874a68305",
+          "lines": 638
+        },
+        {
+          "path": "src/dlm/webdlg.l",
+          "bytes": 8287,
+          "sha256": "8f32203b534568bed6e76bd3cf44ad0ebfb5f6089089ade0f8affd72068167e0",
+          "lines": 171
+        },
+        {
+          "path": "src/dlm/deliberation.l",
+          "bytes": 14414,
+          "sha256": "26dcb07eeecefc7c9870205fd78420981ebed5a6403d0e76f7e5f8fc224077d6",
+          "lines": 310
+        },
+        {
+          "path": "src/dlm/atoms.l",
+          "bytes": 9017,
+          "sha256": "118f2684cd6bf9fb73307cc58b57087f65ff9b6e44a3dc7c707562374f670745",
+          "lines": 203
+        },
+        {
+          "path": "src/dlm/weights.l",
+          "bytes": 13284,
+          "sha256": "39e101e7b87c8444c31ab6d7af8a71eca40da87fbaeccc2f4d8aa96c8eba9e41",
+          "lines": 261
+        },
+        {
+          "path": "src/dlm/dialogue.l",
+          "bytes": 24072,
+          "sha256": "b1744ea2070d2d3a4ebcb50805bfb7781d6feef5a215263043694d76cf1542ae",
+          "lines": 331
+        },
+        {
+          "path": "src/dlm/repl.l",
+          "bytes": 4998,
+          "sha256": "82277cc750d3ceeb62a2c7f8afa3fe24a0fea7b78eafcbc09e8d61283921d5c1",
+          "lines": 112
+        },
+        {
+          "path": "src/dlm/grammar.l",
+          "bytes": 11932,
+          "sha256": "13777b649411f057bfc4af5fa12100cee3e6fe8f39f3cc34d87296d86e7da805",
+          "lines": 235
+        },
+        {
+          "path": "src/dlm/grammar_dialogue.l",
+          "bytes": 8536,
+          "sha256": "716760c517daf9d6edf69caf3a191bf20f73a20cfad5365860e1c0f93819caf8",
+          "lines": 182
+        },
+        {
+          "path": "src/dlm/pattern_index.l",
+          "bytes": 7182,
+          "sha256": "46c13dbcc1558f2ae53a83b936ee370627241bc1f4bfd70fce9d1df4dad099d4",
+          "lines": 157
+        },
+        {
+          "path": "src/dlm/proof_patterns.l",
+          "bytes": 24228,
+          "sha256": "fab134d19bc0bfcb411a74717ddfafd850363cac41fe2db447921a4cfeeac696",
+          "lines": 402
+        },
+        {
+          "path": "src/dlm/neurosym_chat.l",
+          "bytes": 60992,
+          "sha256": "0ead5f166903686650c3416cf005ee8c6bcaf854a1d399b296daacd9bbeacbcf",
+          "lines": 783
+        }
+      ],
+      "channel_join_sha256": "d0ee06e834f070d6b3c8825c16210a747eafd7e6fd12db7ff8244b85e69ab12d"
+    },
+    "data": {
+      "files": [
+        {
+          "path": "data/action_seed10401.json",
+          "bytes": 1031,
+          "sha256": "397a60e02806bc15da021e0c91c7acb0955dbe91cb012a203438fa034fac0b38"
+        },
+        {
+          "path": "data/code_agent_tasks_0834.json",
+          "bytes": 5591,
+          "sha256": "e9822c987e5b5fac90520ec6750c6c5238b3e332ca9e77864948fb934f091b74"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_1.txt",
+          "bytes": 5117,
+          "sha256": "4dd8dab445de3a8fa07abebbf869ad0d676e980092b571620dd560146ee80bd1"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_10.txt",
+          "bytes": 9033,
+          "sha256": "877cefeac788d5800c56d70b5c41cb674f5b053fbd815b377d9924cb868af073"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_2.txt",
+          "bytes": 4714,
+          "sha256": "7e41b79c3ae29e2ea6696148f2dfb4844a3b988087d0121c74b02093ca61559f"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_3.txt",
+          "bytes": 6178,
+          "sha256": "180831a785f4082427609547779a25f6ee69cf2c5d99d19de29b32cbc78b7868"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_4.txt",
+          "bytes": 5818,
+          "sha256": "9780b4d173d40af65d5f4ea811f1a2d7ecbc067b100d72f3118b98a871d8e2e4"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_5.txt",
+          "bytes": 10689,
+          "sha256": "8055f1a9af08dc30865f4f267952ca9436b363a95289b84ad5f73df16c49e2b2"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_6.txt",
+          "bytes": 7463,
+          "sha256": "83bfbd490380a2953a060878b901605418fb3f2d4006a24509c7a069cdfb18e0"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_7.txt",
+          "bytes": 6942,
+          "sha256": "ccdcf763c237eeacd161f9ca54a9daee9a2f6366d29d81bcdbac0fb6b9f51dca"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_8.txt",
+          "bytes": 8754,
+          "sha256": "3f448600233b4d2a0b5cb5f29930e1b66b7b2f976eaf765cd1e11628f55b48b4"
+        },
+        {
+          "path": "data/conv_web/cache/dialogue_9.txt",
+          "bytes": 8963,
+          "sha256": "e82a7775e05a113d759074570fbdc98256f1769bd411a585474663ed2acda3a4"
+        },
+        {
+          "path": "data/conv_web/cache/seed.txt",
+          "bytes": 10130,
+          "sha256": "bb5f3cbdae7deffa95d1703922023a10927c51f292c92681120fe88eec99f93c"
+        },
+        {
+          "path": "data/deliberation_theory.tsv",
+          "bytes": 240,
+          "sha256": "1f9fb0fcb76251413613798fb10acade37ae60d5df58f450579bae103a5b611a"
+        },
+        {
+          "path": "data/learned_chunks.tsv",
+          "bytes": 424,
+          "sha256": "6533c266d4a604e21e942a115ebe78f3e501e19aeacc006abc745241febd439a"
+        },
+        {
+          "path": "data/maru_number_words.tsv",
+          "bytes": 70,
+          "sha256": "aa4c6ecdf45814f15a5faaf900000dadd5f849457c5a0e16e48aef5bbc34fa07"
+        },
+        {
+          "path": "data/neural_horn_tasks_0820.l",
+          "bytes": 412,
+          "sha256": "44e84ff93c447222ce1d8764e16cdafd3f2503d8c1930fbb5a5ae93cc8e5aec7"
+        },
+        {
+          "path": "data/neural_horn_theories_0821.l",
+          "bytes": 617,
+          "sha256": "62300ce7b8f5a121e85d4f8e326d72c9bc270d3bb189125c0d714cc9378f242a"
+        },
+        {
+          "path": "data/nl_lexicon.tsv",
+          "bytes": 8536,
+          "sha256": "b268eb37ee3d3d5e2852205ebe15250d2c132fdc993fb475c621d83a89905702"
+        },
+        {
+          "path": "data/paper_dialogue_seed_0840.txt",
+          "bytes": 458,
+          "sha256": "9f5c6a0a195947ea3f00d9c82b9875151676c3173282456f8f0ae7b4d8299e5a"
+        },
+        {
+          "path": "data/papers_0840/1804.01186v2.pdf",
+          "bytes": 278484,
+          "sha256": "4d8fae3542703b8354b08e62b2ce7ba1b8b192a717cd01f91caf21fd8d7d3ca8"
+        },
+        {
+          "path": "data/papers_0840/1804.01186v2.txt",
+          "bytes": 60149,
+          "sha256": "878669b182b248e138d4112db78dc8f66dd6d3573afd61f3ff10a116b62027de"
+        },
+        {
+          "path": "data/papers_0840/2308.07336v3.pdf",
+          "bytes": 1922882,
+          "sha256": "e97a349d87f94d75e7563b07fd6131b87a82b16b059ace701342049c6b507d03"
+        },
+        {
+          "path": "data/papers_0840/2308.07336v3.txt",
+          "bytes": 96149,
+          "sha256": "b86b23f4c9a064b78adf943d330cc6f0bd90c4625c47a4f2470247b5cc0d6a11"
+        },
+        {
+          "path": "data/papers_0840/2503.07096v1.pdf",
+          "bytes": 6818341,
+          "sha256": "8f295f7a25a47e6a263d8766597ec4564d36bb3da388e211ab51aa35d1c9e606"
+        },
+        {
+          "path": "data/papers_0840/2503.07096v1.txt",
+          "bytes": 43421,
+          "sha256": "bcb7b7ac49f7a021b0593471a268858e215d82adf89cffe851de80fff191494f"
+        },
+        {
+          "path": "data/papers_0840/papers.json",
+          "bytes": 23673,
+          "sha256": "e0b5cbca25bcfed4a10733c98efe81bf93fb6d7f4e26f537424d4bed247df9c0"
+        },
+        {
+          "path": "data/pattern_bench_0817.tsv",
+          "bytes": 194110,
+          "sha256": "9e56e34f66a07c85743e0472bef6720ef7965aa1f2e5eb6ed98837e2e07cbe9e"
+        },
+        {
+          "path": "data/pp_lemmas_0818.tsv",
+          "bytes": 373,
+          "sha256": "42f8b3bec6c4d28abef0c4e441625ec616add192e4296695601e1fb766ec0ea2"
+        },
+        {
+          "path": "data/proof_integral_closure_theory.tsv",
+          "bytes": 177,
+          "sha256": "b0ff3a745b0b539f6f8c0b754169ad7a76287fa78c32322fcf7afa619f8a6ecd"
+        },
+        {
+          "path": "data/proof_integral_theory.tsv",
+          "bytes": 67,
+          "sha256": "38d01b7829ba0e704b42dc2b088387a052aa05792ea131b9a50b21d74eef1f3c"
+        },
+        {
+          "path": "data/superintelligence1_deduction_tasks_0835.json",
+          "bytes": 13764,
+          "sha256": "81e734b6bfa18fd61aa20ef97dc87f04fd0021d4c733ecc5cf790d031bb185a0"
+        },
+        {
+          "path": "data/superintelligence_adapter_0830.jsonl",
+          "bytes": 28567,
+          "sha256": "74a1e70c56cd3ec99ec92fb68f9eb41129d8bfb92368113be3203bab8ec9525a"
+        },
+        {
+          "path": "data/superintelligence_adapter_0830_manifest.json",
+          "bytes": 1116,
+          "sha256": "d82311ca631797488b2d131901c987dc1ff61306413a217095e19803397a9774"
+        },
+        {
+          "path": "data/superintelligence_license_manifest_0830.json",
+          "bytes": 1809,
+          "sha256": "0db12f0c9d95781fa341c92a62e80a5f258e4828379adb7b7574b07c70965765"
+        },
+        {
+          "path": "data/turing_prompts_0808.json",
+          "bytes": 1005,
+          "sha256": "1d58086fd0e131e1bf5ebb53cd851a3b36fd930db482f7fa3fadc9deba6b2feb"
+        },
+        {
+          "path": "data/turing_review_0833.json",
+          "bytes": 24316,
+          "sha256": "e28b145b164f19c28ea426cf45abe53e33504a0cbc9e5ef100622bf1416ae1be"
+        },
+        {
+          "path": "data/typed_rules_0818.tsv",
+          "bytes": 247,
+          "sha256": "3a85177766febcf178a3929d1412a1664427b1442baef9e6c83189682b1c7942"
+        },
+        {
+          "path": "data/veir_arith_bridge_0831.json",
+          "bytes": 3417,
+          "sha256": "794355217dc76d527fbb10c732a7eb0e06e16ad54f8cb461560304a08ba6ca27"
+        },
+        {
+          "path": "data/verified_axioms.tsv",
+          "bytes": 168421,
+          "sha256": "c968d0312215e1f4fc8eb484fe39cd8a17e575f96d0d6dfefed67f098bd70d4c"
+        }
+      ],
+      "axioms": {
+        "path": "data/verified_axioms.tsv",
+        "bytes": 168421,
+        "sha256": "c968d0312215e1f4fc8eb484fe39cd8a17e575f96d0d6dfefed67f098bd70d4c",
+        "rows": 557,
+        "facts": 551,
+        "rules": 0,
+        "columns": [
+          "id",
+          "kind",
+          "claim",
+          "quote",
+          "source_url",
+          "source_hash",
+          "lean_stmt",
+          "lean_proof",
+          "horn",
+          "group",
+          "cert_hash",
+          "verifier",
+          "version",
+          "status"
+        ]
+      },
+      "numwords": {
+        "path": "data/maru_number_words.tsv",
+        "bytes": 70,
+        "sha256": "aa4c6ecdf45814f15a5faaf900000dadd5f849457c5a0e16e48aef5bbc34fa07",
+        "lines": 10
+      },
+      "web_cache": {
+        "directory": "data/conv_web/cache",
+        "available": {
+          "available_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "page_count": 10,
+          "totals": {
+            "turns": 221,
+            "pairs": 191,
+            "qa": 54,
+            "records": 245
+          },
+          "pages": [
+            {
+              "page": 1,
+              "turns": 9,
+              "pairs": 5,
+              "qa": 1,
+              "records": 6,
+              "path": "data/conv_web/cache/dialogue_1.txt",
+              "bytes": 5117,
+              "sha256": "4dd8dab445de3a8fa07abebbf869ad0d676e980092b571620dd560146ee80bd1"
+            },
+            {
+              "page": 2,
+              "turns": 10,
+              "pairs": 8,
+              "qa": 3,
+              "records": 11,
+              "path": "data/conv_web/cache/dialogue_2.txt",
+              "bytes": 4714,
+              "sha256": "7e41b79c3ae29e2ea6696148f2dfb4844a3b988087d0121c74b02093ca61559f"
+            },
+            {
+              "page": 3,
+              "turns": 15,
+              "pairs": 9,
+              "qa": 3,
+              "records": 12,
+              "path": "data/conv_web/cache/dialogue_3.txt",
+              "bytes": 6178,
+              "sha256": "180831a785f4082427609547779a25f6ee69cf2c5d99d19de29b32cbc78b7868"
+            },
+            {
+              "page": 4,
+              "turns": 22,
+              "pairs": 18,
+              "qa": 7,
+              "records": 25,
+              "path": "data/conv_web/cache/dialogue_4.txt",
+              "bytes": 5818,
+              "sha256": "9780b4d173d40af65d5f4ea811f1a2d7ecbc067b100d72f3118b98a871d8e2e4"
+            },
+            {
+              "page": 5,
+              "turns": 31,
+              "pairs": 29,
+              "qa": 9,
+              "records": 38,
+              "path": "data/conv_web/cache/dialogue_5.txt",
+              "bytes": 10689,
+              "sha256": "8055f1a9af08dc30865f4f267952ca9436b363a95289b84ad5f73df16c49e2b2"
+            },
+            {
+              "page": 6,
+              "turns": 23,
+              "pairs": 20,
+              "qa": 8,
+              "records": 28,
+              "path": "data/conv_web/cache/dialogue_6.txt",
+              "bytes": 7463,
+              "sha256": "83bfbd490380a2953a060878b901605418fb3f2d4006a24509c7a069cdfb18e0"
+            },
+            {
+              "page": 7,
+              "turns": 25,
+              "pairs": 22,
+              "qa": 5,
+              "records": 27,
+              "path": "data/conv_web/cache/dialogue_7.txt",
+              "bytes": 6942,
+              "sha256": "ccdcf763c237eeacd161f9ca54a9daee9a2f6366d29d81bcdbac0fb6b9f51dca"
+            },
+            {
+              "page": 8,
+              "turns": 33,
+              "pairs": 32,
+              "qa": 6,
+              "records": 38,
+              "path": "data/conv_web/cache/dialogue_8.txt",
+              "bytes": 8754,
+              "sha256": "3f448600233b4d2a0b5cb5f29930e1b66b7b2f976eaf765cd1e11628f55b48b4"
+            },
+            {
+              "page": 9,
+              "turns": 24,
+              "pairs": 22,
+              "qa": 2,
+              "records": 24,
+              "path": "data/conv_web/cache/dialogue_9.txt",
+              "bytes": 8963,
+              "sha256": "e82a7775e05a113d759074570fbdc98256f1769bd411a585474663ed2acda3a4"
+            },
+            {
+              "page": 10,
+              "turns": 29,
+              "pairs": 26,
+              "qa": 10,
+              "records": 36,
+              "path": "data/conv_web/cache/dialogue_10.txt",
+              "bytes": 9033,
+              "sha256": "877cefeac788d5800c56d70b5c41cb674f5b053fbd815b377d9924cb868af073"
+            }
+          ],
+          "seed": {
+            "path": "data/conv_web/cache/seed.txt",
+            "bytes": 10130,
+            "sha256": "bb5f3cbdae7deffa95d1703922023a10927c51f292c92681120fe88eec99f93c",
+            "kind": "taxi_seed_metadata",
+            "loaded": false
+          }
+        }
+      }
+    },
+    "loaded_state": {
+      "init_commands": [
+        ":numwords data/maru_number_words.tsv",
+        ":arithload data/verified_axioms.tsv",
+        ":webload 10",
+        ":udreset"
+      ],
+      "command_outputs": [
+        {
+          "command": ":numwords data/maru_number_words.tsv",
+          "tag": "numwords",
+          "payload": "10"
+        },
+        {
+          "command": ":arithload data/verified_axioms.tsv",
+          "tag": "arithload",
+          "payload": "data/verified_axioms.tsv|557|551"
+        },
+        {
+          "command": ":webload 10",
+          "tag": "webload",
+          "payload": "10|245"
+        },
+        {
+          "command": ":udreset",
+          "tag": "reset",
+          "payload": "ok"
+        },
+        {
+          "command": ":arstatus",
+          "tag": "status",
+          "payload": "0|551|0|0|0"
+        },
+        {
+          "command": ":webstatus",
+          "tag": "webstatus",
+          "payload": "10|221|191|54|245|245"
+        },
+        {
+          "command": ":chunkstatus",
+          "tag": "chunkstatus",
+          "payload": "0|0|none"
+        },
+        {
+          "command": ":agentstate",
+          "tag": "agentstate",
+          "payload": "name=|turn=0|lastkind=|lastprompt=|impasse=none|passes=0|eliminated=0"
+        }
+      ],
+      "axioms_rows": 557,
+      "axioms_facts": 551,
+      "axioms_rules": 0,
+      "numwords": 10,
+      "loaded_web_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "loaded_web": {
+        "turns": 221,
+        "pairs": 191,
+        "qa": 54,
+        "records": 245,
+        "valid_records": 245
+      },
+      "unloaded_web_pages": [],
+      "unloaded_web_records": 0,
+      "seed_present": true,
+      "seed_loaded": false,
+      "learned_chunks": 0,
+      "atoms_theory_loaded": false,
+      "prior_agent_turns": 0,
+      "web_corpus_domain": "Taxi Language 10-dialogue cache (English wikibook excerpts)"
+    },
+    "cross_checks": {
+      "arithload_rows": true,
+      "arithload_facts": true,
+      "numwords": true,
+      "webload_pages": true,
+      "webload_records": true,
+      "webstatus_pages": true,
+      "webstatus_turns": true,
+      "webstatus_pairs": true,
+      "webstatus_qa": true,
+      "webstatus_records": true,
+      "chunkstatus_loaded_zero": true,
+      "agentstate_prior_turn_zero": true
+    },
+    "manifest_sha256": "8cc059e8e6c85b71dc7e3db0044e3d75eb1a441ea7beabc629899c53ad170d2a"
+  },
+  "coverage_summary": {
+    "turns": 6,
+    "loaded_exact_hits": 0,
+    "available_exact_hits": 0,
+    "loaded_hit_turns": [],
+    "available_hit_turns": [],
+    "out_of_loaded_coverage": 6,
+    "loaded_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "available_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
+}

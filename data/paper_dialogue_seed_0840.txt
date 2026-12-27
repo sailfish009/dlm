@@ -1,0 +1,3 @@
+Human: DLM이 연역 구조(deductive structure)를 더 잘 발견하도록 돕고 싶습니다. deductive learning과 deductive reasoning 분야의 논문을 읽고 대화해 주세요.
+DLM-guide: conversation need detected: deductive rule-structure discovery. I will search arXiv for deductive learning papers and ask Superintelligence-1 to read selected passages.
+Superintelligence-1: I can discuss the deductive papers if grounded passages are provided.

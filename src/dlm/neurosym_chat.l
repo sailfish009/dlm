@@ -59,6 +59,9 @@
 (define *nc-u-putoff* "")
 (define *nc-u-last* "")
 (define *nc-last-eat-i* 0)
+(define *nc-u-annoy* "")
+(define *nc-last-user-q* "")
+(define *nc-prev-user-q* "")
 (define-function nc-nth (xs n)
   (let ((cur xs) (i n))
     (while (and (pair? cur) (> i 0)) (set cur (cdr cur)) (set i (- i 1)))
@@ -433,8 +436,17 @@
     (nc-pick (list "I spent the morning sorting notes and then took a short walk to clear my head. Nothing dramatic, but it helped."
                    "I caught up on a few small tasks, made coffee, and stepped outside for fresh air. Pretty ordinary, honestly."))))
 (define-function nc-annoyed (toks)
-  (nc-pick (list "A small thing: my notes kept syncing in the wrong order this week, so I had to redo a list twice."
-                 "My coffee went cold twice before I could finish it—minor, but it stuck with me.")))
+  (set *nc-u-annoy* "delivery_app")
+  "A delivery app kept sending me notifications for a package that was already delivered—six pings in a row.")
+(define-function nc-spillstory (toks)
+  (nc-pick-line (list "It never actually leaked—the chip is just cosmetic. The last thing I spilled on myself was coffee across my sleeve on the way back to my desk."
+                      "No leak so far—the chip is only cosmetic. Last week I spilled a whole mug of coffee over my notebook while reaching for my phone.")))
+(define-function nc-stubborn (toks)
+  (nc-pick-line (list "I am weirdly stubborn about never reheating coffee—if it goes cold I dump it and make a fresh cup, even if I waste half of it. I also refuse to eat cold toast."
+                      "I will not reheat coffee in the microwave; if a cup goes cold I pour it out and brew a fresh one. I think pineapple on pizza is fine, but I will not eat soggy fries.")))
+(define-function nc-microwave (toks)
+  (nc-pick-line (list "I dumped it and started over—I don't drink cold coffee. I would rather make a fresh cup than reheat it."
+                      "I just dumped it and made a fresh cup; cold coffee tastes flat to me, so I do not drink it cold.")))
 (define-function nc-lie (toks)
   (nc-pick (list "Okay: the moon is made of cheese, and I am saving a slice for later. What is your favorite silly lie?"
                  "I can hold my breath for an hour—just don't ask me to prove it. What is your favorite silly lie?"
@@ -475,10 +487,26 @@
 (define-function nc-context-reply (s toks)
   (let ((n (u-norm s)))
     (cond
-      ((or (nc-has-any? toks '("sitting" "microwave" "warm"))
+      ((and (or (u-contains? n "last question") (u-contains? n "repeat it back")
+                (and (nc-has? toks "what") (nc-has-any? toks '("last" "previous")) (nc-has-any? toks '("asked" "question")))
+                (and (nc-has-any? toks '("repeat" "repeated")) (nc-has-any? toks '("asked" "question"))))
+            (> (string-length *nc-prev-user-q*) 0))
+       (concat-strings "You asked: " *nc-prev-user-q*))
+      ((and (> (string-length *nc-u-annoy*) 0)
+            (nc-has-any? toks '("package" "box" "app" "mute" "muted" "uninstall" "uninstalled" "notifications" "notification" "delivered")))
+       (nc-pick-line (list "It was just a replacement phone charger and a pack of AA batteries—nothing exciting. I muted the app instead of uninstalling it."
+                           "I already said—just a phone charger and AA batteries, nothing exciting, and I muted the app rather than uninstalling it.")))
+      ((and (nc-has-any? toks '("microwave" "reheat" "dumped" "dump"))
+            (nc-has-any? toks '("coffee" "cold" "drink" "drinking" "cup" "it" "over")))
+       (nc-pick-line (list "I dumped it and started over—I don't drink cold coffee. I would rather make a fresh cup than reheat it."
+                           "I just dumped it and made a fresh cup; cold coffee tastes flat to me, so I do not drink it cold.")))
+      ((or (u-contains? n "where are you") (u-contains? n "what city")
+           (u-contains? n "sitting where") (u-contains? n "where are you sitting")
+           (u-contains? n "is it raining") (u-contains? n "weather")
+           (nc-has? toks "warm")
            (and (nc-has? toks "home") (nc-has? toks "work")))
-       (nc-pick-line (list "I am at home right now, sitting at the kitchen table. If the coffee goes cold I microwave it for thirty seconds rather than drink it sad."
-                           "Home, at the kitchen table. I would microwave cold coffee for a few seconds instead of drinking it cold.")))
+       (nc-pick-line (list "I am at home right now, sitting at the kitchen table."
+                           "I am at home, sitting at the kitchen table.")))
       ((and (nc-has-any? toks '("lunch" "dinner")) (nc-has-any? toks '("what" "did" "have" "had" "eat" "ate")))
        (nc-pick-line (list "I had rice and vegetables for lunch—simple, warm, and filling."
                            "Lunch was leftover rice with vegetables; nothing fancy, but it hit the spot.")))
@@ -521,10 +549,10 @@
       (else ""))))
 (define-function nc-cooking (toks)
   (if (or (nc-has? toks "rice") (nc-has? toks "burned") (nc-has? toks "burnt"))
-      (nc-pick (list "I once let a pot of rice burn on the bottom; I soaked the pot, opened a window, and made toast for dinner. What did you do when yours burned?"
-                     "Burning rice twice in one week is rough. I have done it too—soaked the pot, aired out the kitchen, and called it a takeout night. Did you manage to save yours?"))
-    (nc-pick (list "I tried to make a quick stir-fry once and added the sauce way too early, so it turned out soggy. I drained it, added more vegetables, and called it soup. What have you messed up in the kitchen?"
-                   "I once forgot about a pot of pasta until the water boiled away; I tossed the stuck pasta, cleaned the pot, and ordered takeout. How did you recover?"))))
+      (nc-pick-line (list "I once let a pot of rice burn on the bottom; I soaked the pot, opened a window, and made toast for dinner. What did you do when yours burned?"
+                          "Burning rice twice in one week is rough. I have done it too—soaked the pot, aired out the kitchen, and called it a takeout night. Did you manage to save yours?"))
+    (nc-pick-line (list "I tried to make a quick stir-fry once and added the sauce way too early, so it turned out soggy. I drained it, added more vegetables, and called it soup. What have you messed up in the kitchen?"
+                        "I once forgot about a pot of pasta until the water boiled away; I tossed the stuck pasta, cleaned the pot, and ordered takeout. How did you recover?"))))
 (define-function nc-color (toks)
   (cond
     ((and (or (nc-has? toks "banana") (nc-has? toks "ripe")) (nc-has? toks "color"))
@@ -575,6 +603,12 @@
         (enjoy? (or (u-contains? n "actually enjoyed") (u-contains? n "last thing you did")
                     (u-contains? n "what did you enjoy") (and (nc-has? toks "enjoyed") (nc-has? toks "today"))))
         (annoy? (nc-has-any? toks '("annoyed" "annoying" "annoy" "petty")))
+        (stubborn? (and (not annoy?) (or (nc-has-any? toks '("stubborn" "stubbornly")) (and (nc-has? toks "hill") (nc-has? toks "die")))))
+        (coldcoffee? (and (nc-has-any? toks '("microwave" "reheat" "cold" "dumped" "dump"))
+                          (nc-has-any? toks '("coffee" "cold" "drink" "drinking" "cup" "it" "over" "start"))))
+        (mugspill? (and (not stubborn?) (not (nc-has? toks "forget")) (not (nc-has? toks "pineapple"))
+                        (nc-has-any? toks '("leak" "leaked" "spill" "spilled" "dropped"))
+                        (nc-has-any? toks '("mug" "cup" "coffee" "you" "your" "yourself"))))
         (bot? (or (and (nc-has-any? toks '("you" "your" "you're"))
                        (nc-has-any? toks '("program" "bot" "ai" "cpu-only" "cpu")))
                   (u-contains? n "cpu-only") (u-contains? n "cpu only")))
@@ -594,8 +628,8 @@
         (street? (or (u-contains? n "street food") (and (nc-has? toks "street") (nc-has? toks "food"))
                      (and (nc-has? toks "food") (nc-has-any? toks '("grab" "street" "tonight" "name" "stall")))))
         (skipmug (or (nc-has? toks "forget") (and (nc-has? toks "new") (nc-has? toks "topic"))
-                     roast? brand? clock? street? fish? smell? bot?
-                     (nc-has-any? toks '("brand" "roast" "time" "street" "cupboard" "desk" "moving" "preamble" "hedging"))))
+                     roast? brand? clock? street? fish? smell? bot? stubborn? mugspill? coldcoffee?
+                     (nc-has-any? toks '("brand" "roast" "time" "street" "cupboard" "desk" "moving" "preamble" "hedging" "stubborn" "hill" "pineapple"))))
         (mugq (and (not skipmug)
                    (or (nc-has-any? toks '("mug" "cup")) (u-contains? n "yours look"))
                    (not (nc-has-any? toks '("fish" "bioluminescence" "documentary" "book" "song" "roast" "brand")))
@@ -607,6 +641,9 @@
                                       "No—I am a person; the CPU thing was just a joke about my brain buffering before caffeine."))))
     (when self_eat?
       (push parts (nc-last-eat toks)))
+    (when stubborn? (push parts (nc-stubborn toks)))
+    (when mugspill? (push parts (nc-spillstory toks)))
+    (when (and coldcoffee? (not stubborn?) (not mugspill?)) (push parts (nc-microwave toks)))
     (when (and (nc-has? toks "breakfast") (not cook) (not laugh?) (not enjoy?)
                (not (nc-has-any? toks '("coffee" "pour" "drip" "espresso" "instant" "jittery" "shaky" "immune" "mug" "brew")))
                (or (nc-has? toks "have") (nc-has? toks "had") (nc-has? toks "eat") (nc-has? toks "skipping")))
@@ -659,10 +696,22 @@
     (when (nc-has? toks "proof-first")
       (push parts (nc-meaning toks)))
     (if (pair? parts) (u-join (list-reverse parts) " ") "")))
+(define-function nc-literal? (s toks)
+  (let ((n (u-norm s)))
+    (or (u-contains? n "nothing else")
+        (u-contains? n "just answer")
+        (u-contains? n "literally")
+        (u-contains? n "two short answers")
+        (u-contains? n "one short answer")
+        (u-contains? n "one word")
+        (and (nc-has? toks "just") (nc-has-any? toks '("answer" "say" "give")))
+        (and (nc-has? toks "short") (nc-has-any? toks '("answer" "answers"))))))
 (define-function nc-talk (s)
   (let* ((toks (u-words (u-norm s))) (s2 (gd-trim-prefix s)) (frame (pp-frame2 s2))
          (echo (nc-echo-explicit s toks)))
     (tq-tick)
+    (set *nc-prev-user-q* *nc-last-user-q*)
+    (set *nc-last-user-q* s)
     (when (equal *ag-first-prompt* "") (set *ag-first-prompt* s))
     (cond
       ((or (u-contains? (u-norm s) "very first thing")
@@ -701,13 +750,16 @@
        (begin
          (nc-update-user s)
          (let ((at (nc-arith-text s)) (other ""))
-           (cond
-             ((> (string-length at) 0) (set other (nc-social s toks)))
-             (else
-              (let ((ctx (nc-context-reply s toks)))
-                (if (> (string-length ctx) 0)
-                    (set other ctx)
-                  (set other (nc-social s toks))))))
+           (if (nc-literal? s toks)
+               (let ((col (nc-color toks)))
+                 (set other col))
+             (cond
+               ((> (string-length at) 0) (set other (nc-social s toks)))
+               (else
+                (let ((ctx (nc-context-reply s toks)))
+                  (if (> (string-length ctx) 0)
+                      (set other ctx)
+                    (set other (nc-social s toks)))))))
            (cond
              ((> (string-length at) 0)
               (if (> (string-length other) 0)
