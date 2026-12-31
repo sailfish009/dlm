@@ -1,0 +1,39 @@
+{
+  "version": "dlm_v0.0867",
+  "description": "Fixed typed-dialogue meaning probes; sequences B and C preserve context within sequence.",
+  "sequences": [
+    {
+      "name": "single",
+      "probes": [
+        {"id":"laugh_base","category":"cause_paraphrase","input":"what's the last thing that genuinely made you laugh?","expected":{"status":"ok","act":"question","qtype":"cause","focus":"laugh_cause","pred":"laugh","value":"a dog video on a couch","must_contain":["dog video","couch"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"laugh_para","category":"cause_paraphrase","input":"what recently made you laugh?","expected":{"status":"ok","act":"question","qtype":"cause","focus":"laugh_cause","pred":"laugh","value":"a dog video on a couch","must_contain":["dog video","couch"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"breakfast_base","category":"value_paraphrase","input":"what did you have for breakfast today?","expected":{"status":"ok","act":"question","qtype":"value","focus":"breakfast","pred":"eat","value":"leftover pizza","must_contain":["leftover pizza"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"breakfast_para","category":"value_paraphrase","input":"what did you eat for breakfast?","expected":{"status":"ok","act":"question","qtype":"value","focus":"breakfast","pred":"eat","value":"leftover pizza","must_contain":["leftover pizza"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"doctor_base","category":"role_boolean","input":"are you a doctor?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"role","pred":"is_role","value":"no","must_contain":["no","symbolic assistant program"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"doctor_para","category":"role_paraphrase","input":"do you work as a doctor?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"role","pred":"is_role","value":"no","must_contain":["no","symbolic assistant program"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"human_base","category":"role_boolean","input":"are you a human?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"is_human","pred":"is_human","value":"no","must_contain":["no","symbolic assistant program"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"like_both","category":"quantifier_negation","input":"do you like both tea and coffee?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"like","pred":"like","value":"no","must_contain":["no","tea","coffee","do not like coffee"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"dislike_coffee","category":"quantifier_negation","input":"do you dislike coffee?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"like","pred":"like","value":"yes","must_contain":["yes","do not like coffee"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"ambiguous_she","category":"clarify_pronoun","input":"is she a doctor?","expected":{"status":"clarify","act":"question","qtype":"boolean","focus":"unresolved_ref","pred":"is_role","value":"unresolved","must_contain":["clarify"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"unsupported_mars","category":"abstain_unsupported","input":"what is the capital of Mars?","expected":{"status":"abstain","act":"question","qtype":"none","focus":"unsupported","value":"unknown","must_contain":["can't answer"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"unsupported_nonce","category":"abstain_unsupported","input":"quuxblort zibbet?","expected":{"status":"abstain","act":"question","qtype":"none","focus":"unsupported","value":"unknown","must_contain":["can't answer"],"must_not_contain":["anemia","music","remote","intake"]}}
+      ]
+    },
+    {
+      "name": "book_context",
+      "probes": [
+        {"id":"book_title_base","category":"context","input":"what was the book you read recently called?","expected":{"status":"ok","act":"question","qtype":"entity","focus":"book_title","pred":"book_title","value":"The Hidden Ocean","must_contain":["The Hidden Ocean"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"book_title_para","category":"context","input":"what's the name of the book you read?","expected":{"status":"ok","act":"question","qtype":"entity","focus":"book_title","pred":"book_title","value":"The Hidden Ocean","must_contain":["The Hidden Ocean"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"book_mention_it","category":"context_pronoun","input":"did it mention anglerfish?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"book_mentions","pred":"mention","value":"yes","must_contain":["yes","anglerfish"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"book_mention_para","category":"context_paraphrase","input":"did the book have the anglerfish stuff?","expected":{"status":"ok","act":"question","qtype":"boolean","focus":"book_mentions","pred":"mention","value":"yes","must_contain":["yes","anglerfish"],"must_not_contain":["anemia","music","remote","intake"]}}
+      ]
+    },
+    {
+      "name": "user_memory",
+      "probes": [
+        {"id":"user_statement_laugh","category":"dialogue_memory_store","input":"my roommate trying to eat chips during a movie made me laugh.","expected":{"status":"ok","act":"statement","qtype":"none","focus":"user_laugh_cause","pred":"laugh","value":"your roommate trying to eat chips during a movie","must_contain":["roommate","chips","remember"],"must_not_contain":["anemia","music","remote","intake"]}},
+        {"id":"user_recall_laugh","category":"dialogue_memory_recall","input":"what did i say made me laugh?","expected":{"status":"ok","act":"question","qtype":"cause","focus":"recall_user_laugh","pred":"recall","value":"your roommate trying to eat chips during a movie","must_contain":["roommate","chips","made you laugh"],"must_not_contain":["anemia","music","remote","intake"]}}
+      ]
+    }
+  ]
+}

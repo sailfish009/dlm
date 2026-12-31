@@ -1,0 +1,11 @@
+{
+  "blind_set_sha256": "d69aad9b86a9d1e83533979b277aec678ed130206b62e3339ee552186a37430c",
+  "exact_duplicates_against_v0868": 0,
+  "generated_at": "2026-12-27T23:23:17Z",
+  "generator_model": "qwen4-max",
+  "probes": 42,
+  "raw_log_sha256": "151e94b42714fdc766d3921d8df1d59ced6cb8a0d2dee6d44467eff15cdb4a59",
+  "seed_source": "tools/generate_blind_0869.py",
+  "source_sha256": "ca2c3a202c72e5c368da4214fc630fe02c6d3943c32879db59a44dd19297efaf",
+  "version": "dlm_v0.0869"
+}

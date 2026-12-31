@@ -1,0 +1,41 @@
+;;; dlm v0.0886 — eventstore-backed grounded dialogue policy.
+;;; Routes declarative memory and factual questions through native
+;;; eventstore replay; unsupported questions abstain in strict mode.
+(defcmd ":gtalkv" (args)
+  (let* ((x (nl-ensure)) (s (gd-argstr args)))
+    (gd-sync-events)
+    (let* ((f (nl-parse-fields s)) (typ (car f)))
+      (cond
+        ((equal typ "declarative")
+         (let* ((c (gd-parse-confidence s f)))
+           (if (car c)
+               (let* ((r (gd-remember-cmd s)))
+                 (list 'gtalk (concat-strings "kind=remember|" (cadr r))))
+             (nc-talk s))))
+        ((equal typ "question")
+         (let* ((q (gd-query-cmd s)) (p (cadr q)))
+           (if (and (not (u-contains? p "answer=none")) (not (u-contains? p "answer=abstain")))
+               (list 'gtalk (concat-strings "kind=answer|" p))
+             (if *gd-strict-proof*
+                 (list 'gtalk (concat-strings "kind=abstain|answer=I cannot verify that from the active event store.|" p))
+               (nc-talk s)))))
+        (else (nc-talk s))))))
+(defcmd ":gtalk" (args)
+  (let* ((x (nl-ensure)) (s (gd-argstr args)))
+    (gd-sync-events)
+    (let* ((f (nl-parse-fields s)) (typ (car f)))
+      (cond
+        ((equal typ "declarative")
+         (let* ((c (gd-parse-confidence s f)))
+           (if (car c)
+               (let* ((r (gd-remember-cmd s)))
+                 (list 'gtalk (concat-strings "kind=remember|" (cadr r))))
+             (nc-talk s))))
+        ((equal typ "question")
+         (let* ((q (gd-query-cmd s)) (p (cadr q)))
+           (if (and (not (u-contains? p "answer=none")) (not (u-contains? p "answer=abstain")))
+               (list 'gtalk (concat-strings "kind=answer|" p))
+             (if *gd-strict-proof*
+                 (list 'gtalk (concat-strings "kind=abstain|answer=I cannot verify that from the active event store.|" p))
+               (nc-talk s)))))
+        (else (nc-talk s))))))

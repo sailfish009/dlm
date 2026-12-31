@@ -1,0 +1,130 @@
+;;; dlm_v0.0870 — audited inductive overlay on frozen dialogue_meaning.l
+;;; Dynamic token rewrites, statement/recall grammar templates, qualifier and
+;;; empty-response guards. Base dialogue_meaning.l and store stay frozen.
+(define *di-token-rules* ())
+(define *di-enabled* ())
+
+(define-function di-allowed (n)
+  (u-in? n '("statement_when" "recall_mention" "book_qualifier" "empty_response" "contraction_neg")))
+
+(define-function di-enabled? (n) (u-in? n *di-enabled*))
+
+(define-function di-has-any (toks ws)
+  (let ((cur ws) (hit false))
+    (while (and (pair? cur) (not hit))
+      (if (dm-has toks (car cur)) (set hit true) ())
+      (set cur (cdr cur)))
+    hit))
+
+(define-function di-map-token (w)
+  (let ((cur *di-token-rules*) (hit w) (done false))
+    (while (and (pair? cur) (not done))
+      (if (equal w (car (car cur)))
+          (begin (set hit (car (cdr (car cur)))) (set done true)) ())
+      (set cur (cdr cur)))
+    hit))
+
+(define-function di-map-tokens (toks)
+  (let ((cur toks) (out ()))
+    (while (pair? cur)
+      (push out (di-map-token (car cur)))
+      (set cur (cdr cur)))
+    (list-reverse out)))
+
+(define-function di-replace-word (toks from to)
+  (let ((cur toks) (out ()))
+    (while (pair? cur)
+      (push out (if (equal (car cur) from) to (car cur)))
+      (set cur (cdr cur)))
+    (list-reverse out)))
+
+(define-function di-contraction-word? (w)
+  (u-in? w '("isn" "aren" "wasn" "weren" "doesn" "didn" "don"
+             "hasn" "haven" "couldn" "wouldn" "shouldn")))
+
+(define-function di-map-contractions (toks)
+  (let ((cur toks) (out ()))
+    (while (pair? cur)
+      (push out (if (di-contraction-word? (car cur)) "not" (car cur)))
+      (set cur (cdr cur)))
+    (list-reverse out)))
+
+(define-function di-statement-template (toks)
+  (let* ((n (list-length toks)) (t0 (dm-get-opt toks 0)) (t1 (dm-get-opt toks 1)))
+    (if (and (di-enabled? "statement_when") (>= n 4) (equal t0 "i")
+             (or (equal t1 "laugh") (equal t1 "smile")))
+        (let* ((iwhen (u-index-of "when" toks)) (ibecause (u-index-of "because" toks))
+               (idx (if (>= iwhen 0) iwhen ibecause)))
+          (if (and (>= idx 0) (< (+ idx 1) n))
+              (vl-append (u-drop toks (+ idx 1)) (list "made" "me" t1))
+            toks))
+      toks)))
+
+(define-function di-rewrite-tokens (toks)
+  (let* ((mapped0 (di-map-tokens toks))
+         (mapped (if (di-enabled? "contraction_neg") (di-map-contractions mapped0) mapped0))
+         (m2 (if (and (di-enabled? "recall_mention")
+                      (dm-has mapped "what") (dm-has mapped "did") (dm-has mapped "i")
+                      (dm-has mapped "mention") (dm-has mapped "made") (dm-has mapped "me")
+                      (or (dm-has mapped "laugh") (dm-has mapped "smile")))
+                 (di-replace-word mapped "mention" "say")
+               mapped)))
+    (di-statement-template m2)))
+
+(define-function di-rewrite-string (s)
+  (let* ((q (u-contains? s "?"))
+         (toks0 (u-words (u-norm s)))
+         (toks1 (di-rewrite-tokens toks0))
+         (out (u-join toks1 " ")))
+    (if q (concat-strings out " ?") out)))
+
+(define-function di-qualifier-guard? (toks)
+  (and (di-enabled? "book_qualifier")
+       (dm-has toks "book")
+       (di-has-any toks (list "who" "author" "wrote" "title" "called" "name"))
+       (di-has-any toks (list "about" "on" "regarding" "concerning"))
+       (not (di-has-any toks (list "ocean" "life" "hidden")))))
+
+(define-function di-abstain-payload (act focus key response)
+  (concat-strings "STATUS=abstain|ACT=" act
+                  "|QTYPE=none|FOCUS=" focus
+                  "|PRED=none|POLARITY=pos|QUANT=none|VALUE=unknown|EVIDENCE=" key
+                  "|STANCE=unsupported|MOVE=abstain|RESPONSE=" response))
+
+(define-function di-answer (s)
+  (let* ((q (u-contains? s "?"))
+         (rewritten (di-rewrite-string s))
+         (toks (u-words (u-norm rewritten))))
+    (if (di-qualifier-guard? toks)
+        (di-abstain-payload "question" "qualified_book" "missing:book_qualifier"
+          "I don't have a symbolic representation for that book question yet, so I can't answer it.")
+      (let* ((payload (dm-answer rewritten))
+             (rpos (u-find-substr payload "|RESPONSE=" 0))
+             (resp (if (>= rpos 0) (vl-substr payload (+ rpos 10) (string-length payload)) "")))
+        (if (and (di-enabled? "empty_response") (equal resp ""))
+            (di-abstain-payload (if q "question" "statement") "empty_response" "none"
+              "I don't have a symbolic representation for that statement yet, so I can't answer it.")
+          payload)))))
+
+(defcmd ":direset" (args)
+  (begin (set *di-token-rules* ()) (set *di-enabled* ())
+         (list 'direset "ok")))
+(defcmd ":ditoken" (args)
+  (let* ((from (u-norm (dm-get-opt args 0))) (to (u-norm (dm-get-opt args 1))))
+    (if (or (equal from "") (equal to ""))
+        (list 'ditoken "rejected|empty_token")
+      (begin (push *di-token-rules* (list from to))
+             (list 'ditoken (concat-strings "added|" from "->" to))))))
+(defcmd ":dienable" (args)
+  (let ((n (dm-get-opt args 0)))
+    (if (not (di-allowed n))
+        (list 'dienable (concat-strings "rejected|unknown_rule|" n))
+      (begin (unless (di-enabled? n) (push *di-enabled* n))
+             (list 'dienable (concat-strings "enabled|" n))))))
+(defcmd ":dianswer" (args)
+  (let ((s (gd-argstr args)))
+    (list 'dianswer (di-answer s))))
+(defcmd ":distatus" (args)
+  (list 'distatus
+        (concat-strings "token_rules=" (number->string (list-length *di-token-rules*))
+                        "|enabled=" (number->string (list-length *di-enabled*)))))

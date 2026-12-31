@@ -1,5 +1,15 @@
 ;;; dlm_v0.0811 — SVO event memory and role-based QA (optional grammar profile)
 (define *gd-events* ())
+(define *gd-strict-proof* true)
+(define-function gd-sync-events ()
+  (let* ((out ()) (pairs (es-replay-pairs)))
+    (each p pairs
+      (let* ((s (cadr p)) (f (nl-parse-fields s)))
+        (when (equal (car f) "declarative")
+          (let* ((c (gd-parse-confidence s f)))
+            (when (car c) (push out (list s f)))))))
+    (set *gd-events* (list-reverse out))))
+(define-function gd-event-count () (list-length (es-replay-pairs)))
 
 (define-function gd-key (s)
   (if (or (equal s "none") (equal s "")) ""
@@ -75,12 +85,14 @@
           (if (car c)
               (begin
                 (push *gd-events* (list s f))
+                (es-append-event "promote" (u-norm s) s)
                 (list 'gremember (concat-strings "ok|" (gd-fields-str f))))
             (list 'gremember (concat-strings "skip|type=declarative|reason=" (cadr c)
                                              "|verb=" verb))))
       (list 'gremember (concat-strings "skip|type=" typ "|verb=" verb)))))
 
 (define-function gd-query-cmd (s)
+  (gd-sync-events)
   (let* ((f (nl-parse-fields s))
          (typ (car f)) (qs (cadr f)) (qv (caddr f)) (qo (car (cdddr f)))
          (qprep (vl-nth f 6)) (qcomp (vl-nth f 7))
@@ -106,7 +118,7 @@
                   (owh (set ans eo))
                   (cwh (set ans (if (not (equal ep "none")) ep ec)))
                   ((not swh) (set ans "yes")))))))))
-    (let* ((ans (if (and isq (not found) (not swh) (not owh) (not cwh)) "no" ans)))
+    (let* ((ans (if (and isq (not found) (not swh) (not owh) (not cwh)) "abstain" ans)))
       (list 'gquery (concat-strings "answer=" ans "|matched=" (number->string matched)
                                     "|source=" src "|type=" typ "|" (gd-fields-str f))))))
 
@@ -168,13 +180,26 @@
                 (ag-talk s))))
            ((equal typ "question")
             (let* ((q (gd-query-cmd s)) (p (cadr q)))
-              (if (u-contains? p "answer=none") (ag-talk s)
-                (list 'gtalk (concat-strings "kind=answer|" p)))))
+              (cond
+                ((and (not (u-contains? p "answer=none")) (not (u-contains? p "answer=abstain")))
+                 (list 'gtalk (concat-strings "kind=answer|" p)))
+                (*gd-strict-proof*
+                 (list 'gtalk (concat-strings "kind=abstain|answer=I cannot verify that from the active event store.|" p)))
+                (else (ag-talk s)))))
            (else (ag-talk s))))))))
 
 (define-function gd-argstr (args) (if (pair? args) (u-join args " ") ""))
 (defcmd ":gremember" (args) (let* ((x (nl-ensure))) (gd-remember-cmd (gd-argstr args))))
 (defcmd ":gquery" (args) (let* ((x (nl-ensure))) (gd-query-cmd (gd-argstr args))))
+(defcmd ":gretract" (args)
+  (let* ((x (nl-ensure)) (s (gd-argstr args)) (k (u-norm s)))
+    (es-append-event "retract" k s)
+    (gd-sync-events)
+    (list 'gretract (concat-strings k "|active=" (number->string (gd-event-count))))))
+(defcmd ":gstrict" (args)
+  (let* ((v (if (pair? args) (car args) "on")))
+    (set *gd-strict-proof* (equal v "on"))
+    (list 'gstrict (if *gd-strict-proof* "on" "off"))))
 (defcmd ":glist" (args) (gd-list-cmd))
 (defcmd ":greset" (args) (gd-reset))
 (defcmd ":gtalk" (args) (let* ((x (nl-ensure))) (gd-talk (gd-argstr args))))

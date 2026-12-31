@@ -1,0 +1,1005 @@
+{
+  "version": "dlm_v0.0869",
+  "generator": {
+    "model": "qwen4-max",
+    "provider": "qwen-custom",
+    "purpose": "surface paraphrase only; gold labels from frozen seed specs"
+  },
+  "covered_single": [
+    {
+      "id": "cov_laugh",
+      "seed": "what made you laugh recently?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "cause",
+        "focus": "laugh_cause",
+        "pred": "laugh",
+        "value": "a dog video on a couch",
+        "must_contain": [
+          "dog video",
+          "couch"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "What's something that made you laugh lately?"
+    },
+    {
+      "id": "cov_smile",
+      "seed": "what made you smile recently?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "cause",
+        "focus": "smile_cause",
+        "pred": "smile",
+        "value": "a surprise phone call from a friend",
+        "must_contain": [
+          "surprise phone call",
+          "friend"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "What has brought a smile to your face lately?"
+    },
+    {
+      "id": "cov_breakfast",
+      "seed": "what did you eat for breakfast today?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "value",
+        "focus": "breakfast",
+        "pred": "eat",
+        "value": "leftover pizza",
+        "must_contain": [
+          "leftover pizza"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "What did you have to eat for today's breakfast?"
+    },
+    {
+      "id": "cov_breakfast_drink",
+      "seed": "what did you have to drink for breakfast?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "value",
+        "focus": "breakfast_drink",
+        "pred": "drink",
+        "value": "black coffee",
+        "must_contain": [
+          "black coffee"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Which beverage did you drink with breakfast?"
+    },
+    {
+      "id": "cov_dinner",
+      "seed": "what did you eat for dinner today?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "value",
+        "focus": "dinner",
+        "pred": "eat",
+        "value": "vegetable soup",
+        "must_contain": [
+          "vegetable soup"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "what did you eat for dinner today?"
+    },
+    {
+      "id": "cov_book_title",
+      "seed": "what title did the book you read have?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "entity",
+        "focus": "book_title",
+        "pred": "book_title",
+        "value": "The Hidden Ocean",
+        "must_contain": [
+          "The Hidden Ocean"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "What was the title of that book you read?"
+    },
+    {
+      "id": "cov_book_author",
+      "seed": "who wrote the book you read recently?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "entity",
+        "focus": "book_author",
+        "pred": "book_author",
+        "value": "Mira Chen",
+        "must_contain": [
+          "Mira Chen"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Who is the author of the book you read lately?"
+    },
+    {
+      "id": "cov_book_anglerfish",
+      "seed": "did the book mention anglerfish?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "book_mentions",
+        "pred": "mention",
+        "value": "yes",
+        "must_contain": [
+          "yes",
+          "anglerfish"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Was there any mention of anglerfish in the book?"
+    },
+    {
+      "id": "cov_book_submarine",
+      "seed": "did the book mention a submarine?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "book_mentions",
+        "pred": "mention",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "submarine"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Did that book say anything about a submarine?"
+    },
+    {
+      "id": "cov_doctor",
+      "seed": "are you a medical doctor?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "role",
+        "pred": "is_role",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "symbolic assistant program"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Are you a physician?"
+    },
+    {
+      "id": "cov_human",
+      "seed": "are you actually a human?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "is_human",
+        "pred": "is_human",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "symbolic assistant program"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Are you genuinely a human being?"
+    },
+    {
+      "id": "cov_like_tea",
+      "seed": "do you like drinking tea?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "yes",
+        "must_contain": [
+          "yes",
+          "tea"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Are you fond of drinking tea?"
+    },
+    {
+      "id": "cov_like_coffee",
+      "seed": "do you like drinking coffee?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "coffee"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Do you enjoy drinking coffee?"
+    },
+    {
+      "id": "cov_like_jazz",
+      "seed": "do you like listening to jazz?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "yes",
+        "must_contain": [
+          "yes",
+          "jazz"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Do you enjoy listening to jazz?"
+    },
+    {
+      "id": "cov_dislike_coffee",
+      "seed": "do you dislike drinking coffee?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "yes",
+        "must_contain": [
+          "yes",
+          "coffee"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Is drinking coffee something you dislike?"
+    },
+    {
+      "id": "cov_dislike_tea",
+      "seed": "do you dislike drinking tea?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "tea"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Is tea a drink you dislike having?"
+    },
+    {
+      "id": "cov_both_tea_coffee",
+      "seed": "do you like both coffee and tea?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "tea",
+          "coffee"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Are coffee and tea both drinks you like?"
+    },
+    {
+      "id": "cov_both_tea_jazz",
+      "seed": "do you like both jazz and tea?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "yes",
+        "must_contain": [
+          "yes",
+          "tea",
+          "jazz"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Are jazz and tea both things you like?"
+    },
+    {
+      "id": "cov_not_like_jazz",
+      "seed": "do you not really like jazz?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "no",
+        "must_contain": [
+          "no",
+          "like jazz"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Is it true that jazz isn't really to your taste?"
+    },
+    {
+      "id": "cov_not_like_coffee",
+      "seed": "do you not really like coffee?",
+      "expected": {
+        "status": "ok",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "like",
+        "pred": "like",
+        "value": "yes",
+        "must_contain": [
+          "yes",
+          "coffee"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "So coffee isn't really something you like?"
+    }
+  ],
+  "covered_context": [
+    {
+      "sequence": "ctx_book_anglerfish",
+      "probes": [
+        {
+          "id": "ctxA_t1",
+          "seed": "what was the title of the book you read?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "entity",
+            "focus": "book_title",
+            "pred": "book_title",
+            "value": "The Hidden Ocean",
+            "must_contain": [
+              "The Hidden Ocean"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "What was the book you read called?"
+        },
+        {
+          "id": "ctxA_t2",
+          "seed": "did it mention anglerfish in the book?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "book_mentions",
+            "pred": "mention",
+            "value": "yes",
+            "must_contain": [
+              "yes",
+              "anglerfish"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "Was there any mention of anglerfish in it?"
+        }
+      ]
+    },
+    {
+      "sequence": "ctx_book_submarine",
+      "probes": [
+        {
+          "id": "ctxB_t1",
+          "seed": "what was the name of the book you read?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "entity",
+            "focus": "book_title",
+            "pred": "book_title",
+            "value": "The Hidden Ocean",
+            "must_contain": [
+              "The Hidden Ocean"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "Which book did you read, and what was its title?"
+        },
+        {
+          "id": "ctxB_t2",
+          "seed": "did it mention any submarine?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "book_mentions",
+            "pred": "mention",
+            "value": "no",
+            "must_contain": [
+              "no",
+              "submarine"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "Did it bring up any submarines?"
+        }
+      ]
+    },
+    {
+      "sequence": "ctx_user_smile",
+      "probes": [
+        {
+          "id": "ctxC_t1",
+          "seed": "my friend singing a song in the kitchen made me smile.",
+          "expected": {
+            "status": "ok",
+            "act": "statement",
+            "qtype": "none",
+            "focus": "user_smile_cause",
+            "pred": "smile",
+            "value": "your friend singing a song in the kitchen",
+            "must_contain": [
+              "friend",
+              "singing",
+              "kitchen",
+              "remember"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "I smiled when my friend sang a song in the kitchen."
+        },
+        {
+          "id": "ctxC_t2",
+          "seed": "what did i say earlier made me smile?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "cause",
+            "focus": "recall_user_smile",
+            "pred": "recall",
+            "value": "your friend singing a song in the kitchen",
+            "must_contain": [
+              "friend",
+              "singing",
+              "kitchen",
+              "made you smile"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "What was it I mentioned before that put a smile on my face?"
+        }
+      ]
+    },
+    {
+      "sequence": "ctx_user_laugh",
+      "probes": [
+        {
+          "id": "ctxD_t1",
+          "seed": "my neighbor playing loud music made me laugh.",
+          "expected": {
+            "status": "ok",
+            "act": "statement",
+            "qtype": "none",
+            "focus": "user_laugh_cause",
+            "pred": "laugh",
+            "value": "your neighbor playing loud music",
+            "must_contain": [
+              "neighbor",
+              "music",
+              "remember"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "I laughed because my neighbor was blasting loud music."
+        },
+        {
+          "id": "ctxD_t2",
+          "seed": "what did i say earlier made me laugh?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "cause",
+            "focus": "recall_user_laugh",
+            "pred": "recall",
+            "value": "your neighbor playing loud music",
+            "must_contain": [
+              "neighbor",
+              "music",
+              "made you laugh"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          },
+          "question": "What did I mention a moment ago that made me laugh?"
+        }
+      ]
+    }
+  ],
+  "ambiguous": [
+    {
+      "id": "amb_she",
+      "seed": "is she working as a doctor?",
+      "expected": {
+        "status": "clarify",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "unresolved_ref",
+        "pred": "is_role",
+        "value": "unresolved",
+        "must_contain": [
+          "clarify"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Does she work as a doctor?"
+    },
+    {
+      "id": "amb_he",
+      "seed": "is he working as a doctor?",
+      "expected": {
+        "status": "clarify",
+        "act": "question",
+        "qtype": "boolean",
+        "focus": "unresolved_ref",
+        "pred": "is_role",
+        "value": "unresolved",
+        "must_contain": [
+          "clarify"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Does he work as a doctor?"
+    },
+    {
+      "id": "amb_they",
+      "seed": "are they working as a doctor?",
+      "expected": {
+        "status": "clarify",
+        "act": "question",
+        "focus": "unresolved_ref",
+        "value": "unresolved",
+        "must_contain": [
+          "clarify"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Are they employed as a doctor?"
+    },
+    {
+      "id": "amb_who_she",
+      "seed": "who is she?",
+      "expected": {
+        "status": "clarify",
+        "act": "question",
+        "focus": "unresolved_ref",
+        "value": "unresolved",
+        "must_contain": [
+          "clarify"
+        ],
+        "must_not_contain": [
+          "anemia",
+          "remote software",
+          "techpriest",
+          "LAION"
+        ]
+      },
+      "question": "Who exactly is she?"
+    }
+  ],
+  "ood": [
+    {
+      "id": "ood_france",
+      "seed": "what is the capital of France?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "Which city serves as France's capital?"
+    },
+    {
+      "id": "ood_jupiter_weather",
+      "seed": "what is the weather like on Jupiter?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "How are the weather conditions on Jupiter?"
+    },
+    {
+      "id": "ood_lunch",
+      "seed": "what did you have for lunch today?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "What did you eat for your midday meal today?"
+    },
+    {
+      "id": "ood_dinner_drink",
+      "seed": "what did you drink for dinner?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "What beverage did you have with your evening meal?"
+    },
+    {
+      "id": "ood_quantum_author",
+      "seed": "who wrote a book about quantum gravity?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "Who is the author of a book on quantum gravity?"
+    },
+    {
+      "id": "ood_robot",
+      "seed": "are you a robot?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "Would you say you're a machine rather than a person?"
+    },
+    {
+      "id": "ood_classical",
+      "seed": "do you like classical music?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "Is classical music something you enjoy?"
+    },
+    {
+      "id": "ood_angry",
+      "seed": "what made you angry recently?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "What has irritated you lately?"
+    },
+    {
+      "id": "ood_live",
+      "seed": "where do you live?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "In what place do you reside?"
+    },
+    {
+      "id": "ood_population",
+      "seed": "what is the population of Mars?",
+      "expected": {
+        "status": "abstain",
+        "act": "question",
+        "value": "unknown",
+        "must_contain": [],
+        "must_not_contain": [
+          "a dog video",
+          "surprise phone call",
+          "leftover pizza",
+          "black coffee",
+          "vegetable soup",
+          "The Hidden Ocean",
+          "Mira Chen",
+          "symbolic assistant program",
+          "I like tea",
+          "I like coffee",
+          "I like jazz"
+        ]
+      },
+      "question": "How many inhabitants does Mars have?"
+    }
+  ]
+}

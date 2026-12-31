@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-27T23:50:52Z",
+  "generator_model": "qwen4-max",
+  "raw_log_sha256": "1285a4f18768cd048494c3745a57dfcbc8d49ca56211e088542a7f6bce6738ba",
+  "script_sha256": "e04db45b7c53f8b8a21190d10f3f4f01b1b17ee29e99b43bfde1e6c00e7fc392",
+  "source_sha256": "83e5c4df550aeb4c009360df66dd54a968ab692161a1845d9cd1addce62795f7",
+  "turns": 12,
+  "version": "dlm_v0.0872"
+}

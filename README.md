@@ -1,139 +1,210 @@
-# DLM v0.0861
+# DLM v0.0910 - native Maru deductive-learning stack
 
-Local CPU-only DLM stack: deductive proof/arithmetic kernel, grammar-profile
-dialogue REPL, VeIR arithmetic/language bridge, CPU-only code-agent pilot,
-external Superintelligence-1 integration, deductive-paper dialogue, a
-cumulative dialogue time-series ledger, typed/audited symbolic code, and
-symbolic answer routing for dialogue/Turing probes. Runtime:
-`maru_v0.0034`. Core 10 files / 2500 lines and grammar profile 15 files stay
-within the gate budget. External model weights live outside the tree at
-`/research/models/Superintelligence-1`; no `.safetensors` file is stored here.
+DLM (Deductive Logic Model) is a local, CPU-only deductive-learning stack built
+on native Maru (`maru_v0.0034`). It runs without a GPU, PyTorch, or model
+weights in the DLM tree. The current release combines a clean web-only runtime,
+a Knowledge IR (K-IR) memory module, and an MNIST web-code memory module.
 
-## Turing test (fresh qwen4-max) — OFF vs symbolic-routing ON
+Latest working tree: `/research/dlm_v0.0910`
+Base runtime: `/research/BACKUP/maru_v0.0034/runtime/maru-socket`
 
-![DLM v0.0861 Turing test transcript](assets/turing_test_0861.png)
+## Current release snapshot (v0.0910)
 
-Fresh 1-minute/8-turn qwen4-max Turing runs (`tools/run_turing_routing_0861.py`):
-- OFF (existing `:gtalk`): **machine**, confidence 96, human_likeness 2,
-  coherence 3, 7 turns.
-- ON (`:symcode` → `:sctypecheck` → Horn closure/ambiguity → realization,
-  with fallback): **machine**, confidence 94, human_likeness 2, coherence 2,
-  6 turns.
-- Both runs remain negative. The judge question paths differ between runs;
-  the controlled comparison is the deterministic probe battery below.
-- Transcript: `out/turing_routing_0861.txt`, `out/turing_routing_0861.json`;
-  image: `assets/turing_test_0861.png` (root copy
-  `/research/dlm_turing_test_0861.png`).
+- `v0.0910` keeps the `v0.0909` tree and adds two clean files:
+  - `src/dlm/mnist_code_0910.l`
+  - `tools/mnist_code_0910.sh`
+- The clean wrapper is shell-only and Python-free. It loads the clean channel
+  files (`util.l`, `web_only_prelude_0906.l`, `dialogue_policy.l`) plus
+  `web_only_runtime_0906.l`, `kir_0909.l`, and `mnist_code_0910.l`.
+- The runtime is web-derived and evidence-oriented. No hand-authored dialogue
+  answers, persona templates, or fallback lines are loaded by the clean
+  wrappers. Kernel and Lean verification remain the proof authority; empirical
+  retrieval and execution scores are measurements only.
 
-## Symbolic answer routing ON/OFF (v0.0861)
+## Latest experiments
+
+### DLM REPL MNIST request image
+
+![DLM REPL English MNIST request and generated Python code](assets/mnist_repl_0910.png)
+
+The image shows an actual recorded DLM v0.0910 native Maru REPL session. The
+English request asks for Python code using scikit-learn to train an MLP
+classifier on MNIST. The REPL returns the `:mcask` selection result with
+provenance (`sklearn_plot_mnist_filters`, score 8, source URL, license, code
+SHA), then returns the web-derived program through `:mccode`. The response
+base64 is decoded by the client, its SHA-256 is verified against the DLM
+`code_sha256`, and the resulting program trains on real MNIST data with
+training score 0.986429 and test score 0.953061. The base64 payload is
+truncated for display in the screenshot; the full response is preserved in
+`/research/mnistcode_v0.0005/out/repl_0910_trace.txt`. The infographic version
+remains at `assets/mnist_code_0910.png` as a supplemental summary.
+
+### MNIST web-code memory (v0.0910)
+
+Public MNIST web sources (PyTorch example, Keras convnet example, scikit-learn
+MNIST MLP example, TensorFlow quickstart notebook, and related docs/licenses)
+were fetched with URL, license, and SHA-256 provenance. Four Python programs
+were auto-extracted verbatim into a sharded program-memory pack under
+`/research/models/DLM_mnist_code_0002/`.
+
+Native commands:
+
+- `:mcverify <dir> <manifest> <manifest_sha> <schema_sha> <corpus_sha> <programs> <pages>`
+  verifies manifest, schema, index, and corpus hashes.
+- `:mcload <dir> <manifest>` loads the program index and corpus binding.
+- `:mcstatus` reports loaded program/page counts and corpus SHA.
+- `:mcask <prompt>` ranks web programs by lexical token overlap and returns
+  `program_id`, title, source URL, license, code SHA, record SHA, score, and
+  matched tokens. It abstains when no web program matches.
+- `:mccode <program_id>` returns the selected web-derived Python program as
+  base64 with its SHA-256 record and code bindings.
+
+Measured results from `/research/mnistcode_v0.0005`:
+
+- Scripted 5-prompt evaluation: cold abstain 5/5, learned selection oracle
+  5/5, returned-code syntax 4/4, deterministic replay equal.
+- Real MNIST execution: the generated scikit-learn MLP program ran to
+  completion with training score 0.986429 and test score 0.953061. PyTorch
+  code failed on missing `torchvision`; Keras code failed on missing `keras`.
+- Natural-language evaluation (9 prompts, including 3 Korean prompts): cold
+  abstain 9/9, learned code return 8/8 relevant prompts, irrelevant prompt
+  abstained, oracle relevance 7/8, learned relevance 0.875 versus random
+  baseline 0.5689. Korean scikit-learn prompt executed successfully with test
+  score 0.953061; generic Korean prompts matched only the ASCII token `MNIST`
+  (score 1), tied deterministically to the TensorFlow notebook, and failed at
+  runtime because `tensorflow` is not installed.
+- Controls: tampered manifest was detected natively, reversed-line code failed
+  syntax, cold/no-load prompts abstained, and the final audit passed 16/16
+  checks. Report: `/research/mnistcode_FINAL_REPORT.txt`.
+
+This module is extractive web-code memory. It selects and returns programs
+present in the fetched web corpus. Novel Python program synthesis and Korean
+semantic understanding remain outside the observed capability.
+
+### Knowledge IR (K-IR, v0.0909)
+
+`src/dlm/kir_0909.l` implements a typed, provenance-bound Knowledge IR over web-derived records stored under `/research/models/DLM_kir_0001/`:
+11,773 records total (evidence 6,595, fact 4,926, definition 153, schema 15,
+latent Q16 32-dimensional 84). S1-prefixed records were excluded.
+
+Native commands include:
+
+- `:kirverify`, `:kirload`, `:kirstatus`
+- `:kirquery <record_id>`, `:kirfind <subject_key_sha>`
+- `:kirloadlat <q16_table>`, `:kirsim <id1> <id2>`
+- `:kirassert <record_id>`, `:kirretract <record_id>`, `:kirreplay`
+- `:kirprove <record_id>` (abstains with `reason=no_kernel_proof`; proof
+  promotion requires kernel/Lean verification)
+
+Verified results from `/research/kir_v0.0005`: 16/16 final audit checks,
+11,773 records, 3,875 shards, event hash chain valid, tamper at sequence 101
+detected, source revalidation 11,773 -> 6,595 -> 11,773, native query and
+latent Q16 parity, deterministic replay, and zero false proofs. Report:
+`/research/kir_FINAL_REPORT.txt`.
+
+### Clean web-only runtime and web corpus (v0.0906-v0.0908)
+
+- `v0.0906`: clean web-only dialogue runtime loaded from
+  `channel_guide_webonly_0906.lst`; cold runtime abstains; no authored
+  persona/store/proof-pattern modules loaded. Report: `/research/webclean_FINAL_REPORT.txt`.
+- `v0.0907`: web corpus retrieval pack
+  `/research/models/DLM_web_corpus_0191_0907/` with 191 pages, 6,595 spans,
+  80,419 cloze entries; commands `:wcverify`, `:wcload`, `:wcstatus`,
+  `:wccloze`, `:wcpage`, `:wcquote`. Report:
+  `/research/natdial_FINAL_REPORT.txt`.
+- `v0.0908`: span citation command `:wccite`; natural-dialogue evaluation
+  showed exact corpus span citation 6/6 with provenance 6/6; the response
+  remained a retrieved span with limited dialogue quality.
+
+### Earlier Turing and policy line (v0.0875-v0.0905)
+
+The earlier line introduced the typed four-stage language path, proof-carrying
+experience, dialogue state, and web-learning experiments. Representative
+results are retained in the release notes and root reports:
+
+- `turing_v0.0005`: knowledge-dialogue integration; scripted table integration
+  20/20 exact and 18/18 cited; live paired blind dialogue remained observed as
+  machine-like with low human-likeness.
+- `dedpol_v0.0005`: S1 decomposition policy features showed no held-out gain
+  over lexical metadata baseline; promoted=false.
+- `dedref_v0.0005`: reflected-state policy also remained below lexical-only
+  baseline; promoted=false.
+- `webturing_v0.0005` and `webclean_v0.0005`: web-learning arms remained
+  negative on live human-likeness while clean runtime abstention and provenance
+  behaved deterministically.
+- S1 weight/decomposition experiments ended; clean web runtime, K-IR, and
+  MNIST web-code memory do not load S1 weight modules or S1 store records.
+
+## Architecture map for v0.0910
+
+Core clean runtime and modules used by the latest wrappers:
+
+- `src/dlm/util.l` - native utility functions.
+- `src/dlm/web_only_prelude_0906.l` - clean prelude and command dispatch globals.
+- `src/dlm/dialogue_policy.l` - generic web-learning index (`:dlpask`,
+  `:dlpload`, `:dlpstatus`).
+- `src/dlm/web_only_runtime_0906.l` - clean `:rtalk` abstain/web-learned
+  response runtime; no authored fallback.
+- `src/agent/run_grammar.l` - Maru command dispatcher.
+- `src/dlm/web_corpus_0907.l` - sharded web corpus lookup.
+- `src/dlm/web_cite_0908.l` - corpus span citation.
+- `src/dlm/kir_0909.l` - typed K-IR, sharded records, Q16 latent similarity,
+  event chain, and kernel-gated prove abstention.
+- `src/dlm/mnist_code_0910.l` - web-derived MNIST code memory and lexical
+  prompt selection.
+
+Historical modules remain under `src/dlm/` for earlier release trees and
+archived audits. The clean wrappers explicitly list the files they load.
+
+## Verification commands
+
+The latest experiment-level monitor commands are shell-based and externally
+rerunnable from `/research`:
 
 ```bash
-cd /research/dlm_v0.0861
-./verify.sh
-# G-DLM-SYMBOLIC-ROUTING-0861 PASS
-# V0861-AGENT-ALL-PASS
+cd /research && bash /research/mnistcode_final_verify.sh
+# checks 16 / 16 fails []
+# G-MNISTCODE-FINAL-0005 PASS
+# MNISTCODE-V0005-ALL-PASS
+
+cd /research && bash /research/kir_final_verify.sh
+# checks 16 / 16 fails []
+# G-KIR-FINAL-0005 PASS
+# KIR-V0005-ALL-PASS
+
+cd /research/mnistcode_v0.0003 && bash verify.sh
+# 14/14 PASS; includes fresh MNIST execution
+
+cd /research/mnistcode_v0.0004 && bash verify.sh
+# 14/14 PASS; natural-language and Korean prompt checks
 ```
 
-- Deterministic arm uses no S1/model (`s1_used=false`, `model_loaded=false`):
-  - OFF: existing DLM `:gtalk` grammar replies.
-  - ON: `:symcode` → `:sctypecheck` → Horn closure/ambiguity → deterministic
-    NL realization; literal arithmetic+color utterance returns a concise
-    direct answer; `ABSTAIN|unsupported_pattern` falls back to `:gtalk`
-    identically in a fresh runtime.
-- Deterministic results:
-  - logic probes correct: OFF **0/6** → ON **6/6** (symbolic route used 6/6)
-  - literal arithmetic+color probe: concise `51. A ripe banana is yellow.`
-    with no kitchen pollution (OFF and ON)
-  - unsupported sentence: ON fallback identical to OFF
-- Gate `G-DLM-SYMBOLIC-ROUTING-0861`: **13/13 PASS**; suite
-  `V0861-AGENT-ALL-PASS`.
-- Ledger: `data/dialogue_timeseries_0861.jsonl` = v0860 142-record prefix +
-  3 routing records + summary = **146 records**; SHA-256
-  `c7e728f2b6f7807f53ccf7ef97bf8b1e5487fd3e4c63f5d2ceb5e2717ba761e2`;
-  deterministic manifest
-  `a90a885f778e0358fb4daa14032af93c570c8383cdce973039f47bb03744ef40`.
-- Interpretation: routing gives strong gains on covered logic/directness
-  probes and preserves fallback; open-domain human-likeness still relies on
-  fallback grammar and remains negative in the fresh judge run.
+Preserved experiment artifacts include `/research/mnistcode_v0.0001` through
+`/research/mnistcode_v0.0005`, `/research/kir_v0.0001` through
+`/research/kir_v0.0005`, `/research/models/DLM_kir_0001`, and
+`/research/models/DLM_mnist_code_0002`.
 
-## Core capabilities and recent milestones
+## Constraints and honest limitations
 
-- **v0.0860**: Vastitas-inspired typed predicate/arity gate and proof-status
-  audit lane (`:sctypecheck`, `:sctypeadd`, `:scaudit`, `:scpromote`);
-  base6 exact/typecheck 6/6; unknown predicates rejected; pre-audit promotion
-  rejected; three self-expanded candidates promoted `verified`; gate 16/16.
-- **v0.0859**: symbolicization ablation; NL-only 1/6 vs symbolic 6/6;
-  unseen transfer 0/3 → 3/3 after self-expansion; retraction effects 2/2;
-  gate 14/14.
-- **v0.0858**: DLM self-expansion from its abstain log; proposed/accepted
-  `has_rule`, `lex_possesses`, `all_plural` 3/3; unsupported sentence stays
-  `ABSTAIN|unsupported_pattern`; gate 13/13.
-- **v0.0857**: DLM-only grammar/lexicon expansion plus abstention; base6
-  6/6, unseen generic concept exact, five abstains, three post-expansion
-  exact; gate 18/18.
-- **v0.0856**: DLM-primary NL → symbolic Horn code generation; DLM
-  generation exact 6/6; S1 stance assistance first 1/6 → final 6/6 through
-  DLM verification; gate 11/11.
-- **v0.0855**: S1 free line-oriented symbolic code translation; parse-valid
-  0/6, accepted 0/6 (negative result); gate 10/10 for measurement integrity.
-- **v0.0854**: NL → symbolic JSON; free JSON parse 1/6 accepted 0/6;
-  constrained field decoding first 0/6 → final 6/6 with DLM field feedback;
-  gate 12/12.
-- **v0.0853**: dialogue meaning verification with hidden Horn premises;
-  S1 first 2/6, DLM feedback final 6/6; gate 12/12.
-- **v0.0852**: correction prompt masking; control 0/4 vs masked 1/4 first
-  shot, final 4/4 both; gate 11/11.
-- **v0.0851**: S1 corrects/verifies DLM conversation; review 4/4 first,
-  correction 0/4 first → 4/4 after DLM verifier; 4 dialogue axioms retained;
-  gate 13/13.
-- **v0.0850**: Maru VeIR-gated arithmetic prompt axioms; `x - x = 1`
-  rejected (actual 0 vs expected 1), 3 identities accepted; gate 13/13.
-- **v0.0849**: Horn axiom gate; 2 accepted, 2 rejected
-  (`missing_anc_a_c`); gate 12/12.
-- **v0.0848**: S1 prompt-style selection; stuck on `fewshot`, adaptive
-  5/12 vs plain baseline 9/12; gate 10/10.
-- **v0.0847**: fixed-library replication; empty 8/12, old fixed 5/12,
-  dummy 2/12; generic prompt/context interference identified; gate 11/11.
-- **v0.0844–0.0845**: dialogue-progress audit and cumulative time-series
-  journal across open-ended Turing, structured S1↔DLM feedback, and fixed
-  natural-dialogue checkpoints.
-- **v0.0836–0.0841**: three-way human+DLM+Superintelligence-1 REPL,
-  S1-guided experiment loop, Horn structure feedback, deductive paper
-  dialogue, and S1 post-hoc Turing review/repair.
-- **v0.0834–0.0835**: CPU-only code-agent pilot over Maru VeIR (public/hidden
-  12/12, LLM judge 8.79) and external Superintelligence-1 downloader/deduction
-  assist.
+- Proof authority is the kernel/Lean boundary only. K-IR `:kirprove` abstains
+  for all current records because no kernel/Lean proof exists; `false_proof=0`
+  and `proof_claims=0` are recorded in the experiment audits.
+- Web-derived evidence, facts, definitions, schema records, and code programs
+  are defeasible web data, not axioms.
+- K-IR currently has zero `qkv`, `rule`, `exception`, and `policy` records;
+  latent similarity uses 84 web `latent_action` Q16 vectors only.
+- The MNIST code memory contains four fetched programs and uses lexical token
+  overlap. It is not a general code generator; framework phrasing and generic
+  Korean prompts can mis-rank or tie. PyTorch, TensorFlow, and Keras code could
+  not execute because those dependencies are not installed in the host.
+- No raw model weights, checkpoints, or S1 weight modules are stored in the
+  clean DLM tree or experiment packs.
+- Earlier release notes under `docs/release-08xx.md` remain historical
+  documents. This README reflects the current `v0.0910` working tree as of the
+  final MNIST web-code memory audit.
 
-## Setup / external model weights
+## Documentation note
 
-```bash
-python3 tools/download_superintelligence1.py --dest /research/models/Superintelligence-1
-python3 tools/download_superintelligence1.py --check
-```
-
-Required external files: config, tokenizer, custom modeling code, and
-`model.safetensors`. Model weights never enter the DLM tree.
-
-## Interactive DLM REPL
-
-```bash
-cd /research/dlm_v0.0861
-./repl.sh
-```
-
-Loads `maru_v0.0034`, grammar profile, verified arithmetic axioms, number
-words, web cache, and starts the interactive command loop. Use
-`:gtalk <message>` to chat; `:help`, `:quit`.
-
-## Gates / artifacts
-
-- `./verify.sh`: downloader check, no-weights check, symbolic-routing gate
-  (`G-DLM-SYMBOLIC-ROUTING-0861`), suite `V0861-AGENT-ALL-PASS`.
-- Deterministic audit: `out/symbolic_routing_0861_audit.json`; manifest:
-  `out/symbolic_routing_0861_manifest.json`; ledger:
-  `data/dialogue_timeseries_0861.jsonl`.
-- Fresh Turing: `out/turing_routing_0861.txt`,
-  `out/turing_routing_0861.json`,
-  `out/turing_routing_0861_manifest.json`.
-- Release details: `docs/release-0861.md`; earlier releases `docs/release-0860.md`
-  through `docs/release-0834.md`.
+This README was refreshed in English after the v0.0910 experiments to describe
+the current tree. Experiment audits treat this README as a documentation-only
+change; runtime source and data files remain unchanged.

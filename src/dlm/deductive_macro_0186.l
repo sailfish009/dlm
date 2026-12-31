@@ -1,0 +1,27 @@
+;;; dlm v0.0900 (neurosym v0.0186 bridge) — EBL macro event append with explicit provenance.
+;;; Reuses the native eventstore event shape/hash chain without modifying eventstore.l.
+(define-function d186-append-event (op key value prov)
+  (let* ((len (list-length *es-events*))
+         (seq (+ len 1))
+         (atom (concat-strings "macro:" key))
+         (prov (if (equal prov "") "native-maru-0186" prov))
+         (cert (es-cert atom key value))
+         (last (if (> len 0) (vl-nth *es-events* (- len 1)) ()))
+         (prev (if (> len 0) (es-ev-hash last) es-genesis))
+         (body (es-body seq op atom key value prov cert))
+         (h (es-sha256-hex (concat-strings prev body)))
+         (ev (list seq op atom key value prov cert prev h)))
+    (set *es-events* (vl-append *es-events* (list ev)))
+    (list 'd186append (concat-strings (number->string seq) "|" h))))
+
+(defcmd ":d186append" (args)
+  (let* ((op (car args))
+         (key (cadr args))
+         (value (car (cdr (cdr args))))
+         (prov (if (> (list-length args) 3) (car (cdr (cdr (cdr args)))) "native-maru-0186")))
+    (d186-append-event op key value prov)))
+
+(defcmd ":d186save" (args)
+  (let* ((path (car args)) (text (es-events-text *es-events*)))
+    (es-write-file path text)
+    (list 'd186save (concat-strings (number->string (list-length *es-events*)) "|" path))))

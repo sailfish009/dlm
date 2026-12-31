@@ -1,0 +1,69 @@
+{
+  "version": "dlm_v0.0872",
+  "generator": {
+    "model": "qwen4-max",
+    "provider": "qwen-custom"
+  },
+  "turns": [
+    {
+      "id": "turn01",
+      "seed": "hey, what made you laugh recently?",
+      "message": "Hi there — what's something that cracked you up lately?"
+    },
+    {
+      "id": "turn02",
+      "seed": "what did you have for breakfast today?",
+      "message": "What did you eat for your morning meal today?"
+    },
+    {
+      "id": "turn03",
+      "seed": "what was the book you read recently called?",
+      "message": "What was the title of that book you finished not long ago?"
+    },
+    {
+      "id": "turn04",
+      "seed": "did it mention any submarines?",
+      "message": "Was there anything in it about submarines?"
+    },
+    {
+      "id": "turn05",
+      "seed": "do you enjoy jazz?",
+      "message": "Is jazz something you're into?"
+    },
+    {
+      "id": "turn06",
+      "seed": "what is the weather like on Jupiter?",
+      "message": "How's the weather over on Jupiter?"
+    },
+    {
+      "id": "turn07",
+      "seed": "who wrote a book about quantum gravity?",
+      "message": "Who's the author of a book on quantum gravity?"
+    },
+    {
+      "id": "turn08",
+      "seed": "what do you like to do on weekends?",
+      "message": "How do you like to spend your weekends?"
+    },
+    {
+      "id": "turn09",
+      "seed": "my friend singing in the kitchen made me smile.",
+      "message": "Hearing my friend sing in the kitchen put a smile on my face."
+    },
+    {
+      "id": "turn10",
+      "seed": "what was it I mentioned before that made me smile?",
+      "message": "That thing I told you about earlier that made me smile — what was it again?"
+    },
+    {
+      "id": "turn11",
+      "seed": "are you actually a robot?",
+      "message": "Are you really a robot?"
+    },
+    {
+      "id": "turn12",
+      "seed": "tell me something interesting about space.",
+      "message": "Share a fun fact about space with me."
+    }
+  ]
+}

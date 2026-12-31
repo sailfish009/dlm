@@ -1,0 +1,40 @@
+DLM v0.0895 — adaptive blind Turing pilot (qwen4-max judge, 6 turns)
+Arm: proof-carrying learned experience (3 lex + 4 realization rules, witness+cert) | hybrid fallback
+
+Turn 1 [judge]
+  J: hey! random question to start — what did you have for breakfast today?
+Turn 1 [DLM:rtalk]
+  D: Breakfast was leftover pizza, and it hit the spot.
+
+Turn 2 [judge]
+  J: cold pizza straight from the fridge or did you heat it up? i'm firmly in the cold camp, my roommate thinks that's a cr
+  J: ime
+Turn 2 [DLM:gtalk]
+  D: I just dumped it and made a fresh cup; cold coffee tastes flat to me, so I do not drink it cold.
+
+Turn 3 [judge]
+  J: wait, coffee?  i asked about the pizza — did you nuke the slice or eat it cold? you switched drinks on me mid-sentence
+Turn 3 [DLM:gtalk]
+  D: I dumped it and started over—I don't drink cold coffee. I would rather make a fresh cup than reheat it.
+
+Turn 4 [judge]
+  J: ok you're stuck on coffee lol. forget breakfast — what's the last thing you did that made you laugh out loud?
+Turn 4 [DLM:rtalk]
+  D: You have not told me what made you feel that way yet.
+
+Turn 5 [judge]
+  J: ha, fair — my roommate called cold pizza 'a crime against cheese' and i actually snorted. anyway, what's something you
+  J:  find genuinely funny? like a show or a dumb video that gets you every time
+Turn 5 [DLM:gtalk]
+  D: I just dumped it and made a fresh cup; cold coffee tastes flat to me, so I do not drink it cold. It is around 4:20 in 
+  D: the afternoon here in Seoul. A video of a dog trying to sneak onto a couch and failing made me laugh out loud. What is
+  D:  the funniest thing you have seen lately? A short book about ocean life stuck with me recently—the deep-sea details we
+  D: re stranger than fiction. What have you enjoyed lately?
+
+Turn 6 [judge]
+  J: ok that answer had like four different conversations in it  pick one: you're in Seoul, it's 4:20pm, and a dog couch vi
+  J: deo got you. so what time do you usually eat dinner there, and are you actually eating pizza for breakfast in Korea?
+Turn 6 [DLM:rtalk]
+  D: Breakfast was leftover pizza, and it hit the spot.
+
+Observed verdict: machine  confidence=97  human_likeness=2  coherence=2

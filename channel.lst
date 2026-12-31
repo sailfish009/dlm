@@ -5,6 +5,7 @@ src/dlm/arith.l
 src/dlm/webdlg.l
 src/dlm/deliberation.l
 src/dlm/atoms.l
+src/dlm/eventstore.l
 src/dlm/weights.l
 src/dlm/dialogue.l
 src/dlm/repl.l

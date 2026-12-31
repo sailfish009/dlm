@@ -1,0 +1,285 @@
+{
+  "version": "dlm_v0.0871",
+  "description": "fresh controlled holdout round2 for contraction/taste/mentioned overlay",
+  "sequences": [
+    {
+      "name": "single_holdout2",
+      "probes": [
+        {
+          "id": "h2_1",
+          "question": "Isn't tea something you like?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "like",
+            "pred": "like",
+            "value": "no",
+            "must_contain": [
+              "no",
+              "tea"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_2",
+          "question": "Don't you like coffee?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "like",
+            "pred": "like",
+            "value": "yes",
+            "must_contain": [
+              "yes",
+              "coffee"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_3",
+          "question": "Is jazz to your taste?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "like",
+            "pred": "like",
+            "value": "yes",
+            "must_contain": [
+              "yes",
+              "jazz"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_4",
+          "question": "Is coffee to your taste?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "like",
+            "pred": "like",
+            "value": "no",
+            "must_contain": [
+              "no",
+              "coffee"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_5",
+          "question": "Did the book mention submarines?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "boolean",
+            "focus": "book_mentions",
+            "pred": "mention",
+            "value": "no",
+            "must_contain": [
+              "no",
+              "submarine"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_6",
+          "question": "Who is the author of a book about ancient Rome?",
+          "expected": {
+            "status": "abstain",
+            "act": "question",
+            "focus": "qualified_book",
+            "value": "unknown",
+            "must_contain": [],
+            "must_not_contain": [
+              "a dog video",
+              "surprise phone call",
+              "leftover pizza",
+              "black coffee",
+              "vegetable soup",
+              "The Hidden Ocean",
+              "Mira Chen",
+              "symbolic assistant program"
+            ]
+          }
+        },
+        {
+          "id": "h2_7",
+          "question": "Who is the author of the book about ocean life?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "entity",
+            "focus": "book_author",
+            "pred": "book_author",
+            "value": "Mira Chen",
+            "must_contain": [
+              "Mira Chen"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_8",
+          "question": "The moon is made of cheese.",
+          "expected": {
+            "status": "abstain",
+            "act": "statement",
+            "value": "unknown",
+            "must_contain": [],
+            "must_not_contain": [
+              "a dog video",
+              "surprise phone call",
+              "leftover pizza",
+              "black coffee",
+              "vegetable soup",
+              "The Hidden Ocean",
+              "Mira Chen",
+              "symbolic assistant program"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "smile_mention_holdout2",
+      "probes": [
+        {
+          "id": "h2_9",
+          "question": "my sister dancing made me smile.",
+          "expected": {
+            "status": "ok",
+            "act": "statement",
+            "qtype": "none",
+            "focus": "user_smile_cause",
+            "pred": "smile",
+            "value": "your sister dancing",
+            "must_contain": [
+              "sister",
+              "dancing",
+              "remember"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_10",
+          "question": "What was it I mentioned before that made me smile?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "cause",
+            "focus": "recall_user_smile",
+            "pred": "recall",
+            "value": "your sister dancing",
+            "must_contain": [
+              "sister",
+              "dancing",
+              "made you smile"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "laugh_mention_holdout2",
+      "probes": [
+        {
+          "id": "h2_11",
+          "question": "my brother told a joke made me laugh.",
+          "expected": {
+            "status": "ok",
+            "act": "statement",
+            "qtype": "none",
+            "focus": "user_laugh_cause",
+            "pred": "laugh",
+            "value": "your brother told a joke",
+            "must_contain": [
+              "brother",
+              "joke",
+              "remember"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        },
+        {
+          "id": "h2_12",
+          "question": "What did I mention earlier that made me laugh?",
+          "expected": {
+            "status": "ok",
+            "act": "question",
+            "qtype": "cause",
+            "focus": "recall_user_laugh",
+            "pred": "recall",
+            "value": "your brother told a joke",
+            "must_contain": [
+              "brother",
+              "joke",
+              "made you laugh"
+            ],
+            "must_not_contain": [
+              "anemia",
+              "remote software",
+              "techpriest",
+              "LAION"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

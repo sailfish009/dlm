@@ -1,0 +1,18 @@
+{
+  "dataset": "OpenAssistant/oasst1 ready messages (English prompter->assistant pairs)",
+  "external_gz": "/research/data_corpora/oasst1_0863/oasst_ready.messages.jsonl.gz",
+  "gz_sha256": "286a6e9a5a413b3272ae9c0b5a20d327983dea1c24342ae28cb244a6da65185c",
+  "license": "Apache-2.0",
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "license_url": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/main/LICENSE",
+  "selection": "English, non-deleted, prompt 5..600 chars, response 10..3000 chars, dedup by normalized prompt, sorted by message_id; last 50 test, preceding pairs train; TSV sanitized whitespace.",
+  "source_url": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/main/2023-04-12_oasst_ready.messages.jsonl.gz",
+  "test_json": "data/web_dialogue_scale_0863_test50.json",
+  "test_json_sha256": "2c6db5b098729712b37d08007f43bac7fb7ceb69858b1c2fe229ca9742c7578f",
+  "test_pairs": 50,
+  "total_qualifying_pairs": 9080,
+  "train_pairs": 9030,
+  "train_tsv": "/research/data_corpora/oasst1_0863/oasst_train.tsv",
+  "train_tsv_sha256": "d5fa3fde6d232e272d32cfe0c3a4805f16c782cc06f67e7da73799901310be97",
+  "version": "dlm_v0.0863"
+}

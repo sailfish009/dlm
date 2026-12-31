@@ -5,6 +5,7 @@ src/dlm/arith.l
 src/dlm/webdlg.l
 src/dlm/deliberation.l
 src/dlm/atoms.l
+src/dlm/eventstore.l
 src/dlm/weights.l
 src/dlm/dialogue.l
 src/dlm/repl.l
@@ -13,3 +14,5 @@ src/dlm/grammar_dialogue.l
 src/dlm/pattern_index.l
 src/dlm/proof_patterns.l
 src/dlm/neurosym_chat.l
+src/dlm/grounded_dialogue.l
+src/dlm/dialogue_state.l
