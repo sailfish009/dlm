@@ -29,3 +29,7 @@ src/dlm/experience_kernel.l
 src/dlm/compound_router.l
 src/dlm/web_learn_router.l
 src/dlm/unified_router.l
+src/dlm/cyclic_0911.l
+src/dlm/nd_0911.l
+src/dlm/search_0911.l
+src/dlm/replcode_0911.l
